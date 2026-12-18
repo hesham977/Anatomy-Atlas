@@ -4,9 +4,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
-  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones (partial)', color: '#e6dabd', on: true },
+  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones (HRA female)', color: '#e6dabd', on: true },
+  { id: 'skeletal_h',    label: 'Bones (fitted)',       color: '#d9cfae', femaleOnly: true, on: true },
   { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
-  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (partial)', color: '#b9473d' },
+  { id: 'connective_h', label: 'Cartilage & ligaments (fitted)', color: '#7fc7a4', femaleOnly: true },
+  { id: 'muscular_h',    label: 'Muscles (fitted)',     color: '#b9473d', femaleOnly: true },
+  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (HRA female, few)', color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
@@ -24,17 +27,17 @@ const SYSTEMS = [
 for (const s of SYSTEMS) s.labelM = s.label;
 const BODIES = {
   male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
-  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region (no skull or ribs), and only a few muscles. Use the male body for complete bones and muscles.' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only a few muscles (the other muscles are not yet included). The skull, ribs, shoulder girdle, arm, hand and foot bones, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (layers marked "fitted"). They are an approximation: sex differences in their fine shape are NOT represented.' },
 };
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 let PRESETS = {
-  skeleton: ['skeletal'],
-  muscles:  ['skeletal', 'muscular'],
-  vessels:  ['skeletal', 'arterial', 'venous', 'cardiac'],
-  nerves:   ['skeletal', 'nervous'],
-  organs:   ['skeletal', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
-  all:      ['skeletal', 'connective', 'muscular', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
+  skeleton: ['skeletal', 'skeletal_h'],
+  muscles:  ['skeletal', 'skeletal_h', 'muscular', 'muscular_h'],
+  vessels:  ['skeletal', 'skeletal_h', 'arterial', 'venous', 'cardiac'],
+  nerves:   ['skeletal', 'skeletal_h', 'nervous'],
+  organs:   ['skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
+  all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
 const ALIASES = [[/fibularis/gi, 'peroneus'], [/fibular/gi, 'peroneal']];
@@ -46,19 +49,21 @@ const $ = (s) => document.querySelector(s);
 const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
 renderer.setClearColor(0x000000, 0);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));   // at least 1.5x supersampling so thin structures stay crisp
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219b';
+const DATA_VER = '20261219d';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
-const head = new THREE.DirectionalLight(0xffffff, 1.7); head.position.set(0.6, 0.8, 1); camera.add(head);
+const head = new THREE.DirectionalLight(0xffffff, 2.3); head.position.set(0.6, 0.8, 1); camera.add(head);
+const rim = new THREE.DirectionalLight(0xdfeaff, 0.9); rim.position.set(-0.7, 0.5, -1); camera.add(rim);   // back light: separates each structure from its neighbour
 const fill = new THREE.DirectionalLight(0xbfd6ff, 0.5); fill.position.set(-1, -0.3, 0.6); camera.add(fill);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 0.45));
 const controls = new OrbitControls(camera, canvas);
@@ -90,7 +95,7 @@ const markDirty = () => { dirty = true; };
 /* ---------------------------------------------------------------- materials */
 const allMats = new Set();
 function mkMat(color, extra = {}) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.02, clippingPlanes: clipPlanes, side: THREE.FrontSide, ...extra });
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, side: THREE.FrontSide, ...extra });
   allMats.add(m); return m;
 }
 const MAT = {
@@ -652,7 +657,7 @@ async function loadBody(next) {
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
     cutAxis = 'off'; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === 'off'); $('#cutPos').disabled = true; applyCut();
     controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
-    const start = sex === 'male' ? SYSTEMS.filter(s => s.on).map(s => s.id) : ['integumentary', 'skeletal', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'];
+    const start = sex === 'male' ? SYSTEMS.filter(s => s.on).map(s => s.id) : ['integumentary', 'skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'];
     await setLayers(start.filter(i => manifest.systems[i]));
     markDirty();
   } finally { setLoading(false); }
