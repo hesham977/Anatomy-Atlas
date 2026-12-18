@@ -6,7 +6,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Orbit / zoom / pan with mouse or touch; tap a structure to select it, double-click to zoom to it
 - Male / Female switch at the top (the female model is partial and says so inside the app)
 - 14 body-system layers with per-layer opacity (bones, cartilage and ligaments, muscles, arteries, veins, brain and nerves, heart, organs, skin...); each layer downloads only when first switched on
-- Search across all structures (2,235 male, 886 female); focus, isolate or hide any structure
+- Search across all structures (2,235 male, 962 female); focus, isolate or hide any structure
 - Pinned labels and "Save image" (PNG with labels) for lecture figures
 - Region and direction shortcuts; sagittal / coronal / transverse section plane
 - Quiz mode: "Find it" (click the named structure) and "Name it" (multiple choice), with a review list of missed structures

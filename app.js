@@ -24,7 +24,7 @@ const SYSTEMS = [
 for (const s of SYSTEMS) s.labelM = s.label;
 const BODIES = {
   male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
-  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference is partial: full pelvis organs, vessels, nervous system and skin, but only the sacrum, coccyx, pelvis and knee bones and very few muscles. Use the male body for complete bones and muscles.' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region (no skull or ribs), and only a few muscles. Use the male body for complete bones and muscles.' },
 };
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
@@ -107,6 +107,38 @@ function jitter(hex, id) {
 
 const COLOR_OVERRIDE = { BP3D30_FMA7197: '#9b4b36', BP3D30_FMA7333: '#e2a8a3', BP3D30_FMA7383: '#e2a8a3', BP3D30_FMA7337: '#e2a8a3', BP3D30_FMA7370: '#e2a8a3', BP3D30_FMA7371: '#e2a8a3' };
 
+/* Female body: one colour per organ (the source files give only one colour per system), so neighbouring structures can be told apart. */
+const COLOR_RULES = [
+  [/mamma|adipose|breast/i, '#e7c36a'],
+  [/impression|surface of liver|bare area|porta hepatis/i, '#b0624a'],
+  [/liver|hepatic(?! duct| artery| vein)/i, '#8d4132'],
+  [/gall ?bladder|cystic duct|bile duct|hepatic duct|ampulla/i, '#5f9b52'],
+  [/stomach|gastric(?! impression)|pylor|fundus of stomach/i, '#dc8f8f'],
+  [/duoden/i, '#e3aa52'], [/jejun/i, '#d98462'], [/ileo|ileum/i, '#d99a72'],
+  [/colon|caecum|cecum|rectum|appendix|anal|sigmoid/i, '#c78a58'],
+  [/pancrea/i, '#e8c77f'], [/spleen|splenic/i, '#7c3c58'], [/esophag|oesophag/i, '#d99090'], [/tonsil/i, '#d9a0a0'],
+  [/bronchopulmonary|lung|lobe/i, '#e3a8a3'], [/cartilage|epiglott|arytenoid|corniculate/i, '#cfe6f0'],
+  [/trachea|bronch|carina/i, '#9fd0e8'],
+  [/kidney.*capsule|renal capsule/i, '#b8705a'], [/cortex of kidney|renal column/i, '#a9492f'], [/renal pyramid/i, '#7e2f27'],
+  [/renal papilla|calyx|calyces|pelvis of kidney/i, '#e0a883'], [/ureter/i, '#e3bb55'], [/bladder|urethra/i, '#e8cb62'], [/kidney|renal|hilum/i, '#b0553f'],
+  [/papillary|chordae/i, '#9d3b3b'], [/valve/i, '#e9dcab'], [/ventricle|septum/i, '#b2403f'], [/atri/i, '#cb5d5a'],
+  [/pulmonary (trunk|artery)/i, '#6e8fd6'], [/coronary|marginal|descending branch|circumflex|diagonal/i, '#d63a3a'], [/aorta|carotid|subclavian|brachiocephalic/i, '#da5a55'],
+  [/ovar/i, '#e8a5b8'], [/uterine tub|fimbria|infundibul|isthmus|salping|mesosalpinx|ostium/i, '#e28bab'], [/uter|cornua|cervi|fundus/i, '#d97a9c'],
+  [/vagina/i, '#c85a7b'], [/ligament|mesovarium|cardinal|uterosacral|pouch/i, '#d8c4a6'],
+  [/articular cartilage|disk of knee|meniscus|perichond/i, '#bfe3e6'], [/ligament|enthesis|tendon/i, '#d9d3a6'],
+  [/trabecular/i, '#d8c8a2'], [/compact bone|sacrum|coccyx|femur|tibia|fibula|patella|condyle|bone/i, '#efe7d3'],
+];
+function colorFor(p, base) {
+  if (sex !== 'female') return base;
+  if (p.s === 'nervous') {                                            // brain parcellation: one hue per structure, same hue for left and right
+    const core = p.n.replace(/^(Left|Right) /i, '').toLowerCase(); let h = 0;
+    for (let i = 0; i < core.length; i++) h = (h * 33 + core.charCodeAt(i)) >>> 0;
+    return '#' + new THREE.Color().setHSL((h % 360) / 360, 0.5, 0.62).getHexString();
+  }
+  for (const [re, c] of COLOR_RULES) if (re.test(p.n)) return c;
+  return base;
+}
+
 /* ---------------------------------------------------------------- loading */
 async function inflate(buf) {
   const u8 = new Uint8Array(buf);
@@ -156,8 +188,15 @@ function buildSystem(id, buf) {
     g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buf, p.no, p.vc * 3), 3, true));
     g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, p.io, p.ic), 1));
     g.computeBoundingSphere();
-    const pc = COLOR_OVERRIDE[p.id] ?? base;
-    const mat = mkMat(jitter(pc, p.id), { transparent: st.opacity < 1, opacity: st.opacity, depthWrite: st.opacity >= 1 });
+    const pc = COLOR_OVERRIDE[p.id] ?? colorFor(p, base);
+    // Surface-landmark meshes (e.g. the liver's gastric / renal / colic impressions and capsule) lie exactly on top of the organ's own mesh;
+    // without an offset the two surfaces flicker against each other (z-fighting), which showed up as dark patches on the liver.
+    const onSurface = sex === 'female' && /impression|surface of liver|bare area|capsule of the liver|porta hepatis/i.test(p.n);
+    // The greater omentum is a large sheet that would otherwise hide the whole bowel: draw it see-through.
+    const k = sex === 'female' && /omentum|epiploic/i.test(p.n) ? 0.35 : 1;
+    const mat = mkMat(jitter(pc, p.id), { transparent: st.opacity * k < 1, opacity: st.opacity * k, depthWrite: st.opacity * k >= 1,
+      ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) });
+    mat.userData.k = k;
     const ghost = mkMat(jitter(pc, p.id), { transparent: true, opacity: 0.07, depthWrite: false });
     const m = new THREE.Mesh(g, mat);
     m.userData = { id: p.id, sys: id, base: mat, ghost };
@@ -207,7 +246,7 @@ async function setLayers(ids) {
 }
 function setOpacity(id, v) {
   const st = sysState[id]; st.opacity = v;
-  for (const m of st.mats) { m.opacity = v; m.transparent = v < 1; m.depthWrite = v >= 1; m.needsUpdate = true; }
+  for (const m of st.mats) { const e = v * (m.userData.k ?? 1); m.opacity = e; m.transparent = e < 1; m.depthWrite = e >= 1; m.needsUpdate = true; }
   markDirty();
 }
 
