@@ -4,9 +4,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
-  { id: 'skeletal',      label: 'Bones',                color: '#e6dabd', on: true },
+  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones (partial)', color: '#e6dabd', on: true },
   { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
-  { id: 'muscular',      label: 'Muscles',              color: '#b9473d' },
+  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (partial)', color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
@@ -18,10 +18,17 @@ const SYSTEMS = [
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
-  { id: 'integumentary', label: 'Skin & hair',          color: '#c3a283', opacity: 0.28 },
+  { id: 'integumentary', label: 'Skin & hair',          labelF: 'Skin & breast', color: '#c3a283', opacity: 0.28 },
+  { id: 'pregnancy',     label: 'Pregnancy reference',  color: '#e7b3c2' },
 ];
+for (const s of SYSTEMS) s.labelM = s.label;
+const BODIES = {
+  male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference is partial: full pelvis organs, vessels, nervous system and skin, but only the sacrum, coccyx, pelvis and knee bones and very few muscles. Use the male body for complete bones and muscles.' },
+};
+let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
-const PRESETS = {
+let PRESETS = {
   skeleton: ['skeletal'],
   muscles:  ['skeletal', 'muscular'],
   vessels:  ['skeletal', 'arterial', 'venous', 'cardiac'],
@@ -33,6 +40,7 @@ const PRESETS = {
 const ALIASES = [[/fibularis/gi, 'peroneus'], [/fibular/gi, 'peroneal']];
 const alias = (n) => { let o = n; for (const [re, r] of ALIASES) o = o.replace(re, m => (m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r)); return o === n ? '' : o; };
 
+const PRESETS_FULL = JSON.parse(JSON.stringify(PRESETS));
 /* ---------------------------------------------------------------- state */
 const $ = (s) => document.querySelector(s);
 const canvas = $('#gl');
@@ -61,7 +69,7 @@ const body = new THREE.Group(); scene.add(body);
 const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4);
 const clipPlanes = [plane];
 
-let manifest = null;
+let manifest = null, epoch = 0;
 const partById = new Map();            // id -> part record
 const nameCount = new Map();
 const meshOf = new Map();              // id -> THREE.Mesh
@@ -114,10 +122,11 @@ let loadingCount = 0;
 function setLoading(on, text) { loadingCount += on ? 1 : -1; if (text) loadText.textContent = text; loadingEl.classList.toggle('off', loadingCount <= 0); }
 
 async function ensureSystem(id) {
-  const st = sysState[id];
+  const st = sysState[id], my = epoch;
   if (st.loaded) return;
   if (st.loading) return st.loading;
   const info = manifest.systems[id];
+  if (!info) return;
   const cell = document.querySelector(`#layers li[data-s="${id}"] .busy`);
   st.loading = (async () => {
     setLoading(true, `Loading ${SYS[id].label} (${(info.gz / 1e6).toFixed(1)} MB)…`);
@@ -126,6 +135,7 @@ async function ensureSystem(id) {
       const r = await fetch(info.file);
       if (!r.ok) throw new Error(`${info.file}: HTTP ${r.status}`);
       const buf = await inflate(await r.arrayBuffer());
+      if (my !== epoch) return;                 // the body was switched while this file was downloading
       buildSystem(id, buf);
       st.loaded = true;
     } finally {
@@ -226,7 +236,7 @@ function frameBox(box, k = 2.3) {
   flyTo(c, c.clone().add(dir.multiplyScalar(d)));
 }
 const partBox = (p) => new THREE.Box3(new THREE.Vector3(p.b[0], p.b[1], p.b[2]), new THREE.Vector3(p.b[3], p.b[4], p.b[5]));
-const REGIONS = {
+const REGIONS_M = {
   whole:   [[0, 0.88, 0], 3.6],
   head:    [[0, 1.55, 0.02], 0.95],
   thorax:  [[0, 1.30, 0], 1.35],
@@ -237,6 +247,7 @@ const REGIONS = {
   rleg:    [[-0.10, 0.50, 0], 1.9],
   lleg:    [[0.10, 0.50, 0], 1.9],
 };
+let REGIONS = REGIONS_M, bodyScale = 1;
 function goRegion(k) {
   const [t, d] = REGIONS[k]; const tv = new THREE.Vector3(...t);
   const dir = camera.position.clone().sub(controls.target).normalize();
@@ -251,6 +262,7 @@ function goDir(k) {
 /* ---------------------------------------------------------------- section plane */
 let cutAxis = 'off';
 const AX = { sag: [new THREE.Vector3(1, 0, 0), -0.34, 0.34], cor: [new THREE.Vector3(0, 0, 1), -0.16, 0.16], tra: [new THREE.Vector3(0, 1, 0), 0, 1.74] };
+function setBodyScale(k) { bodyScale = k; REGIONS = Object.fromEntries(Object.entries(REGIONS_M).map(([n, [t, d]]) => [n, [t.map(v => v * k), d * k]])); AX.tra[2] = 1.74 * k; }
 function applyCut() {
   const flip = $('#cutFlip').checked, v = +$('#cutPos').value / 1000;
   if (cutAxis === 'off') { plane.normal.set(1, 0, 0); plane.constant = 1e4; }
@@ -264,6 +276,7 @@ function applyCut() {
   markDirty();
 }
 
+const refLabel = (c) => /^FMA\d+/.test(c) ? `FMA ID: ${c}` : /^UBERON:/.test(c) ? `UBERON: ${c.slice(7)}` : '';
 /* ---------------------------------------------------------------- selection + info */
 const infoEl = $('#info');
 function select(id, { zoom = false } = {}) {
@@ -276,7 +289,7 @@ function select(id, { zoom = false } = {}) {
     $('#infoName').textContent = p.n;
     const a = alias(p.n); $('#infoAlt').textContent = a ? `Also called: ${a}` : '';
     const side = /\bleft\b/i.test(p.n) ? 'Left side' : /\bright\b/i.test(p.n) ? 'Right side' : '';
-    $('#infoMeta').textContent = [side, `FMA ID: ${p.c}`, p.src ? `Source: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
+    $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `Source: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
     if (zoom) frameBox(partBox(p));
   }
@@ -559,21 +572,59 @@ function frame(now) {
 
 function showError(e) { console.error(e); const f = $('#fatal'); f.hidden = false; f.innerHTML = '<div><h2>Something went wrong</h2><p></p><button onclick="location.reload()">Reload</button></div>'; f.querySelector('p').textContent = e.message || String(e); setTimeout(() => { f.hidden = true; }, 7000); }
 
-/* ---------------------------------------------------------------- boot */
-(async function boot() {
+/* ---------------------------------------------------------------- body switch (male / female) */
+const H_MALE = 1.75;                                   // approximate standing height of the male model, in metres
+function disposeBody() {
+  for (const s of SYSTEMS) {
+    for (const m of sysState[s.id].meshes) {
+      body.remove(m); m.geometry.dispose();
+      for (const k of [m.userData.base, m.userData.ghost]) { allMats.delete(k); k.dispose(); }
+    }
+    sysState[s.id] = { loaded: false, loading: null, visible: false, opacity: s.opacity ?? 1, meshes: [], mats: [] };
+  }
+  partById.clear(); nameCount.clear(); meshOf.clear(); hidden.clear(); hoverId = null;
+  for (const el of pins.values()) el.remove(); pins.clear();
+}
+async function loadBody(next) {
+  const my = ++epoch;
+  if (quiz.active) { await leaveQuiz(); setTab('explore'); }
+  select(null); disposeBody();
+  sex = next; const B = BODIES[sex];
+  setLoading(true, `Loading ${sex} body\u2026`);
   try {
-    resize();
-    const r = await fetch('data/manifest.json'); if (!r.ok) throw new Error('Cannot load data/manifest.json (HTTP ' + r.status + ')');
-    manifest = await r.json();
+    const r = await fetch(B.dir + 'manifest.json'); if (!r.ok) throw new Error(`Cannot load ${B.dir}manifest.json (HTTP ${r.status})`);
+    const mf = await r.json(); if (my !== epoch) return;
+    manifest = mf;
     for (const p of manifest.parts) {
       partById.set(p.id, p); nameCount.set(p.n, (nameCount.get(p.n) || 0) + 1);
       p._n = norm(p.n + ' ' + alias(p.n)); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
     }
+    for (const s of SYSTEMS) s.label = (sex === 'female' && s.labelF) ? s.labelF : s.labelM;
+    const H = Math.max(...manifest.parts.map(p => p.b[4]));
+    setBodyScale(sex === 'male' ? 1 : H / H_MALE);
+    PRESETS = Object.fromEntries(Object.entries(PRESETS_FULL).map(([k, v]) => [k, v.filter(i => manifest.systems[i])]));
     buildLayerUI();
+    $('#sub').textContent = B.sub;
+    const note = $('#bodyNote'); note.textContent = B.note; note.hidden = !B.note;
+    for (const b of $('#bodySeg').children) b.classList.toggle('on', b.dataset.b === sex);
+    for (const b of $('#quizTopics').children) { const off = sex === 'female' && (b.dataset.t === 'muscular' || b.dataset.t === 'nervous'); b.hidden = off; if (off) b.classList.remove('on'); }
+    if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
+    cutAxis = 'off'; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === 'off'); $('#cutPos').disabled = true; applyCut();
+    controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
+    const start = sex === 'male' ? SYSTEMS.filter(s => s.on).map(s => s.id) : ['integumentary', 'skeletal', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'];
+    await setLayers(start.filter(i => manifest.systems[i]));
+    markDirty();
+  } finally { setLoading(false); }
+}
+$('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== sex) loadBody(b).catch(showError); };
+
+/* ---------------------------------------------------------------- boot */
+(async function boot() {
+  try {
+    resize();
     requestAnimationFrame(frame);
-    setLoading(true, 'Loading skeleton…'); setLoading(false);
-    await setLayers(SYSTEMS.filter(s => s.on).map(s => s.id));
-    window.__atlas = { THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible };
+    await loadBody('male');
+    window.__atlas = { THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
     document.body.dataset.ready = '1';
     if (innerWidth < 760) $('#side').classList.add('closed');
   } catch (e) { showError(e); }

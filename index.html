@@ -19,6 +19,7 @@
 <header id="top">
   <button id="menuBtn" class="icon" aria-label="Toggle panel" title="Layers & search">&#9776;</button>
   <div class="brand"><b>3D Anatomy Atlas</b><span id="sub">Adult male reference</span></div>
+  <div class="seg" id="bodySeg" role="group" aria-label="Body"><button data-b="male" class="on">Male</button><button data-b="female">Female</button></div>
   <nav class="tabs" role="tablist">
     <button id="tabExplore" class="tab on" role="tab">Explore</button>
     <button id="tabQuiz" class="tab" role="tab">Quiz</button>
@@ -27,6 +28,7 @@
 
 <aside id="side">
   <section id="explorePanel">
+    <p id="bodyNote" class="note" hidden></p>
     <div class="search">
       <input id="q" type="search" placeholder="Search structure (e.g. femur, deltoid, mandible)" autocomplete="off" spellcheck="false">
       <ul id="results" hidden></ul>
@@ -112,7 +114,7 @@
   </section>
 
   <footer>
-    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Geometry simplified and repackaged (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Educational use; not a diagnostic tool.</p>
+    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.5, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM352.BTSQ.586" target="_blank" rel="noopener">DOI</a>). Geometry simplified and repackaged (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Educational use; not a diagnostic tool.</p>
   </footer>
 </aside>
 

@@ -24,6 +24,11 @@ a{color:var(--acc2)}
 .brand{display:flex;flex-direction:column;line-height:1.15}
 .brand b{font-size:15px;letter-spacing:.3px}
 .brand span{font-size:11px;color:var(--mut)}
+.seg{display:flex;gap:3px;margin-left:14px;background:rgba(0,0,0,.35);padding:3px;border-radius:10px;border:1px solid var(--line)}
+.seg button{border:none;background:none;padding:5px 11px;font-size:12px}
+.seg button.on{background:#e7b3c2;color:#1c0b12;font-weight:700}
+.seg button[data-b=male].on{background:var(--acc2);color:#04131d}
+.note{margin:0 0 10px;padding:8px 10px;font-size:12px;line-height:1.4;color:#f5d9a8;background:rgba(255,179,71,.1);border:1px solid rgba(255,179,71,.35);border-radius:8px}
 .tabs{margin-left:auto;display:flex;gap:4px;background:rgba(0,0,0,.35);padding:3px;border-radius:10px;border:1px solid var(--line)}
 .tab{border:none;background:none;padding:6px 14px}
 .tab.on{background:var(--acc2);color:#04131d;font-weight:700}
