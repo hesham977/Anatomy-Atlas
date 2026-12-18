@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Anatomy Atlas</title>
+<meta name="description" content="Interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1722'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23e8dcc0'/%3E%3Crect x='14' y='14' width='4' height='11' rx='2' fill='%23e8dcc0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-label="3D anatomy viewer"></canvas>
+<div id="labels"></div>
+<div id="tip" hidden></div>
+
+<header id="top">
+  <button id="menuBtn" class="icon" aria-label="Toggle panel" title="Layers & search">&#9776;</button>
+  <div class="brand"><b>3D Anatomy Atlas</b><span id="sub">Adult male reference</span></div>
+  <nav class="tabs" role="tablist">
+    <button id="tabExplore" class="tab on" role="tab">Explore</button>
+    <button id="tabQuiz" class="tab" role="tab">Quiz</button>
+  </nav>
+</header>
+
+<aside id="side">
+  <section id="explorePanel">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search structure (e.g. femur, deltoid, mandible)" autocomplete="off" spellcheck="false">
+      <ul id="results" hidden></ul>
+    </div>
+
+    <h3>Quick views</h3>
+    <div class="chips" id="presets">
+      <button data-p="skeleton">Skeleton</button>
+      <button data-p="muscles">Muscles</button>
+      <button data-p="vessels">Vessels</button>
+      <button data-p="nerves">Nerves</button>
+      <button data-p="organs">Organs</button>
+      <button data-p="all">Everything</button>
+    </div>
+
+    <h3>Layers</h3>
+    <ul id="layers"></ul>
+
+    <h3>Region</h3>
+    <div class="chips" id="regions">
+      <button data-r="whole">Whole body</button>
+      <button data-r="head">Head &amp; neck</button>
+      <button data-r="thorax">Thorax</button>
+      <button data-r="abdomen">Abdomen</button>
+      <button data-r="pelvis">Pelvis</button>
+      <button data-r="rarm">Right upper limb</button>
+      <button data-r="larm">Left upper limb</button>
+      <button data-r="rleg">Right lower limb</button>
+      <button data-r="lleg">Left lower limb</button>
+    </div>
+
+    <h3>Direction</h3>
+    <div class="chips" id="dirs">
+      <button data-d="front">Anterior</button>
+      <button data-d="back">Posterior</button>
+      <button data-d="right">Right</button>
+      <button data-d="left">Left</button>
+      <button data-d="top">Superior</button>
+    </div>
+
+    <h3>Section plane</h3>
+    <div class="cut">
+      <div class="chips" id="cutAxis">
+        <button data-a="off" class="on">Off</button>
+        <button data-a="sag">Sagittal</button>
+        <button data-a="cor">Coronal</button>
+        <button data-a="tra">Transverse</button>
+      </div>
+      <input id="cutPos" type="range" min="0" max="1000" value="500" disabled>
+      <label class="flip"><input id="cutFlip" type="checkbox"> Flip side</label>
+    </div>
+
+    <div class="row">
+      <button id="restoreBtn">Show hidden parts</button>
+      <button id="clearLabels">Clear labels</button>
+      <button id="shotBtn">Save image</button>
+    </div>
+  </section>
+
+  <section id="quizPanel" hidden>
+    <h3>Quiz setup</h3>
+    <div class="chips" id="quizMode">
+      <button data-m="find" class="on">Find it &mdash; click the structure</button>
+      <button data-m="name">Name it &mdash; multiple choice</button>
+    </div>
+    <h3>Topics</h3>
+    <div class="chips multi" id="quizTopics">
+      <button data-t="skeletal" class="on">Bones</button>
+      <button data-t="muscular">Muscles</button>
+      <button data-t="arterial">Arteries</button>
+      <button data-t="venous">Veins</button>
+      <button data-t="nervous">Brain &amp; nerves</button>
+      <button data-t="organs">Organs</button>
+    </div>
+    <h3>Questions</h3>
+    <div class="chips" id="quizLen">
+      <button data-n="10" class="on">10</button>
+      <button data-n="20">20</button>
+      <button data-n="30">30</button>
+    </div>
+    <button id="quizStart" class="primary">Start quiz</button>
+    <p class="hint">Labels and hover names are hidden while a quiz is running. Rotate and zoom freely; a tap or click gives your answer.</p>
+  </section>
+
+  <footer>
+    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Geometry simplified and repackaged (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Educational use; not a diagnostic tool.</p>
+  </footer>
+</aside>
+
+<section id="info" hidden>
+  <button id="infoClose" class="icon small" aria-label="Close">&times;</button>
+  <div id="infoSys" class="sysTag"></div>
+  <h2 id="infoName"></h2>
+  <div id="infoAlt" class="alt"></div>
+  <div id="infoMeta" class="meta"></div>
+  <div class="btns">
+    <button id="bZoom">Zoom to</button>
+    <button id="bLabel">Add label</button>
+    <button id="bFocus">Focus</button>
+    <button id="bIso">Isolate</button>
+    <button id="bHide">Hide</button>
+  </div>
+</section>
+
+<section id="quizBar" hidden>
+  <div class="qtop"><span id="qProg"></span><span id="qScore"></span><button id="qExit" class="link">Exit</button></div>
+  <div id="qPrompt"></div>
+  <div id="qOpts"></div>
+  <div id="qFeedback"></div>
+  <button id="qNext" class="primary" hidden>Next</button>
+</section>
+
+<section id="quizEnd" hidden>
+  <div class="card">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <ul id="endMissed"></ul>
+    <div class="btns">
+      <button id="endRetry" class="primary">Retry missed</button>
+      <button id="endAgain">New quiz</button>
+      <button id="endClose">Back to explore</button>
+    </div>
+  </div>
+</section>
+
+<div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
+<div id="fatal" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

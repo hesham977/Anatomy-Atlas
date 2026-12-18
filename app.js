@@ -1,0 +1,580 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------------------------------------------------------------- config */
+const SYSTEMS = [
+  { id: 'skeletal',      label: 'Bones',                color: '#e6dabd', on: true },
+  { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
+  { id: 'muscular',      label: 'Muscles',              color: '#b9473d' },
+  { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
+  { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
+  { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
+  { id: 'cardiac',       label: 'Heart',                color: '#c75b59' },
+  { id: 'respiratory',   label: 'Respiratory',          color: '#86c6d8' },
+  { id: 'digestive',     label: 'Digestive',            color: '#dc9a62' },
+  { id: 'urinary',       label: 'Urinary',              color: '#d9b95e' },
+  { id: 'reproductive',  label: 'Reproductive',         color: '#d98fae' },
+  { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
+  { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
+  { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
+  { id: 'integumentary', label: 'Skin & hair',          color: '#c3a283', opacity: 0.28 },
+];
+const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
+const PRESETS = {
+  skeleton: ['skeletal'],
+  muscles:  ['skeletal', 'muscular'],
+  vessels:  ['skeletal', 'arterial', 'venous', 'cardiac'],
+  nerves:   ['skeletal', 'nervous'],
+  organs:   ['skeletal', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
+  all:      ['skeletal', 'connective', 'muscular', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
+};
+// Alternative terminology shown next to the official (Terminologia Anatomica) name.
+const ALIASES = [[/fibularis/gi, 'peroneus'], [/fibular/gi, 'peroneal']];
+const alias = (n) => { let o = n; for (const [re, r] of ALIASES) o = o.replace(re, m => (m[0] === m[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r)); return o === n ? '' : o; };
+
+/* ---------------------------------------------------------------- state */
+const $ = (s) => document.querySelector(s);
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+renderer.setClearColor(0x000000, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
+camera.position.set(0, 1.0, 3.6);
+scene.add(camera);
+const head = new THREE.DirectionalLight(0xffffff, 1.7); head.position.set(0.6, 0.8, 1); camera.add(head);
+const fill = new THREE.DirectionalLight(0xbfd6ff, 0.5); fill.position.set(-1, -0.3, 0.6); camera.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 0.45));
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.88, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.09;
+controls.minDistance = 0.12; controls.maxDistance = 8; controls.screenSpacePanning = true;
+controls.update();
+
+const body = new THREE.Group(); scene.add(body);
+const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4);
+const clipPlanes = [plane];
+
+let manifest = null;
+const partById = new Map();            // id -> part record
+const nameCount = new Map();
+const meshOf = new Map();              // id -> THREE.Mesh
+const sysState = {};                   // id -> {loaded, loading, visible, opacity, meshes[], mats[]}
+for (const s of SYSTEMS) sysState[s.id] = { loaded: false, loading: null, visible: false, opacity: s.opacity ?? 1, meshes: [], mats: [] };
+
+const hidden = new Set();              // individually hidden part ids
+let selected = null;                   // part id
+let focusMode = false, isoMode = false;
+let hoverId = null;
+const pins = new Map();                // id -> element
+const quiz = { active: false, mode: 'find', topics: new Set(['skeletal']), len: 10, list: [], i: 0, score: 0, missed: [], answered: false, saved: null };
+let dirty = true;
+const markDirty = () => { dirty = true; };
+
+/* ---------------------------------------------------------------- materials */
+const allMats = new Set();
+function mkMat(color, extra = {}) {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.02, clippingPlanes: clipPlanes, side: THREE.FrontSide, ...extra });
+  allMats.add(m); return m;
+}
+const MAT = {
+  sel:   mkMat('#ffb347', { emissive: '#ff8a1f', emissiveIntensity: 0.55 }),
+  hover: mkMat('#8fdcff', { emissive: '#2aa9e8', emissiveIntensity: 0.4 }),
+  ok:    mkMat('#3ecf8e', { emissive: '#12a366', emissiveIntensity: 0.5 }),
+  bad:   mkMat('#ff5d6c', { emissive: '#d9213a', emissiveIntensity: 0.5 }),
+};
+function jitter(hex, id) {
+  let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  const c = new THREE.Color(hex), hsl = {}; c.getHSL(hsl);
+  hsl.l = Math.min(0.9, Math.max(0.12, hsl.l + (((h % 1000) / 1000) - 0.5) * 0.14));
+  hsl.h = (hsl.h + (((h >> 10) % 100) / 100 - 0.5) * 0.02 + 1) % 1;
+  return c.setHSL(hsl.h, hsl.s, hsl.l);
+}
+
+const COLOR_OVERRIDE = { BP3D30_FMA7197: '#9b4b36', BP3D30_FMA7333: '#e2a8a3', BP3D30_FMA7383: '#e2a8a3', BP3D30_FMA7337: '#e2a8a3', BP3D30_FMA7370: '#e2a8a3', BP3D30_FMA7371: '#e2a8a3' };
+
+/* ---------------------------------------------------------------- loading */
+async function inflate(buf) {
+  const u8 = new Uint8Array(buf);
+  if (u8[0] === 0x1f && u8[1] === 0x8b) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unpack the model files (needs DecompressionStream). Please use a current Chrome, Edge, Firefox or Safari.');
+    const ds = new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')));
+    return await ds.arrayBuffer();
+  }
+  return buf;   // server already decompressed it
+}
+const loadingEl = $('#loading'), loadText = $('#loadText');
+let loadingCount = 0;
+function setLoading(on, text) { loadingCount += on ? 1 : -1; if (text) loadText.textContent = text; loadingEl.classList.toggle('off', loadingCount <= 0); }
+
+async function ensureSystem(id) {
+  const st = sysState[id];
+  if (st.loaded) return;
+  if (st.loading) return st.loading;
+  const info = manifest.systems[id];
+  const cell = document.querySelector(`#layers li[data-s="${id}"] .busy`);
+  st.loading = (async () => {
+    setLoading(true, `Loading ${SYS[id].label} (${(info.gz / 1e6).toFixed(1)} MB)…`);
+    if (cell) cell.textContent = 'loading…';
+    try {
+      const r = await fetch(info.file);
+      if (!r.ok) throw new Error(`${info.file}: HTTP ${r.status}`);
+      const buf = await inflate(await r.arrayBuffer());
+      buildSystem(id, buf);
+      st.loaded = true;
+    } finally {
+      setLoading(false);
+      if (cell) cell.textContent = '';
+      st.loading = null;
+    }
+  })();
+  return st.loading;
+}
+
+function buildSystem(id, buf) {
+  const st = sysState[id], base = SYS[id].color;
+  for (const p of manifest.parts) {
+    if (p.s !== id) continue;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, p.po, p.vc * 3), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buf, p.no, p.vc * 3), 3, true));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, p.io, p.ic), 1));
+    g.computeBoundingSphere();
+    const pc = COLOR_OVERRIDE[p.id] ?? base;
+    const mat = mkMat(jitter(pc, p.id), { transparent: st.opacity < 1, opacity: st.opacity, depthWrite: st.opacity >= 1 });
+    const ghost = mkMat(jitter(pc, p.id), { transparent: true, opacity: 0.07, depthWrite: false });
+    const m = new THREE.Mesh(g, mat);
+    m.userData = { id: p.id, sys: id, base: mat, ghost };
+    m.visible = false; m.matrixAutoUpdate = false; m.updateMatrix();
+    body.add(m);
+    st.meshes.push(m); st.mats.push(mat); meshOf.set(p.id, m);
+  }
+  refreshAll();
+}
+
+/* ---------------------------------------------------------------- appearance */
+function stateMat(m) {
+  const id = m.userData.id;
+  if (quiz.active && quiz.fb && quiz.fb.has(id)) return quiz.fb.get(id) === 'ok' ? MAT.ok : MAT.bad;
+  if (quiz.active && quiz.hi === id) return MAT.sel;
+  if (quiz.active && quiz.mode === 'name' && quiz.hi) return m.userData.ghost;   // everything else fades so the target is visible
+  if (!quiz.active) {
+    if (id === selected) return MAT.sel;
+    if (id === hoverId) return MAT.hover;
+    if (focusMode && selected) return m.userData.ghost;
+  }
+  return m.userData.base;
+}
+function refreshAll() {
+  for (const s of SYSTEMS) {
+    const st = sysState[s.id];
+    for (const m of st.meshes) {
+      const id = m.userData.id;
+      m.visible = st.visible && !hidden.has(id) && !(isoMode && selected && !quiz.active && id !== selected);
+      m.material = stateMat(m);
+    }
+  }
+  updateLayerUI(); markDirty();
+}
+function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
+
+async function setSystemVisible(id, on) {
+  if (on) await ensureSystem(id).catch(showError);
+  sysState[id].visible = on && sysState[id].loaded;
+  refreshAll();
+}
+async function setLayers(ids) {
+  const want = new Set(ids);
+  await Promise.all(ids.map(i => ensureSystem(i).catch(showError)));
+  for (const s of SYSTEMS) sysState[s.id].visible = want.has(s.id) && sysState[s.id].loaded;
+  refreshAll();
+}
+function setOpacity(id, v) {
+  const st = sysState[id]; st.opacity = v;
+  for (const m of st.mats) { m.opacity = v; m.transparent = v < 1; m.depthWrite = v >= 1; m.needsUpdate = true; }
+  markDirty();
+}
+
+/* ---------------------------------------------------------------- picking */
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function visibleMeshes() { const o = []; for (const s of SYSTEMS) { if (quiz.active && quiz.pickSys && !quiz.pickSys.has(s.id)) continue; const st = sysState[s.id]; if (st.visible) for (const m of st.meshes) if (m.visible && m.material !== m.userData.ghost) o.push(m); } return o; }
+function pick(cx, cy) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(visibleMeshes(), false);
+  for (const h of hits) { if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') return h.object.userData.id; }
+  return null;
+}
+
+/* ---------------------------------------------------------------- camera helpers */
+let tween = null;
+function flyTo(target, pos, ms = 650) {
+  tween = { t0: performance.now(), ms, a: controls.target.clone(), b: target.clone(), pa: camera.position.clone(), pb: pos.clone() };
+}
+function frameBox(box, k = 2.3) {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const d = Math.max(0.25, Math.max(s.x, s.y, s.z) * k);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo(c, c.clone().add(dir.multiplyScalar(d)));
+}
+const partBox = (p) => new THREE.Box3(new THREE.Vector3(p.b[0], p.b[1], p.b[2]), new THREE.Vector3(p.b[3], p.b[4], p.b[5]));
+const REGIONS = {
+  whole:   [[0, 0.88, 0], 3.6],
+  head:    [[0, 1.55, 0.02], 0.95],
+  thorax:  [[0, 1.30, 0], 1.35],
+  abdomen: [[0, 1.08, 0], 1.25],
+  pelvis:  [[0, 0.90, 0], 1.25],
+  rarm:    [[-0.30, 1.12, 0], 1.45],
+  larm:    [[0.30, 1.12, 0], 1.45],
+  rleg:    [[-0.10, 0.50, 0], 1.9],
+  lleg:    [[0.10, 0.50, 0], 1.9],
+};
+function goRegion(k) {
+  const [t, d] = REGIONS[k]; const tv = new THREE.Vector3(...t);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo(tv, tv.clone().add(dir.multiplyScalar(d)));
+}
+function goDir(k) {
+  const t = controls.target.clone(), d = camera.position.distanceTo(controls.target);
+  const v = { front: [0, 0.05, 1], back: [0, 0.05, -1], right: [-1, 0.05, 0], left: [1, 0.05, 0], top: [0, 1, 0.001] }[k];
+  flyTo(t, t.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
+}
+
+/* ---------------------------------------------------------------- section plane */
+let cutAxis = 'off';
+const AX = { sag: [new THREE.Vector3(1, 0, 0), -0.34, 0.34], cor: [new THREE.Vector3(0, 0, 1), -0.16, 0.16], tra: [new THREE.Vector3(0, 1, 0), 0, 1.74] };
+function applyCut() {
+  const flip = $('#cutFlip').checked, v = +$('#cutPos').value / 1000;
+  if (cutAxis === 'off') { plane.normal.set(1, 0, 0); plane.constant = 1e4; }
+  else {
+    const [n, lo, hi] = AX[cutAxis]; const pos = lo + (hi - lo) * v;
+    plane.normal.copy(n).multiplyScalar(flip ? -1 : 1);
+    plane.constant = flip ? pos : -pos;            // keeps points with n·x >= pos  (or <= when flipped)
+  }
+  const side = cutAxis === 'off' ? THREE.FrontSide : THREE.DoubleSide;
+  for (const m of allMats) { if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
+  markDirty();
+}
+
+/* ---------------------------------------------------------------- selection + info */
+const infoEl = $('#info');
+function select(id, { zoom = false } = {}) {
+  const prev = selected; selected = id;
+  if (!id) { focusMode = false; isoMode = false; }
+  infoEl.hidden = !id;
+  if (id) {
+    const p = partById.get(id), s = SYS[p.s];
+    $('#infoSys').textContent = s.label; $('#infoSys').style.background = s.color;
+    $('#infoName').textContent = p.n;
+    const a = alias(p.n); $('#infoAlt').textContent = a ? `Also called: ${a}` : '';
+    const side = /\bleft\b/i.test(p.n) ? 'Left side' : /\bright\b/i.test(p.n) ? 'Right side' : '';
+    $('#infoMeta').textContent = [side, `FMA ID: ${p.c}`, p.src ? `Source: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
+    $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
+    if (zoom) frameBox(partBox(p));
+  }
+  if (prev && prev !== id) refreshMesh(prev);
+  refreshAll();
+}
+$('#infoClose').onclick = () => select(null);
+$('#bZoom').onclick = () => selected && frameBox(partBox(partById.get(selected)));
+$('#bFocus').onclick = () => { focusMode = !focusMode; if (focusMode) isoMode = false; $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode); refreshAll(); };
+$('#bIso').onclick = () => { isoMode = !isoMode; if (isoMode) focusMode = false; $('#bIso').classList.toggle('on', isoMode); $('#bFocus').classList.toggle('on', focusMode); refreshAll(); };
+$('#bHide').onclick = () => { if (!selected) return; hidden.add(selected); select(null); };
+$('#bLabel').onclick = () => selected && addPin(selected);
+$('#restoreBtn').onclick = () => { hidden.clear(); refreshAll(); };
+
+/* ---------------------------------------------------------------- pinned labels */
+const labelsEl = $('#labels');
+function addPin(id) {
+  if (pins.has(id) || quiz.active) return;
+  const p = partById.get(id);
+  const el = document.createElement('div'); el.className = 'lb';
+  el.innerHTML = '<u></u><i></i><span></span>'; el.lastChild.textContent = p.n;
+  el.lastChild.title = 'Click to remove'; el.lastChild.onclick = () => { el.remove(); pins.delete(id); markDirty(); };
+  labelsEl.appendChild(el); pins.set(id, el); markDirty();
+}
+$('#clearLabels').onclick = () => { for (const el of pins.values()) el.remove(); pins.clear(); markDirty(); };
+const _v = new THREE.Vector3();
+function updatePins() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; let k = 0;
+  for (const [id, el] of pins) {
+    const b = partBox(partById.get(id)); b.getCenter(_v).project(camera);
+    const vis = _v.z < 1 && Math.abs(_v.x) < 1.05 && Math.abs(_v.y) < 1.05 && meshOf.get(id)?.visible;
+    el.style.display = vis ? '' : 'none'; if (!vis) continue;
+    const x = (_v.x * 0.5 + 0.5) * w, y = (-_v.y * 0.5 + 0.5) * h;
+    const dx = 34, dy = -26 - (k++ % 3) * 14, len = Math.hypot(dx, dy);
+    el.style.transform = `translate(${x}px,${y}px)`;
+    const u = el.children[0]; u.style.width = len + 'px'; u.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+    const sp = el.children[2]; sp.style.left = dx + 'px'; sp.style.top = (dy - 12) + 'px';
+  }
+}
+
+/* ---------------------------------------------------------------- screenshot */
+$('#shotBtn').onclick = () => {
+  renderer.render(scene, camera);
+  const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+  const g = c.getContext('2d'); g.fillStyle = '#0f1722'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
+  const sx = c.width / canvas.clientWidth; g.font = `600 ${13 * sx}px system-ui,sans-serif`; g.textBaseline = 'middle';
+  for (const [, el] of pins) {
+    if (el.style.display === 'none') continue;
+    const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform); if (!m) continue;
+    const x = +m[1] * sx, y = +m[2] * sx, sp = el.children[2], dx = parseFloat(sp.style.left) * sx, dy = (parseFloat(sp.style.top) + 12) * sx;
+    g.strokeStyle = '#fff'; g.lineWidth = 1.2 * sx; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke();
+    g.fillStyle = '#ffb347'; g.beginPath(); g.arc(x, y, 4 * sx, 0, 7); g.fill();
+    const t = sp.textContent, tw = g.measureText(t).width + 14 * sx;
+    g.fillStyle = 'rgba(8,12,18,.9)'; g.fillRect(x + dx, y + dy - 11 * sx, tw, 22 * sx);
+    g.fillStyle = '#fff'; g.fillText(t, x + dx + 7 * sx, y + dy);
+  }
+  c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'anatomy-atlas.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+};
+
+/* ---------------------------------------------------------------- UI: layers, presets, search */
+function buildLayerUI() {
+  const ul = $('#layers'); ul.innerHTML = '';
+  for (const s of SYSTEMS) {
+    const info = manifest.systems[s.id]; if (!info) continue;
+    const li = document.createElement('li'); li.dataset.s = s.id;
+    li.innerHTML = `<input type="checkbox" aria-label="${s.label}"><span class="nm"><i class="dot" style="display:inline-block;background:${s.color};margin-right:8px"></i>${s.label}<small>${info.count}</small> <span class="busy"></span></span><input type="range" min="5" max="100" value="${Math.round((s.opacity ?? 1) * 100)}" title="Opacity">`;
+    const cb = li.children[0]; cb.onchange = () => setSystemVisible(s.id, cb.checked);
+    li.children[1].onclick = () => { cb.checked = !cb.checked; cb.onchange(); };
+    li.children[2].oninput = (e) => setOpacity(s.id, +e.target.value / 100);
+    ul.appendChild(li);
+  }
+}
+function updateLayerUI() {
+  for (const li of document.querySelectorAll('#layers li')) { const st = sysState[li.dataset.s]; li.children[0].checked = st.visible || !!st.loading; }
+}
+$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) setLayers(PRESETS[p]); };
+$('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
+$('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
+$('#cutAxis').onclick = (e) => {
+  const a = e.target.dataset?.a; if (!a) return; cutAxis = a;
+  for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === a);
+  $('#cutPos').disabled = a === 'off'; $('#cutPos').value = 500; applyCut();
+};
+$('#cutPos').oninput = applyCut; $('#cutFlip').onchange = applyCut;
+$('#menuBtn').onclick = () => { $('#side').classList.toggle('closed'); resize(); };
+
+const qEl = $('#q'), resEl = $('#results');
+let resList = [], resSel = 0;
+function norm(s) { return s.toLowerCase().replace(/peroneus/g, 'fibularis').replace(/peroneal/g, 'fibular'); }
+function search(text) {
+  const t = norm(text).trim(); if (t.length < 2) return [];
+  const toks = t.split(/\s+/);
+  const out = [];
+  for (const p of manifest.parts) {
+    const n = p._n; let ok = true; for (const k of toks) if (!n.includes(k)) { ok = false; break; }
+    if (ok) out.push([p, (n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 2) * 100 + p.n.length + (/^(arterial|venous|nervous|lymphatic)$/.test(p.s) ? 40 : 0)]);
+  }
+  out.sort((a, b) => a[1] - b[1]);
+  return out.slice(0, 14).map(x => x[0]);
+}
+function renderResults() {
+  resEl.innerHTML = '';
+  resList.forEach((p, i) => {
+    const li = document.createElement('li'); if (i === resSel) li.className = 'sel';
+    li.innerHTML = '<span></span><small></small>'; li.children[0].textContent = p.n; li.children[1].textContent = SYS[p.s].label;
+    li.onmousedown = (e) => { e.preventDefault(); chooseResult(p); };
+    resEl.appendChild(li);
+  });
+  resEl.hidden = resList.length === 0;
+}
+async function chooseResult(p) {
+  resEl.hidden = true; qEl.value = p.n; qEl.blur();
+  if (window.innerWidth < 760) $('#side').classList.add('closed');
+  await ensureSystem(p.s).catch(showError);
+  sysState[p.s].visible = true; hidden.delete(p.id);
+  select(p.id, { zoom: true });
+}
+qEl.oninput = () => { resList = search(qEl.value); resSel = 0; renderResults(); };
+qEl.onkeydown = (e) => {
+  if (e.key === 'ArrowDown') { resSel = Math.min(resList.length - 1, resSel + 1); renderResults(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { resSel = Math.max(0, resSel - 1); renderResults(); e.preventDefault(); }
+  else if (e.key === 'Enter' && resList[resSel]) chooseResult(resList[resSel]);
+  else if (e.key === 'Escape') { resEl.hidden = true; }
+};
+qEl.onblur = () => setTimeout(() => (resEl.hidden = true), 120);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !quiz.active && document.activeElement !== qEl) select(null); });
+
+/* ---------------------------------------------------------------- pointer: tap = select, hover = tooltip */
+const tipEl = $('#tip');
+let down = null, lastMove = 0;
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down) return; const d = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (d > 6 || dt > 500) return;
+  const id = pick(e.clientX, e.clientY);
+  if (quiz.active) return quizClick(id);
+  if (id) select(id === selected ? null : id); else select(null);
+  if (window.innerWidth < 760) $('#side').classList.add('closed');
+});
+canvas.addEventListener('dblclick', (e) => { if (quiz.active) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || e.buttons || quiz.active) { tipEl.hidden = true; return; }
+  const now = performance.now(); if (now - lastMove < 70) return; lastMove = now;
+  const id = pick(e.clientX, e.clientY);
+  if (id !== hoverId) { const old = hoverId; hoverId = id; if (old) refreshMesh(old); if (id) refreshMesh(id); }
+  if (id) { tipEl.textContent = partById.get(id).n; tipEl.style.left = (e.clientX + 14) + 'px'; tipEl.style.top = (e.clientY + 16) + 'px'; tipEl.hidden = false; canvas.style.cursor = 'pointer'; }
+  else { tipEl.hidden = true; canvas.style.cursor = ''; }
+});
+canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; if (hoverId) { const o = hoverId; hoverId = null; refreshMesh(o); } });
+
+/* ---------------------------------------------------------------- quiz */
+const TOPIC_SYS = { skeletal: ['skeletal'], muscular: ['muscular'], arterial: ['arterial'], venous: ['venous'], nervous: ['nervous'], organs: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'] };
+const BAD_NAME = /branch|tributary|segment|communicating|portion|part of|ramus|plexus|margin|surface|lobule|trunk of|root of|ciliary|ganglion|tract of|nucleus|area of|tuft|ventricular wall/i;
+function quizPool(mode) {
+  const sys = new Set(); for (const t of quiz.topics) for (const s of TOPIC_SYS[t]) sys.add(s);
+  const minD = mode === 'find' ? 0.045 : 0.025;
+  return manifest.parts.filter(p => sys.has(p.s) && nameCount.get(p.n) === 1 && p._d >= minD && p.n.length <= 44 && !BAD_NAME.test(p.n));
+}
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function stem(n) { return n.toLowerCase().replace(/\b(left|right|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b/g, '').replace(/\s+/g, ' ').trim(); }
+async function startQuiz(from) {
+  quiz.mode = $('#quizMode .on').dataset.m;
+  quiz.topics = new Set([...document.querySelectorAll('#quizTopics .on')].map(b => b.dataset.t)); if (!quiz.topics.size) quiz.topics.add('skeletal');
+  quiz.len = +$('#quizLen .on').dataset.n;
+  quiz.pool = quizPool(quiz.mode);
+  if (quiz.pool.length < 4) { showError(new Error('Not enough structures in the chosen topics for this mode.')); return; }
+  quiz.list = shuffle((from ?? quiz.pool).slice()).slice(0, quiz.len); quiz.i = 0; quiz.score = 0; quiz.missed = [];
+  quiz.saved = { vis: SYSTEMS.map(s => [s.id, sysState[s.id].visible]), op: sysState.skeletal.opacity };
+  select(null); hidden.clear(); $('#quizEnd').hidden = true;
+  quiz.active = true; quiz.fb = new Map(); quiz.hi = null;
+  quiz.pickSys = new Set(); for (const t of quiz.topics) for (const s of TOPIC_SYS[t]) quiz.pickSys.add(s);
+  const show = new Set(quiz.pickSys);
+  quiz.context = !quiz.pickSys.has('skeletal');          // faint skeleton for orientation, not clickable
+  if (quiz.context) show.add('skeletal');
+  await setLayers([...show]);
+  if (quiz.context) setOpacity('skeletal', 0.16);
+  $('#quizBar').hidden = false; tipEl.hidden = true;
+  $('#side').classList.add('closed'); resize();
+  goRegion('whole');
+  nextQuestion();
+}
+function nextQuestion() {
+  quiz.answered = false; quiz.fb = new Map(); quiz.hi = null; refreshAll();
+  if (quiz.i >= quiz.list.length) return endQuiz();
+  const q = quiz.list[quiz.i];
+  $('#qProg').textContent = `Question ${quiz.i + 1} / ${quiz.list.length}`; $('#qScore').textContent = `Score ${quiz.score}`;
+  $('#qFeedback').textContent = ''; $('#qFeedback').className = ''; $('#qNext').hidden = true;
+  const opts = $('#qOpts'); opts.innerHTML = '';
+  if (quiz.mode === 'find') {
+    $('#qPrompt').textContent = `Find: ${q.n}`; opts.hidden = true;
+  } else {
+    $('#qPrompt').textContent = 'What is the highlighted structure?'; opts.hidden = false;
+    quiz.hi = q.id; refreshAll(); frameBox(partBox(q), 4.5);
+    const st = stem(q.n);
+    const same = quiz.pool.filter(p => p.id !== q.id && p.s === q.s);
+    const near = same.filter(p => stem(p.n).split(' ').some(w => w.length > 3 && st.includes(w)));
+    let ds = shuffle(near).slice(0, 2); ds = ds.concat(shuffle(same.filter(p => !ds.includes(p))).slice(0, 3 - ds.length));
+    const choices = shuffle([q, ...ds]);
+    for (const c of choices) { const b = document.createElement('button'); b.textContent = c.n; b.onclick = () => nameAnswer(b, c, q); opts.appendChild(b); }
+  }
+}
+function finishQuestion(correct, q, msg) {
+  quiz.answered = true;
+  if (correct) quiz.score++; else quiz.missed.push(q);
+  $('#qScore').textContent = `Score ${quiz.score}`;
+  const f = $('#qFeedback'); f.textContent = msg; f.className = correct ? 'ok' : 'bad';
+  const n = $('#qNext'); n.hidden = false; n.textContent = quiz.i + 1 >= quiz.list.length ? 'Finish' : 'Next';
+  refreshAll();
+}
+function quizClick(id) {
+  if (quiz.mode !== 'find' || quiz.answered) return;
+  const q = quiz.list[quiz.i];
+  if (!id) { const f = $('#qFeedback'); f.textContent = 'Click directly on a structure.'; f.className = ''; return; }
+  if (id === q.id) { quiz.fb.set(id, 'ok'); finishQuestion(true, q, 'Correct!'); }
+  else { quiz.fb.set(q.id, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, `Not quite \u2014 you chose: ${partById.get(id).n}`); frameBox(partBox(q), 3.5); }
+}
+function nameAnswer(btn, c, q) {
+  if (quiz.answered) return;
+  const ok = c.id === q.id;
+  for (const b of $('#qOpts').children) { if (b.textContent === q.n) b.classList.add('ok'); b.disabled = true; }
+  if (!ok) btn.classList.add('bad');
+  quiz.fb.set(q.id, 'ok');
+  finishQuestion(ok, q, ok ? 'Correct!' : `That was: ${q.n}`);
+}
+$('#qNext').onclick = () => { quiz.i++; nextQuestion(); };
+function endQuiz() {
+  $('#quizBar').hidden = true; quiz.hi = null; quiz.fb = new Map();
+  const n = quiz.list.length, pc = Math.round(100 * quiz.score / n);
+  $('#endTitle').textContent = `${quiz.score} / ${n}  (${pc}%)`;
+  $('#endText').textContent = quiz.missed.length ? 'Structures to review:' : 'Perfect score!';
+  const ul = $('#endMissed'); ul.innerHTML = ''; for (const p of quiz.missed) { const li = document.createElement('li'); li.textContent = p.n; ul.appendChild(li); }
+  $('#endRetry').hidden = quiz.missed.length === 0;
+  $('#quizEnd').hidden = false; refreshAll();
+}
+async function leaveQuiz() {
+  quiz.active = false; quiz.fb = new Map(); quiz.hi = null;
+  $('#quizBar').hidden = true; $('#quizEnd').hidden = true;
+  if (quiz.saved) { for (const [id, v] of quiz.saved.vis) sysState[id].visible = v && sysState[id].loaded; setOpacity('skeletal', quiz.saved.op); quiz.saved = null; }
+  refreshAll();
+}
+$('#qExit').onclick = async () => { await leaveQuiz(); setTab('explore'); };
+$('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
+$('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
+$('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
+$('#quizStart').onclick = () => startQuiz();
+$('#quizMode').onclick = (e) => { if (e.target.dataset.m) for (const b of $('#quizMode').children) b.classList.toggle('on', b === e.target); };
+$('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
+$('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
+
+function setTab(t) {
+  const q = t === 'quiz';
+  $('#tabExplore').classList.toggle('on', !q); $('#tabQuiz').classList.toggle('on', q);
+  $('#explorePanel').hidden = q; $('#quizPanel').hidden = !q;
+  if (!q && quiz.active) leaveQuiz();
+  $('#side').classList.remove('closed'); resize();
+}
+$('#tabExplore').onclick = () => setTab('explore');
+$('#tabQuiz').onclick = () => setTab('quiz');
+
+/* ---------------------------------------------------------------- loop */
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.fov = w < h ? 44 : 32;
+  const shift = (w > 760 && !$('#side').classList.contains('closed')) ? 175 : 0;   // keep the body centred beside the panel
+  if (shift) camera.setViewOffset(w, h, -shift, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix(); markDirty();
+}
+addEventListener('resize', resize);
+controls.addEventListener('change', markDirty);
+function frame(now) {
+  if (tween) {
+    const k = Math.min(1, (now - tween.t0) / tween.ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    controls.target.lerpVectors(tween.a, tween.b, e); camera.position.lerpVectors(tween.pa, tween.pb, e);
+    if (k >= 1) tween = null; markDirty();
+  }
+  if (controls.update()) markDirty();
+  if (dirty) { dirty = false; renderer.render(scene, camera); if (pins.size) updatePins(); }
+  requestAnimationFrame(frame);
+}
+
+function showError(e) { console.error(e); const f = $('#fatal'); f.hidden = false; f.innerHTML = '<div><h2>Something went wrong</h2><p></p><button onclick="location.reload()">Reload</button></div>'; f.querySelector('p').textContent = e.message || String(e); setTimeout(() => { f.hidden = true; }, 7000); }
+
+/* ---------------------------------------------------------------- boot */
+(async function boot() {
+  try {
+    resize();
+    const r = await fetch('data/manifest.json'); if (!r.ok) throw new Error('Cannot load data/manifest.json (HTTP ' + r.status + ')');
+    manifest = await r.json();
+    for (const p of manifest.parts) {
+      partById.set(p.id, p); nameCount.set(p.n, (nameCount.get(p.n) || 0) + 1);
+      p._n = norm(p.n + ' ' + alias(p.n)); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
+    }
+    buildLayerUI();
+    requestAnimationFrame(frame);
+    setLoading(true, 'Loading skeleton…'); setLoading(false);
+    await setLayers(SYSTEMS.filter(s => s.on).map(s => s.id));
+    window.__atlas = { THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible };
+    document.body.dataset.ready = '1';
+    if (innerWidth < 760) $('#side').classList.add('closed');
+  } catch (e) { showError(e); }
+})();
