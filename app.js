@@ -9,7 +9,7 @@ const SYSTEMS = [
   { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
   { id: 'connective_h', label: 'Cartilage & ligaments (fitted)', color: '#7fc7a4', femaleOnly: true },
   { id: 'muscular_h',    label: 'Muscles (fitted)',     color: '#b9473d', femaleOnly: true },
-  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (HRA female, few)', color: '#b9473d' },
+  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (HRA female, 16)', color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
@@ -27,7 +27,7 @@ const SYSTEMS = [
 for (const s of SYSTEMS) s.labelM = s.label;
 const BODIES = {
   male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
-  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only a few muscles (the other muscles are not yet included). The skull, ribs, shoulder girdle, arm, hand and foot bones, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (layers marked "fitted"). They are an approximation: sex differences in their fine shape are NOT represented.' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only 16 muscles. The skull, ribs, shoulder girdle, arm, hand and foot bones, about 400 muscles, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (layers marked "fitted"). They are an approximation: sex differences in their fine shape are NOT represented.' },
 };
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
@@ -58,7 +58,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219d';
+const DATA_VER = '20261219e';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
