@@ -1,0 +1,307 @@
+{
+ "id": "back",
+ "title": "Back",
+ "questions": [
+  {
+   "id": "BK01",
+   "stem": "A 45-year-old man has a posterolateral herniation of the L4-L5 intervertebral disc. Which nerve root is most likely compressed?",
+   "options": [
+    "L3",
+    "L4",
+    "L5",
+    "S1",
+    "S2"
+   ],
+   "answer": 2,
+   "explanation": "Lumbar roots leave below the pedicle of their own vertebra, high in the foramen. A posterolateral L4-L5 herniation misses the exiting L4 root and compresses the traversing L5 root, causing weakness of great toe extension and numbness of the dorsum of the foot.",
+   "links": [
+    "Fourth lumbar vertebra",
+    "Fifth lumbar vertebra"
+   ]
+  },
+  {
+   "id": "BK02",
+   "stem": "In an adult, the spinal cord usually ends at which vertebral level?",
+   "options": [
+    "T12",
+    "L1-L2",
+    "L3-L4",
+    "S2",
+    "Coccyx"
+   ],
+   "answer": 1,
+   "explanation": "The conus medullaris ends at about the L1-L2 disc in adults (L3 in newborns). Lumbar puncture is therefore done at L3-L4 or L4-L5, below the cord, where the needle enters the lumbar cistern among the cauda equina.",
+   "links": [
+    "First lumbar vertebra",
+    "Second lumbar vertebra"
+   ]
+  },
+  {
+   "id": "BK03",
+   "stem": "The dural sac (subarachnoid space) normally ends at which level?",
+   "options": [
+    "L1",
+    "L3",
+    "S2",
+    "S5",
+    "Coccyx"
+   ],
+   "answer": 2,
+   "explanation": "The dural sac and subarachnoid space end at S2, level with the posterior superior iliac spines. The filum terminale continues to the coccyx.",
+   "links": [
+    "Sacrum"
+   ]
+  },
+  {
+   "id": "BK04",
+   "stem": "During lumbar puncture in the midline, which is the last ligament pierced before the epidural space?",
+   "options": [
+    "Supraspinous ligament",
+    "Interspinous ligament",
+    "Ligamentum flavum",
+    "Posterior longitudinal ligament",
+    "Anterior longitudinal ligament"
+   ],
+   "answer": 2,
+   "explanation": "The needle passes skin, fascia, supraspinous ligament, interspinous ligament, ligamentum flavum (a 'give' is felt), epidural space, dura and arachnoid. The longitudinal ligaments lie on the vertebral bodies, in front of the canal.",
+   "links": []
+  },
+  {
+   "id": "BK05",
+   "stem": "Which landmark is used to find the L4 spinous process or L4-L5 interspace?",
+   "options": [
+    "Inferior angle of the scapula",
+    "Line joining the highest points of the iliac crests",
+    "Posterior superior iliac spines",
+    "Vertebra prominens",
+    "Twelfth rib"
+   ],
+   "answer": 1,
+   "explanation": "The supracristal (Tuffier's) line joining the highest points of the iliac crests crosses the L4 spinous process or the L4-L5 interspace. The posterior superior iliac spines mark S2.",
+   "links": [
+    "Fourth lumbar vertebra"
+   ]
+  },
+  {
+   "id": "BK06",
+   "stem": "Which vertebra has a dens that articulates with the anterior arch of the atlas?",
+   "options": [
+    "C1",
+    "C2",
+    "C3",
+    "C7",
+    "T1"
+   ],
+   "answer": 1,
+   "explanation": "The axis (C2) carries the dens, held against the anterior arch of the atlas by the transverse ligament. The atlanto-axial joints allow about half of the rotation of the head.",
+   "links": [
+    "Axis",
+    "Atlas"
+   ]
+  },
+  {
+   "id": "BK07",
+   "stem": "Which vertebra has the most prominent spinous process at the base of the neck?",
+   "options": [
+    "C2",
+    "C5",
+    "C6",
+    "C7",
+    "T4"
+   ],
+   "answer": 3,
+   "explanation": "C7 is the vertebra prominens, the first spinous process easily felt at the base of the neck (T1 is often as prominent). It is a useful counting landmark.",
+   "links": []
+  },
+  {
+   "id": "BK08",
+   "stem": "A hangman's fracture is a bilateral fracture of the pars interarticularis (pedicles) of which vertebra?",
+   "options": [
+    "C1",
+    "C2",
+    "C5",
+    "T12",
+    "L5"
+   ],
+   "answer": 1,
+   "explanation": "Severe hyperextension of the neck fractures the pedicles of the axis. A Jefferson fracture, by contrast, is a burst fracture of the atlas ring from axial loading.",
+   "links": [
+    "Axis"
+   ]
+  },
+  {
+   "id": "BK09",
+   "stem": "Spondylolysis of L5 is a defect in which part of the vertebra?",
+   "options": [
+    "Body",
+    "Pedicle",
+    "Pars interarticularis",
+    "Spinous process",
+    "Transverse process"
+   ],
+   "answer": 2,
+   "explanation": "Spondylolysis is a defect in the pars interarticularis, the bone between the superior and inferior articular processes. Bilateral defects can allow the body to slip forward (spondylolisthesis), most often at L5 on S1.",
+   "links": [
+    "Fifth lumbar vertebra"
+   ]
+  },
+  {
+   "id": "BK10",
+   "stem": "Which nerve supplies the trapezius muscle?",
+   "options": [
+    "Dorsal scapular nerve",
+    "Accessory nerve (CN XI)",
+    "Thoracodorsal nerve",
+    "Long thoracic nerve",
+    "Suprascapular nerve"
+   ],
+   "answer": 1,
+   "explanation": "The spinal accessory nerve supplies trapezius and sternocleidomastoid. It crosses the posterior triangle superficially and is at risk in lymph node biopsy there, causing shoulder droop and weak shrugging.",
+   "links": [
+    "Descending part of right trapezius"
+   ]
+  },
+  {
+   "id": "BK11",
+   "stem": "Which nerve supplies latissimus dorsi?",
+   "options": [
+    "Thoracodorsal nerve",
+    "Dorsal scapular nerve",
+    "Upper subscapular nerve",
+    "Axillary nerve",
+    "Long thoracic nerve"
+   ],
+   "answer": 0,
+   "explanation": "The thoracodorsal nerve (C6-C8) from the posterior cord supplies latissimus dorsi, which extends, adducts and medially rotates the humerus.",
+   "links": []
+  },
+  {
+   "id": "BK12",
+   "stem": "Which muscles are supplied by the dorsal rami of the spinal nerves?",
+   "options": [
+    "Trapezius and latissimus dorsi",
+    "Rhomboids and levator scapulae",
+    "Erector spinae and other deep (intrinsic) back muscles",
+    "Serratus posterior muscles only",
+    "Quadratus lumborum and psoas"
+   ],
+   "answer": 2,
+   "explanation": "The intrinsic back muscles (erector spinae, transversospinalis and others) develop from epaxial myotomes and are supplied by dorsal rami. The superficial back muscles act on the upper limb and are supplied by ventral rami.",
+   "links": []
+  },
+  {
+   "id": "BK13",
+   "stem": "An epidural injection is placed into which space?",
+   "options": [
+    "Between the arachnoid and pia",
+    "Between the dura and the walls of the vertebral canal",
+    "Between the dura and arachnoid",
+    "Inside the central canal",
+    "Within the intervertebral disc"
+   ],
+   "answer": 1,
+   "explanation": "The epidural space lies between the dura and the bone and ligaments of the canal and contains fat and the internal vertebral venous plexus. Spinal anaesthesia is injected into the subarachnoid space.",
+   "links": []
+  },
+  {
+   "id": "BK14",
+   "stem": "Which venous system allows prostate cancer to spread to the vertebrae without passing through the lungs?",
+   "options": [
+    "Azygos vein",
+    "Internal vertebral venous (Batson's) plexus",
+    "Portal vein",
+    "Great saphenous vein",
+    "Pulmonary veins"
+   ],
+   "answer": 1,
+   "explanation": "The valveless vertebral venous plexuses communicate with pelvic, abdominal and thoracic veins. Raised abdominal pressure can push blood, and tumour cells, into them, explaining vertebral metastases from prostate and breast cancer.",
+   "links": []
+  },
+  {
+   "id": "BK15",
+   "stem": "A 70-year-old woman has a wedge-shaped compression fracture after minor trauma. Which part of the vertebra is mainly affected?",
+   "options": [
+    "Lamina",
+    "Vertebral body",
+    "Spinous process",
+    "Transverse process",
+    "Pedicle"
+   ],
+   "answer": 1,
+   "explanation": "Osteoporosis mainly weakens the trabecular bone of the vertebral bodies, which collapse anteriorly into a wedge, often in the lower thoracic or upper lumbar spine, increasing kyphosis.",
+   "links": []
+  },
+  {
+   "id": "BK16",
+   "stem": "Which part of the intervertebral disc herniates in a 'slipped disc'?",
+   "options": [
+    "Anulus fibrosus",
+    "Nucleus pulposus",
+    "Vertebral end plate",
+    "Anterior longitudinal ligament",
+    "Ligamentum flavum"
+   ],
+   "answer": 1,
+   "explanation": "The gel-like nucleus pulposus herniates through a tear in the anulus fibrosus, usually posterolaterally where the posterior longitudinal ligament is thin.",
+   "links": []
+  },
+  {
+   "id": "BK17",
+   "stem": "Which boundaries form the triangle of auscultation?",
+   "options": [
+    "Trapezius, latissimus dorsi and medial border of the scapula",
+    "Latissimus dorsi, external oblique and iliac crest",
+    "Sternocleidomastoid, trapezius and clavicle",
+    "Rhomboid major, teres major and long head of triceps",
+    "Teres minor, teres major and humerus"
+   ],
+   "answer": 0,
+   "explanation": "The triangle of auscultation is bounded by trapezius, latissimus dorsi and the medial border of the scapula; its floor has little muscle, so lung sounds are heard well. Latissimus dorsi, external oblique and the iliac crest bound the lumbar triangle (of Petit).",
+   "links": []
+  },
+  {
+   "id": "BK18",
+   "stem": "A herniation that develops through the inferior lumbar triangle is bounded by latissimus dorsi, the iliac crest and which muscle?",
+   "options": [
+    "Internal oblique",
+    "External oblique",
+    "Quadratus lumborum",
+    "Erector spinae",
+    "Gluteus maximus"
+   ],
+   "answer": 1,
+   "explanation": "The inferior lumbar triangle (of Petit) lies between latissimus dorsi, the posterior border of external oblique and the iliac crest. It is a rare site of lumbar hernia.",
+   "links": []
+  },
+  {
+   "id": "BK19",
+   "stem": "Which ligament runs on the anterior surfaces of the vertebral bodies and limits hyperextension?",
+   "options": [
+    "Posterior longitudinal ligament",
+    "Anterior longitudinal ligament",
+    "Ligamentum flavum",
+    "Supraspinous ligament",
+    "Ligamentum nuchae"
+   ],
+   "answer": 1,
+   "explanation": "The strong anterior longitudinal ligament limits extension and is torn in hyperextension (whiplash) injuries. The posterior longitudinal ligament lies inside the canal and limits flexion.",
+   "links": []
+  },
+  {
+   "id": "BK20",
+   "stem": "Which curvatures of the vertebral column are primary (present at birth)?",
+   "options": [
+    "Cervical and lumbar",
+    "Thoracic and sacral",
+    "Cervical and thoracic",
+    "Lumbar and sacral",
+    "All four"
+   ],
+   "answer": 1,
+   "explanation": "Thoracic and sacral kyphoses are primary curves from fetal life. The cervical lordosis develops when the infant holds up its head, and the lumbar lordosis when it begins to walk.",
+   "links": [
+    "Sacrum"
+   ]
+  }
+ ]
+}

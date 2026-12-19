@@ -14,6 +14,41 @@
    "id": "thorax",
    "file": "thorax.json",
    "n": 20
+  },
+  {
+   "id": "abdomen",
+   "file": "abdomen.json",
+   "n": 20
+  },
+  {
+   "id": "pelvis",
+   "file": "pelvis.json",
+   "n": 20
+  },
+  {
+   "id": "back",
+   "file": "back.json",
+   "n": 20
+  },
+  {
+   "id": "head",
+   "file": "head.json",
+   "n": 20
+  },
+  {
+   "id": "neck",
+   "file": "neck.json",
+   "n": 20
+  },
+  {
+   "id": "neuro",
+   "file": "neuro.json",
+   "n": 20
+  },
+  {
+   "id": "radiology",
+   "file": "radiology.json",
+   "n": 20
   }
  ]
 }

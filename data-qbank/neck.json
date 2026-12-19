@@ -1,0 +1,313 @@
+{
+ "id": "neck",
+ "title": "Neck",
+ "questions": [
+  {
+   "id": "NK01",
+   "stem": "After a thyroidectomy, a patient has a hoarse voice. Which nerve was most likely injured?",
+   "options": [
+    "External laryngeal nerve",
+    "Recurrent laryngeal nerve",
+    "Hypoglossal nerve",
+    "Phrenic nerve",
+    "Ansa cervicalis"
+   ],
+   "answer": 1,
+   "explanation": "The recurrent laryngeal nerve runs in the tracheo-oesophageal groove close to the inferior thyroid artery. It supplies all intrinsic laryngeal muscles except cricothyroid, so injury paralyses the vocal fold.",
+   "links": [
+    "Trachea",
+    "Thyroid cartilage"
+   ]
+  },
+  {
+   "id": "NK02",
+   "stem": "A singer loses the ability to reach high notes after thyroid surgery. Which nerve was damaged?",
+   "options": [
+    "Recurrent laryngeal nerve",
+    "External branch of the superior laryngeal nerve",
+    "Internal branch of the superior laryngeal nerve",
+    "Glossopharyngeal nerve",
+    "Accessory nerve"
+   ],
+   "answer": 1,
+   "explanation": "The external laryngeal nerve runs with the superior thyroid artery and supplies cricothyroid, which tenses the vocal folds. Injury lowers vocal pitch and causes voice fatigue.",
+   "links": [
+    "Oblique part of left cricothyroid"
+   ]
+  },
+  {
+   "id": "NK03",
+   "stem": "Which nerve gives sensation to the laryngeal mucosa above the vocal folds (afferent limb of the cough reflex)?",
+   "options": [
+    "Recurrent laryngeal nerve",
+    "Internal laryngeal nerve",
+    "External laryngeal nerve",
+    "Glossopharyngeal nerve",
+    "Hypoglossal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The internal branch of the superior laryngeal nerve pierces the thyrohyoid membrane and supplies the mucosa above the vocal folds. Below the folds, sensation comes from the recurrent laryngeal nerve.",
+   "links": []
+  },
+  {
+   "id": "NK04",
+   "stem": "In an emergency airway, a cricothyrotomy is made through which structure?",
+   "options": [
+    "Thyrohyoid membrane",
+    "Median cricothyroid ligament",
+    "Thyroid isthmus",
+    "First tracheal ring",
+    "Cricoid cartilage"
+   ],
+   "answer": 1,
+   "explanation": "The median cricothyroid ligament lies superficially between the thyroid and cricoid cartilages, below the vocal folds, with few vessels in front. It is the quickest surgical route into the airway.",
+   "links": [
+    "Median cricothyroid ligament"
+   ]
+  },
+  {
+   "id": "NK05",
+   "stem": "The carotid pulse is felt at the anterior border of which muscle?",
+   "options": [
+    "Trapezius",
+    "Sternocleidomastoid",
+    "Omohyoid",
+    "Scalenus anterior",
+    "Platysma"
+   ],
+   "answer": 1,
+   "explanation": "The common carotid artery is palpated in the carotid triangle at the anterior border of sternocleidomastoid at the level of the upper border of the thyroid cartilage (C4), where it bifurcates.",
+   "links": [
+    "Right sternocleidomastoid",
+    "Right common carotid artery"
+   ]
+  },
+  {
+   "id": "NK06",
+   "stem": "The carotid sinus, a baroreceptor, is located at the origin of which artery?",
+   "options": [
+    "Common carotid artery",
+    "Internal carotid artery",
+    "External carotid artery",
+    "Vertebral artery",
+    "Subclavian artery"
+   ],
+   "answer": 1,
+   "explanation": "The carotid sinus is a dilation at the origin of the internal carotid artery, supplied by the glossopharyngeal nerve. Massage can slow the heart; the carotid body nearby is a chemoreceptor.",
+   "links": [
+    "Right internal carotid artery"
+   ]
+  },
+  {
+   "id": "NK07",
+   "stem": "Which is the first branch of the external carotid artery?",
+   "options": [
+    "Lingual artery",
+    "Facial artery",
+    "Superior thyroid artery",
+    "Occipital artery",
+    "Maxillary artery"
+   ],
+   "answer": 2,
+   "explanation": "The superior thyroid artery is usually the first branch, arising from the front of the external carotid just above the bifurcation. The internal carotid has no branches in the neck.",
+   "links": []
+  },
+  {
+   "id": "NK08",
+   "stem": "A man cannot shrug the right shoulder after a lymph node biopsy in the posterior triangle. Which nerve was cut?",
+   "options": [
+    "Phrenic nerve",
+    "Spinal accessory nerve",
+    "Suprascapular nerve",
+    "Dorsal scapular nerve",
+    "Long thoracic nerve"
+   ],
+   "answer": 1,
+   "explanation": "The spinal accessory nerve crosses the posterior triangle superficially in the investing fascia, between sternocleidomastoid and trapezius, where it is easily injured.",
+   "links": [
+    "Descending part of right trapezius"
+   ]
+  },
+  {
+   "id": "NK09",
+   "stem": "Which nerve descends on the anterior surface of scalenus anterior?",
+   "options": [
+    "Vagus nerve",
+    "Phrenic nerve",
+    "Accessory nerve",
+    "Sympathetic trunk",
+    "Hypoglossal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The phrenic nerve (C3-C5) runs down on scalenus anterior deep to the prevertebral fascia. It supplies the diaphragm ('C3, 4, 5 keeps the diaphragm alive').",
+   "links": []
+  },
+  {
+   "id": "NK10",
+   "stem": "Which structures pass between scalenus anterior and scalenus medius?",
+   "options": [
+    "Subclavian vein and phrenic nerve",
+    "Subclavian artery and roots of the brachial plexus",
+    "Vagus nerve and common carotid artery",
+    "Thoracic duct and internal jugular vein",
+    "Accessory nerve and cervical plexus"
+   ],
+   "answer": 1,
+   "explanation": "The subclavian artery and brachial plexus pass through the interscalene gap; the subclavian vein runs in front of scalenus anterior. A cervical rib or tight scalenes can compress the plexus (thoracic outlet syndrome).",
+   "links": []
+  },
+  {
+   "id": "NK11",
+   "stem": "A thyroglossal duct cyst moves upward when the patient protrudes the tongue because:",
+   "options": [
+    "It is attached to the hyoid bone and tract to the foramen caecum",
+    "It lies within sternocleidomastoid",
+    "It is attached to the trachea",
+    "It is part of the parotid gland",
+    "It lies in the carotid sheath"
+   ],
+   "answer": 0,
+   "explanation": "The thyroid descends from the foramen caecum of the tongue; remnants of its duct lie in the midline and are linked to the hyoid and tongue. The Sistrunk operation removes the middle part of the hyoid with the tract.",
+   "links": []
+  },
+  {
+   "id": "NK12",
+   "stem": "A branchial cleft cyst typically appears where?",
+   "options": [
+    "In the midline above the hyoid",
+    "At the anterior border of sternocleidomastoid",
+    "In the posterior triangle above the clavicle",
+    "In the submandibular gland",
+    "Behind the ear"
+   ],
+   "answer": 1,
+   "explanation": "Branchial cysts usually arise from remnants of the second pharyngeal cleft (cervical sinus) and present as a lateral swelling at the anterior border of sternocleidomastoid, often after an infection.",
+   "links": [
+    "Right sternocleidomastoid"
+   ]
+  },
+  {
+   "id": "NK13",
+   "stem": "Which contents lie within the carotid sheath?",
+   "options": [
+    "Common carotid artery, internal jugular vein and vagus nerve",
+    "External carotid artery, phrenic nerve and sympathetic trunk",
+    "Vertebral artery and vein",
+    "Thyroid gland and parathyroids",
+    "Trachea and oesophagus"
+   ],
+   "answer": 0,
+   "explanation": "The carotid sheath contains the common and internal carotid arteries, internal jugular vein and vagus nerve, with deep cervical lymph nodes. The sympathetic trunk lies behind it.",
+   "links": [
+    "Left common carotid artery",
+    "Left internal jugular vein"
+   ]
+  },
+  {
+   "id": "NK14",
+   "stem": "An infection in the retropharyngeal space can spread directly into which region?",
+   "options": [
+    "Anterior abdominal wall",
+    "Posterior mediastinum",
+    "Axilla",
+    "Parotid space",
+    "Anterior triangle skin"
+   ],
+   "answer": 1,
+   "explanation": "The retropharyngeal space lies between the buccopharyngeal and prevertebral (alar) fascia and continues down into the posterior mediastinum, so infection can cause mediastinitis.",
+   "links": [
+    "Esophagus"
+   ]
+  },
+  {
+   "id": "NK15",
+   "stem": "The inferior parathyroid glands develop from which pharyngeal pouch?",
+   "options": [
+    "First",
+    "Second",
+    "Third",
+    "Fourth",
+    "Fifth"
+   ],
+   "answer": 2,
+   "explanation": "The inferior parathyroids arise from the third pouch with the thymus and migrate further down than the superior parathyroids from the fourth pouch. Their position is therefore more variable.",
+   "links": []
+  },
+  {
+   "id": "NK16",
+   "stem": "Which cartilage forms a complete ring around the airway?",
+   "options": [
+    "Thyroid",
+    "Cricoid",
+    "Arytenoid",
+    "Epiglottis",
+    "First tracheal ring"
+   ],
+   "answer": 1,
+   "explanation": "The cricoid is the only complete cartilaginous ring of the airway, at the level of C6. Pressure on it (cricoid pressure) was used to compress the oesophagus during intubation.",
+   "links": []
+  },
+  {
+   "id": "NK17",
+   "stem": "Which muscle is the only abductor of the vocal folds?",
+   "options": [
+    "Lateral cricoarytenoid",
+    "Posterior cricoarytenoid",
+    "Transverse arytenoid",
+    "Thyroarytenoid",
+    "Cricothyroid"
+   ],
+   "answer": 1,
+   "explanation": "The posterior cricoarytenoid rotates the arytenoids laterally and opens the rima glottidis. Bilateral paralysis can cause airway obstruction.",
+   "links": []
+  },
+  {
+   "id": "NK18",
+   "stem": "At which vertebral level does the pharynx become the oesophagus?",
+   "options": [
+    "C3",
+    "C4",
+    "C6",
+    "T2",
+    "T4"
+   ],
+   "answer": 2,
+   "explanation": "The pharynx continues as the oesophagus at the lower border of the cricoid cartilage, C6, where cricopharyngeus forms the narrowest part of the gut. The larynx becomes the trachea at the same level.",
+   "links": [
+    "Esophagus",
+    "Trachea"
+   ]
+  },
+  {
+   "id": "NK19",
+   "stem": "A Zenker diverticulum protrudes through which area?",
+   "options": [
+    "Between superior and middle constrictors",
+    "Killian's dehiscence between thyropharyngeus and cricopharyngeus",
+    "Through the thyrohyoid membrane",
+    "Above the lower oesophageal sphincter",
+    "Through the piriform recess"
+   ],
+   "answer": 1,
+   "explanation": "A pharyngeal pouch herniates through the weak area between the two parts of the inferior constrictor posteriorly. Patients have dysphagia, regurgitation and halitosis.",
+   "links": []
+  },
+  {
+   "id": "NK20",
+   "stem": "The internal jugular vein is cannulated between the two heads of which muscle?",
+   "options": [
+    "Omohyoid",
+    "Sternocleidomastoid",
+    "Digastric",
+    "Scalenus anterior",
+    "Trapezius"
+   ],
+   "answer": 1,
+   "explanation": "In the central approach the needle is introduced at the apex of the triangle between the sternal and clavicular heads of sternocleidomastoid, aimed toward the ipsilateral nipple, lateral to the carotid pulse.",
+   "links": [
+    "Right internal jugular vein",
+    "Right sternocleidomastoid"
+   ]
+  }
+ ]
+}

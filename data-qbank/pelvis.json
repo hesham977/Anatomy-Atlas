@@ -1,0 +1,307 @@
+{
+ "id": "pelvis",
+ "title": "Pelvis and perineum",
+ "questions": [
+  {
+   "id": "PE01",
+   "stem": "During a hysterectomy, which structure is at greatest risk where it passes beneath the uterine artery about 2 cm lateral to the cervix?",
+   "options": [
+    "Internal iliac artery",
+    "Ureter",
+    "Obturator nerve",
+    "Round ligament",
+    "Pudendal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The ureter passes under the uterine artery ('water under the bridge') lateral to the supravaginal cervix and lateral fornix. It can be clamped or ligated with the artery during hysterectomy.",
+   "links": [
+    "Right ureter",
+    "Left ureter"
+   ]
+  },
+  {
+   "id": "PE02",
+   "stem": "A pudendal nerve block is given transvaginally during childbirth. Which bony landmark is palpated to guide the needle?",
+   "options": [
+    "Ischial tuberosity",
+    "Ischial spine",
+    "Sacral promontory",
+    "Pubic tubercle",
+    "Coccyx"
+   ],
+   "answer": 1,
+   "explanation": "The pudendal nerve leaves the pelvis through the greater sciatic foramen, crosses the sacrospinous ligament close to the ischial spine and re-enters through the lesser sciatic foramen. The ischial spine is palpated through the vaginal wall.",
+   "links": [
+    "Right hip bone",
+    "Left hip bone"
+   ]
+  },
+  {
+   "id": "PE03",
+   "stem": "Which muscle forms most of the pelvic floor and supports the pelvic viscera?",
+   "options": [
+    "Obturator internus",
+    "Piriformis",
+    "Levator ani",
+    "Ischiocavernosus",
+    "Superficial transverse perineal muscle"
+   ],
+   "answer": 2,
+   "explanation": "The pelvic diaphragm consists of levator ani (pubococcygeus, puborectalis, iliococcygeus) and coccygeus. Damage to levator ani during childbirth contributes to prolapse and incontinence.",
+   "links": []
+  },
+  {
+   "id": "PE04",
+   "stem": "Which part of the male urethra is most commonly ruptured in a straddle injury (falling astride a bar)?",
+   "options": [
+    "Preprostatic part",
+    "Prostatic urethra",
+    "Intermediate (membranous) urethra",
+    "Spongy urethra in the bulb",
+    "External urethral orifice"
+   ],
+   "answer": 3,
+   "explanation": "A straddle injury crushes the bulb of the penis against the pubic arch, rupturing the spongy urethra in the bulb. Urine then extravasates into the superficial perineal pouch and can track into the scrotum, penis and anterior abdominal wall deep to the membranous (Scarpa's) layer.",
+   "links": []
+  },
+  {
+   "id": "PE05",
+   "stem": "Which lymph nodes first receive lymph from the skin of the scrotum?",
+   "options": [
+    "Para-aortic (lumbar) nodes",
+    "Superficial inguinal nodes",
+    "Internal iliac nodes",
+    "External iliac nodes",
+    "Deep inguinal nodes only"
+   ],
+   "answer": 1,
+   "explanation": "Scrotal skin drains to the superficial inguinal nodes. The testis, which develops on the posterior abdominal wall, drains to the para-aortic (lumbar) nodes at about L1-L2.",
+   "links": []
+  },
+  {
+   "id": "PE06",
+   "stem": "Which nerve carries the parasympathetic fibres responsible for erection?",
+   "options": [
+    "Hypogastric nerves",
+    "Pelvic splanchnic nerves (S2-S4)",
+    "Pudendal nerve",
+    "Sacral splanchnic nerves from the sympathetic trunk",
+    "Genitofemoral nerve"
+   ],
+   "answer": 1,
+   "explanation": "Pelvic splanchnic nerves (S2-S4) provide the parasympathetic supply that dilates penile arteries for erection ('Point'). Sympathetic fibres mediate emission and the pudendal nerve supplies bulbospongiosus for ejaculation ('Shoot').",
+   "links": []
+  },
+  {
+   "id": "PE07",
+   "stem": "In the female pelvis, which space is the lowest point of the peritoneal cavity in the erect position?",
+   "options": [
+    "Vesico-uterine pouch",
+    "Recto-uterine pouch (of Douglas)",
+    "Paracolic gutter",
+    "Hepatorenal recess",
+    "Retropubic space"
+   ],
+   "answer": 1,
+   "explanation": "The recto-uterine pouch is the lowest part of the female peritoneal cavity, so fluid, blood or pus collect there. It lies behind the posterior fornix of the vagina and can be reached through it (culdocentesis).",
+   "links": [
+    "Rectum"
+   ]
+  },
+  {
+   "id": "PE08",
+   "stem": "Benign prostatic hyperplasia typically involves which zone of the prostate, causing urinary obstruction?",
+   "options": [
+    "Peripheral zone",
+    "Central zone",
+    "Transition zone",
+    "Anterior fibromuscular stroma",
+    "Ejaculatory ducts"
+   ],
+   "answer": 2,
+   "explanation": "Benign hyperplasia arises in the transition zone around the proximal urethra and obstructs it. Most carcinomas arise in the peripheral zone, which is palpable on rectal examination.",
+   "links": [
+    "Prostate"
+   ]
+  },
+  {
+   "id": "PE09",
+   "stem": "Internal haemorrhoids are painless because the mucosa above the pectinate line is supplied by:",
+   "options": [
+    "Somatic fibres of the inferior rectal nerve",
+    "Visceral (autonomic) afferents",
+    "The pudendal nerve",
+    "The ilio-inguinal nerve",
+    "The obturator nerve"
+   ],
+   "answer": 1,
+   "explanation": "Above the pectinate line the anal canal is endoderm-derived and has visceral innervation sensitive to stretch but not to pain or touch. Below the line it is ectoderm-derived and supplied by the somatic inferior rectal nerves, so external haemorrhoids and fissures are painful.",
+   "links": []
+  },
+  {
+   "id": "PE10",
+   "stem": "Which artery directly supplies the ovary?",
+   "options": [
+    "Uterine artery only",
+    "Ovarian artery from the abdominal aorta",
+    "Internal pudendal artery",
+    "Inferior vesical artery",
+    "Obturator artery"
+   ],
+   "answer": 1,
+   "explanation": "The ovarian arteries arise from the abdominal aorta at about L2 and reach the ovary through the suspensory (infundibulopelvic) ligament. They anastomose with ovarian branches of the uterine artery.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "PE11",
+   "stem": "The right ovarian vein drains into which vessel?",
+   "options": [
+    "Right renal vein",
+    "Inferior vena cava",
+    "Right internal iliac vein",
+    "Right common iliac vein",
+    "Superior mesenteric vein"
+   ],
+   "answer": 1,
+   "explanation": "The right ovarian (and testicular) vein drains into the inferior vena cava; the left drains into the left renal vein. The same asymmetry explains why a left varicocele is more common.",
+   "links": [
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "PE12",
+   "stem": "Which ligament contains the uterine artery at the base of the broad ligament?",
+   "options": [
+    "Round ligament of the uterus",
+    "Cardinal (transverse cervical) ligament",
+    "Suspensory ligament of the ovary",
+    "Ovarian ligament",
+    "Uterosacral ligament"
+   ],
+   "answer": 1,
+   "explanation": "The cardinal ligaments, condensations of fascia at the base of the broad ligament, contain the uterine vessels and are the main support of the cervix. The suspensory ligament carries the ovarian vessels.",
+   "links": []
+  },
+  {
+   "id": "PE13",
+   "stem": "Which muscle compresses the bulb of the penis to expel the last drops of urine and semen?",
+   "options": [
+    "Ischiocavernosus",
+    "Bulbospongiosus",
+    "External urethral sphincter",
+    "Deep transverse perineal muscle",
+    "Levator ani"
+   ],
+   "answer": 1,
+   "explanation": "Bulbospongiosus surrounds the bulb of the penis (or the vestibular bulbs in women) and is supplied by the perineal branch of the pudendal nerve. Ischiocavernosus maintains erection by compressing the crura.",
+   "links": []
+  },
+  {
+   "id": "PE14",
+   "stem": "Which is the usual site of fertilisation?",
+   "options": [
+    "Fimbriae of the uterine tube",
+    "Ampulla of the uterine tube",
+    "Isthmus of the uterine tube",
+    "Uterine cavity",
+    "Ovary"
+   ],
+   "answer": 1,
+   "explanation": "Fertilisation usually occurs in the ampulla, the widest and longest part of the uterine tube. It is also the commonest site of ectopic (tubal) pregnancy.",
+   "links": []
+  },
+  {
+   "id": "PE15",
+   "stem": "Which structure is palpable through the anterior wall of the rectum in a man on digital rectal examination?",
+   "options": [
+    "Seminal vesicles only when normal",
+    "Prostate",
+    "Bulbo-urethral glands",
+    "Testes",
+    "Ureters"
+   ],
+   "answer": 1,
+   "explanation": "The posterior surface of the prostate, with its median groove between two lobes, is felt through the anterior rectal wall. Normal seminal vesicles are usually not palpable; they can be felt when enlarged.",
+   "links": [
+    "Prostate",
+    "Rectum"
+   ]
+  },
+  {
+   "id": "PE16",
+   "stem": "Which nerve supplies the external anal sphincter?",
+   "options": [
+    "Pelvic splanchnic nerves",
+    "Inferior rectal (anal) branch of the pudendal nerve",
+    "Hypogastric nerve",
+    "Obturator nerve",
+    "Perineal branch of S4 only to the internal sphincter"
+   ],
+   "answer": 1,
+   "explanation": "The external anal sphincter is voluntary skeletal muscle supplied by the inferior rectal nerves (pudendal, S2-S4), with a contribution from the perineal branch of S4. The internal sphincter is smooth muscle with autonomic supply.",
+   "links": []
+  },
+  {
+   "id": "PE17",
+   "stem": "Which pelvic measurement is the shortest anteroposterior diameter that the fetal head must pass and is estimated clinically from the diagonal conjugate?",
+   "options": [
+    "Transverse diameter of the inlet",
+    "Obstetric conjugate",
+    "Interspinous diameter",
+    "Intertuberous diameter",
+    "Anatomical (true) conjugate"
+   ],
+   "answer": 1,
+   "explanation": "The obstetric conjugate, from the sacral promontory to the nearest point on the back of the pubic symphysis, is about 10-11 cm and is the narrowest AP diameter of the inlet. It is estimated by subtracting about 1.5 cm from the diagonal conjugate measured on vaginal examination.",
+   "links": [
+    "Sacrum"
+   ]
+  },
+  {
+   "id": "PE18",
+   "stem": "Through which structure does the testicular artery pass to reach the testis?",
+   "options": [
+    "Femoral canal",
+    "Spermatic cord through the inguinal canal",
+    "Obturator canal",
+    "Greater sciatic foramen",
+    "Pudendal canal"
+   ],
+   "answer": 1,
+   "explanation": "The testicular artery arises from the abdominal aorta at about L2, descends on the posterior abdominal wall and enters the spermatic cord at the deep inguinal ring, passing through the inguinal canal to the testis.",
+   "links": []
+  },
+  {
+   "id": "PE19",
+   "stem": "Which artery supplies most of the urinary bladder in both sexes?",
+   "options": [
+    "Ovarian or testicular artery",
+    "Superior vesical arteries from the internal iliac artery",
+    "External iliac artery",
+    "Inferior epigastric artery",
+    "Superior rectal artery"
+   ],
+   "answer": 1,
+   "explanation": "The superior vesical arteries (from the patent part of the umbilical artery, a branch of the anterior division of the internal iliac) supply the superior bladder. The inferior vesical (in males) or vaginal arteries (in females) supply the fundus and neck.",
+   "links": [
+    "Urinary bladder"
+   ]
+  },
+  {
+   "id": "PE20",
+   "stem": "The ischio-anal fossa abscess can spread to the opposite side because:",
+   "options": [
+    "The fossae communicate posterior to the anal canal above the anococcygeal body",
+    "Of the pudendal canal",
+    "Of the obturator foramen",
+    "Of the perineal membrane",
+    "Of the inguinal canal"
+   ],
+   "answer": 0,
+   "explanation": "The two ischio-anal fossae communicate behind the anal canal, above the anococcygeal body, so an abscess can become horseshoe-shaped. Each fossa lies between levator ani medially and obturator internus laterally.",
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "id": "head",
+ "title": "Head",
+ "questions": [
+  {
+   "id": "HD01",
+   "stem": "A blow to the side of the head fractures the pterion. A few hours later the patient becomes drowsy after a lucid interval. Which vessel is most likely torn?",
+   "options": [
+    "Superior sagittal sinus",
+    "Bridging cerebral veins",
+    "Middle meningeal artery (anterior branch)",
+    "Internal carotid artery",
+    "Basilar artery"
+   ],
+   "answer": 2,
+   "explanation": "The anterior branch of the middle meningeal artery runs deep to the thin bone at the pterion. Its rupture causes an extradural haematoma, typically lens-shaped on CT, with a lucid interval before deterioration.",
+   "links": [
+    "Left temporal bone",
+    "Frontal bone"
+   ]
+  },
+  {
+   "id": "HD02",
+   "stem": "An elderly man on anticoagulants develops slowly increasing confusion after a minor fall. CT shows a crescent-shaped collection. Which vessels are usually responsible?",
+   "options": [
+    "Middle meningeal artery",
+    "Bridging (superior cerebral) veins",
+    "Circle of Willis aneurysm",
+    "Lenticulostriate arteries",
+    "Vertebral artery"
+   ],
+   "answer": 1,
+   "explanation": "A subdural haematoma arises from tearing of the bridging veins as they cross from the brain surface to the dural sinuses. Brain atrophy in older people stretches these veins.",
+   "links": []
+  },
+  {
+   "id": "HD03",
+   "stem": "A patient cannot close the eye, has a drooping mouth angle and cannot wrinkle the forehead on the right, with normal facial sensation. Which nerve is affected?",
+   "options": [
+    "Right trigeminal nerve",
+    "Right facial nerve",
+    "Left facial nerve (upper motor neurone)",
+    "Right oculomotor nerve",
+    "Right hypoglossal nerve"
+   ],
+   "answer": 1,
+   "explanation": "Weakness of the whole half of the face, including the forehead, is a lower motor neurone facial nerve lesion (e.g. Bell's palsy). An upper motor neurone lesion spares the forehead because its motor neurones receive input from both hemispheres.",
+   "links": []
+  },
+  {
+   "id": "HD04",
+   "stem": "Through which opening does the mandibular division of the trigeminal nerve leave the skull?",
+   "options": [
+    "Foramen rotundum",
+    "Foramen ovale",
+    "Superior orbital fissure",
+    "Foramen spinosum",
+    "Jugular foramen"
+   ],
+   "answer": 1,
+   "explanation": "V3 leaves through the foramen ovale, V2 through the foramen rotundum and V1 through the superior orbital fissure. The middle meningeal artery enters through the foramen spinosum.",
+   "links": []
+  },
+  {
+   "id": "HD05",
+   "stem": "Which cranial nerves pass through the jugular foramen?",
+   "options": [
+    "VII and VIII",
+    "IX, X and XI",
+    "X and XII",
+    "III, IV and VI",
+    "V3 and VII"
+   ],
+   "answer": 1,
+   "explanation": "The glossopharyngeal, vagus and accessory nerves leave through the jugular foramen with the internal jugular vein. CN VII and VIII enter the internal acoustic meatus; CN XII leaves through the hypoglossal canal.",
+   "links": [
+    "Left internal jugular vein"
+   ]
+  },
+  {
+   "id": "HD06",
+   "stem": "A patient's eye rests 'down and out' with ptosis and a dilated pupil. Which nerve is damaged?",
+   "options": [
+    "Trochlear",
+    "Abducens",
+    "Oculomotor",
+    "Optic",
+    "Ophthalmic division of trigeminal"
+   ],
+   "answer": 2,
+   "explanation": "The oculomotor nerve supplies levator palpebrae superioris, most extraocular muscles and the parasympathetic sphincter pupillae. Unopposed lateral rectus and superior oblique pull the eye down and out.",
+   "links": []
+  },
+  {
+   "id": "HD07",
+   "stem": "Which muscle is paralysed when a patient cannot abduct the right eye?",
+   "options": [
+    "Medial rectus",
+    "Lateral rectus",
+    "Superior oblique",
+    "Inferior oblique",
+    "Superior rectus"
+   ],
+   "answer": 1,
+   "explanation": "The abducens nerve (CN VI) supplies lateral rectus ('LR6 SO4 rest 3'). Its long intracranial course over the petrous apex makes it vulnerable to raised intracranial pressure.",
+   "links": []
+  },
+  {
+   "id": "HD08",
+   "stem": "A patient has difficulty looking down when descending stairs, with vertical double vision. Which nerve is most likely injured?",
+   "options": [
+    "Oculomotor",
+    "Trochlear",
+    "Abducens",
+    "Facial",
+    "Optic"
+   ],
+   "answer": 1,
+   "explanation": "The trochlear nerve supplies superior oblique, which depresses the adducted eye. Patients may tilt the head away from the affected side to compensate.",
+   "links": []
+  },
+  {
+   "id": "HD09",
+   "stem": "Infection from the 'danger area' of the face can spread to which venous sinus?",
+   "options": [
+    "Superior sagittal sinus",
+    "Cavernous sinus",
+    "Sigmoid sinus",
+    "Straight sinus",
+    "Transverse sinus"
+   ],
+   "answer": 1,
+   "explanation": "The facial vein communicates with the cavernous sinus through the ophthalmic veins and pterygoid plexus, so infection around the nose and upper lip can cause cavernous sinus thrombosis.",
+   "links": []
+  },
+  {
+   "id": "HD10",
+   "stem": "Which structure runs within the cavernous sinus itself rather than in its lateral wall?",
+   "options": [
+    "Oculomotor nerve",
+    "Trochlear nerve",
+    "Ophthalmic nerve",
+    "Abducens nerve",
+    "Maxillary nerve"
+   ],
+   "answer": 3,
+   "explanation": "The internal carotid artery and abducens nerve run through the sinus. CN III, IV, V1 and V2 lie in its lateral wall, so an abducens palsy is often the first sign of cavernous sinus disease.",
+   "links": [
+    "Right internal carotid artery"
+   ]
+  },
+  {
+   "id": "HD11",
+   "stem": "Which nerve carries taste from the anterior two-thirds of the tongue?",
+   "options": [
+    "Lingual nerve fibres from the trigeminal",
+    "Chorda tympani of the facial nerve",
+    "Glossopharyngeal nerve",
+    "Hypoglossal nerve",
+    "Vagus nerve"
+   ],
+   "answer": 1,
+   "explanation": "Taste fibres from the anterior two-thirds travel in the lingual nerve but belong to the chorda tympani (CN VII). General sensation there is carried by the lingual nerve (V3); the posterior third is supplied by CN IX.",
+   "links": []
+  },
+  {
+   "id": "HD12",
+   "stem": "On protrusion, the tongue deviates to the left. Which nerve is damaged?",
+   "options": [
+    "Right hypoglossal",
+    "Left hypoglossal",
+    "Left lingual",
+    "Right glossopharyngeal",
+    "Left facial"
+   ],
+   "answer": 1,
+   "explanation": "Each genioglossus pushes the tongue forward and to the opposite side. With a left hypoglossal lesion, the right genioglossus is unopposed, so the tongue points toward the side of the lesion.",
+   "links": []
+  },
+  {
+   "id": "HD13",
+   "stem": "Which muscle opens the jaw at the temporomandibular joint?",
+   "options": [
+    "Masseter",
+    "Temporalis",
+    "Medial pterygoid",
+    "Lateral pterygoid",
+    "Buccinator"
+   ],
+   "answer": 3,
+   "explanation": "The lateral pterygoid pulls the condyle and disc forward onto the articular eminence and helps open the mouth. Masseter, temporalis and medial pterygoid close the jaw; all are supplied by V3.",
+   "links": [
+    "Mandible"
+   ]
+  },
+  {
+   "id": "HD14",
+   "stem": "A dislocated mandible typically displaces in which direction?",
+   "options": [
+    "Posteriorly",
+    "Anteriorly, in front of the articular eminence",
+    "Medially",
+    "Laterally",
+    "Superiorly into the middle cranial fossa"
+   ],
+   "answer": 1,
+   "explanation": "During wide opening (yawning) the condyle can slide in front of the articular eminence and become locked by muscle spasm. It is reduced by pressing down on the molars and pushing backward.",
+   "links": [
+    "Mandible"
+   ]
+  },
+  {
+   "id": "HD15",
+   "stem": "Which nerve passes through the parotid gland and is at risk in parotid surgery?",
+   "options": [
+    "Trigeminal nerve",
+    "Facial nerve",
+    "Glossopharyngeal nerve",
+    "Great auricular nerve only",
+    "Hypoglossal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The facial nerve divides into its terminal branches within the parotid gland. Its parasympathetic secretomotor supply comes from CN IX via the otic ganglion and auriculotemporal nerve.",
+   "links": []
+  },
+  {
+   "id": "HD16",
+   "stem": "Which nerve provides general sensation to the cornea (afferent limb of the corneal reflex)?",
+   "options": [
+    "Optic nerve",
+    "Ophthalmic division of trigeminal (nasociliary)",
+    "Maxillary nerve",
+    "Facial nerve",
+    "Oculomotor nerve"
+   ],
+   "answer": 1,
+   "explanation": "The nasociliary branch of V1 carries corneal sensation. The efferent limb is the facial nerve to orbicularis oculi, which closes both eyes.",
+   "links": []
+  },
+  {
+   "id": "HD17",
+   "stem": "A patient with Horner syndrome has partial ptosis. Which muscle is paralysed?",
+   "options": [
+    "Levator palpebrae superioris",
+    "Orbicularis oculi",
+    "Superior tarsal (Müller's) muscle",
+    "Frontalis",
+    "Superior rectus"
+   ],
+   "answer": 2,
+   "explanation": "Horner syndrome (ptosis, miosis, anhidrosis) results from loss of sympathetic supply. The superior tarsal muscle is smooth muscle innervated by sympathetic fibres, so its paralysis causes mild ptosis.",
+   "links": []
+  },
+  {
+   "id": "HD18",
+   "stem": "Which paranasal sinus drains through an opening high on its medial wall, making drainage poor when upright?",
+   "options": [
+    "Frontal sinus",
+    "Maxillary sinus",
+    "Sphenoid sinus",
+    "Anterior ethmoidal cells",
+    "Posterior ethmoidal cells"
+   ],
+   "answer": 1,
+   "explanation": "The maxillary ostium opens high into the middle meatus (semilunar hiatus), so the sinus drains poorly when upright. Its floor lies close to the roots of the upper molars, so dental infection can spread to it.",
+   "links": []
+  },
+  {
+   "id": "HD19",
+   "stem": "Most nosebleeds arise from which site?",
+   "options": [
+    "Posterior end of the inferior concha",
+    "Kiesselbach's area on the anterior nasal septum",
+    "Roof of the nasal cavity",
+    "Sphenoethmoidal recess",
+    "Nasopharynx"
+   ],
+   "answer": 1,
+   "explanation": "Kiesselbach's (Little's) area on the anterior septum is where branches of the sphenopalatine, greater palatine, anterior ethmoidal and superior labial arteries anastomose. It is exposed and easily traumatised.",
+   "links": []
+  },
+  {
+   "id": "HD20",
+   "stem": "Which ear ossicle attaches to the tympanic membrane?",
+   "options": [
+    "Stapes",
+    "Incus",
+    "Malleus",
+    "Lenticular process",
+    "Modiolus"
+   ],
+   "answer": 2,
+   "explanation": "The handle of the malleus is attached to the tympanic membrane; the incus links it to the stapes, whose footplate sits in the oval window. Tensor tympani (V3) and stapedius (VII) damp their movement.",
+   "links": []
+  }
+ ]
+}

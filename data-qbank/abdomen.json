@@ -1,0 +1,351 @@
+{
+ "id": "abdomen",
+ "title": "Abdomen",
+ "questions": [
+  {
+   "id": "AB01",
+   "type": "sba",
+   "stem": "A posterior duodenal ulcer erodes through the wall of the first part of the duodenum and causes massive bleeding. Which artery is most likely eroded?",
+   "options": [
+    "Superior mesenteric artery",
+    "Gastroduodenal artery",
+    "Splenic artery",
+    "Left gastric artery",
+    "Inferior pancreaticoduodenal artery"
+   ],
+   "answer": 1,
+   "explanation": "The gastroduodenal artery, a branch of the common hepatic artery, descends directly behind the first part of the duodenum, so a posterior ulcer there can erode it. Ulcers on the posterior wall of the stomach can erode the splenic artery.",
+   "links": [
+    "Duodenum"
+   ]
+  },
+  {
+   "id": "AB02",
+   "type": "sba",
+   "stem": "Pain from acute appendicitis begins around the umbilicus and later moves to the right iliac fossa. Why is the early pain periumbilical?",
+   "options": [
+    "The appendix lies behind the umbilicus",
+    "Visceral afferents from the appendix enter the spinal cord at T10, the segment that supplies the umbilical skin",
+    "The subcostal nerve is irritated",
+    "The pain is carried by the vagus nerve",
+    "The femoral nerve is irritated"
+   ],
+   "answer": 1,
+   "explanation": "The appendix is a midgut derivative; its visceral pain fibres travel with sympathetic nerves to about T10, so the pain is referred to the T10 dermatome around the umbilicus. When inflammation reaches the parietal peritoneum, somatic nerves localise the pain to the right iliac fossa (McBurney's point).",
+   "links": [
+    "Vermiform appendix"
+   ]
+  },
+  {
+   "id": "AB03",
+   "type": "sba",
+   "stem": "Where is McBurney's point, the usual surface marking of the base of the appendix?",
+   "options": [
+    "Midpoint of the inguinal ligament",
+    "Junction of the lateral and middle thirds of a line from the right anterior superior iliac spine to the umbilicus",
+    "Junction of the medial and middle thirds of a line from the right anterior superior iliac spine to the umbilicus",
+    "Tip of the right 9th costal cartilage",
+    "Midpoint between the umbilicus and the pubic symphysis"
+   ],
+   "answer": 1,
+   "explanation": "McBurney's point lies one third of the way along the line from the right anterior superior iliac spine to the umbilicus. The tip of the appendix is very variable in position (retrocaecal is commonest), but the base is fairly constant where the taeniae coli meet.",
+   "links": [
+    "Vermiform appendix"
+   ]
+  },
+  {
+   "id": "AB04",
+   "type": "sba",
+   "stem": "In portal hypertension, oesophageal varices form at a portosystemic anastomosis between the left gastric vein and tributaries of which vein?",
+   "options": [
+    "Inferior mesenteric vein",
+    "Azygos vein",
+    "Superior rectal vein",
+    "Inferior epigastric vein",
+    "Renal vein"
+   ],
+   "answer": 1,
+   "explanation": "Oesophageal branches of the left gastric vein (portal) anastomose with oesophageal veins draining to the azygos system (systemic) at the lower oesophagus. Other portosystemic sites are the anal canal (superior with middle/inferior rectal veins), the umbilicus (paraumbilical with epigastric veins) and retroperitoneal areas.",
+   "links": [
+    "Esophagus",
+    "Azygos vein"
+   ]
+  },
+  {
+   "id": "AB05",
+   "type": "sba",
+   "stem": "During a cholecystectomy the surgeon finds the cystic artery in the cystohepatic (Calot's) triangle. Which artery does it usually arise from?",
+   "options": [
+    "Common hepatic artery",
+    "Left hepatic artery",
+    "Right hepatic artery",
+    "Gastroduodenal artery",
+    "Superior mesenteric artery"
+   ],
+   "answer": 2,
+   "explanation": "The cystic artery usually arises from the right hepatic artery within the cystohepatic triangle, bounded by the cystic duct, the common hepatic duct and the inferior surface of the liver. Its origin is variable, which is why the triangle is dissected carefully before ligation.",
+   "links": [
+    "Gallbladder"
+   ]
+  },
+  {
+   "id": "AB06",
+   "type": "sba",
+   "stem": "Which structure forms the anterior boundary of the omental foramen (epiploic foramen of Winslow)?",
+   "options": [
+    "Inferior vena cava",
+    "Free edge of the lesser omentum containing the portal triad",
+    "Caudate lobe of the liver",
+    "First part of the duodenum",
+    "Head of the pancreas"
+   ],
+   "answer": 1,
+   "explanation": "The omental foramen is bounded anteriorly by the hepatoduodenal ligament (free edge of the lesser omentum) containing the hepatic portal vein, hepatic artery proper and bile duct; posteriorly by the inferior vena cava; superiorly by the caudate lobe; and inferiorly by the first part of the duodenum. Compressing the anterior boundary (Pringle manoeuvre) controls bleeding from the liver.",
+   "links": [
+    "Hepatic portal vein",
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "AB07",
+   "type": "sba",
+   "stem": "An indirect inguinal hernia leaves the abdomen through the deep inguinal ring. In relation to the inferior epigastric vessels, where is the neck of the sac?",
+   "options": [
+    "Medial",
+    "Lateral",
+    "Posterior",
+    "Anterior",
+    "Directly beneath them"
+   ],
+   "answer": 1,
+   "explanation": "Indirect hernias pass through the deep inguinal ring, lateral to the inferior epigastric vessels, and follow the inguinal canal, often reaching the scrotum. Direct hernias bulge through the inguinal (Hesselbach's) triangle, medial to the vessels.",
+   "links": []
+  },
+  {
+   "id": "AB08",
+   "type": "sba",
+   "stem": "Which structure is retroperitoneal?",
+   "options": [
+    "Transverse colon",
+    "Jejunum",
+    "Second (descending) part of the duodenum",
+    "Stomach",
+    "Sigmoid colon"
+   ],
+   "answer": 2,
+   "explanation": "Most of the duodenum (except its first 2 cm), the pancreas (except the tail), the ascending and descending colon, the kidneys, ureters, suprarenal glands, aorta and inferior vena cava are retroperitoneal. The transverse and sigmoid colon, jejunum, ileum and stomach have mesenteries or omenta.",
+   "links": [
+    "Duodenum"
+   ]
+  },
+  {
+   "id": "AB09",
+   "type": "sba",
+   "stem": "At which vertebral level does the superior mesenteric artery arise from the aorta?",
+   "options": [
+    "T10",
+    "T12",
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "answer": 2,
+   "explanation": "The coeliac trunk arises at T12, the superior mesenteric artery at L1, the renal arteries at about L1-L2, the inferior mesenteric artery at L3, and the aorta bifurcates at L4.",
+   "links": [
+    "Superior mesenteric artery",
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "AB10",
+   "type": "sba",
+   "stem": "A thin young woman has postprandial pain and vomiting. Imaging shows the third part of the duodenum compressed between two vessels. Which vessels?",
+   "options": [
+    "Coeliac trunk and splenic artery",
+    "Superior mesenteric artery and abdominal aorta",
+    "Inferior mesenteric artery and left renal vein",
+    "Portal vein and inferior vena cava",
+    "Common iliac arteries"
+   ],
+   "answer": 1,
+   "explanation": "The third (horizontal) part of the duodenum crosses in front of the aorta and inferior vena cava, beneath the superior mesenteric artery. A narrow aortomesenteric angle can compress it (superior mesenteric artery syndrome). The left renal vein crosses at a similar site and can also be compressed (nutcracker syndrome).",
+   "links": [
+    "Superior mesenteric artery",
+    "Abdominal aorta",
+    "Duodenum"
+   ]
+  },
+  {
+   "id": "AB11",
+   "type": "sba",
+   "stem": "The spleen lies against which ribs on the left side?",
+   "options": [
+    "Ribs 5 to 7",
+    "Ribs 9 to 11",
+    "Ribs 11 and 12 only",
+    "Ribs 7 to 9",
+    "Ribs 12 and the iliac crest"
+   ],
+   "answer": 1,
+   "explanation": "The spleen lies in the left hypochondrium against the 9th to 11th ribs, with its long axis along the 10th rib. Fractures of these ribs may rupture it. A normal spleen is not palpable below the costal margin.",
+   "links": [
+    "Spleen"
+   ]
+  },
+  {
+   "id": "AB12",
+   "type": "sba",
+   "stem": "Which artery supplies the descending colon?",
+   "options": [
+    "Middle colic artery",
+    "Right colic artery",
+    "Left colic artery",
+    "Ileocolic artery",
+    "Superior rectal artery"
+   ],
+   "answer": 2,
+   "explanation": "The left colic artery, from the inferior mesenteric artery, supplies the descending colon. The midgut-hindgut boundary lies at the junction of the middle and left thirds of the transverse colon, where the middle colic (superior mesenteric) and left colic (inferior mesenteric) territories meet through the marginal artery.",
+   "links": [
+    "Descending colon"
+   ]
+  },
+  {
+   "id": "AB13",
+   "type": "sba",
+   "stem": "A ureteric stone causes colicky pain that radiates from the loin to the groin. At which site is a stone most likely to lodge?",
+   "options": [
+    "Renal pelvis only",
+    "Where the ureter crosses the pelvic brim over the common iliac vessels",
+    "Where the ureter crosses the psoas tendon in the thigh",
+    "Within the renal cortex",
+    "At the urethral meatus"
+   ],
+   "answer": 1,
+   "explanation": "The ureter narrows at the pelvi-ureteric junction, where it crosses the pelvic brim (common or external iliac vessels), and where it passes obliquely through the bladder wall (uretero-vesical junction). Stones commonly lodge at these three sites.",
+   "links": [
+    "Right ureter",
+    "Left ureter"
+   ]
+  },
+  {
+   "id": "AB14",
+   "type": "sba",
+   "stem": "Which structure passes posterior to the head of the pancreas?",
+   "options": [
+    "Stomach",
+    "Transverse colon",
+    "Bile duct",
+    "Hepatic portal vein formed in front of the pancreas",
+    "Lesser omentum"
+   ],
+   "answer": 2,
+   "explanation": "The bile duct runs in a groove on the posterior surface of the head of the pancreas (or within it) to join the pancreatic duct at the hepatopancreatic ampulla in the second part of the duodenum. A carcinoma of the head of the pancreas therefore often causes obstructive jaundice. The portal vein forms behind the neck of the pancreas.",
+   "links": [
+    "Pancreas"
+   ]
+  },
+  {
+   "id": "AB15",
+   "type": "sba",
+   "stem": "Which nerve gives sensation to the skin over the inguinal region and the root of the penis or labium majus and may be injured in appendicectomy or hernia repair?",
+   "options": [
+    "Subcostal nerve",
+    "Ilio-inguinal nerve",
+    "Femoral branch of the genitofemoral nerve",
+    "Obturator nerve",
+    "Lateral cutaneous nerve of the thigh"
+   ],
+   "answer": 1,
+   "explanation": "The ilio-inguinal nerve (L1) runs through the inguinal canal and emerges through the superficial ring to supply the skin of the upper medial thigh, the root of the penis and anterior scrotum (or mons pubis and labium majus). It can be injured during inguinal hernia repair or a gridiron incision.",
+   "links": []
+  },
+  {
+   "id": "AB16",
+   "type": "sba",
+   "stem": "Which feature distinguishes the jejunum from the ileum?",
+   "options": [
+    "The jejunum has more Peyer's patches",
+    "The jejunum has longer vasa recta and fewer arterial arcades",
+    "The jejunum has more mesenteric fat",
+    "The jejunum is narrower and thinner-walled",
+    "The jejunum lies mainly in the pelvis"
+   ],
+   "answer": 1,
+   "explanation": "The jejunum has a wider lumen, thicker wall, prominent circular folds, long vasa recta with one or two arcades and less mesenteric fat. The ileum has shorter vasa recta, more arcades, more fat and aggregated lymphoid nodules (Peyer's patches).",
+   "links": [
+    "Proximal part of jejunum",
+    "Middle part of jejunum",
+    "Terminal ileum"
+   ]
+  },
+  {
+   "id": "AB17",
+   "type": "sba",
+   "stem": "A stab wound above the umbilicus divides the right rectus abdominis. Which nerves run within the rectus sheath to supply it?",
+   "options": [
+    "Iliohypogastric and ilio-inguinal nerves",
+    "Lower thoracic (T7-T12) ventral rami: thoraco-abdominal and subcostal nerves",
+    "Phrenic nerves",
+    "Genitofemoral nerve",
+    "Femoral nerve"
+   ],
+   "answer": 1,
+   "explanation": "Rectus abdominis is supplied segmentally by the thoraco-abdominal nerves (T7-T11) and the subcostal nerve (T12), which enter the rectus sheath from its lateral side. A vertical incision lateral to the muscle (paramedian, retracted laterally) avoids denervating it.",
+   "links": []
+  },
+  {
+   "id": "AB18",
+   "type": "sba",
+   "stem": "Which of these organs is an anterior relation of the left kidney?",
+   "options": [
+    "Liver",
+    "Spleen",
+    "Second part of the duodenum",
+    "Ascending colon",
+    "Caudate lobe of the liver"
+   ],
+   "answer": 1,
+   "explanation": "The anterior relations of the left kidney are the suprarenal gland, spleen, stomach, tail of the pancreas, left colic flexure and descending colon, and jejunum. The right kidney is related to the liver, the second part of the duodenum and the right colic flexure.",
+   "links": [
+    "Left kidney",
+    "Spleen"
+   ]
+  },
+  {
+   "id": "AB19",
+   "type": "sba",
+   "stem": "Which ligament carries the splenic vessels from the posterior abdominal wall to the spleen?",
+   "options": [
+    "Gastrosplenic ligament",
+    "Splenorenal ligament",
+    "Falciform ligament",
+    "Hepatogastric ligament",
+    "Phrenicocolic ligament"
+   ],
+   "answer": 1,
+   "explanation": "The splenorenal (lienorenal) ligament runs from the front of the left kidney to the hilum of the spleen and contains the splenic vessels and the tail of the pancreas. The gastrosplenic ligament contains the short gastric and left gastro-omental vessels.",
+   "links": [
+    "Spleen",
+    "Splenic artery"
+   ]
+  },
+  {
+   "id": "AB20",
+   "type": "sba",
+   "stem": "Which artery is the first branch of the abdominal aorta that supplies the foregut organs of the abdomen?",
+   "options": [
+    "Superior mesenteric artery",
+    "Coeliac trunk",
+    "Inferior phrenic artery",
+    "Middle suprarenal artery",
+    "Renal artery"
+   ],
+   "answer": 1,
+   "explanation": "The coeliac trunk arises at T12 just below the aortic hiatus and divides into the left gastric, splenic and common hepatic arteries, supplying the abdominal foregut (lower oesophagus to the second part of the duodenum, liver, gallbladder, pancreas in part and spleen). The inferior phrenic arteries arise slightly higher but supply the diaphragm.",
+   "links": [
+    "Celiac trunk",
+    "Abdominal aorta"
+   ]
+  }
+ ]
+}

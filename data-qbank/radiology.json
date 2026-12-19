@@ -1,0 +1,310 @@
+{
+ "id": "radiology",
+ "title": "Radiological anatomy",
+ "questions": [
+  {
+   "id": "RD01",
+   "stem": "On a posteroanterior chest radiograph, which structure forms most of the right heart border?",
+   "options": [
+    "Right ventricle",
+    "Right atrium",
+    "Left atrium",
+    "Ascending aorta only",
+    "Superior vena cava only"
+   ],
+   "answer": 1,
+   "explanation": "The right heart border is formed mainly by the right atrium, with the superior vena cava above it. The right ventricle forms most of the anterior surface and is not border-forming on a PA film.",
+   "links": []
+  },
+  {
+   "id": "RD02",
+   "stem": "On a PA chest radiograph, which structures form the left heart border from top to bottom?",
+   "options": [
+    "SVC, right atrium, IVC",
+    "Aortic knuckle, pulmonary trunk, left auricle, left ventricle",
+    "Left atrium only",
+    "Right ventricle and left ventricle",
+    "Azygos vein and descending aorta"
+   ],
+   "answer": 1,
+   "explanation": "From above down: the aortic arch (knuckle), pulmonary trunk, left auricle and left ventricle. An enlarged left atrium may straighten the border.",
+   "links": [
+    "Arch of aorta"
+   ]
+  },
+  {
+   "id": "RD03",
+   "stem": "Loss of the right heart border silhouette on a chest radiograph suggests consolidation in which lobe?",
+   "options": [
+    "Right upper lobe",
+    "Right middle lobe",
+    "Right lower lobe",
+    "Left upper lobe (lingula)",
+    "Left lower lobe"
+   ],
+   "answer": 1,
+   "explanation": "The silhouette sign: the middle lobe lies against the right atrium, so its consolidation obscures the right heart border. Right lower lobe disease obscures the right hemidiaphragm instead.",
+   "links": []
+  },
+  {
+   "id": "RD04",
+   "stem": "In an erect patient, a small pleural effusion first appears on a chest radiograph as:",
+   "options": [
+    "Blunting of the costophrenic angle",
+    "Loss of the aortic knuckle",
+    "Widened mediastinum",
+    "Air under the diaphragm",
+    "Elevation of the horizontal fissure"
+   ],
+   "answer": 0,
+   "explanation": "Fluid collects in the costodiaphragmatic recesses; about 200 mL blunts the lateral angle on a PA film, and smaller volumes the posterior angle on a lateral view.",
+   "links": []
+  },
+  {
+   "id": "RD05",
+   "stem": "Free gas under the diaphragm on an erect chest radiograph most often indicates:",
+   "options": [
+    "Pneumothorax",
+    "Perforation of a hollow viscus",
+    "Hiatus hernia",
+    "Pleural effusion",
+    "Lung abscess"
+   ],
+   "answer": 1,
+   "explanation": "Free intraperitoneal gas rises under the diaphragm, most often from a perforated peptic ulcer. It can also be normal after recent laparotomy.",
+   "links": [
+    "Stomach"
+   ]
+  },
+  {
+   "id": "RD06",
+   "stem": "On a correctly placed chest film, the tip of an endotracheal tube should lie:",
+   "options": [
+    "In the right main bronchus",
+    "About 5 cm above the carina",
+    "In the oesophagus",
+    "At the vocal cords",
+    "Below the carina in the left bronchus"
+   ],
+   "answer": 1,
+   "explanation": "The tip should sit in the mid-trachea, roughly 5 cm above the carina (T4-T5). Too deep, it usually enters the right main bronchus, which is wider, shorter and more vertical.",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "RD07",
+   "stem": "On an axial CT of the abdomen at L1, which vessel lies between the aorta and superior mesenteric artery?",
+   "options": [
+    "Splenic vein",
+    "Left renal vein",
+    "Portal vein",
+    "Inferior mesenteric vein",
+    "Right renal artery"
+   ],
+   "answer": 1,
+   "explanation": "The left renal vein crosses in front of the aorta, below the origin of the SMA. Compression here causes the nutcracker phenomenon; the third part of the duodenum also passes in this angle lower down.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "RD08",
+   "stem": "On CT, which organ lies immediately posterior to the stomach and anterior to the left kidney?",
+   "options": [
+    "Liver",
+    "Pancreas (body and tail)",
+    "Gallbladder",
+    "Transverse colon",
+    "Sigmoid colon"
+   ],
+   "answer": 1,
+   "explanation": "The body and tail of the pancreas lie behind the stomach in the stomach bed, separated by the lesser sac, and in front of the left kidney and adrenal.",
+   "links": [
+    "Pancreas",
+    "Stomach",
+    "Left kidney"
+   ]
+  },
+  {
+   "id": "RD09",
+   "stem": "On abdominal radiographs, which feature identifies the small bowel rather than the colon?",
+   "options": [
+    "Haustra that do not cross the whole lumen",
+    "Valvulae conniventes crossing the full width",
+    "Peripheral position",
+    "Diameter over 9 cm",
+    "Fecal content"
+   ],
+   "answer": 1,
+   "explanation": "Small bowel lies centrally and its circular folds cross the whole lumen. The colon lies peripherally and its haustra do not cross the full width. Small bowel over 3 cm is dilated.",
+   "links": []
+  },
+  {
+   "id": "RD10",
+   "stem": "On MRI of the brain, which T2-weighted appearance is typical of CSF?",
+   "options": [
+    "Dark (hypointense)",
+    "Bright (hyperintense)",
+    "Same as grey matter",
+    "Same as fat on T1",
+    "Signal void like flowing blood in arteries"
+   ],
+   "answer": 1,
+   "explanation": "Water is bright on T2 and dark on T1. CSF is therefore bright in the ventricles and sulci on T2-weighted images; FLAIR suppresses it so that oedema stands out.",
+   "links": [
+    "Third ventricle"
+   ]
+  },
+  {
+   "id": "RD11",
+   "stem": "On non-contrast CT within hours of onset, an acute haemorrhage in the brain appears:",
+   "options": [
+    "Hypodense (dark)",
+    "Hyperdense (bright)",
+    "Isodense to CSF",
+    "Invisible until 48 hours",
+    "With a fluid level only"
+   ],
+   "answer": 1,
+   "explanation": "Fresh blood is hyperdense (about 50-70 HU) because of its protein (haemoglobin) content. Early ischaemic infarcts are often invisible on CT and later become hypodense.",
+   "links": []
+  },
+  {
+   "id": "RD12",
+   "stem": "On a lateral cervical spine radiograph, how many vertebrae must be visible for the film to be adequate?",
+   "options": [
+    "C1-C5",
+    "C1-C7 and the top of T1",
+    "C2-C6",
+    "Only the dens",
+    "T1-T4"
+   ],
+   "answer": 1,
+   "explanation": "All seven cervical vertebrae and the C7-T1 junction must be seen; injuries at C7-T1 are easily missed. A swimmer's view or CT is used if the shoulders hide it.",
+   "links": [
+    "Atlas",
+    "Axis"
+   ]
+  },
+  {
+   "id": "RD13",
+   "stem": "On an AP pelvic radiograph, Shenton's line is broken in which condition?",
+   "options": [
+    "Sacroiliitis",
+    "Fracture of the femoral neck or hip dislocation",
+    "Osteoarthritis of the knee",
+    "Pubic symphysis widening only",
+    "Coccygeal fracture"
+   ],
+   "answer": 1,
+   "explanation": "Shenton's line is a smooth arc along the inferior border of the superior pubic ramus and the medial femoral neck. Its disruption suggests a displaced femoral neck fracture or a dislocated or dysplastic hip.",
+   "links": []
+  },
+  {
+   "id": "RD14",
+   "stem": "On a lateral elbow radiograph of a child with trauma, a visible posterior fat pad indicates:",
+   "options": [
+    "Normal finding",
+    "Joint effusion, suggesting an occult fracture",
+    "Dislocation of the radial head only",
+    "Olecranon bursitis",
+    "Ulnar nerve injury"
+   ],
+   "answer": 1,
+   "explanation": "The posterior fat pad normally lies hidden in the olecranon fossa. An effusion pushes it out, making it visible, and implies an intra-articular fracture such as a supracondylar fracture.",
+   "links": []
+  },
+  {
+   "id": "RD15",
+   "stem": "On a PA chest film, the left hemidiaphragm is usually lower than the right because of:",
+   "options": [
+    "The heart pressing it down and the liver lifting the right side",
+    "The spleen",
+    "Left lung being larger",
+    "The aorta",
+    "The stomach bubble"
+   ],
+   "answer": 0,
+   "explanation": "The right dome is normally about 1-2 cm higher, chiefly because of the liver beneath it. A raised left hemidiaphragm suggests phrenic nerve palsy, collapse or a subphrenic process.",
+   "links": [
+    "Liver"
+   ]
+  },
+  {
+   "id": "RD16",
+   "stem": "Which imaging modality uses no ionising radiation and is first choice for gallstones?",
+   "options": [
+    "CT",
+    "Ultrasound",
+    "Plain radiograph",
+    "Nuclear medicine HIDA only",
+    "Fluoroscopy"
+   ],
+   "answer": 1,
+   "explanation": "Ultrasound shows gallstones as echogenic foci with posterior acoustic shadowing. Only about 10-15% of gallstones are radio-opaque on plain films.",
+   "links": [
+    "Liver"
+   ]
+  },
+  {
+   "id": "RD17",
+   "stem": "In a CT window set for lungs (W 1500, L -600), which structures are shown best?",
+   "options": [
+    "Brain grey-white matter",
+    "Lung parenchyma and airways",
+    "Liver lesions",
+    "Bone marrow",
+    "Kidney cortex"
+   ],
+   "answer": 1,
+   "explanation": "A wide window centred on low attenuation separates air (about -1000 HU) from lung tissue and vessels. Soft-tissue windows (W 400, L 40) are used for mediastinum and abdomen; bone windows (W 2000, L 500) for bone.",
+   "links": []
+  },
+  {
+   "id": "RD18",
+   "stem": "On a coronal T1 MRI of the knee, which structure appears as a dark band running from the medial femoral condyle to the tibia?",
+   "options": [
+    "Medial collateral ligament",
+    "Patellar tendon",
+    "Iliotibial band",
+    "Popliteus tendon",
+    "Lateral meniscus"
+   ],
+   "answer": 0,
+   "explanation": "Ligaments and tendons contain little free water and are dark on all sequences. The medial collateral ligament runs vertically on the medial side in coronal images; the cruciates are better seen sagittally.",
+   "links": []
+  },
+  {
+   "id": "RD19",
+   "stem": "A simulated X-ray (DRR) made from CT shows bones brightest because:",
+   "options": [
+    "Bone has the lowest attenuation",
+    "Bone attenuates X-rays most because of its calcium content",
+    "Bone contains air",
+    "Bone is bright on T2",
+    "Bone takes up contrast"
+   ],
+   "answer": 1,
+   "explanation": "Attenuation rises with density and atomic number; the calcium of bone absorbs most X-rays, so less radiation reaches the detector and bone appears white. Air attenuates least and appears black.",
+   "links": []
+  },
+  {
+   "id": "RD20",
+   "stem": "On an axial CT at the level of T4, which structure is seen arching from anterior to posterior on the left of the trachea?",
+   "options": [
+    "Pulmonary trunk",
+    "Arch of the aorta",
+    "Azygos arch on the left",
+    "Left brachiocephalic vein only",
+    "Oesophagus"
+   ],
+   "answer": 1,
+   "explanation": "At about T4 (the sternal angle plane) the aortic arch passes backward on the left side of the trachea. The azygos vein arches over the right main bronchus at the same level on the right.",
+   "links": [
+    "Arch of aorta",
+    "Trachea"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "neuro",
+ "title": "Neuroanatomy",
+ "questions": [
+  {
+   "id": "NR01",
+   "stem": "A 65-year-old man has weakness and sensory loss of the right leg more than the arm, with urinary incontinence. Which artery is most likely occluded?",
+   "options": [
+    "Left middle cerebral artery",
+    "Left anterior cerebral artery",
+    "Right anterior cerebral artery",
+    "Left posterior cerebral artery",
+    "Basilar artery"
+   ],
+   "answer": 1,
+   "explanation": "The anterior cerebral artery supplies the medial surface of the hemisphere, including the leg area of the motor and sensory cortex and the paracentral lobule (bladder control). Lesions cause contralateral leg-predominant deficits.",
+   "links": []
+  },
+  {
+   "id": "NR02",
+   "stem": "A right-handed woman has right face and arm weakness with non-fluent speech but good comprehension. Which area is damaged?",
+   "options": [
+    "Wernicke's area",
+    "Broca's area in the left inferior frontal gyrus",
+    "Right inferior frontal gyrus",
+    "Left occipital lobe",
+    "Left angular gyrus"
+   ],
+   "answer": 1,
+   "explanation": "Broca's area (pars opercularis and triangularis of the left inferior frontal gyrus) is supplied by the superior division of the middle cerebral artery. Damage causes expressive aphasia with preserved comprehension.",
+   "links": [
+    "Left inferior frontal gyrus"
+   ]
+  },
+  {
+   "id": "NR03",
+   "stem": "Occlusion of the posterior cerebral artery typically causes:",
+   "options": [
+    "Contralateral leg weakness",
+    "Contralateral homonymous hemianopia with macular sparing",
+    "Broca's aphasia",
+    "Ipsilateral facial palsy",
+    "Bitemporal hemianopia"
+   ],
+   "answer": 1,
+   "explanation": "The posterior cerebral artery supplies the occipital visual cortex. Its occlusion causes contralateral homonymous hemianopia; the macula is often spared because its cortex also receives middle cerebral supply.",
+   "links": [
+    "Left occipital lobe"
+   ]
+  },
+  {
+   "id": "NR04",
+   "stem": "A pituitary adenoma pressing on the optic chiasm causes which visual field defect?",
+   "options": [
+    "Right homonymous hemianopia",
+    "Bitemporal hemianopia",
+    "Total blindness of one eye",
+    "Upper quadrantanopia",
+    "Central scotoma"
+   ],
+   "answer": 1,
+   "explanation": "Compression from below damages the crossing nasal fibres, which carry the temporal visual fields of both eyes.",
+   "links": [
+    "Optic chiasm",
+    "Pituitary gland"
+   ]
+  },
+  {
+   "id": "NR05",
+   "stem": "A lesion of the left Meyer's loop in the temporal lobe causes:",
+   "options": [
+    "Right upper homonymous quadrantanopia",
+    "Right lower homonymous quadrantanopia",
+    "Left upper quadrantanopia",
+    "Bitemporal hemianopia",
+    "Left homonymous hemianopia"
+   ],
+   "answer": 0,
+   "explanation": "Meyer's loop carries fibres from the inferior retina (upper visual field) through the temporal lobe. A left lesion gives a right upper quadrantanopia ('pie in the sky').",
+   "links": [
+    "Left middle temporal gyrus"
+   ]
+  },
+  {
+   "id": "NR06",
+   "stem": "Hemisection of the spinal cord on the left at T10 produces which pattern below the lesion?",
+   "options": [
+    "Left loss of pain and temperature, right weakness",
+    "Left weakness and loss of proprioception, right loss of pain and temperature",
+    "Bilateral loss of all sensation",
+    "Right weakness and left loss of vibration",
+    "Loss of pain only at the level of the lesion"
+   ],
+   "answer": 1,
+   "explanation": "In Brown-Séquard syndrome the corticospinal tract and dorsal columns, which have already crossed or cross higher, are affected on the same side. The spinothalamic tract has crossed within a segment or two, so pain and temperature are lost on the opposite side.",
+   "links": [
+    "Central canal of spinal cord"
+   ]
+  },
+  {
+   "id": "NR07",
+   "stem": "Syringomyelia in the cervical cord classically causes:",
+   "options": [
+    "Loss of proprioception in the legs",
+    "Cape-like loss of pain and temperature with preserved touch",
+    "Complete paralysis below the lesion",
+    "Loss of vibration in the arms only",
+    "Unilateral Horner syndrome only"
+   ],
+   "answer": 1,
+   "explanation": "An expanding central cavity first damages the spinothalamic fibres crossing in the anterior white commissure. Pain and temperature are lost bilaterally over the involved segments (shoulders and arms) while dorsal column sensation is spared.",
+   "links": [
+    "Central canal of spinal cord"
+   ]
+  },
+  {
+   "id": "NR08",
+   "stem": "Where does the corticospinal tract decussate?",
+   "options": [
+    "Internal capsule",
+    "Midbrain",
+    "Pons",
+    "Pyramids of the lower medulla",
+    "Anterior white commissure at each level"
+   ],
+   "answer": 3,
+   "explanation": "About 85% of corticospinal fibres cross in the pyramidal decussation in the lower medulla to form the lateral corticospinal tract.",
+   "links": [
+    "Medulla oblongata"
+   ]
+  },
+  {
+   "id": "NR09",
+   "stem": "A small stroke in the posterior limb of the internal capsule causes:",
+   "options": [
+    "Contralateral pure motor hemiparesis",
+    "Ipsilateral hemiparesis",
+    "Contralateral leg weakness only",
+    "Aphasia",
+    "Bilateral blindness"
+   ],
+   "answer": 0,
+   "explanation": "The posterior limb carries corticospinal fibres tightly packed, so a small lacunar infarct from a lenticulostriate artery causes dense contralateral face, arm and leg weakness.",
+   "links": [
+    "Left thalamus",
+    "Left caudate nucleus"
+   ]
+  },
+  {
+   "id": "NR10",
+   "stem": "Degeneration of dopaminergic neurones in which structure causes Parkinson's disease?",
+   "options": [
+    "Caudate nucleus",
+    "Substantia nigra pars compacta",
+    "Subthalamic nucleus",
+    "Red nucleus",
+    "Cerebellar dentate nucleus"
+   ],
+   "answer": 1,
+   "explanation": "Loss of nigrostriatal dopamine from the substantia nigra in the midbrain leads to resting tremor, rigidity and bradykinesia.",
+   "links": [
+    "Midbrain"
+   ]
+  },
+  {
+   "id": "NR11",
+   "stem": "Huntington's disease characteristically shows atrophy of which structure?",
+   "options": [
+    "Substantia nigra",
+    "Caudate nucleus",
+    "Thalamus",
+    "Cerebellum",
+    "Hippocampus"
+   ],
+   "answer": 1,
+   "explanation": "Loss of GABAergic neurones of the striatum, especially the caudate, widens the frontal horns of the lateral ventricles on imaging and causes chorea and dementia.",
+   "links": [
+    "Left caudate nucleus",
+    "Right caudate nucleus"
+   ]
+  },
+  {
+   "id": "NR12",
+   "stem": "A lesion of the right cerebellar hemisphere causes ataxia of which limbs?",
+   "options": [
+    "Left limbs",
+    "Right limbs",
+    "All four limbs equally",
+    "Lower limbs only",
+    "No limb ataxia"
+   ],
+   "answer": 1,
+   "explanation": "Cerebellar output crosses twice (superior cerebellar peduncle, then corticospinal tract), so each hemisphere coordinates the limbs on the same side.",
+   "links": [
+    "Cerebellum"
+   ]
+  },
+  {
+   "id": "NR13",
+   "stem": "Bilateral damage to which structure causes inability to form new long-term memories?",
+   "options": [
+    "Amygdala",
+    "Hippocampus",
+    "Mammillary bodies only",
+    "Caudate nucleus",
+    "Cingulate gyrus"
+   ],
+   "answer": 1,
+   "explanation": "The hippocampus in the medial temporal lobe is essential for consolidating new declarative memories. It is affected early in Alzheimer's disease.",
+   "links": [
+    "Left hippocampus",
+    "Right hippocampus"
+   ]
+  },
+  {
+   "id": "NR14",
+   "stem": "Cerebrospinal fluid passes from the third ventricle to the fourth ventricle through:",
+   "options": [
+    "Interventricular foramen",
+    "Cerebral aqueduct",
+    "Foramen of Magendie",
+    "Arachnoid granulations",
+    "Central canal"
+   ],
+   "answer": 1,
+   "explanation": "CSF flows from the lateral ventricles via the interventricular foramina to the third ventricle, through the cerebral aqueduct in the midbrain to the fourth ventricle, then into the subarachnoid space. Aqueductal stenosis causes hydrocephalus of the lateral and third ventricles.",
+   "links": [
+    "Third ventricle",
+    "Midbrain"
+   ]
+  },
+  {
+   "id": "NR15",
+   "stem": "Where is CSF mainly reabsorbed into the venous blood?",
+   "options": [
+    "Choroid plexus",
+    "Arachnoid granulations into the dural venous sinuses",
+    "Ependyma of the central canal",
+    "Pia mater",
+    "Lymphatics of the neck only"
+   ],
+   "answer": 1,
+   "explanation": "CSF is produced by the choroid plexuses and returns to the blood mainly through arachnoid granulations projecting into the superior sagittal sinus.",
+   "links": []
+  },
+  {
+   "id": "NR16",
+   "stem": "Damage to which nucleus causes hemiballismus?",
+   "options": [
+    "Contralateral subthalamic nucleus",
+    "Ipsilateral subthalamic nucleus",
+    "Red nucleus",
+    "Caudate nucleus",
+    "Ventral posterolateral nucleus"
+   ],
+   "answer": 0,
+   "explanation": "A lacunar stroke in the subthalamic nucleus produces violent flinging movements of the opposite limbs.",
+   "links": []
+  },
+  {
+   "id": "NR17",
+   "stem": "Which thalamic nucleus relays sensation from the body (not the face) to the somatosensory cortex?",
+   "options": [
+    "Ventral posteromedial",
+    "Ventral posterolateral",
+    "Lateral geniculate",
+    "Medial geniculate",
+    "Anterior nucleus"
+   ],
+   "answer": 1,
+   "explanation": "VPL relays the dorsal column-medial lemniscus and spinothalamic pathways from the body; VPM relays the trigeminal pathways from the face. LGN serves vision and MGN hearing.",
+   "links": [
+    "Left thalamus"
+   ]
+  },
+  {
+   "id": "NR18",
+   "stem": "A lesion of the hypothalamus is most likely to disturb which function?",
+   "options": [
+    "Fine motor control",
+    "Temperature regulation, thirst and appetite",
+    "Visual acuity",
+    "Hearing",
+    "Coordination of gait"
+   ],
+   "answer": 1,
+   "explanation": "The hypothalamus controls homeostasis: temperature, hunger, thirst and water balance (ADH), circadian rhythms and the pituitary.",
+   "links": [
+    "Hypothalamus"
+   ]
+  },
+  {
+   "id": "NR19",
+   "stem": "A medial medullary stroke (anterior spinal artery) causes contralateral hemiparesis and which ipsilateral sign?",
+   "options": [
+    "Facial palsy",
+    "Tongue deviation to the side of the lesion",
+    "Horner syndrome",
+    "Hoarseness",
+    "Ptosis"
+   ],
+   "answer": 1,
+   "explanation": "Medial medullary syndrome affects the pyramid, medial lemniscus and hypoglossal nerve fibres: contralateral weakness and loss of proprioception with ipsilateral tongue weakness.",
+   "links": [
+    "Medulla oblongata"
+   ]
+  },
+  {
+   "id": "NR20",
+   "stem": "Which fibre bundle connects the two cerebral hemispheres most extensively?",
+   "options": [
+    "Anterior commissure",
+    "Corpus callosum",
+    "Internal capsule",
+    "Fornix",
+    "Arcuate fasciculus"
+   ],
+   "answer": 1,
+   "explanation": "The corpus callosum is the largest commissure. Its section ('split-brain') disconnects the hemispheres, for example preventing naming of objects held in the left hand.",
+   "links": [
+    "Corpus callosum"
+   ]
+  }
+ ]
+}
