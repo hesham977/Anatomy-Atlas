@@ -1,11 +1,11 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { t, dn } from './i18n.js?v=ui11';
+import { t, dn } from './i18n.js?v=ui12';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-qbank/', VER = 'q1';
-let INDEX = null, api = null;
-const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [] };
+let INDEX = null, CASES = null, api = null;
+const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // question files are small: always revalidate, so new sets show up at once
@@ -26,6 +26,8 @@ export async function qbInit(appApi) {
   qbLang();
 }
 export function qbLang() {
+  if (CASES) csList();
+  if ($('#quizMode .on')?.dataset.m === 'case') $('#quizStart').textContent = t('cs_random');
   if (!INDEX) return;
   for (const b of $('#qbSets').children) { const s = INDEX.sets.find(x => x.id === b.dataset.s); b.textContent = `${t('qs_' + s.id)} (${s.n})`; }
   if ($('#qbCard') && !$('#qbCard').hidden) render();
@@ -36,8 +38,34 @@ export async function qbStart(len) {
   const ids = [...document.querySelectorAll('#qbSets .on')].map(b => b.dataset.s);
   const sets = await Promise.all(ids.map(id => get(INDEX.sets.find(s => s.id === id).file)));
   const all = sets.flatMap(s => s.questions);
+  S.case = null;
   S.list = shuffle(all).slice(0, len); S.i = 0; S.score = 0; S.missed = [];
   $('#qbEnd').hidden = true; $('#qbCard').hidden = false;
+  next();
+}
+
+/* clinical cases: a scenario followed by questions in a fixed order, then the key points */
+export async function csInit() {
+  if (!CASES) CASES = (await get('cases.json')).cases;
+  csList();
+}
+function csList() {
+  const box = $('#csList'); box.innerHTML = '';
+  let reg = null, n = 0;
+  for (const c of CASES) {
+    n++;
+    if (c.region !== reg) { reg = c.region; const h = document.createElement('div'); h.className = 'csReg'; h.textContent = t('qs_' + reg); box.appendChild(h); }
+    const b = document.createElement('button'); b.dataset.c = c.id;
+    b.innerHTML = `<i>${n}</i><span>${esc(c.title)}</span>`;
+    b.onclick = () => csStart(c.id);
+    box.appendChild(b);
+  }
+}
+export async function csStart(id) {
+  await csInit();
+  const c = id ? CASES.find(x => x.id === id) : CASES[Math.floor(Math.random() * CASES.length)];
+  S.case = c; S.list = c.questions.slice(); S.i = 0; S.score = 0; S.missed = [];
+  $('#qbEnd').hidden = true; $('#qbCard').hidden = false; $('#qbCard').scrollTop = 0;
   next();
 }
 function next() {
@@ -51,6 +79,8 @@ function render() {
   const q = S.list[S.i]; if (!q) return;
   $('#qbProg').textContent = t('question_n', S.i + 1, S.list.length);
   $('#qbScore').textContent = t('score', S.score);
+  $('#qbCase').hidden = !S.case;
+  if (S.case) { $('#qbCaseT').textContent = `${t('cs_case', CASES.indexOf(S.case) + 1)} · ${S.case.title}`; $('#qbCaseS').textContent = S.case.scenario; }
   $('#qbStem').textContent = q.stem;
   const box = $('#qbOpts'); box.innerHTML = '';
   S.order.forEach((k) => {
@@ -90,7 +120,9 @@ function end() {
     li.innerHTML = `<p>${esc(q.stem)}</p><b>${esc(q.options[q.answer])}</b><p class="hint">${esc(q.explanation)}</p>`;
     ul.appendChild(li);
   }
-  $('#qbRetry').hidden = !S.missed.length;
+  $('#qbRetry').hidden = !S.missed.length || !!S.case;
+  $('#qbKey').hidden = !S.case; $('#qbNextCase').hidden = !S.case;
+  if (S.case) $('#qbKeyT').textContent = S.case.key;
 }
 export function qbClose() { $('#qbCard').hidden = true; $('#qbEnd').hidden = true; }
 
@@ -99,3 +131,4 @@ $('#qbNext').onclick = () => { S.i++; next(); };
 $('#qbExit').onclick = () => end();
 $('#qbRetry').onclick = () => { S.list = shuffle(S.missed.slice()); S.i = 0; S.score = 0; S.missed = []; $('#qbEnd').hidden = true; $('#qbCard').hidden = false; next(); };
 $('#qbEndClose').onclick = () => qbClose();
+$('#qbNextCase').onclick = () => { const k = CASES.indexOf(S.case); csStart(CASES[(k + 1) % CASES.length].id); };

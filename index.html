@@ -6,7 +6,7 @@
 <title>3D Anatomy Atlas</title>
 <meta name="description" content="Free, open-source interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui11">
+<link rel="stylesheet" href="style.css?v=ui12">
 <script>try{var th=localStorage.getItem('atlas.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
@@ -134,9 +134,12 @@
       <button data-m="find" class="on" data-i18n="mode_find">Find it</button>
       <button data-m="name" data-i18n="mode_name">Name it</button>
       <button data-m="mcq" data-i18n="mode_mcq">Question bank</button>
+      <button data-m="case" data-i18n="mode_case">Clinical cases</button>
     </div>
     <h3 id="qbSetsH" hidden><i>2</i><span data-i18n="qb_sets">Question sets</span></h3>
     <div class="chips multi" id="qbSets" hidden></div>
+    <h3 id="csListH" hidden><i>2</i><span data-i18n="cs_pick">Choose a case</span></h3>
+    <div id="csList" hidden></div>
     <h3 id="quizTopicsH"><i>2</i><span data-i18n="topics">Topics</span></h3>
     <div class="chips multi" id="quizTopics">
       <button data-t="skeletal" class="on" data-i18n="L_skeletal">Bones</button>
@@ -146,7 +149,7 @@
       <button data-t="nervous" data-i18n="L_nervous">Brain &amp; nerves</button>
       <button data-t="organs" data-i18n="p_organs">Organs</button>
     </div>
-    <h3><i>3</i><span data-i18n="questions">Questions</span></h3>
+    <h3 id="quizLenH"><i>3</i><span data-i18n="questions">Questions</span></h3>
     <div class="chips" id="quizLen">
       <button data-n="10" class="on">10</button>
       <button data-n="20">20</button>
@@ -186,7 +189,7 @@
   <div id="stats" hidden></div>
   <footer>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the adapted female bone, cartilage and muscle models. Underlying anatomical data remain the property of their owners under the licences below.</p>
-    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free and open source (code: MIT, see <a href="LICENSE">LICENSE</a>). Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank: original questions written for this atlas. Educational use; not a diagnostic tool.</p>
+    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free and open source (code: MIT, see <a href="LICENSE">LICENSE</a>). Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. Educational use; not a diagnostic tool.</p>
   </footer>
 </aside>
 
@@ -217,6 +220,7 @@
 
 <section id="qbCard" hidden>
   <div class="qtop"><span id="qbProg"></span><span id="qbScore"></span><button id="qbExit" class="link" data-i18n="exit">Exit</button></div>
+  <div id="qbCase" hidden><b id="qbCaseT"></b><p id="qbCaseS"></p></div>
   <p id="qbStem"></p>
   <div id="qbOpts"></div>
   <div id="qbFb" hidden></div>
@@ -225,8 +229,9 @@
 <section id="qbEnd" hidden>
   <div class="card">
     <h2 id="qbEndTitle"></h2>
+    <div id="qbKey" hidden><b data-i18n="cs_key">Key points</b><p id="qbKeyT"></p></div>
     <ul id="qbMissed"></ul>
-    <div class="row"><button id="qbRetry" class="gold" data-i18n="qb_retry">Retry the missed questions</button><button id="qbEndClose" data-i18n="close">Close</button></div>
+    <div class="row"><button id="qbRetry" class="gold" data-i18n="qb_retry">Retry the missed questions</button><button id="qbNextCase" class="gold" data-i18n="cs_next" hidden>Next case</button><button id="qbEndClose" data-i18n="close">Close</button></div>
   </div>
 </section>
 
@@ -297,7 +302,7 @@
 
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui11"></script>
-<script type="module" src="account.js?v=ui11"></script>
+<script type="module" src="app.js?v=ui12"></script>
+<script type="module" src="account.js?v=ui12"></script>
 </body>
 </html>

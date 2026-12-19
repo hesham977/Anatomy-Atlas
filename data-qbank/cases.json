@@ -1,0 +1,2682 @@
+{
+ "cases": [
+  {
+   "id": "C01",
+   "region": "upper_limb",
+   "title": "A fall on the outstretched hand",
+   "scenario": "A 24-year-old cyclist falls onto his outstretched right hand. He has pain on the radial side of the wrist and marked tenderness in the anatomical snuffbox. The first radiograph shows no fracture.",
+   "questions": [
+    {
+     "stem": "Which bone is most likely injured?",
+     "options": [
+      "Lunate",
+      "Scaphoid",
+      "Trapezium",
+      "Distal radius",
+      "Hamate"
+     ],
+     "answer": 1,
+     "explanation": "The scaphoid is the most commonly fractured carpal bone and forms the floor of the anatomical snuffbox. Early radiographs are often normal.",
+     "links": [],
+     "id": "C01a"
+    },
+    {
+     "stem": "Which artery crosses the floor of the anatomical snuffbox?",
+     "options": [
+      "Ulnar artery",
+      "Radial artery",
+      "Anterior interosseous artery",
+      "Princeps pollicis artery",
+      "Superficial palmar branch"
+     ],
+     "answer": 1,
+     "explanation": "The radial artery passes through the snuffbox on the scaphoid and trapezium on its way to the dorsum of the hand.",
+     "links": [],
+     "id": "C01b"
+    },
+    {
+     "stem": "Which tendons form the ulnar (medial) border of the snuffbox?",
+     "options": [
+      "Abductor pollicis longus",
+      "Extensor pollicis brevis",
+      "Extensor pollicis longus",
+      "Extensor carpi radialis longus",
+      "Flexor carpi radialis"
+     ],
+     "answer": 2,
+     "explanation": "Extensor pollicis longus forms the medial border; abductor pollicis longus and extensor pollicis brevis form the lateral border.",
+     "links": [],
+     "id": "C01c"
+    },
+    {
+     "stem": "Why is this fracture treated as present even if the first X-ray is normal?",
+     "options": [
+      "It always heals without immobilisation",
+      "The proximal pole may lose its blood supply and undergo avascular necrosis",
+      "The median nerve is always injured",
+      "It causes compartment syndrome",
+      "It never shows on MRI"
+     ],
+     "answer": 1,
+     "explanation": "Vessels enter the scaphoid distally, so a waist fracture can deprive the proximal pole. The wrist is immobilised and imaging repeated (or MRI performed).",
+     "links": [],
+     "id": "C01d"
+    }
+   ],
+   "key": "Snuffbox tenderness after a fall on the outstretched hand means a scaphoid fracture until proven otherwise. The radial artery lies in the snuffbox. Retrograde blood supply puts the proximal pole at risk of avascular necrosis and non-union."
+  },
+  {
+   "id": "C02",
+   "region": "upper_limb",
+   "title": "Numb fingers at night",
+   "scenario": "A 48-year-old pregnant typist wakes at night with tingling in the thumb, index and middle fingers, relieved by shaking the hand. Tapping the front of the wrist reproduces the tingling. Sensation over the thenar eminence is normal.",
+   "questions": [
+    {
+     "stem": "Which nerve is compressed?",
+     "options": [
+      "Ulnar nerve at the elbow",
+      "Median nerve in the carpal tunnel",
+      "Radial nerve in the spiral groove",
+      "Median nerve at the pronator teres",
+      "Superficial radial nerve"
+     ],
+     "answer": 1,
+     "explanation": "Carpal tunnel syndrome compresses the median nerve deep to the flexor retinaculum. Pregnancy, hypothyroidism and repetitive use are risk factors.",
+     "links": [],
+     "id": "C02a"
+    },
+    {
+     "stem": "Why is sensation over the thenar eminence preserved?",
+     "options": [
+      "The thenar skin is supplied by the ulnar nerve",
+      "The palmar cutaneous branch of the median nerve passes superficial to the flexor retinaculum",
+      "The radial nerve supplies all thenar skin",
+      "The nerve is compressed proximal to the elbow",
+      "The thenar skin has no sensory supply"
+     ],
+     "answer": 1,
+     "explanation": "The palmar cutaneous branch arises before the tunnel and runs over the retinaculum, so it is spared.",
+     "links": [],
+     "id": "C02b"
+    },
+    {
+     "stem": "Which muscle may become weak and wasted if the compression continues?",
+     "options": [
+      "Adductor pollicis",
+      "Abductor pollicis brevis",
+      "First dorsal interosseous",
+      "Flexor carpi ulnaris",
+      "Abductor digiti minimi"
+     ],
+     "answer": 1,
+     "explanation": "The recurrent motor branch supplies the thenar muscles (LOAF: lumbricals 1-2, opponens, abductor brevis, flexor brevis). Adductor pollicis is supplied by the ulnar nerve.",
+     "links": [],
+     "id": "C02c"
+    },
+    {
+     "stem": "Which structure does NOT pass through the carpal tunnel?",
+     "options": [
+      "Flexor pollicis longus tendon",
+      "Tendons of flexor digitorum profundus",
+      "Median nerve",
+      "Ulnar nerve",
+      "Tendons of flexor digitorum superficialis"
+     ],
+     "answer": 3,
+     "explanation": "The ulnar nerve and artery pass superficial to the flexor retinaculum through Guyon's canal. The tunnel holds the median nerve and nine flexor tendons.",
+     "links": [],
+     "id": "C02d"
+    }
+   ],
+   "key": "Carpal tunnel syndrome: median nerve under the flexor retinaculum, tingling in the lateral three and a half digits, thenar wasting late. The palmar cutaneous branch and the ulnar nerve lie outside the tunnel."
+  },
+  {
+   "id": "C03",
+   "region": "upper_limb",
+   "title": "A deep cut at the wrist",
+   "scenario": "A 30-year-old woman cuts the front of her wrist on broken glass just lateral to the palmaris longus tendon. She cannot oppose her thumb and has numbness over the palmar surface of the lateral three and a half fingers.",
+   "questions": [
+    {
+     "stem": "Which nerve has been cut?",
+     "options": [
+      "Ulnar",
+      "Median",
+      "Radial",
+      "Musculocutaneous",
+      "Anterior interosseous"
+     ],
+     "answer": 1,
+     "explanation": "At the wrist the median nerve lies just lateral to (or under) palmaris longus, between flexor carpi radialis and the superficial flexor tendons.",
+     "links": [],
+     "id": "C03a"
+    },
+    {
+     "stem": "Which hand deformity is characteristic of a long-standing median nerve lesion at the wrist?",
+     "options": [
+      "Wrist drop",
+      "Claw hand of the ring and little fingers",
+      "Ape hand (thumb in the plane of the palm)",
+      "Hand of benediction on making a fist",
+      "Mallet finger"
+     ],
+     "answer": 2,
+     "explanation": "Thenar paralysis leaves the thumb adducted and extended in the plane of the palm. The 'hand of benediction' on making a fist follows median injury above the elbow.",
+     "links": [],
+     "id": "C03b"
+    },
+    {
+     "stem": "Which tendon lies immediately lateral to this nerve at the wrist and is used as a pulse landmark?",
+     "options": [
+      "Flexor carpi ulnaris, with the ulnar artery",
+      "Flexor carpi radialis, with the radial artery lateral to it",
+      "Palmaris longus",
+      "Extensor carpi radialis brevis",
+      "Brachioradialis"
+     ],
+     "answer": 1,
+     "explanation": "The radial pulse is felt lateral to the flexor carpi radialis tendon, on the distal radius.",
+     "links": [],
+     "id": "C03c"
+    },
+    {
+     "stem": "Which muscle can she still use to flex the distal phalanx of the thumb?",
+     "options": [
+      "Flexor pollicis brevis",
+      "Flexor pollicis longus",
+      "Abductor pollicis brevis",
+      "Opponens pollicis",
+      "Adductor pollicis"
+     ],
+     "answer": 1,
+     "explanation": "Flexor pollicis longus is supplied in the forearm by the anterior interosseous nerve, above the cut, so it still works.",
+     "links": [],
+     "id": "C03d"
+    }
+   ],
+   "key": "A median nerve cut at the wrist spares the long flexors but paralyses the thenar muscles (ape hand) and removes sensation from the lateral palmar digits."
+  },
+  {
+   "id": "C04",
+   "region": "upper_limb",
+   "title": "Fracture of the shaft of the humerus",
+   "scenario": "A 35-year-old man fractures the middle of his humeral shaft in a car crash. He cannot extend his wrist or fingers, but he can still extend his elbow.",
+   "questions": [
+    {
+     "stem": "Which nerve is injured?",
+     "options": [
+      "Axillary nerve",
+      "Radial nerve in the radial (spiral) groove",
+      "Ulnar nerve",
+      "Median nerve",
+      "Musculocutaneous nerve"
+     ],
+     "answer": 1,
+     "explanation": "The radial nerve winds around the back of the humeral shaft with the profunda brachii artery and is injured in mid-shaft fractures.",
+     "links": [],
+     "id": "C04a"
+    },
+    {
+     "stem": "Why can he still extend the elbow?",
+     "options": [
+      "Triceps is supplied by the ulnar nerve",
+      "Branches to triceps usually arise above the spiral groove",
+      "Biceps extends the elbow",
+      "Anconeus is supplied by the median nerve",
+      "Gravity alone extends it"
+     ],
+     "answer": 1,
+     "explanation": "Most branches to triceps leave the radial nerve in the axilla or upper arm, above the fracture.",
+     "links": [],
+     "id": "C04b"
+    },
+    {
+     "stem": "Which sign will he show?",
+     "options": [
+      "Wrist drop",
+      "Winged scapula",
+      "Claw hand",
+      "Ape hand",
+      "Flat shoulder"
+     ],
+     "answer": 0,
+     "explanation": "Paralysis of the wrist and finger extensors causes wrist drop and weakens grip, because the extensors stabilise the wrist.",
+     "links": [],
+     "id": "C04c"
+    },
+    {
+     "stem": "Where will he most reliably have numbness?",
+     "options": [
+      "Little finger",
+      "Dorsum of the first web space",
+      "Palm over the thenar eminence",
+      "Medial forearm",
+      "Regimental badge area over deltoid"
+     ],
+     "answer": 1,
+     "explanation": "The superficial radial nerve supplies the dorsum of the lateral hand; its autonomous zone is the first dorsal web space.",
+     "links": [],
+     "id": "C04d"
+    }
+   ],
+   "key": "Mid-shaft humeral fracture: radial nerve in the spiral groove, wrist drop, triceps usually spared, numb first dorsal web space."
+  },
+  {
+   "id": "C05",
+   "region": "upper_limb",
+   "title": "A winged scapula after surgery",
+   "scenario": "After a radical mastectomy with axillary node clearance, a 52-year-old woman notices that her right shoulder blade sticks out when she pushes against a wall, and she has difficulty raising her arm above her head.",
+   "questions": [
+    {
+     "stem": "Which nerve was injured?",
+     "options": [
+      "Thoracodorsal nerve",
+      "Long thoracic nerve",
+      "Dorsal scapular nerve",
+      "Accessory nerve",
+      "Axillary nerve"
+     ],
+     "answer": 1,
+     "explanation": "The long thoracic nerve (C5-C7) runs down the lateral chest wall on serratus anterior and is at risk in axillary surgery.",
+     "links": [],
+     "id": "C05a"
+    },
+    {
+     "stem": "Which muscle is paralysed?",
+     "options": [
+      "Rhomboid major",
+      "Serratus anterior",
+      "Trapezius",
+      "Latissimus dorsi",
+      "Pectoralis minor"
+     ],
+     "answer": 1,
+     "explanation": "Serratus anterior holds the medial border of the scapula against the chest wall; its paralysis causes winging.",
+     "links": [],
+     "id": "C05b"
+    },
+    {
+     "stem": "Why can't she raise the arm above shoulder height?",
+     "options": [
+      "Deltoid is paralysed",
+      "Serratus anterior, with trapezius, rotates the scapula upward for abduction beyond 90°",
+      "Supraspinatus is torn",
+      "The clavicle is fractured",
+      "Teres major is paralysed"
+     ],
+     "answer": 1,
+     "explanation": "Upward rotation of the scapula by trapezius and serratus anterior is needed for full abduction and flexion.",
+     "links": [],
+     "id": "C05c"
+    },
+    {
+     "stem": "Another nerve in the axilla is often deliberately preserved during clearance. Which muscle does it supply?",
+     "options": [
+      "Latissimus dorsi (thoracodorsal nerve)",
+      "Deltoid",
+      "Biceps",
+      "Brachialis",
+      "Coracobrachialis"
+     ],
+     "answer": 0,
+     "explanation": "The thoracodorsal nerve supplies latissimus dorsi, which may be used later as a flap for breast reconstruction.",
+     "links": [],
+     "id": "C05d"
+    }
+   ],
+   "key": "Axillary surgery can injure the long thoracic nerve: serratus anterior paralysis, medial winging of the scapula, and limited overhead movement."
+  },
+  {
+   "id": "C06",
+   "region": "lower_limb",
+   "title": "A footballer's knee",
+   "scenario": "A 22-year-old footballer twists his knee while his foot is planted and hears a 'pop'. The knee swells within an hour. The tibia moves forward excessively on the femur when tested with the knee flexed 20-30°.",
+   "questions": [
+    {
+     "stem": "Which ligament is torn?",
+     "options": [
+      "Posterior cruciate",
+      "Anterior cruciate",
+      "Lateral collateral",
+      "Patellar",
+      "Oblique popliteal"
+     ],
+     "answer": 1,
+     "explanation": "A positive Lachman test (anterior translation at 20-30° flexion) indicates ACL rupture.",
+     "links": [],
+     "id": "C06a"
+    },
+    {
+     "stem": "Rapid swelling within an hour suggests what in the joint?",
+     "options": [
+      "Synovial fluid",
+      "Blood (haemarthrosis)",
+      "Pus",
+      "Air",
+      "Fat only"
+     ],
+     "answer": 1,
+     "explanation": "The ACL contains vessels (middle genicular artery); its tear causes a haemarthrosis that develops quickly.",
+     "links": [],
+     "id": "C06b"
+    },
+    {
+     "stem": "Where does the ACL attach on the tibia?",
+     "options": [
+      "Posterior intercondylar area",
+      "Anterior intercondylar area",
+      "Tibial tuberosity",
+      "Medial condyle",
+      "Head of the fibula"
+     ],
+     "answer": 1,
+     "explanation": "The ACL runs from the anterior intercondylar area of the tibia upward, backward and laterally to the medial side of the lateral femoral condyle.",
+     "links": [],
+     "id": "C06c"
+    },
+    {
+     "stem": "Which other structure is commonly injured with it in valgus twisting?",
+     "options": [
+      "Lateral meniscus only",
+      "Medial collateral ligament and medial meniscus",
+      "Iliotibial tract",
+      "Patellar ligament",
+      "Popliteal artery"
+     ],
+     "answer": 1,
+     "explanation": "The 'unhappy triad' combines ACL, MCL and medial meniscus tears.",
+     "links": [],
+     "id": "C06d"
+    }
+   ],
+   "key": "Twist on a planted foot, a 'pop' and rapid swelling suggest ACL rupture. Lachman is the most sensitive test. Look for MCL and meniscal injury."
+  },
+  {
+   "id": "C07",
+   "region": "lower_limb",
+   "title": "Foot drop after a fall",
+   "scenario": "A 40-year-old man fractures the neck of his right fibula. Afterwards his right foot slaps the ground when he walks and he lifts the knee high to clear his toes. The dorsum of the foot is numb.",
+   "questions": [
+    {
+     "stem": "Which nerve is injured?",
+     "options": [
+      "Tibial nerve",
+      "Common fibular (peroneal) nerve",
+      "Femoral nerve",
+      "Sural nerve",
+      "Saphenous nerve"
+     ],
+     "answer": 1,
+     "explanation": "The common fibular nerve winds superficially around the neck of the fibula.",
+     "links": [],
+     "id": "C07a"
+    },
+    {
+     "stem": "What is the gait called?",
+     "options": [
+      "Trendelenburg gait",
+      "High-stepping (steppage) gait",
+      "Waddling gait",
+      "Antalgic gait",
+      "Scissor gait"
+     ],
+     "answer": 1,
+     "explanation": "Loss of dorsiflexion causes foot drop; the hip and knee are flexed high to clear the toes.",
+     "links": [],
+     "id": "C07b"
+    },
+    {
+     "stem": "Which movement is also lost because of the superficial fibular branch?",
+     "options": [
+      "Inversion",
+      "Eversion",
+      "Plantarflexion",
+      "Toe flexion",
+      "Knee flexion"
+     ],
+     "answer": 1,
+     "explanation": "The superficial fibular nerve supplies fibularis longus and brevis, the evertors.",
+     "links": [],
+     "id": "C07c"
+    },
+    {
+     "stem": "Numbness confined to the first web space of the dorsum would indicate injury to which branch only?",
+     "options": [
+      "Superficial fibular nerve",
+      "Deep fibular nerve",
+      "Sural nerve",
+      "Saphenous nerve",
+      "Medial plantar nerve"
+     ],
+     "answer": 1,
+     "explanation": "The deep fibular nerve supplies the skin between the first and second toes.",
+     "links": [],
+     "id": "C07d"
+    }
+   ],
+   "key": "Fibular neck fracture → common fibular nerve: foot drop, high-stepping gait, loss of eversion, numb dorsum of foot."
+  },
+  {
+   "id": "C08",
+   "region": "lower_limb",
+   "title": "Hip pain in an old lady",
+   "scenario": "An 82-year-old woman falls at home. Her right leg is shortened and laterally rotated, and she cannot bear weight. A radiograph shows a displaced fracture of the femoral neck inside the joint capsule.",
+   "questions": [
+    {
+     "stem": "Which artery is mainly responsible for supplying the femoral head in adults?",
+     "options": [
+      "Artery of the ligament of the head",
+      "Medial circumflex femoral artery (retinacular branches)",
+      "Superior gluteal artery",
+      "Profunda femoris perforators",
+      "Obturator artery"
+     ],
+     "answer": 1,
+     "explanation": "Retinacular branches run up the neck under the synovium and are torn in displaced intracapsular fractures.",
+     "links": [],
+     "id": "C08a"
+    },
+    {
+     "stem": "What complication is most likely?",
+     "options": [
+      "Compartment syndrome",
+      "Avascular necrosis of the femoral head",
+      "Sciatic nerve palsy",
+      "Myositis ossificans",
+      "Fat embolism only"
+     ],
+     "answer": 1,
+     "explanation": "Because of the risk of avascular necrosis, displaced intracapsular fractures are usually treated by replacing the femoral head.",
+     "links": [],
+     "id": "C08b"
+    },
+    {
+     "stem": "Which muscle mainly causes the lateral rotation of the leg?",
+     "options": [
+      "Gluteus medius",
+      "Iliopsoas",
+      "Adductor longus",
+      "Tensor fasciae latae",
+      "Gracilis"
+     ],
+     "answer": 1,
+     "explanation": "Iliopsoas, attached to the lesser trochanter, flexes and laterally rotates the distal fragment.",
+     "links": [],
+     "id": "C08c"
+    },
+    {
+     "stem": "Which condition predisposes to this fracture in older women?",
+     "options": [
+      "Osteoarthritis",
+      "Osteoporosis",
+      "Rickets",
+      "Paget's disease only",
+      "Gout"
+     ],
+     "answer": 1,
+     "explanation": "Postmenopausal loss of trabecular bone weakens the femoral neck.",
+     "links": [],
+     "id": "C08d"
+    }
+   ],
+   "key": "Elderly fall + short, externally rotated leg = femoral neck fracture. Intracapsular displaced fractures endanger the medial circumflex supply → avascular necrosis."
+  },
+  {
+   "id": "C09",
+   "region": "lower_limb",
+   "title": "Swelling in the groin",
+   "scenario": "A 60-year-old woman has a painful, irreducible lump in the right groin, below and lateral to the pubic tubercle. She has been vomiting since the morning.",
+   "questions": [
+    {
+     "stem": "What is the most likely diagnosis?",
+     "options": [
+      "Direct inguinal hernia",
+      "Strangulated femoral hernia",
+      "Saphena varix",
+      "Psoas abscess",
+      "Inguinal lymph node"
+     ],
+     "answer": 1,
+     "explanation": "Femoral hernias lie below and lateral to the pubic tubercle, are more common in women, and often strangulate because the femoral ring is narrow.",
+     "links": [],
+     "id": "C09a"
+    },
+    {
+     "stem": "What is the medial boundary of the femoral ring?",
+     "options": [
+      "Femoral vein",
+      "Lacunar ligament",
+      "Inguinal ligament",
+      "Pectineal ligament",
+      "Femoral artery"
+     ],
+     "answer": 1,
+     "explanation": "The femoral ring is bounded by the lacunar ligament medially, inguinal ligament anteriorly, pectineal ligament posteriorly and femoral vein laterally.",
+     "links": [],
+     "id": "C09b"
+    },
+    {
+     "stem": "Which structure normally occupies the femoral canal?",
+     "options": [
+      "Femoral nerve",
+      "Lymphatics and a lymph node (of Cloquet)",
+      "Femoral artery",
+      "Great saphenous vein",
+      "Genitofemoral nerve"
+     ],
+     "answer": 1,
+     "explanation": "The canal is the medial compartment of the femoral sheath; it lets the femoral vein expand.",
+     "links": [],
+     "id": "C09c"
+    },
+    {
+     "stem": "An abnormal obturator artery may lie on the lacunar ligament. Why does this matter here?",
+     "options": [
+      "It may be cut when the lacunar ligament is incised to free the hernia",
+      "It supplies the hernia sac",
+      "It causes the hernia",
+      "It compresses the femoral nerve",
+      "It is the source of the vomiting"
+     ],
+     "answer": 0,
+     "explanation": "An accessory obturator artery from the inferior epigastric may run along the ring; cutting it causes serious bleeding.",
+     "links": [],
+     "id": "C09d"
+    }
+   ],
+   "key": "Groin lump below and lateral to the pubic tubercle in a woman = femoral hernia, high risk of strangulation through the narrow femoral ring."
+  },
+  {
+   "id": "C10",
+   "region": "lower_limb",
+   "title": "A swollen, painful calf",
+   "scenario": "Three days after a long flight, a 45-year-old woman taking oral contraceptives has a swollen, tender left calf. Ultrasound shows thrombus in the deep veins.",
+   "questions": [
+    {
+     "stem": "Which deep veins of the calf are most often involved?",
+     "options": [
+      "Great saphenous vein",
+      "Posterior tibial and fibular veins and soleal sinuses",
+      "Small saphenous vein only",
+      "Dorsal venous arch",
+      "Perforating veins only"
+     ],
+     "answer": 1,
+     "explanation": "Most DVTs start in the soleal sinuses and paired posterior tibial and fibular veins.",
+     "links": [],
+     "id": "C10a"
+    },
+    {
+     "stem": "Which mechanism normally returns blood from the deep veins against gravity?",
+     "options": [
+      "Arterial pulsation only",
+      "The calf muscle pump with valves",
+      "Skin tension",
+      "Lymphatic flow",
+      "Gravity"
+     ],
+     "answer": 1,
+     "explanation": "Contraction of soleus and gastrocnemius in their fascial compartment squeezes the deep veins; valves prevent backflow.",
+     "links": [],
+     "id": "C10b"
+    },
+    {
+     "stem": "Through which veins does superficial blood normally drain into the deep system?",
+     "options": [
+      "Arteriovenous anastomoses",
+      "Perforating veins with valves",
+      "Lymphatic vessels",
+      "Popliteal artery",
+      "Azygos vein"
+     ],
+     "answer": 1,
+     "explanation": "Perforators carry blood from superficial to deep. Failing valves cause varicose veins and venous ulcers.",
+     "links": [],
+     "id": "C10c"
+    },
+    {
+     "stem": "If part of the clot breaks off, where will it lodge first?",
+     "options": [
+      "Middle cerebral artery",
+      "Pulmonary arteries",
+      "Renal artery",
+      "Femoral artery",
+      "Coronary artery"
+     ],
+     "answer": 1,
+     "explanation": "It travels through the IVC and right heart to the pulmonary circulation (pulmonary embolism).",
+     "links": [
+      "Inferior vena cava"
+     ],
+     "id": "C10d"
+    }
+   ],
+   "key": "Immobility and oestrogen favour calf DVT. The muscle pump and valves drive venous return. Embolism goes to the lungs."
+  },
+  {
+   "id": "C11",
+   "region": "thorax",
+   "title": "Crushing chest pain",
+   "scenario": "A 61-year-old smoker has crushing central chest pain spreading to the left arm and jaw. The ECG shows ST elevation in the anterior chest leads (V1-V4).",
+   "questions": [
+    {
+     "stem": "Which artery is most likely occluded?",
+     "options": [
+      "Right coronary artery",
+      "Anterior interventricular (LAD) artery",
+      "Circumflex artery",
+      "Posterior interventricular artery",
+      "Right marginal artery"
+     ],
+     "answer": 1,
+     "explanation": "Anterior wall and septal infarction (V1-V4) points to the LAD.",
+     "links": [],
+     "id": "C11a"
+    },
+    {
+     "stem": "Why is the pain felt in the left arm?",
+     "options": [
+      "The arm muscles are ischaemic",
+      "Cardiac afferents enter the same cord segments (T1-T4) as the arm's skin",
+      "The phrenic nerve supplies the arm",
+      "The vagus nerve supplies the arm",
+      "Pressure on the brachial plexus"
+     ],
+     "answer": 1,
+     "explanation": "Referred pain: visceral afferents travel with sympathetic nerves to T1-T4, the segments that also supply the medial arm.",
+     "links": [],
+     "id": "C11b"
+    },
+    {
+     "stem": "Which part of the conducting system is at risk with this occlusion?",
+     "options": [
+      "SA node",
+      "AV node",
+      "Bundle branches in the septum",
+      "Bachmann's bundle",
+      "Crista terminalis"
+     ],
+     "answer": 2,
+     "explanation": "Septal branches of the LAD supply the anterior septum carrying the bundle branches.",
+     "links": [],
+     "id": "C11c"
+    },
+    {
+     "stem": "Which vessel is preferred as an arterial graft to bypass this artery?",
+     "options": [
+      "Great saphenous vein",
+      "Left internal thoracic artery",
+      "Radial vein",
+      "Subclavian vein",
+      "Femoral artery"
+     ],
+     "answer": 1,
+     "explanation": "The left internal thoracic artery grafted to the LAD has the best long-term patency.",
+     "links": [],
+     "id": "C11d"
+    }
+   ],
+   "key": "Anterior STEMI = LAD. Referred pain follows T1-T4. The LAD feeds the anterior septum and bundle branches."
+  },
+  {
+   "id": "C12",
+   "region": "thorax",
+   "title": "Breathless after a stab wound",
+   "scenario": "A 25-year-old man is stabbed in the right chest. He is breathless, the right side is hyper-resonant with absent breath sounds, his trachea is shifted to the left and his neck veins are distended. Blood pressure is falling.",
+   "questions": [
+    {
+     "stem": "What is the diagnosis?",
+     "options": [
+      "Simple pneumothorax",
+      "Tension pneumothorax",
+      "Haemothorax",
+      "Cardiac tamponade only",
+      "Pleural effusion"
+     ],
+     "answer": 1,
+     "explanation": "Hyper-resonance, tracheal deviation away from the side, distended neck veins and hypotension define tension pneumothorax.",
+     "links": [
+      "Trachea"
+     ],
+     "id": "C12a"
+    },
+    {
+     "stem": "Why does blood pressure fall?",
+     "options": [
+      "Blood loss into the chest",
+      "Mediastinal shift kinks the great veins and reduces venous return",
+      "The lung bleeds into the airway",
+      "The vagus nerve is cut",
+      "The aorta is compressed by the lung"
+     ],
+     "answer": 1,
+     "explanation": "Rising pressure shifts the mediastinum and impairs filling of the heart.",
+     "links": [],
+     "id": "C12b"
+    },
+    {
+     "stem": "Where is immediate needle decompression usually performed in adults?",
+     "options": [
+      "Fifth intercostal space in the midaxillary line (or second space, midclavicular line)",
+      "Over the sternum",
+      "Seventh space posteriorly",
+      "Above the clavicle",
+      "Below the costal margin"
+     ],
+     "answer": 0,
+     "explanation": "Current guidance favours the 4th-5th space just anterior to the midaxillary line; the second space midclavicular is the traditional alternative.",
+     "links": [],
+     "id": "C12c"
+    },
+    {
+     "stem": "Why must the needle pass just above a rib?",
+     "options": [
+      "To avoid the lung",
+      "To avoid the intercostal vessels and nerve in the costal groove of the rib above",
+      "To enter the pericardium",
+      "To avoid the diaphragm",
+      "It makes no difference"
+     ],
+     "answer": 1,
+     "explanation": "The neurovascular bundle runs along the lower border of each rib.",
+     "links": [],
+     "id": "C12d"
+    }
+   ],
+   "key": "Tension pneumothorax is a clinical diagnosis requiring immediate decompression just above a rib to spare the intercostal bundle."
+  },
+  {
+   "id": "C13",
+   "region": "thorax",
+   "title": "Hoarse voice and a lung mass",
+   "scenario": "A 66-year-old smoker has had a hoarse voice for two months. A chest radiograph shows a mass at the left hilum extending into the aortopulmonary window.",
+   "questions": [
+    {
+     "stem": "Which nerve is involved?",
+     "options": [
+      "Right recurrent laryngeal nerve",
+      "Left recurrent laryngeal nerve",
+      "Left phrenic nerve",
+      "External laryngeal nerve",
+      "Hypoglossal nerve"
+     ],
+     "answer": 1,
+     "explanation": "The left recurrent laryngeal nerve hooks under the aortic arch at the ligamentum arteriosum, in the aortopulmonary window.",
+     "links": [
+      "Arch of aorta"
+     ],
+     "id": "C13a"
+    },
+    {
+     "stem": "Around which structure does the right recurrent laryngeal nerve loop?",
+     "options": [
+      "Aortic arch",
+      "Right subclavian artery",
+      "Brachiocephalic vein",
+      "Azygos arch",
+      "Right main bronchus"
+     ],
+     "answer": 1,
+     "explanation": "The right nerve has a shorter course, hooking under the right subclavian artery in the neck.",
+     "links": [],
+     "id": "C13b"
+    },
+    {
+     "stem": "If the tumour also paralysed the left hemidiaphragm, which nerve would be involved?",
+     "options": [
+      "Vagus",
+      "Left phrenic",
+      "Intercostal nerve",
+      "Sympathetic trunk",
+      "Thoracic duct"
+     ],
+     "answer": 1,
+     "explanation": "The phrenic nerves pass in front of the lung roots; the vagus passes behind.",
+     "links": [],
+     "id": "C13c"
+    },
+    {
+     "stem": "Which lymph nodes would a left lung cancer usually spread to after the hilar nodes?",
+     "options": [
+      "Axillary",
+      "Tracheobronchial and mediastinal nodes",
+      "Inguinal",
+      "Para-aortic below the kidneys",
+      "Popliteal"
+     ],
+     "answer": 1,
+     "explanation": "Lymph passes from bronchopulmonary (hilar) to tracheobronchial and mediastinal nodes, then the bronchomediastinal trunks.",
+     "links": [],
+     "id": "C13d"
+    }
+   ],
+   "key": "A left hilar tumour with hoarseness involves the left recurrent laryngeal nerve under the aortic arch."
+  },
+  {
+   "id": "C14",
+   "region": "thorax",
+   "title": "A lump in the breast",
+   "scenario": "A 50-year-old woman finds a hard, painless lump in the upper outer quadrant of her left breast. The skin over it is dimpled like orange peel and the nipple is pulled in.",
+   "questions": [
+    {
+     "stem": "Skin dimpling is caused by tumour shortening which structures?",
+     "options": [
+      "Lactiferous ducts",
+      "Suspensory ligaments (of Cooper)",
+      "Pectoralis major fibres",
+      "Intercostal muscles",
+      "Areolar glands"
+     ],
+     "answer": 1,
+     "explanation": "Cancer infiltrating the suspensory ligaments pulls the skin inward.",
+     "links": [],
+     "id": "C14a"
+    },
+    {
+     "stem": "'Peau d'orange' (orange-peel skin) is due to:",
+     "options": [
+      "Arterial occlusion",
+      "Blocked subcutaneous lymphatics causing skin oedema",
+      "Muscle invasion",
+      "Fat necrosis only",
+      "Nerve damage"
+     ],
+     "answer": 1,
+     "explanation": "Lymphoedema of the skin around tethered hair follicles gives the pitted appearance.",
+     "links": [],
+     "id": "C14b"
+    },
+    {
+     "stem": "Most lymph from the upper outer quadrant drains to which nodes?",
+     "options": [
+      "Parasternal",
+      "Axillary (pectoral group first)",
+      "Supraclavicular directly",
+      "Opposite breast",
+      "Abdominal"
+     ],
+     "answer": 1,
+     "explanation": "About 75% of breast lymph, especially from the lateral quadrants, drains to axillary nodes.",
+     "links": [],
+     "id": "C14c"
+    },
+    {
+     "stem": "Medial quadrant tumours may also spread to which nodes?",
+     "options": [
+      "Parasternal (internal thoracic) nodes",
+      "Inguinal",
+      "Popliteal",
+      "Cervical only",
+      "Mesenteric"
+     ],
+     "answer": 0,
+     "explanation": "Medial lymph runs to parasternal nodes along the internal thoracic vessels.",
+     "links": [],
+     "id": "C14d"
+    }
+   ],
+   "key": "Breast cancer: Cooper's ligaments cause dimpling, lymphatic block causes peau d'orange, most spread goes to axillary nodes."
+  },
+  {
+   "id": "C15",
+   "region": "abdomen",
+   "title": "Pain that moves",
+   "scenario": "A 19-year-old student has central abdominal pain that, after 12 hours, moves to the right iliac fossa. He has a fever and tenderness at McBurney's point.",
+   "questions": [
+    {
+     "stem": "Why was the pain first felt around the umbilicus?",
+     "options": [
+      "The appendix lies behind the umbilicus",
+      "Visceral afferents from the midgut enter at T10",
+      "The parietal peritoneum is inflamed",
+      "The ureter is involved",
+      "The vagus nerve refers it"
+     ],
+     "answer": 1,
+     "explanation": "Midgut visceral pain is referred to the T10 dermatome around the umbilicus.",
+     "links": [
+      "Vermiform appendix"
+     ],
+     "id": "C15a"
+    },
+    {
+     "stem": "Why did it move to the right iliac fossa?",
+     "options": [
+      "The appendix moved",
+      "Inflammation reached the parietal peritoneum, which has somatic innervation",
+      "The pain became visceral",
+      "The femoral nerve was irritated",
+      "The colon perforated"
+     ],
+     "answer": 1,
+     "explanation": "Parietal peritoneum is supplied by somatic nerves and localises pain precisely.",
+     "links": [],
+     "id": "C15b"
+    },
+    {
+     "stem": "Which artery supplies the appendix?",
+     "options": [
+      "Right colic artery",
+      "Appendicular artery from the ileocolic artery",
+      "Middle colic artery",
+      "Inferior mesenteric artery",
+      "Superior rectal artery"
+     ],
+     "answer": 1,
+     "explanation": "The appendicular artery runs in the mesoappendix; it is an end artery, so inflammation can lead to gangrene.",
+     "links": [],
+     "id": "C15c"
+    },
+    {
+     "stem": "How does the surgeon find the appendix base?",
+     "options": [
+      "Follow the ileum",
+      "Follow the taeniae coli on the caecum to where they meet",
+      "Follow the ascending colon",
+      "Follow the right ureter",
+      "Feel for the pulse of the SMA"
+     ],
+     "answer": 1,
+     "explanation": "The three taeniae converge at the base of the appendix.",
+     "links": [
+      "Vermiform appendix"
+     ],
+     "id": "C15d"
+    }
+   ],
+   "key": "Appendicitis: visceral periumbilical pain, then parietal pain at McBurney's point. The appendicular artery is an end artery; taeniae lead to the base."
+  },
+  {
+   "id": "C16",
+   "region": "abdomen",
+   "title": "Pain after a fatty meal",
+   "scenario": "A 42-year-old woman has severe right upper quadrant pain an hour after a fatty meal, radiating to the tip of the right scapula. She stops breathing in when the examiner presses under the right costal margin.",
+   "questions": [
+    {
+     "stem": "What is this sign called, and what does it indicate?",
+     "options": [
+      "Rovsing's sign; appendicitis",
+      "Murphy's sign; acute cholecystitis",
+      "Grey Turner's sign; pancreatitis",
+      "Psoas sign; abscess",
+      "Kehr's sign; spleen"
+     ],
+     "answer": 1,
+     "explanation": "Inspiratory arrest when the inflamed gallbladder meets the examiner's hand is Murphy's sign.",
+     "links": [
+      "Liver"
+     ],
+     "id": "C16a"
+    },
+    {
+     "stem": "Where on the surface is the gallbladder fundus?",
+     "options": [
+      "Tip of the right ninth costal cartilage, at the lateral edge of rectus abdominis",
+      "Right iliac fossa",
+      "Xiphoid process",
+      "Umbilicus",
+      "Left costal margin"
+     ],
+     "answer": 0,
+     "explanation": "The fundus lies where the linea semilunaris meets the right costal margin.",
+     "links": [],
+     "id": "C16b"
+    },
+    {
+     "stem": "If a stone blocks the common bile duct, which sign appears?",
+     "options": [
+      "Pallor",
+      "Obstructive jaundice with pale stools and dark urine",
+      "Hypertension",
+      "Haematuria only",
+      "Bradycardia"
+     ],
+     "answer": 1,
+     "explanation": "Bile cannot reach the gut, so conjugated bilirubin accumulates in the blood and appears in urine.",
+     "links": [],
+     "id": "C16c"
+    },
+    {
+     "stem": "A stone at the hepatopancreatic ampulla may also cause which condition?",
+     "options": [
+      "Appendicitis",
+      "Acute pancreatitis",
+      "Diverticulitis",
+      "Splenic infarct",
+      "Kidney stone"
+     ],
+     "answer": 1,
+     "explanation": "Blockage of the shared ampulla lets bile reflux into the pancreatic duct and obstructs pancreatic flow.",
+     "links": [
+      "Pancreas"
+     ],
+     "id": "C16d"
+    }
+   ],
+   "key": "Biliary colic and cholecystitis: Murphy's sign, pain referred to the right scapula, gallbladder at the 9th costal cartilage; ampullary stones cause jaundice and pancreatitis."
+  },
+  {
+   "id": "C17",
+   "region": "abdomen",
+   "title": "Vomiting blood",
+   "scenario": "A 55-year-old man with long-standing alcohol misuse vomits a large amount of fresh blood. He has a large spleen, ascites and dilated veins radiating from the umbilicus.",
+   "questions": [
+    {
+     "stem": "What is the underlying problem?",
+     "options": [
+      "Peptic ulcer",
+      "Portal hypertension from cirrhosis",
+      "Gastric cancer",
+      "Mallory-Weiss tear only",
+      "Oesophagitis"
+     ],
+     "answer": 1,
+     "explanation": "Cirrhosis raises portal pressure; blood is diverted through portosystemic anastomoses.",
+     "links": [
+      "Liver"
+     ],
+     "id": "C17a"
+    },
+    {
+     "stem": "The bleeding comes from varices at which site?",
+     "options": [
+      "Upper oesophagus",
+      "Lower oesophagus",
+      "Duodenum",
+      "Rectum",
+      "Splenic hilum"
+     ],
+     "answer": 1,
+     "explanation": "Left gastric veins (portal) anastomose with oesophageal veins (systemic, to azygos).",
+     "links": [
+      "Esophagus"
+     ],
+     "id": "C17b"
+    },
+    {
+     "stem": "The veins around the umbilicus ('caput medusae') connect the portal system through which veins?",
+     "options": [
+      "Paraumbilical veins in the falciform ligament",
+      "Renal veins",
+      "Gonadal veins",
+      "Hemiazygos vein",
+      "Inferior rectal veins"
+     ],
+     "answer": 0,
+     "explanation": "Paraumbilical veins link the left portal vein with the superficial epigastric veins.",
+     "links": [],
+     "id": "C17c"
+    },
+    {
+     "stem": "Which other portosystemic anastomosis can bleed?",
+     "options": [
+      "Superior and middle/inferior rectal veins in the anal canal",
+      "Renal and gonadal veins",
+      "Splenic and left renal veins only",
+      "Hepatic and portal veins",
+      "Femoral and saphenous veins"
+     ],
+     "answer": 0,
+     "explanation": "Rectal varices form between the superior rectal (portal) and middle/inferior rectal (systemic) veins.",
+     "links": [],
+     "id": "C17d"
+    }
+   ],
+   "key": "Portal hypertension opens oesophageal, umbilical, rectal and retroperitoneal anastomoses; oesophageal varices bleed most dangerously."
+  },
+  {
+   "id": "C18",
+   "region": "abdomen",
+   "title": "Pain radiating to the back",
+   "scenario": "A 50-year-old man has severe epigastric pain going straight through to the back, with vomiting, after heavy drinking. Serum lipase is very high. Two days later bruising appears in the flanks.",
+   "questions": [
+    {
+     "stem": "Which organ is inflamed?",
+     "options": [
+      "Stomach",
+      "Pancreas",
+      "Gallbladder",
+      "Kidney",
+      "Spleen"
+     ],
+     "answer": 1,
+     "explanation": "Epigastric pain radiating to the back with raised lipase = acute pancreatitis.",
+     "links": [
+      "Pancreas"
+     ],
+     "id": "C18a"
+    },
+    {
+     "stem": "Why does the pain go to the back?",
+     "options": [
+      "The pancreas is retroperitoneal on the posterior abdominal wall",
+      "The pancreas touches the spine directly through the diaphragm",
+      "The aorta is inflamed",
+      "Kidney stones are present",
+      "Spinal cord irritation"
+     ],
+     "answer": 0,
+     "explanation": "The pancreas lies behind the stomach on the posterior wall at L1-L2, near the coeliac plexus.",
+     "links": [
+      "Pancreas"
+     ],
+     "id": "C18b"
+    },
+    {
+     "stem": "Flank bruising (Grey Turner's sign) is caused by blood tracking where?",
+     "options": [
+      "Into the peritoneal cavity",
+      "Through the retroperitoneum to the flanks",
+      "Into the pleura",
+      "Through the inguinal canal",
+      "Into the liver"
+     ],
+     "answer": 1,
+     "explanation": "Haemorrhagic exudate spreads in the retroperitoneal tissues to the flanks.",
+     "links": [],
+     "id": "C18c"
+    },
+    {
+     "stem": "Which vessel lies behind the neck of the pancreas and can thrombose?",
+     "options": [
+      "Inferior mesenteric artery",
+      "Portal vein (junction of SMV and splenic vein)",
+      "Renal artery",
+      "Gonadal vein",
+      "Coeliac trunk"
+     ],
+     "answer": 1,
+     "explanation": "The splenic and portal veins lie behind the pancreas and may thrombose in pancreatitis.",
+     "links": [
+      "Pancreas"
+     ],
+     "id": "C18d"
+    }
+   ],
+   "key": "Pancreatitis: retroperitoneal organ, pain through to the back, Grey Turner's sign, splenic/portal vein thrombosis."
+  },
+  {
+   "id": "C19",
+   "region": "abdomen",
+   "title": "Loin to groin",
+   "scenario": "A 35-year-old man has sudden colicky pain starting in the right loin and spreading to the groin and scrotum. He is restless and has blood in his urine. CT shows a 5 mm stone.",
+   "questions": [
+    {
+     "stem": "Where is the stone most likely to lodge?",
+     "options": [
+      "Renal cortex",
+      "At the vesico-ureteric junction or pelvic brim",
+      "In the urethra first",
+      "Bladder dome",
+      "Collecting ducts"
+     ],
+     "answer": 1,
+     "explanation": "The ureter narrows at the pelviureteric junction, pelvic brim and vesicoureteric junction (narrowest).",
+     "links": [
+      "Right ureter"
+     ],
+     "id": "C19a"
+    },
+    {
+     "stem": "Why is pain felt in the scrotum?",
+     "options": [
+      "The stone enters the scrotum",
+      "Referred through the genitofemoral nerve (L1-L2)",
+      "The testis is twisted",
+      "The femoral nerve is compressed",
+      "The vagus nerve"
+     ],
+     "answer": 1,
+     "explanation": "Ureteric afferents enter T11-L2; the genital branch of the genitofemoral nerve supplies the scrotum.",
+     "links": [],
+     "id": "C19b"
+    },
+    {
+     "stem": "On a plain X-ray, the ureter runs along which bony landmark?",
+     "options": [
+      "Tips of the lumbar transverse processes",
+      "Spinous processes",
+      "Iliac crests",
+      "Twelfth rib",
+      "Femoral heads"
+     ],
+     "answer": 0,
+     "explanation": "The ureter runs vertically near the tips of the lumbar transverse processes, then over the sacroiliac joint to the ischial spine.",
+     "links": [],
+     "id": "C19c"
+    },
+    {
+     "stem": "Which vessels cross in front of the ureter in the abdomen?",
+     "options": [
+      "Gonadal vessels",
+      "Lumbar arteries",
+      "Renal veins",
+      "Azygos vein",
+      "Iliolumbar arteries"
+     ],
+     "answer": 0,
+     "explanation": "The gonadal vessels cross the ureter anteriorly; in the pelvis, the uterine artery or vas deferens crosses it.",
+     "links": [],
+     "id": "C19d"
+    }
+   ],
+   "key": "Ureteric colic: three narrowings, referred loin-to-groin pain (T11-L2), ureter along the transverse processes."
+  },
+  {
+   "id": "C20",
+   "region": "abdomen",
+   "title": "A bulge in the groin of a man",
+   "scenario": "A 65-year-old man with chronic cough has a groin swelling above and medial to the pubic tubercle. When reduced and the deep ring is pressed, the swelling reappears on coughing.",
+   "questions": [
+    {
+     "stem": "What type of hernia is this?",
+     "options": [
+      "Indirect inguinal",
+      "Direct inguinal",
+      "Femoral",
+      "Umbilical",
+      "Obturator"
+     ],
+     "answer": 1,
+     "explanation": "A hernia not controlled by pressure on the deep ring comes directly through the posterior wall: a direct hernia.",
+     "links": [],
+     "id": "C20a"
+    },
+    {
+     "stem": "Through which area does it pass?",
+     "options": [
+      "Deep inguinal ring",
+      "Inguinal (Hesselbach's) triangle",
+      "Femoral ring",
+      "Obturator canal",
+      "Umbilical ring"
+     ],
+     "answer": 1,
+     "explanation": "Hesselbach's triangle is bounded by the inferior epigastric vessels, rectus abdominis and the inguinal ligament.",
+     "links": [],
+     "id": "C20b"
+    },
+    {
+     "stem": "In relation to the inferior epigastric vessels, the neck of a direct hernia lies:",
+     "options": [
+      "Lateral",
+      "Medial",
+      "Directly over them",
+      "Below the inguinal ligament",
+      "Behind the femoral vein"
+     ],
+     "answer": 1,
+     "explanation": "Direct hernias are medial and indirect hernias lateral to the inferior epigastric vessels.",
+     "links": [],
+     "id": "C20c"
+    },
+    {
+     "stem": "An indirect hernia in a young man follows which path?",
+     "options": [
+      "Through the femoral canal",
+      "Through the deep ring along the spermatic cord, inside a patent processus vaginalis",
+      "Through the linea alba",
+      "Through the lumbar triangle",
+      "Through the obturator foramen"
+     ],
+     "answer": 1,
+     "explanation": "Indirect hernias are congenital, following the processus vaginalis and may reach the scrotum.",
+     "links": [],
+     "id": "C20d"
+    }
+   ],
+   "key": "Direct inguinal hernia: older men, through Hesselbach's triangle, medial to inferior epigastric vessels; indirect: through the deep ring, lateral."
+  },
+  {
+   "id": "C21",
+   "region": "pelvis",
+   "title": "Pelvic pain and a missed period",
+   "scenario": "A 28-year-old woman whose period is 7 weeks late has sudden severe lower abdominal pain, shoulder-tip pain and fainting. Her pregnancy test is positive and ultrasound shows an empty uterus with fluid in the pelvis.",
+   "questions": [
+    {
+     "stem": "What is the most likely diagnosis?",
+     "options": [
+      "Appendicitis",
+      "Ruptured ectopic (tubal) pregnancy",
+      "Ovarian cyst",
+      "Miscarriage within the uterus",
+      "Urinary tract infection"
+     ],
+     "answer": 1,
+     "explanation": "Positive test, empty uterus and free fluid indicate a ruptured ectopic pregnancy.",
+     "links": [],
+     "id": "C21a"
+    },
+    {
+     "stem": "What is the most common site of ectopic pregnancy?",
+     "options": [
+      "Ovary",
+      "Ampulla of the uterine tube",
+      "Cervix",
+      "Peritoneal cavity",
+      "Intramural part"
+     ],
+     "answer": 1,
+     "explanation": "Most ectopic pregnancies implant in the ampulla, where fertilisation occurs.",
+     "links": [],
+     "id": "C21b"
+    },
+    {
+     "stem": "Where does blood collect in the pelvis?",
+     "options": [
+      "Vesico-uterine pouch",
+      "Recto-uterine pouch (of Douglas)",
+      "Paracolic gutter",
+      "Retropubic space",
+      "Ischio-anal fossa"
+     ],
+     "answer": 1,
+     "explanation": "The recto-uterine pouch is the lowest part of the female peritoneal cavity.",
+     "links": [
+      "Rectum"
+     ],
+     "id": "C21c"
+    },
+    {
+     "stem": "Why does she have shoulder-tip pain?",
+     "options": [
+      "Pressure on the brachial plexus",
+      "Blood irritates the diaphragmatic peritoneum, referred through the phrenic nerve (C3-C5)",
+      "Myocardial ischaemia",
+      "Cervical disc disease",
+      "Pneumothorax"
+     ],
+     "answer": 1,
+     "explanation": "Haemoperitoneum reaching the diaphragm causes pain referred to the C4 dermatome.",
+     "links": [],
+     "id": "C21d"
+    }
+   ],
+   "key": "Ruptured ectopic: ampulla, blood in the pouch of Douglas, shoulder-tip pain via the phrenic nerve."
+  },
+  {
+   "id": "C22",
+   "region": "pelvis",
+   "title": "Difficulty passing urine",
+   "scenario": "A 70-year-old man has a weak stream, hesitancy and getting up four times at night to pass urine. On rectal examination the prostate is smoothly enlarged with a preserved median groove.",
+   "questions": [
+    {
+     "stem": "Which zone of the prostate enlarges in benign hyperplasia?",
+     "options": [
+      "Peripheral zone",
+      "Transition zone",
+      "Central zone",
+      "Fibromuscular stroma",
+      "Ejaculatory duct region"
+     ],
+     "answer": 1,
+     "explanation": "The transition zone around the urethra enlarges and narrows it.",
+     "links": [
+      "Prostate"
+     ],
+     "id": "C22a"
+    },
+    {
+     "stem": "Through which wall is the prostate felt?",
+     "options": [
+      "Anterior wall of the rectum",
+      "Bladder dome",
+      "Perineal skin only",
+      "Lateral rectal wall",
+      "Anal canal below the pectinate line"
+     ],
+     "answer": 0,
+     "explanation": "The prostate lies directly in front of the rectum, separated by the rectoprostatic (Denonvilliers') fascia.",
+     "links": [
+      "Rectum",
+      "Prostate"
+     ],
+     "id": "C22b"
+    },
+    {
+     "stem": "A hard, irregular nodule with loss of the median groove would suggest cancer arising in which zone?",
+     "options": [
+      "Transition",
+      "Peripheral",
+      "Central",
+      "Anterior stroma",
+      "Urethral mucosa"
+     ],
+     "answer": 1,
+     "explanation": "About 70% of prostate cancers arise in the peripheral zone, which is palpable.",
+     "links": [],
+     "id": "C22c"
+    },
+    {
+     "stem": "Prostate cancer often spreads to the lumbar vertebrae through which veins?",
+     "options": [
+      "Pulmonary veins",
+      "Internal vertebral venous (Batson's) plexus",
+      "Portal vein",
+      "Great saphenous vein",
+      "Renal vein only"
+     ],
+     "answer": 1,
+     "explanation": "The valveless vertebral venous plexus communicates with the prostatic plexus.",
+     "links": [],
+     "id": "C22d"
+    }
+   ],
+   "key": "BPH: transition zone, urinary obstruction; cancer: peripheral zone, palpable PR, spread to vertebrae via Batson's plexus."
+  },
+  {
+   "id": "C23",
+   "region": "pelvis",
+   "title": "Urine in the scrotum",
+   "scenario": "A 30-year-old man falls astride a metal beam. He has blood at the urethral meatus, cannot pass urine, and swelling develops in the scrotum, penis and lower anterior abdominal wall, but not in the thighs.",
+   "questions": [
+    {
+     "stem": "Which part of the urethra is ruptured?",
+     "options": [
+      "Prostatic",
+      "Intermediate (membranous)",
+      "Spongy urethra in the bulb",
+      "Preprostatic",
+      "External meatus"
+     ],
+     "answer": 2,
+     "explanation": "Straddle injuries crush the bulbous urethra against the pubic arch.",
+     "links": [],
+     "id": "C23a"
+    },
+    {
+     "stem": "Into which space does urine leak?",
+     "options": [
+      "Retropubic space",
+      "Superficial perineal pouch",
+      "Ischio-anal fossa",
+      "Peritoneal cavity",
+      "Deep perineal pouch only"
+     ],
+     "answer": 1,
+     "explanation": "Urine escapes into the superficial perineal pouch, deep to the membranous perineal fascia (Colles').",
+     "links": [],
+     "id": "C23b"
+    },
+    {
+     "stem": "Why doesn't urine spread into the thighs?",
+     "options": [
+      "The femoral sheath blocks it",
+      "Colles' fascia is attached to the fascia lata and ischiopubic rami",
+      "The inguinal ligament stops it",
+      "The perineal membrane is absent",
+      "Urine cannot pass gravity"
+     ],
+     "answer": 1,
+     "explanation": "Attachments of the membranous layer limit spread to the perineum, scrotum, penis and abdominal wall (deep to Scarpa's fascia).",
+     "links": [],
+     "id": "C23c"
+    },
+    {
+     "stem": "Why should a urethral catheter not be passed blindly?",
+     "options": [
+      "It may convert a partial into a complete tear",
+      "It is painless",
+      "Catheters cannot pass the prostate",
+      "It will enter the rectum always",
+      "It causes hernia"
+     ],
+     "answer": 0,
+     "explanation": "Suspected urethral injury needs imaging first; a suprapubic catheter may be used.",
+     "links": [],
+     "id": "C23d"
+    }
+   ],
+   "key": "Straddle injury: bulbous urethra, urine in the superficial perineal pouch, limited by Colles' fascia; avoid blind catheterisation."
+  },
+  {
+   "id": "C24",
+   "region": "pelvis",
+   "title": "Bleeding without pain",
+   "scenario": "A 50-year-old man notices bright red blood on toilet paper after passing stool. There is no pain. A painful, tender lump at the anal margin appeared once in the past after straining.",
+   "questions": [
+    {
+     "stem": "The painless bleeding most likely comes from:",
+     "options": [
+      "External haemorrhoids",
+      "Internal haemorrhoids above the pectinate line",
+      "Anal fissure",
+      "Perianal abscess",
+      "Rectal prolapse only"
+     ],
+     "answer": 1,
+     "explanation": "Internal haemorrhoids lie above the pectinate line, where innervation is visceral and insensitive to pain.",
+     "links": [
+      "Rectum"
+     ],
+     "id": "C24a"
+    },
+    {
+     "stem": "Below the pectinate line, sensation is carried by which nerve?",
+     "options": [
+      "Pelvic splanchnic nerves",
+      "Inferior rectal branch of the pudendal nerve",
+      "Hypogastric nerves",
+      "Vagus",
+      "Obturator nerve"
+     ],
+     "answer": 1,
+     "explanation": "Somatic innervation makes lesions below the line (fissures, thrombosed external piles) very painful.",
+     "links": [],
+     "id": "C24b"
+    },
+    {
+     "stem": "Lymph from the anal canal below the pectinate line drains to:",
+     "options": [
+      "Internal iliac nodes",
+      "Superficial inguinal nodes",
+      "Para-aortic nodes",
+      "Inferior mesenteric nodes",
+      "Coeliac nodes"
+     ],
+     "answer": 1,
+     "explanation": "Low anal cancers spread to the groin; above the line, drainage is to internal iliac nodes.",
+     "links": [],
+     "id": "C24c"
+    },
+    {
+     "stem": "What should be excluded in a 50-year-old with rectal bleeding?",
+     "options": [
+      "Colorectal cancer",
+      "Appendicitis",
+      "Hernia",
+      "Kidney stone",
+      "Gallstones"
+     ],
+     "answer": 0,
+     "explanation": "Bleeding must not be put down to haemorrhoids without examining the colon.",
+     "links": [],
+     "id": "C24d"
+    }
+   ],
+   "key": "The pectinate line divides visceral (painless, internal iliac nodes) from somatic (painful, inguinal nodes) territory."
+  },
+  {
+   "id": "C25",
+   "region": "back",
+   "title": "Back pain shooting down the leg",
+   "scenario": "A 38-year-old man lifts a heavy box and develops low back pain radiating down the back of the left leg to the lateral border of the foot. The left ankle reflex is absent and plantarflexion is weak.",
+   "questions": [
+    {
+     "stem": "Which nerve root is affected?",
+     "options": [
+      "L3",
+      "L4",
+      "L5",
+      "S1",
+      "S3"
+     ],
+     "answer": 3,
+     "explanation": "S1: lateral foot sensation, plantarflexion and the ankle jerk.",
+     "links": [
+      "Sacrum"
+     ],
+     "id": "C25a"
+    },
+    {
+     "stem": "Which disc most likely herniated?",
+     "options": [
+      "L3-L4",
+      "L4-L5",
+      "L5-S1",
+      "T12-L1",
+      "S1-S2"
+     ],
+     "answer": 2,
+     "explanation": "A posterolateral L5-S1 herniation compresses the traversing S1 root.",
+     "links": [
+      "Fifth lumbar vertebra"
+     ],
+     "id": "C25b"
+    },
+    {
+     "stem": "Which test stretches the sciatic nerve to reproduce the pain?",
+     "options": [
+      "Thomas test",
+      "Straight leg raise",
+      "Trendelenburg test",
+      "Phalen's test",
+      "Lachman test"
+     ],
+     "answer": 1,
+     "explanation": "Raising the straight leg tightens L5 and S1 roots; pain at 30-70° suggests root irritation.",
+     "links": [],
+     "id": "C25c"
+    },
+    {
+     "stem": "Which new symptom would make this an emergency?",
+     "options": [
+      "Pain on coughing",
+      "Saddle numbness and loss of bladder control",
+      "Leg cramps",
+      "Tight hamstrings",
+      "Mild numbness of one toe"
+     ],
+     "answer": 1,
+     "explanation": "Cauda equina syndrome from a large central herniation needs urgent decompression.",
+     "links": [],
+     "id": "C25d"
+    }
+   ],
+   "key": "L5-S1 disc → S1 root: lateral foot, weak plantarflexion, lost ankle jerk. Red flag: cauda equina syndrome."
+  },
+  {
+   "id": "C26",
+   "region": "back",
+   "title": "Lumbar puncture in a feverish child",
+   "scenario": "A 6-year-old child has fever, neck stiffness and a rash. A lumbar puncture is planned to obtain cerebrospinal fluid.",
+   "questions": [
+    {
+     "stem": "At which level is the needle inserted?",
+     "options": [
+      "T12-L1",
+      "L1-L2",
+      "L3-L4 or L4-L5",
+      "S2-S3",
+      "T8-T9"
+     ],
+     "answer": 2,
+     "explanation": "Below the end of the cord (L1-L2 in adults, slightly lower in young children) but within the dural sac (to S2).",
+     "links": [
+      "Fourth lumbar vertebra"
+     ],
+     "id": "C26a"
+    },
+    {
+     "stem": "Which line helps find this level?",
+     "options": [
+      "Line joining the iliac crests",
+      "Line through the inferior angles of the scapulae",
+      "Line through the twelfth ribs",
+      "Line through the PSIS",
+      "Nipple line"
+     ],
+     "answer": 0,
+     "explanation": "The supracristal line crosses L4 or the L4-L5 interspace.",
+     "links": [],
+     "id": "C26b"
+    },
+    {
+     "stem": "In which space is CSF collected?",
+     "options": [
+      "Epidural",
+      "Subdural",
+      "Subarachnoid (lumbar cistern)",
+      "Central canal",
+      "Intervertebral disc"
+     ],
+     "answer": 2,
+     "explanation": "CSF lies in the subarachnoid space; the lumbar cistern contains the cauda equina, which floats aside.",
+     "links": [],
+     "id": "C26c"
+    },
+    {
+     "stem": "Why is the child positioned curled up (flexed)?",
+     "options": [
+      "To widen the gaps between the spinous processes and laminae",
+      "To stop pain",
+      "To lower CSF pressure only",
+      "To move the spinal cord upward by 10 cm",
+      "To prevent vomiting"
+     ],
+     "answer": 0,
+     "explanation": "Flexion opens the interlaminar spaces so the needle can pass.",
+     "links": [],
+     "id": "C26d"
+    }
+   ],
+   "key": "LP: below the cord, inside the dural sac, at the supracristal line, into the subarachnoid space, with the spine flexed."
+  },
+  {
+   "id": "C27",
+   "region": "back",
+   "title": "A neck injury in a diver",
+   "scenario": "A 19-year-old dives into a shallow pool and strikes his head. He has neck pain and cannot move his arms or legs. Breathing is diaphragmatic and his shoulders can still be shrugged.",
+   "questions": [
+    {
+     "stem": "Why can he still breathe with the diaphragm?",
+     "options": [
+      "The diaphragm is supplied by thoracic nerves",
+      "The phrenic nerve (C3-C5) arises above the lesion",
+      "The vagus drives breathing",
+      "Intercostal muscles are spared",
+      "It is automatic"
+     ],
+     "answer": 1,
+     "explanation": "A lesion below C5 spares the phrenic nerve.",
+     "links": [],
+     "id": "C27a"
+    },
+    {
+     "stem": "Why can he shrug his shoulders?",
+     "options": [
+      "Trapezius is supplied by the accessory nerve (CN XI)",
+      "Deltoid is spared",
+      "Levator scapulae is supplied by C8",
+      "Rhomboids are supplied by T1",
+      "Serratus anterior"
+     ],
+     "answer": 0,
+     "explanation": "The accessory nerve arises from the upper cervical cord and brainstem.",
+     "links": [
+      "Descending part of right trapezius"
+     ],
+     "id": "C27b"
+    },
+    {
+     "stem": "Axial loading of the cervical spine may cause a burst fracture of which vertebra?",
+     "options": [
+      "Atlas (Jefferson fracture)",
+      "Sacrum",
+      "Twelfth thoracic",
+      "Coccyx",
+      "Fifth lumbar"
+     ],
+     "answer": 0,
+     "explanation": "Axial loading drives the occipital condyles into the atlas ring.",
+     "links": [
+      "Atlas"
+     ],
+     "id": "C27c"
+    },
+    {
+     "stem": "Lesions above which segment threaten breathing and need ventilation?",
+     "options": [
+      "C3",
+      "C7",
+      "T4",
+      "L1",
+      "T12"
+     ],
+     "answer": 0,
+     "explanation": "Complete lesions at or above C3-C4 paralyse the diaphragm.",
+     "links": [],
+     "id": "C27d"
+    }
+   ],
+   "key": "'C3, 4, 5 keeps the diaphragm alive.' Cervical injuries below C5 spare breathing; accessory nerve keeps the shrug."
+  },
+  {
+   "id": "C28",
+   "region": "head",
+   "title": "A blow to the temple",
+   "scenario": "A 17-year-old is hit on the side of the head with a cricket ball. He is briefly unconscious, recovers and talks normally, then after two hours becomes drowsy with a dilated right pupil.",
+   "questions": [
+    {
+     "stem": "Which bleed is most likely?",
+     "options": [
+      "Subdural haematoma",
+      "Extradural (epidural) haematoma",
+      "Subarachnoid haemorrhage",
+      "Intracerebral haemorrhage",
+      "Intraventricular haemorrhage"
+     ],
+     "answer": 1,
+     "explanation": "Lucid interval after temple trauma is typical of extradural bleeding.",
+     "links": [],
+     "id": "C28a"
+    },
+    {
+     "stem": "Which vessel is torn?",
+     "options": [
+      "Bridging veins",
+      "Middle meningeal artery",
+      "Basilar artery",
+      "Superior sagittal sinus",
+      "Anterior communicating artery"
+     ],
+     "answer": 1,
+     "explanation": "The anterior branch runs deep to the pterion, where the skull is thin.",
+     "links": [
+      "Left temporal bone"
+     ],
+     "id": "C28b"
+    },
+    {
+     "stem": "Why is the right pupil dilated?",
+     "options": [
+      "Optic nerve injury",
+      "Compression of the right oculomotor nerve by uncal herniation",
+      "Sympathetic damage",
+      "Facial nerve palsy",
+      "Trochlear injury"
+     ],
+     "answer": 1,
+     "explanation": "The expanding mass pushes the uncus over the tentorium, compressing CN III and its parasympathetic fibres.",
+     "links": [],
+     "id": "C28c"
+    },
+    {
+     "stem": "What shape is the bleed on CT?",
+     "options": [
+      "Crescent following the brain surface",
+      "Biconvex (lens-shaped), limited by sutures",
+      "Blood in sulci",
+      "Ring-enhancing",
+      "Fluid level in the ventricle"
+     ],
+     "answer": 1,
+     "explanation": "The dura is tightly attached at sutures, so extradural blood forms a lens.",
+     "links": [],
+     "id": "C28d"
+    }
+   ],
+   "key": "Pterion → middle meningeal artery → extradural haematoma, lucid interval, lens shape, CN III compression."
+  },
+  {
+   "id": "C29",
+   "region": "head",
+   "title": "A crooked smile",
+   "scenario": "A 35-year-old woman wakes up unable to close her left eye or raise her left eyebrow. Her mouth droops on the left, sounds seem loud in the left ear, and food tastes odd.",
+   "questions": [
+    {
+     "stem": "Which nerve is affected, and is the lesion upper or lower motor neurone?",
+     "options": [
+      "Left facial, lower motor neurone",
+      "Left facial, upper motor neurone",
+      "Left trigeminal",
+      "Right facial, upper motor neurone",
+      "Left hypoglossal"
+     ],
+     "answer": 0,
+     "explanation": "Forehead involvement means the lesion is in the nerve itself (Bell's palsy).",
+     "links": [],
+     "id": "C29a"
+    },
+    {
+     "stem": "Loud sounds (hyperacusis) are due to paralysis of which muscle?",
+     "options": [
+      "Tensor tympani",
+      "Stapedius",
+      "Tensor veli palatini",
+      "Buccinator",
+      "Levator palpebrae"
+     ],
+     "answer": 1,
+     "explanation": "The nerve to stapedius leaves the facial nerve in the facial canal.",
+     "links": [],
+     "id": "C29b"
+    },
+    {
+     "stem": "Altered taste in the anterior two-thirds of the tongue indicates involvement of:",
+     "options": [
+      "Lingual nerve proper",
+      "Chorda tympani",
+      "Glossopharyngeal nerve",
+      "Greater petrosal nerve",
+      "Hypoglossal nerve"
+     ],
+     "answer": 1,
+     "explanation": "The chorda tympani leaves the facial nerve in the facial canal; involvement localises the lesion above its origin.",
+     "links": [],
+     "id": "C29c"
+    },
+    {
+     "stem": "Why must her eye be protected?",
+     "options": [
+      "Lacrimation and blinking are impaired, so the cornea can dry and ulcerate",
+      "She cannot see",
+      "The optic nerve is involved",
+      "The pupil cannot constrict",
+      "She has glaucoma"
+     ],
+     "answer": 0,
+     "explanation": "Orbicularis oculi paralysis prevents eye closure; tape and lubricants protect the cornea.",
+     "links": [],
+     "id": "C29d"
+    }
+   ],
+   "key": "Bell's palsy: LMN facial weakness including the forehead; stapedius, chorda tympani and lacrimal branches help locate the lesion."
+  },
+  {
+   "id": "C30",
+   "region": "head",
+   "title": "A droopy eye and a headache",
+   "scenario": "A 55-year-old woman has a sudden severe headache. Her left eyelid droops, the left eye looks down and out, and the left pupil is large and does not react to light.",
+   "questions": [
+    {
+     "stem": "Which cranial nerve is affected?",
+     "options": [
+      "Abducens",
+      "Oculomotor",
+      "Trochlear",
+      "Optic",
+      "Trigeminal"
+     ],
+     "answer": 1,
+     "explanation": "Ptosis, down-and-out eye and a dilated pupil indicate a complete CN III palsy.",
+     "links": [],
+     "id": "C30a"
+    },
+    {
+     "stem": "A painful CN III palsy with pupil involvement suggests an aneurysm of which artery?",
+     "options": [
+      "Anterior communicating",
+      "Posterior communicating",
+      "Middle cerebral",
+      "Basilar tip only",
+      "Vertebral"
+     ],
+     "answer": 1,
+     "explanation": "The posterior communicating artery runs beside CN III; pupillary fibres lie on the outside of the nerve and are compressed first.",
+     "links": [],
+     "id": "C30b"
+    },
+    {
+     "stem": "Why is the pupil often spared in diabetic CN III palsy?",
+     "options": [
+      "Diabetes damages only the eyelid",
+      "Ischaemia affects the core of the nerve, while pupillary fibres lie on the surface",
+      "Pupil fibres travel in CN VI",
+      "Diabetes protects the iris",
+      "The sympathetic system takes over"
+     ],
+     "answer": 1,
+     "explanation": "Microvascular infarction spares the superficial parasympathetic fibres.",
+     "links": [],
+     "id": "C30c"
+    },
+    {
+     "stem": "Which muscle still works to pull the eye laterally?",
+     "options": [
+      "Medial rectus",
+      "Lateral rectus (CN VI)",
+      "Superior rectus",
+      "Inferior oblique",
+      "Inferior rectus"
+     ],
+     "answer": 1,
+     "explanation": "Lateral rectus and superior oblique are intact, giving the down-and-out position.",
+     "links": [],
+     "id": "C30d"
+    }
+   ],
+   "key": "Painful pupil-involving CN III palsy = posterior communicating aneurysm until proven otherwise."
+  },
+  {
+   "id": "C31",
+   "region": "head",
+   "title": "A swollen eye after a pimple",
+   "scenario": "A 25-year-old man squeezed a boil beside his nose. Three days later he has fever, headache, a bulging swollen right eye that cannot move fully, and double vision.",
+   "questions": [
+    {
+     "stem": "Which complication is most likely?",
+     "options": [
+      "Bacterial conjunctivitis",
+      "Cavernous sinus thrombosis",
+      "Frontal sinusitis only",
+      "Optic neuritis",
+      "Dacryocystitis"
+     ],
+     "answer": 1,
+     "explanation": "Infection spreads from the facial 'danger triangle' to the cavernous sinus.",
+     "links": [],
+     "id": "C31a"
+    },
+    {
+     "stem": "Through which veins did infection travel?",
+     "options": [
+      "External jugular veins",
+      "Facial vein → ophthalmic veins (and pterygoid plexus) → cavernous sinus",
+      "Vertebral veins",
+      "Retromandibular vein → subclavian vein",
+      "Lingual veins"
+     ],
+     "answer": 1,
+     "explanation": "These veins have few effective valves, so blood can flow backward into the sinus.",
+     "links": [],
+     "id": "C31b"
+    },
+    {
+     "stem": "Which nerve, running through the sinus itself, is usually affected first?",
+     "options": [
+      "Oculomotor",
+      "Trochlear",
+      "Abducens",
+      "Ophthalmic",
+      "Maxillary"
+     ],
+     "answer": 2,
+     "explanation": "CN VI lies free in the sinus beside the internal carotid artery.",
+     "links": [
+      "Right internal carotid artery"
+     ],
+     "id": "C31c"
+    },
+    {
+     "stem": "Numbness of the forehead would mean involvement of which nerve in the sinus wall?",
+     "options": [
+      "Maxillary",
+      "Ophthalmic division of trigeminal",
+      "Facial",
+      "Mandibular",
+      "Greater auricular"
+     ],
+     "answer": 1,
+     "explanation": "V1 runs in the lateral wall of the sinus and supplies the forehead.",
+     "links": [],
+     "id": "C31d"
+    }
+   ],
+   "key": "The facial danger area drains to the cavernous sinus; CN VI is affected first, then III, IV, V1, V2."
+  },
+  {
+   "id": "C32",
+   "region": "neck",
+   "title": "A hoarse voice after thyroid surgery",
+   "scenario": "A day after a total thyroidectomy for a large goitre, a 45-year-old woman is hoarse. On day 2 she has tingling around her mouth and cramps in her hands.",
+   "questions": [
+    {
+     "stem": "Which nerve has most likely been injured?",
+     "options": [
+      "External laryngeal",
+      "Recurrent laryngeal",
+      "Vagus at the jugular foramen",
+      "Hypoglossal",
+      "Phrenic"
+     ],
+     "answer": 1,
+     "explanation": "The recurrent laryngeal nerve runs in the tracheo-oesophageal groove next to the inferior thyroid artery.",
+     "links": [
+      "Trachea"
+     ],
+     "id": "C32a"
+    },
+    {
+     "stem": "What would bilateral injury of this nerve cause?",
+     "options": [
+      "Only mild hoarseness",
+      "Airway obstruction (stridor) because both vocal folds lie near the midline",
+      "Loss of taste",
+      "Dysphagia only",
+      "Loss of cough reflex above the folds"
+     ],
+     "answer": 1,
+     "explanation": "Both posterior cricoarytenoids (the only abductors) are paralysed.",
+     "links": [],
+     "id": "C32b"
+    },
+    {
+     "stem": "Tingling and cramps suggest damage to which glands?",
+     "options": [
+      "Adrenal",
+      "Parathyroid glands (causing hypocalcaemia)",
+      "Thymus",
+      "Submandibular",
+      "Pituitary"
+     ],
+     "answer": 1,
+     "explanation": "The parathyroids lie on the back of the thyroid and may be removed or devascularised.",
+     "links": [],
+     "id": "C32c"
+    },
+    {
+     "stem": "Which artery mainly supplies the parathyroid glands?",
+     "options": [
+      "Superior thyroid",
+      "Inferior thyroid",
+      "Lingual",
+      "Facial",
+      "Ascending pharyngeal"
+     ],
+     "answer": 1,
+     "explanation": "The inferior thyroid artery (thyrocervical trunk) is preserved near the glands.",
+     "links": [],
+     "id": "C32d"
+    }
+   ],
+   "key": "Thyroidectomy risks: recurrent laryngeal nerve (hoarseness, stridor if bilateral), external laryngeal nerve (pitch), parathyroids (hypocalcaemia)."
+  },
+  {
+   "id": "C33",
+   "region": "neck",
+   "title": "A lump in the side of the neck",
+   "scenario": "A 22-year-old man has a smooth, painless swelling at the anterior border of the left sternocleidomastoid, just below the angle of the jaw. It became larger and tender after a cold.",
+   "questions": [
+    {
+     "stem": "What is the most likely diagnosis?",
+     "options": [
+      "Thyroglossal cyst",
+      "Branchial (second cleft) cyst",
+      "Cystic hygroma",
+      "Carotid body tumour",
+      "Parotid tumour"
+     ],
+     "answer": 1,
+     "explanation": "Branchial cysts present in young adults at the anterior border of SCM.",
+     "links": [
+      "Left sternocleidomastoid"
+     ],
+     "id": "C33a"
+    },
+    {
+     "stem": "From which embryonic structure does it arise?",
+     "options": [
+      "Thyroglossal duct",
+      "Remnants of the second pharyngeal cleft (cervical sinus)",
+      "First pharyngeal pouch",
+      "Third arch artery",
+      "Notochord"
+     ],
+     "answer": 1,
+     "explanation": "The second arch normally overgrows and obliterates the cervical sinus.",
+     "links": [],
+     "id": "C33b"
+    },
+    {
+     "stem": "A tract from it may pass between which arteries to reach the tonsillar fossa?",
+     "options": [
+      "Internal and external carotid arteries",
+      "Subclavian and vertebral",
+      "Facial and lingual",
+      "Common carotid and subclavian",
+      "Aorta and pulmonary"
+     ],
+     "answer": 0,
+     "explanation": "A second-cleft fistula passes between the carotids above the hypoglossal nerve.",
+     "links": [
+      "Left internal carotid artery"
+     ],
+     "id": "C33c"
+    },
+    {
+     "stem": "A midline cyst that moves upward when the tongue is protruded would instead be:",
+     "options": [
+      "Branchial cyst",
+      "Thyroglossal duct cyst",
+      "Ranula",
+      "Dermoid of the face",
+      "Laryngocele"
+     ],
+     "answer": 1,
+     "explanation": "Thyroglossal cysts are attached to the hyoid and the tongue base.",
+     "links": [],
+     "id": "C33d"
+    }
+   ],
+   "key": "Lateral neck cyst at the SCM border = branchial (second cleft); midline cyst moving with tongue protrusion = thyroglossal."
+  },
+  {
+   "id": "C34",
+   "region": "neck",
+   "title": "A neck node biopsy",
+   "scenario": "A 40-year-old man has a lymph node removed from the posterior triangle of the neck. Afterwards his right shoulder droops and he cannot raise his arm above his head.",
+   "questions": [
+    {
+     "stem": "Which nerve was injured?",
+     "options": [
+      "Phrenic",
+      "Spinal accessory",
+      "Long thoracic",
+      "Axillary",
+      "Suprascapular"
+     ],
+     "answer": 1,
+     "explanation": "CN XI crosses the posterior triangle superficially.",
+     "links": [],
+     "id": "C34a"
+    },
+    {
+     "stem": "Which muscle is paralysed, causing the droop?",
+     "options": [
+      "Sternocleidomastoid",
+      "Trapezius",
+      "Levator scapulae",
+      "Deltoid",
+      "Rhomboid major"
+     ],
+     "answer": 1,
+     "explanation": "Sternocleidomastoid is supplied before the nerve enters the triangle, so it is spared.",
+     "links": [
+      "Descending part of right trapezius"
+     ],
+     "id": "C34b"
+    },
+    {
+     "stem": "Why is overhead abduction limited?",
+     "options": [
+      "Deltoid is weak",
+      "Trapezius cannot rotate the scapula upward",
+      "Supraspinatus is torn",
+      "The clavicle is fixed",
+      "Biceps is paralysed"
+     ],
+     "answer": 1,
+     "explanation": "Trapezius and serratus anterior rotate the scapula beyond 90°.",
+     "links": [],
+     "id": "C34c"
+    },
+    {
+     "stem": "Which landmark helps the surgeon find CN XI in the triangle?",
+     "options": [
+      "Junction of upper and middle thirds of the posterior border of SCM (Erb's point region)",
+      "Clavicle midpoint",
+      "Mastoid tip",
+      "Hyoid bone",
+      "Thyroid notch"
+     ],
+     "answer": 0,
+     "explanation": "The nerve emerges from behind SCM about a third of the way down its posterior border.",
+     "links": [
+      "Right sternocleidomastoid"
+     ],
+     "id": "C34d"
+    }
+   ],
+   "key": "Posterior triangle node biopsy can cut CN XI: trapezius paralysis, drooping shoulder, weak overhead abduction."
+  },
+  {
+   "id": "C35",
+   "region": "neuro",
+   "title": "Sudden weakness and lost speech",
+   "scenario": "A 72-year-old right-handed man with atrial fibrillation suddenly develops weakness of the right face and arm (more than the leg) and cannot speak fluently, though he understands commands.",
+   "questions": [
+    {
+     "stem": "Which artery is blocked?",
+     "options": [
+      "Right middle cerebral",
+      "Left middle cerebral",
+      "Left anterior cerebral",
+      "Basilar",
+      "Left posterior cerebral"
+     ],
+     "answer": 1,
+     "explanation": "Face and arm weakness with aphasia in a right-handed person points to the left MCA.",
+     "links": [],
+     "id": "C35a"
+    },
+    {
+     "stem": "Which cortical area is responsible for his speech problem?",
+     "options": [
+      "Wernicke's area",
+      "Broca's area (left inferior frontal gyrus)",
+      "Angular gyrus",
+      "Primary auditory cortex",
+      "Occipital cortex"
+     ],
+     "answer": 1,
+     "explanation": "Expressive (non-fluent) aphasia with preserved comprehension.",
+     "links": [
+      "Left inferior frontal gyrus"
+     ],
+     "id": "C35b"
+    },
+    {
+     "stem": "Why is the leg less affected?",
+     "options": [
+      "The leg area is on the medial surface, supplied by the anterior cerebral artery",
+      "The leg is controlled by the cerebellum",
+      "The leg is ipsilateral",
+      "The spinal cord controls the leg",
+      "The leg area is in the occipital lobe"
+     ],
+     "answer": 0,
+     "explanation": "The motor homunculus places the leg on the medial surface.",
+     "links": [],
+     "id": "C35c"
+    },
+    {
+     "stem": "Where did the embolus most likely come from?",
+     "options": [
+      "Leg veins",
+      "Left atrium (auricle)",
+      "Right ventricle",
+      "Pulmonary artery",
+      "Portal vein"
+     ],
+     "answer": 1,
+     "explanation": "Atrial fibrillation favours thrombus in the left auricle, which embolises to the brain.",
+     "links": [],
+     "id": "C35d"
+    }
+   ],
+   "key": "Left MCA stroke: right face and arm weakness, Broca's aphasia; AF clots come from the left auricle."
+  },
+  {
+   "id": "C36",
+   "region": "neuro",
+   "title": "A stab wound to the back",
+   "scenario": "A 28-year-old man is stabbed in the back, cutting the right half of his spinal cord at T8. Below the injury, he has weakness and loss of vibration sense in the right leg and loss of pain and temperature in the left leg.",
+   "questions": [
+    {
+     "stem": "What is this syndrome?",
+     "options": [
+      "Central cord syndrome",
+      "Brown-Séquard syndrome",
+      "Anterior cord syndrome",
+      "Cauda equina syndrome",
+      "Tabes dorsalis"
+     ],
+     "answer": 1,
+     "explanation": "Hemisection gives ipsilateral motor and dorsal column loss and contralateral pain and temperature loss.",
+     "links": [
+      "Central canal of spinal cord"
+     ],
+     "id": "C36a"
+    },
+    {
+     "stem": "Why is pain lost on the opposite side?",
+     "options": [
+      "The dorsal columns cross in the cord",
+      "Spinothalamic fibres cross within one or two segments of entering",
+      "Corticospinal fibres cross in the cord",
+      "Pain fibres do not cross",
+      "The thalamus is damaged"
+     ],
+     "answer": 1,
+     "explanation": "Second-order neurons cross in the anterior white commissure.",
+     "links": [],
+     "id": "C36b"
+    },
+    {
+     "stem": "Where do the dorsal column pathways cross?",
+     "options": [
+      "At each spinal level",
+      "In the medulla (sensory decussation)",
+      "In the pons",
+      "In the thalamus",
+      "They do not cross"
+     ],
+     "answer": 1,
+     "explanation": "Fibres synapse in the gracile and cuneate nuclei and cross as internal arcuate fibres.",
+     "links": [
+      "Medulla oblongata"
+     ],
+     "id": "C36c"
+    },
+    {
+     "stem": "What type of weakness will develop in the right leg after spinal shock?",
+     "options": [
+      "Flaccid with absent reflexes",
+      "Spastic with brisk reflexes and an upgoing plantar",
+      "No weakness",
+      "Fasciculations only",
+      "Weakness of the left leg"
+     ],
+     "answer": 1,
+     "explanation": "Corticospinal (upper motor neurone) damage causes spasticity and a Babinski sign.",
+     "links": [],
+     "id": "C36d"
+    }
+   ],
+   "key": "Brown-Séquard: ipsilateral UMN weakness and dorsal column loss, contralateral spinothalamic loss."
+  },
+  {
+   "id": "C37",
+   "region": "neuro",
+   "title": "Tremor at rest",
+   "scenario": "A 65-year-old man has a 'pill-rolling' tremor of the right hand at rest, slowness of movement, stiffness and a shuffling gait. His face shows little expression.",
+   "questions": [
+    {
+     "stem": "What is the diagnosis?",
+     "options": [
+      "Huntington's disease",
+      "Parkinson's disease",
+      "Cerebellar stroke",
+      "Essential tremor",
+      "Multiple sclerosis"
+     ],
+     "answer": 1,
+     "explanation": "Resting tremor, bradykinesia and rigidity define parkinsonism.",
+     "links": [],
+     "id": "C37a"
+    },
+    {
+     "stem": "Which structure has lost its neurones?",
+     "options": [
+      "Caudate nucleus",
+      "Substantia nigra pars compacta",
+      "Subthalamic nucleus",
+      "Dentate nucleus",
+      "Red nucleus"
+     ],
+     "answer": 1,
+     "explanation": "Dopaminergic neurones projecting to the striatum degenerate.",
+     "links": [
+      "Midbrain"
+     ],
+     "id": "C37b"
+    },
+    {
+     "stem": "In which part of the brainstem is this structure?",
+     "options": [
+      "Medulla",
+      "Pons",
+      "Midbrain",
+      "Cerebellum",
+      "Diencephalon"
+     ],
+     "answer": 2,
+     "explanation": "The substantia nigra lies between the crus cerebri and the tegmentum of the midbrain.",
+     "links": [
+      "Midbrain"
+     ],
+     "id": "C37c"
+    },
+    {
+     "stem": "Deep brain stimulation for this disease often targets which nucleus?",
+     "options": [
+      "Subthalamic nucleus",
+      "Lateral geniculate body",
+      "Mammillary body",
+      "Amygdala",
+      "Hippocampus"
+     ],
+     "answer": 0,
+     "explanation": "Stimulating the subthalamic nucleus reduces the excessive basal ganglia output.",
+     "links": [],
+     "id": "C37d"
+    }
+   ],
+   "key": "Parkinson's disease: dopamine loss from the substantia nigra of the midbrain; DBS targets the subthalamic nucleus."
+  },
+  {
+   "id": "C38",
+   "region": "neuro",
+   "title": "Headache and enlarging head in an infant",
+   "scenario": "A 3-month-old baby's head circumference is increasing rapidly, the anterior fontanelle bulges and the eyes deviate downward. MRI shows enlarged lateral and third ventricles but a normal fourth ventricle.",
+   "questions": [
+    {
+     "stem": "Where is the blockage?",
+     "options": [
+      "Interventricular foramina",
+      "Cerebral aqueduct",
+      "Foramina of the fourth ventricle",
+      "Arachnoid granulations",
+      "Central canal"
+     ],
+     "answer": 1,
+     "explanation": "Lateral and third ventricles enlarged with a normal fourth ventricle means aqueductal stenosis.",
+     "links": [
+      "Third ventricle",
+      "Midbrain"
+     ],
+     "id": "C38a"
+    },
+    {
+     "stem": "Where is CSF mainly produced?",
+     "options": [
+      "Arachnoid granulations",
+      "Choroid plexuses of the ventricles",
+      "Dura mater",
+      "Ependyma of the central canal only",
+      "Pia mater"
+     ],
+     "answer": 1,
+     "explanation": "About 500 mL per day is secreted, mainly in the lateral ventricles.",
+     "links": [],
+     "id": "C38b"
+    },
+    {
+     "stem": "Why can the infant's head enlarge?",
+     "options": [
+      "The skull bones have not fused; sutures and fontanelles are open",
+      "The brain grows abnormally",
+      "Fluid collects under the scalp",
+      "Bone softens from the CSF",
+      "It cannot enlarge"
+     ],
+     "answer": 0,
+     "explanation": "Open sutures let the skull expand, unlike in adults.",
+     "links": [],
+     "id": "C38c"
+    },
+    {
+     "stem": "A shunt drains CSF from a ventricle usually into which cavity?",
+     "options": [
+      "Pleural cavity always",
+      "Peritoneal cavity",
+      "Bladder",
+      "Stomach",
+      "Pericardium"
+     ],
+     "answer": 1,
+     "explanation": "A ventriculoperitoneal shunt is the commonest treatment.",
+     "links": [],
+     "id": "C38d"
+    }
+   ],
+   "key": "Aqueductal stenosis: dilated lateral and third ventricles, normal fourth; treated with a VP shunt or third ventriculostomy."
+  },
+  {
+   "id": "C39",
+   "region": "cardio",
+   "title": "A cyanotic toddler who squats",
+   "scenario": "A 2-year-old child becomes blue on exertion and squats to recover. A harsh systolic murmur is heard at the left sternal edge. The chest radiograph shows a 'boot-shaped' heart.",
+   "questions": [
+    {
+     "stem": "What is the diagnosis?",
+     "options": [
+      "Atrial septal defect",
+      "Tetralogy of Fallot",
+      "Patent ductus arteriosus",
+      "Coarctation of the aorta",
+      "Transposition of the great arteries"
+     ],
+     "answer": 1,
+     "explanation": "Cyanotic spells relieved by squatting and a boot-shaped heart are typical.",
+     "links": [],
+     "id": "C39a"
+    },
+    {
+     "stem": "The four features are pulmonary stenosis, overriding aorta, right ventricular hypertrophy and:",
+     "options": [
+      "Atrial septal defect",
+      "Ventricular septal defect",
+      "Patent foramen ovale",
+      "Coarctation",
+      "Dextrocardia"
+     ],
+     "answer": 1,
+     "explanation": "A large VSD lets deoxygenated blood go to the aorta.",
+     "links": [],
+     "id": "C39b"
+    },
+    {
+     "stem": "What is the embryological cause?",
+     "options": [
+      "Failure of the septum primum",
+      "Anterior displacement of the infundibular (conal) septum",
+      "Persistent truncus arteriosus",
+      "Failure of the ductus to close",
+      "Absent tricuspid valve"
+     ],
+     "answer": 1,
+     "explanation": "Unequal division of the conus produces all four features.",
+     "links": [],
+     "id": "C39c"
+    },
+    {
+     "stem": "Why does squatting help?",
+     "options": [
+      "It slows the heart",
+      "It raises systemic resistance, reducing the right-to-left shunt",
+      "It lowers pulmonary pressure directly",
+      "It opens the ductus",
+      "It increases venous return only to the left heart"
+     ],
+     "answer": 1,
+     "explanation": "Kinking the femoral arteries increases afterload, pushing more blood to the lungs.",
+     "links": [],
+     "id": "C39d"
+    }
+   ],
+   "key": "Tetralogy of Fallot: VSD, pulmonary stenosis, overriding aorta, RVH from displaced infundibular septum; squatting increases pulmonary flow."
+  },
+  {
+   "id": "C40",
+   "region": "cardio",
+   "title": "A murmur in a premature baby",
+   "scenario": "A baby born at 30 weeks has a continuous 'machinery' murmur below the left clavicle, bounding pulses and signs of heart failure.",
+   "questions": [
+    {
+     "stem": "What is the diagnosis?",
+     "options": [
+      "Ventricular septal defect",
+      "Patent ductus arteriosus",
+      "Coarctation",
+      "Tetralogy of Fallot",
+      "Aortic stenosis"
+     ],
+     "answer": 1,
+     "explanation": "A continuous murmur with bounding pulses is classic for PDA, common in premature infants.",
+     "links": [
+      "Arch of aorta"
+     ],
+     "id": "C40a"
+    },
+    {
+     "stem": "Which two vessels does the ductus connect?",
+     "options": [
+      "Aorta and IVC",
+      "Pulmonary trunk (left pulmonary artery) and aortic arch",
+      "Right atrium and left atrium",
+      "Umbilical vein and IVC",
+      "Subclavian artery and pulmonary vein"
+     ],
+     "answer": 1,
+     "explanation": "After birth, blood flows from the high-pressure aorta into the pulmonary artery.",
+     "links": [
+      "Arch of aorta"
+     ],
+     "id": "C40b"
+    },
+    {
+     "stem": "Which substance keeps the ductus open in fetal life?",
+     "options": [
+      "Oxygen",
+      "Prostaglandin E2",
+      "Bradykinin",
+      "Adrenaline",
+      "Insulin"
+     ],
+     "answer": 1,
+     "explanation": "Prostaglandin inhibitors (indometacin, ibuprofen) can close the ductus in premature babies.",
+     "links": [],
+     "id": "C40c"
+    },
+    {
+     "stem": "What does the closed ductus become, and which nerve hooks around it?",
+     "options": [
+      "Ligamentum venosum; vagus",
+      "Ligamentum arteriosum; left recurrent laryngeal nerve",
+      "Ligamentum teres; phrenic",
+      "Median umbilical ligament; right recurrent laryngeal",
+      "Fossa ovalis; sympathetic trunk"
+     ],
+     "answer": 1,
+     "explanation": "The left recurrent laryngeal nerve loops under the arch at the ligamentum arteriosum.",
+     "links": [
+      "Arch of aorta"
+     ],
+     "id": "C40d"
+    }
+   ],
+   "key": "PDA: continuous murmur, kept open by prostaglandin, closes to the ligamentum arteriosum, related to the left recurrent laryngeal nerve."
+  }
+ ]
+}

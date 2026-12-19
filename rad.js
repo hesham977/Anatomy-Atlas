@@ -2,7 +2,7 @@
    Data: TotalSegmentator v3.0.0 (CT and MRI datasets, CC BY 4.0), packaged by tools/build_rad.py.
    Volumes are stored vol[z][y][x]: x toward the patient's left, y toward posterior, z toward inferior,
    so every view is drawn in radiological convention (patient's right on the viewer's left, anterior on the left of sagittal views). */
-import { t, dn, latinOf } from './i18n.js?v=ui11';
+import { t, dn, latinOf } from './i18n.js?v=ui12';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-rad/', VER = 'r3';

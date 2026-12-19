@@ -431,3 +431,15 @@ body.panelClosed #radView>#radTip{margin-left:0}
 #qbEnd .row{display:flex;gap:8px;margin-top:12px} #qbEnd .row button{flex:1}
 #qbEnd[hidden],#qbCard[hidden]{display:none}
 @media (max-width:760px){ #qbCard,[dir=rtl] #qbCard{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:62vh} }
+
+/* clinical cases */
+#csList{display:grid;gap:6px;max-height:46vh;overflow:auto;padding-right:4px}
+#csList .csReg{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#e7c47a);margin:8px 2px 0;font-weight:700}
+#csList button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 12px;font-size:13.5px;white-space:normal;line-height:1.3;direction:ltr}
+#csList button i{font-style:normal;opacity:.6;min-width:20px;font-size:12px}
+#qbCase{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);direction:ltr;text-align:left}
+#qbCase b{font-size:13px;color:var(--gold,#e7c47a)}
+#qbCase p{margin:6px 0 0;font-size:14px;line-height:1.55}
+#qbKey{margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);direction:ltr;text-align:left}
+#qbKey p{margin:6px 0 0;font-size:14px;line-height:1.55}
+#qbCase[hidden],#qbKey[hidden],#csList[hidden],#qbNextCase[hidden]{display:none}
