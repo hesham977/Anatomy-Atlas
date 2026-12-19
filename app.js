@@ -58,14 +58,21 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219e';
+const DATA_VER = '20261219f';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
-const head = new THREE.DirectionalLight(0xffffff, 2.3); head.position.set(0.6, 0.8, 1); camera.add(head);
+const head = new THREE.DirectionalLight(0xffffff, 1.9); head.position.set(0.6, 0.8, 1); camera.add(head);
 const rim = new THREE.DirectionalLight(0xdfeaff, 0.9); rim.position.set(-0.7, 0.5, -1); camera.add(rim);   // back light: separates each structure from its neighbour
 const fill = new THREE.DirectionalLight(0xbfd6ff, 0.5); fill.position.set(-1, -0.3, 0.6); camera.add(fill);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 0.45));
+// Soft shadows: one fixed light; its shadow map is redrawn only when what is visible changes (not while orbiting), so rotation stays cheap.
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(1.2, 2.5, 2.2); sun.target.position.set(0, 0.9, 0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.004; sun.shadow.radius = 3;
+Object.assign(sun.shadow.camera, { left: -1.1, right: 1.1, top: 1.35, bottom: -1.35, near: 0.5, far: 7 });
+scene.add(sun, sun.target);
+let shadowStale = true;
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.88, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
@@ -91,11 +98,15 @@ const pins = new Map();                // id -> element
 const quiz = { active: false, mode: 'find', topics: new Set(['skeletal']), len: 10, list: [], i: 0, score: 0, missed: [], answered: false, saved: null };
 let dirty = true;
 const markDirty = () => { dirty = true; };
+const markScene = () => { shadowStale = true; dirty = true; };
 
 /* ---------------------------------------------------------------- materials */
 const allMats = new Set();
 function mkMat(color, extra = {}) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, side: THREE.FrontSide, ...extra });
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, clipShadows: true, side: THREE.FrontSide, ...extra });
+  // Darker silhouettes: surfaces seen edge-on shade down, so touching organs and muscles read as separate objects.
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ndv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n outgoingLight *= mix(0.6, 1.0, smoothstep(0.0, 0.5, ndv));\n#include <opaque_fragment>'); };
+  m.customProgramCacheKey = () => 'edge1';
   allMats.add(m); return m;
 }
 const MAT = {
@@ -207,6 +218,7 @@ function buildSystem(id, buf) {
     const ghost = mkMat(jitter(pc, p.id), { transparent: true, opacity: 0.07, depthWrite: false });
     const m = new THREE.Mesh(g, mat);
     m.userData = { id: p.id, sys: id, base: mat, ghost };
+    m.castShadow = st.opacity * k >= 1; m.receiveShadow = true;
     m.visible = false; m.matrixAutoUpdate = false; m.updateMatrix();
     body.add(m);
     st.meshes.push(m); st.mats.push(mat); meshOf.set(p.id, m);
@@ -236,7 +248,7 @@ function refreshAll() {
       m.material = stateMat(m);
     }
   }
-  updateLayerUI(); markDirty();
+  updateLayerUI(); markScene();
 }
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
 
@@ -254,7 +266,8 @@ async function setLayers(ids) {
 function setOpacity(id, v) {
   const st = sysState[id]; st.opacity = v;
   for (const m of st.mats) { const e = v * (m.userData.k ?? 1); m.opacity = e; m.transparent = e < 1; m.depthWrite = e >= 1; m.needsUpdate = true; }
-  markDirty();
+  for (const mesh of st.meshes) mesh.castShadow = v * (mesh.userData.base.userData.k ?? 1) >= 1;
+  markScene();
 }
 
 /* ---------------------------------------------------------------- picking */
@@ -319,7 +332,7 @@ function applyCut() {
   }
   const side = cutAxis === 'off' ? THREE.FrontSide : THREE.DoubleSide;
   for (const m of allMats) { if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
-  markDirty();
+  markScene();
 }
 
 const refLabel = (c) => /^FMA\d+/.test(c) ? `FMA ID: ${c}` : /^UBERON:/.test(c) ? `UBERON: ${c.slice(7)}` : '';
@@ -612,7 +625,7 @@ function frame(now) {
     if (k >= 1) tween = null; markDirty();
   }
   if (controls.update()) markDirty();
-  if (dirty) { dirty = false; renderer.render(scene, camera); if (pins.size) updatePins(); }
+  if (dirty) { dirty = false; if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; } renderer.render(scene, camera); if (pins.size) updatePins(); }
   requestAnimationFrame(frame);
 }
 
