@@ -1,0 +1,355 @@
+{
+ "id": "lower_limb",
+ "title": "Lower limb",
+ "questions": [
+  {
+   "id": "LL01",
+   "type": "sba",
+   "stem": "A 70-year-old woman falls and has a displaced intracapsular (subcapital) fracture of the femoral neck. Which artery's interruption puts the femoral head at greatest risk of avascular necrosis?",
+   "options": [
+    "Obturator artery (artery of the ligament of the head)",
+    "Medial circumflex femoral artery",
+    "Inferior gluteal artery",
+    "Superficial femoral artery",
+    "First perforating artery"
+   ],
+   "answer": 1,
+   "explanation": "In adults the femoral head is supplied mainly by retinacular branches of the medial circumflex femoral artery, which run up the neck beneath the synovial reflection. A displaced intracapsular fracture tears them. The artery of the ligament of the head (from the obturator artery) contributes little after childhood.",
+   "links": [
+    "Right femur",
+    "Left femur"
+   ]
+  },
+  {
+   "id": "LL02",
+   "type": "sba",
+   "stem": "After a fracture of the neck of the fibula, a patient walks with a high-stepping gait and cannot dorsiflex or evert the foot. Sensation is lost over the dorsum of the foot. Which nerve is injured?",
+   "options": [
+    "Tibial nerve",
+    "Deep fibular nerve only",
+    "Common fibular nerve",
+    "Sural nerve",
+    "Femoral nerve"
+   ],
+   "answer": 2,
+   "explanation": "The common fibular (peroneal) nerve winds superficially around the neck of the fibula, where it is easily injured. Loss of the deep branch (dorsiflexors) and superficial branch (evertors, skin of the dorsum of the foot) causes foot drop with a high-stepping gait. An isolated deep fibular lesion would not affect eversion and would only reduce sensation in the first web space.",
+   "links": [
+    "Right fibula",
+    "Left fibula"
+   ]
+  },
+  {
+   "id": "LL03",
+   "type": "sba",
+   "stem": "When a patient stands on the right leg, the left side of the pelvis drops (positive Trendelenburg sign). Which nerve is most likely damaged?",
+   "options": [
+    "Left superior gluteal nerve",
+    "Right superior gluteal nerve",
+    "Right inferior gluteal nerve",
+    "Left inferior gluteal nerve",
+    "Right femoral nerve"
+   ],
+   "answer": 1,
+   "explanation": "Gluteus medius and minimus of the stance limb (supplied by the superior gluteal nerve) abduct the hip and keep the pelvis level. If the right superior gluteal nerve is damaged, the unsupported left side drops when the patient stands on the right leg.",
+   "links": [
+    "Right gluteus medius",
+    "Right gluteus minimus"
+   ]
+  },
+  {
+   "id": "LL04",
+   "type": "sba",
+   "stem": "Which structure lies most medially in the femoral triangle?",
+   "options": [
+    "Femoral nerve",
+    "Femoral artery",
+    "Femoral vein",
+    "Femoral canal containing lymph nodes",
+    "Iliopsoas tendon"
+   ],
+   "answer": 3,
+   "explanation": "From lateral to medial the contents are the femoral nerve, artery, vein and the femoral canal ('NAVEL', with the empty space and lymphatics medially). The femoral canal is the site of femoral hernia, which is more common in women.",
+   "links": [
+    "Right femoral artery",
+    "Right femoral vein"
+   ]
+  },
+  {
+   "id": "LL05",
+   "type": "sba",
+   "stem": "A footballer twists his flexed knee and the tibia can be pulled forward on the femur (positive anterior drawer test). Which ligament is torn?",
+   "options": [
+    "Posterior cruciate ligament",
+    "Anterior cruciate ligament",
+    "Medial collateral ligament",
+    "Lateral collateral ligament",
+    "Patellar ligament"
+   ],
+   "answer": 1,
+   "explanation": "The anterior cruciate ligament runs from the anterior intercondylar area of the tibia to the medial side of the lateral femoral condyle and prevents anterior displacement of the tibia on the femur. It is often torn together with the medial collateral ligament and medial meniscus.",
+   "links": []
+  },
+  {
+   "id": "LL06",
+   "type": "sba",
+   "stem": "Which muscle 'unlocks' the fully extended knee at the start of flexion by laterally rotating the femur on the tibia?",
+   "options": [
+    "Biceps femoris",
+    "Popliteus",
+    "Gastrocnemius",
+    "Sartorius",
+    "Plantaris"
+   ],
+   "answer": 1,
+   "explanation": "In full extension the femur rotates medially on the fixed tibia, locking the knee. Popliteus (tibial nerve) laterally rotates the femur on the tibia to unlock it before flexion can begin.",
+   "links": [
+    "Right popliteus",
+    "Left popliteus"
+   ]
+  },
+  {
+   "id": "LL07",
+   "type": "sba",
+   "stem": "An intramuscular injection is given in the upper outer quadrant of the buttock. Which nerve is this site chosen to avoid?",
+   "options": [
+    "Superior gluteal nerve",
+    "Pudendal nerve",
+    "Sciatic nerve",
+    "Posterior femoral cutaneous nerve",
+    "Obturator nerve"
+   ],
+   "answer": 2,
+   "explanation": "The sciatic nerve leaves the pelvis through the greater sciatic foramen below piriformis and runs through the lower medial part of the buttock. Injecting in the upper outer quadrant (or into the ventrogluteal site) avoids it.",
+   "links": [
+    "Right gluteus maximus",
+    "Left gluteus maximus"
+   ]
+  },
+  {
+   "id": "LL08",
+   "type": "sba",
+   "stem": "A man cannot plantarflex the foot or curl his toes, and sensation is lost over the sole. The lesion lies in the popliteal fossa. Which nerve is injured?",
+   "options": [
+    "Common fibular nerve",
+    "Tibial nerve",
+    "Saphenous nerve",
+    "Deep fibular nerve",
+    "Obturator nerve"
+   ],
+   "answer": 1,
+   "explanation": "The tibial nerve supplies the muscles of the posterior compartment of the leg (plantarflexors and long toe flexors) and, through the medial and lateral plantar nerves, the sole of the foot.",
+   "links": []
+  },
+  {
+   "id": "LL09",
+   "type": "sba",
+   "stem": "The great saphenous vein passes in front of which bony landmark, where it is used for emergency venous cut-down?",
+   "options": [
+    "Lateral malleolus",
+    "Medial malleolus",
+    "Tibial tuberosity",
+    "Head of the fibula",
+    "Navicular tuberosity"
+   ],
+   "answer": 1,
+   "explanation": "The great saphenous vein begins at the medial end of the dorsal venous arch and passes anterior to the medial malleolus, accompanied by the saphenous nerve. It drains into the femoral vein at the saphenous opening. The small saphenous vein passes behind the lateral malleolus.",
+   "links": [
+    "Right great saphenous vein",
+    "Left great saphenous vein"
+   ]
+  },
+  {
+   "id": "LL10",
+   "type": "sba",
+   "stem": "A forced inversion injury of the ankle most commonly tears which ligament?",
+   "options": [
+    "Deltoid ligament",
+    "Anterior talofibular ligament",
+    "Calcaneofibular ligament",
+    "Spring (plantar calcaneonavicular) ligament",
+    "Posterior talofibular ligament"
+   ],
+   "answer": 1,
+   "explanation": "The lateral ligament of the ankle has three parts; the anterior talofibular ligament is the weakest and is torn first in inversion sprains, followed by the calcaneofibular ligament. The deltoid ligament on the medial side resists eversion.",
+   "links": []
+  },
+  {
+   "id": "LL11",
+   "type": "sba",
+   "stem": "Which nerve supplies the quadriceps femoris and carries the patellar (knee-jerk) reflex?",
+   "options": [
+    "Obturator nerve (L2-L4)",
+    "Femoral nerve (L2-L4)",
+    "Sciatic nerve (L4-S3)",
+    "Superior gluteal nerve (L4-S1)",
+    "Genitofemoral nerve (L1-L2)"
+   ],
+   "answer": 1,
+   "explanation": "The femoral nerve (posterior divisions of L2-L4) supplies quadriceps femoris. The patellar reflex tests mainly the L3 and L4 segments.",
+   "links": [
+    "Right rectus femoris",
+    "Left rectus femoris"
+   ]
+  },
+  {
+   "id": "LL12",
+   "type": "sba",
+   "stem": "A patient cannot adduct the thigh after a pelvic operation, and sensation is lost over a small area of the medial thigh. Which nerve has been injured?",
+   "options": [
+    "Femoral nerve",
+    "Obturator nerve",
+    "Ilio-inguinal nerve",
+    "Lateral cutaneous nerve of the thigh",
+    "Pudendal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The obturator nerve runs on the lateral wall of the pelvis to the obturator canal and supplies the adductor muscles and the skin of the medial thigh. It can be injured during pelvic surgery, for example lymph node dissection.",
+   "links": [
+    "Right adductor longus",
+    "Left adductor longus"
+   ]
+  },
+  {
+   "id": "LL13",
+   "type": "sba",
+   "stem": "The tendon that passes behind the medial malleolus most anteriorly, directly against the bone, is that of:",
+   "options": [
+    "Flexor hallucis longus",
+    "Flexor digitorum longus",
+    "Tibialis posterior",
+    "Tibialis anterior",
+    "Fibularis longus"
+   ],
+   "answer": 2,
+   "explanation": "Behind the medial malleolus, from anterior to posterior, lie tibialis posterior, flexor digitorum longus, the posterior tibial artery and veins, the tibial nerve and flexor hallucis longus ('Tom, Dick And Very Nervous Harry').",
+   "links": [
+    "Right tibialis posterior",
+    "Left tibialis posterior"
+   ]
+  },
+  {
+   "id": "LL14",
+   "type": "sba",
+   "stem": "Which artery is palpated between the tendons of extensor hallucis longus and extensor digitorum longus on the dorsum of the foot?",
+   "options": [
+    "Posterior tibial artery",
+    "Dorsalis pedis artery",
+    "Fibular artery",
+    "Lateral plantar artery",
+    "Anterior tibial artery at the knee"
+   ],
+   "answer": 1,
+   "explanation": "The dorsalis pedis artery is the continuation of the anterior tibial artery in front of the ankle. Its pulse is felt lateral to the tendon of extensor hallucis longus.",
+   "links": [
+    "Right dorsalis pedis artery",
+    "Left dorsalis pedis artery"
+   ]
+  },
+  {
+   "id": "LL15",
+   "type": "sba",
+   "stem": "Which muscle is the main extensor of the hip when rising from a seated position or climbing stairs?",
+   "options": [
+    "Gluteus medius",
+    "Gluteus maximus",
+    "Iliopsoas",
+    "Tensor fasciae latae",
+    "Piriformis"
+   ],
+   "answer": 1,
+   "explanation": "Gluteus maximus (inferior gluteal nerve) is the powerful extensor of the flexed hip, used in rising from sitting, climbing and running. During ordinary walking on level ground the hamstrings do most of the hip extension.",
+   "links": [
+    "Right gluteus maximus",
+    "Left gluteus maximus"
+   ]
+  },
+  {
+   "id": "LL16",
+   "type": "sba",
+   "stem": "Which structure is the most lateral content of the popliteal fossa?",
+   "options": [
+    "Popliteal artery",
+    "Popliteal vein",
+    "Tibial nerve",
+    "Common fibular nerve",
+    "Small saphenous vein"
+   ],
+   "answer": 3,
+   "explanation": "The common fibular nerve follows the medial border of biceps femoris along the lateral side of the fossa. From superficial to deep in the centre lie the tibial nerve, the popliteal vein and the popliteal artery, which is deepest, against the femur and the knee joint capsule.",
+   "links": [
+    "Right popliteal artery",
+    "Left popliteal artery"
+   ]
+  },
+  {
+   "id": "LL17",
+   "type": "sba",
+   "stem": "A woman has a firm swelling below and lateral to the pubic tubercle. Through which opening has this hernia most likely passed?",
+   "options": [
+    "Deep inguinal ring",
+    "Superficial inguinal ring",
+    "Femoral ring",
+    "Obturator canal",
+    "Greater sciatic foramen"
+   ],
+   "answer": 2,
+   "explanation": "A femoral hernia passes through the femoral ring into the femoral canal and appears below and lateral to the pubic tubercle. Inguinal hernias emerge above and medial to it. The femoral ring is narrow and bounded medially by the lacunar ligament, so femoral hernias are prone to strangulation.",
+   "links": []
+  },
+  {
+   "id": "LL18",
+   "type": "sba",
+   "stem": "Which muscle forms the lateral boundary of the femoral triangle?",
+   "options": [
+    "Adductor longus",
+    "Sartorius",
+    "Pectineus",
+    "Iliopsoas",
+    "Vastus lateralis"
+   ],
+   "answer": 1,
+   "explanation": "The femoral triangle is bounded by the inguinal ligament superiorly, the medial border of sartorius laterally and the medial border of adductor longus medially. Its floor is formed by iliopsoas and pectineus.",
+   "links": [
+    "Right sartorius",
+    "Left sartorius"
+   ]
+  },
+  {
+   "id": "LL19",
+   "type": "sba",
+   "stem": "Rupture of the calcaneal (Achilles) tendon most directly weakens which movement?",
+   "options": [
+    "Dorsiflexion of the ankle",
+    "Plantarflexion of the ankle",
+    "Inversion of the foot",
+    "Extension of the toes",
+    "Knee extension"
+   ],
+   "answer": 1,
+   "explanation": "The calcaneal tendon is the common tendon of gastrocnemius and soleus (triceps surae), the main plantarflexors of the ankle. After rupture, squeezing the calf no longer plantarflexes the foot (Thompson test).",
+   "links": [
+    "Medial head of right gastrocnemius",
+    "Lateral head of right gastrocnemius",
+    "Right soleus"
+   ]
+  },
+  {
+   "id": "LL20",
+   "type": "sba",
+   "stem": "Which artery runs through the adductor (subsartorial) canal?",
+   "options": [
+    "Profunda femoris artery",
+    "Femoral artery",
+    "Obturator artery",
+    "Popliteal artery",
+    "Lateral circumflex femoral artery"
+   ],
+   "answer": 1,
+   "explanation": "The femoral artery and vein, the saphenous nerve and the nerve to vastus medialis pass through the adductor canal. The artery leaves through the adductor hiatus in adductor magnus and becomes the popliteal artery. The profunda femoris lies deep, behind adductor longus.",
+   "links": [
+    "Right femoral artery",
+    "Left femoral artery"
+   ]
+  }
+ ]
+}

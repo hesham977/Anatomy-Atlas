@@ -4,6 +4,11 @@
    "id": "upper_limb",
    "file": "upper_limb.json",
    "n": 20
+  },
+  {
+   "id": "lower_limb",
+   "file": "lower_limb.json",
+   "n": 20
   }
  ]
 }
