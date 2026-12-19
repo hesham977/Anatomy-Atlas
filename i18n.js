@@ -187,6 +187,7 @@ const D = {
   st_views: ['Page views', 'Pages vues', 'Visitas', 'Visualizações', 'Seitenaufrufe', 'مرات المشاهدة', '浏览次数', '閲覧数', '조회수', 'पृष्ठ दृश्य'],
   st_visitors: ['Visitors', 'Visiteurs', 'Visitantes', 'Visitantes', 'Besucher', 'الزوار', '访客', '訪問者', '방문자', 'आगंतुक'],
   st_users: ['Registered users', 'Inscrits', 'Usuarios registrados', 'Usuários registrados', 'Registrierte Nutzer', 'المستخدمون المسجلون', '注册用户', '登録ユーザー', '가입자', 'पंजीकृत उपयोगकर्ता'],
+  offline: ['Offline app', 'Appli hors ligne', 'App sin conexión', 'App offline', 'Offline-App', 'نسخة بدون إنترنت', '离线版', 'オフライン版', '오프라인 앱', 'ऑफ़लाइन ऐप'],
   loading: ['Loading…', 'Chargement…', 'Cargando…', 'Carregando…', 'Wird geladen…', 'جارٍ التحميل…', '加载中…', '読み込み中…', '불러오는 중…', 'लोड हो रहा है…'],
   loading_x: ['Loading {a} ({b} MB)…', 'Chargement : {a} ({b} Mo)…', 'Cargando {a} ({b} MB)…', 'Carregando {a} ({b} MB)…', '{a} wird geladen ({b} MB)…', 'تحميل {a} ({b} ميجابايت)…', '正在加载{a}（{b} MB）…', '{a}を読み込み中（{b} MB）…', '{a} 불러오는 중({b} MB)…', '{a} लोड हो रहा है ({b} MB)…'],
   theme: ['Light / dark', 'Clair / sombre', 'Claro / oscuro', 'Claro / escuro', 'Hell / dunkel', 'فاتح / داكن', '浅色 / 深色', 'ライト / ダーク', '밝게 / 어둡게', 'हल्का / गहरा'],
