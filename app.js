@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui12';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui13';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -786,7 +786,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui12').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui13').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -812,21 +812,24 @@ $('#quizMode').onclick = (e) => {
 $('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
 $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
 
-let radMod = null;                                     // imaging section (rad.js), loaded on first use
+let radMod = null, histoMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
-  const q = t === 'quiz', r = t === 'rad';
-  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r);
+  const q = t === 'quiz', r = t === 'rad', h = t === 'histo';
+  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r); $('#tabHisto').classList.toggle('on', h);
   $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = !r; $('#radView').hidden = !r;
-  document.body.classList.toggle('rad', r);
+  $('#histoPanel').hidden = !h; $('#histoView').hidden = !h;
+  document.body.classList.toggle('rad', r || h);
   if (!q && quiz.active) leaveQuiz();
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui12').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui13').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (h) { select(null); (histoMod ? Promise.resolve(histoMod) : import('./histo.js?v=ui13').then(m => (histoMod = m))).then(m => m.openHisto()).catch(showError); }
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => setTab('quiz');
 $('#tabRad').onclick = () => setTab('rad');
+$('#tabHisto').onclick = () => setTab('histo');
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
@@ -1074,6 +1077,7 @@ function changeLang(id) {
   if (quiz.active && !quiz.answered) nextQuestion();
   sliceUI();
   if (radMod) radMod.radLang();
+  if (histoMod) histoMod.histoLang();
   if (qbMod) qbMod.qbLang();
   $('#hints').hidden = false; resize();
 }
