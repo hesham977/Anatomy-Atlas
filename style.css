@@ -1,5 +1,5 @@
 :root{
-  --bg1:#0c121b; --bg2:#182335; --panel:rgba(16,24,36,.88); --line:rgba(255,255,255,.10);
+  --bg1:#0b0c0e; --bg2:#202226; --panel:rgba(16,24,36,.88); --line:rgba(255,255,255,.10);
   --txt:#e9eef5; --mut:#93a3b8; --acc:#ffb347; --acc2:#4cc2ff; --ok:#3ecf8e; --bad:#ff5d6c;
   --side:350px; --top:54px;
 }

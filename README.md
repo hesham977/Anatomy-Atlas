@@ -6,8 +6,11 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Orbit / zoom / pan with mouse or touch; tap a structure to select it, double-click to zoom to it
 - Male / Female switch at the top (the female model combines the HRA female organs with male-derived bones fitted to it, and says so inside the app)
 - 14 body-system layers with per-layer opacity (bones, cartilage and ligaments, muscles, arteries, veins, brain and nerves, heart, organs, skin...); each layer downloads only when first switched on
-- Search across all structures (2,235 male, 1,610 female); focus, isolate or hide any structure
-- Pinned labels and "Save image" (PNG with labels) for lecture figures
+- Search across all structures (2,248 male, 1,610 female), also by former or alternative names; focus, isolate or hide any structure
+- Full-resolution BodyParts3D 4.0 geometry (about 10 million triangles in the male body), with depth shading (ambient occlusion) once the view is still
+- Optional "Prostate zones & ducts" layer (Human Reference Atlas, Visible Human Male)
+- Pinned labels and "Save image": a PNG at up to 4x screen resolution with your labels, optionally on a white background for print
+- Names checked against FMA and Terminologia Anatomica (TA2); every left/right label checked against the mesh position
 - Region and direction shortcuts; sagittal / coronal / transverse section plane
 - Quiz mode: "Find it" (click the named structure) and "Name it" (multiple choice), with a review list of missed structures
 
@@ -20,3 +23,7 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 **Publish on GitHub Pages**: repository Settings → Pages → deploy from branch, then open `https://<user>.github.io/<repo>/` (files at the repository root).
 
 See `ATTRIBUTION.md` for data licence and credits (CC BY 4.0 attribution must stay visible).
+
+**Licence**: free and open source for students, teachers and anyone else. The code (`app.js`, `index.html`, `style.css`) is MIT (see `LICENSE`).
+The anatomy data keeps the licences of its sources (CC BY 4.0 for BodyParts3D 4.0 and the Human Reference Atlas; CC BY-SA 2.1 JP for the six BodyParts3D 3.0 organs); see `ATTRIBUTION.md`, and keep those credits when you reuse it.
+

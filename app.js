@@ -1,11 +1,15 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
-  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones: HRA female data', color: '#e6dabd', on: true },
-  { id: 'skeletal_h',    label: 'Bones: adapted from male',       color: '#d9cfae', femaleOnly: true, on: true },
+  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones: HRA female data', color: '#d8bb86', on: true },
+  { id: 'skeletal_h',    label: 'Bones: adapted from male',       color: '#d8bb86', femaleOnly: true, on: true },
   { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
   { id: 'connective_h', label: 'Cartilage & ligaments: adapted from male', color: '#7fc7a4', femaleOnly: true },
   { id: 'muscular_h',    label: 'Muscles: adapted from male', color: '#b9473d', femaleOnly: true },
@@ -18,6 +22,9 @@ const SYSTEMS = [
   { id: 'digestive',     label: 'Digestive',            color: '#dc9a62' },
   { id: 'urinary',       label: 'Urinary',              color: '#d9b95e' },
   { id: 'reproductive',  label: 'Reproductive',         color: '#d98fae' },
+  // Optional detail: prostate zones and ducts from the Human Reference Atlas (Visible Human Male), fitted into this body.
+  // While it is shown, the simpler BodyParts3D prostate is hidden so the two never overlap.
+  { id: 'prostate_hra',  label: 'Prostate zones & ducts (detailed)', color: '#c45a7c', replaces: ['Prostate'] },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
@@ -27,7 +34,7 @@ const SYSTEMS = [
 for (const s of SYSTEMS) s.labelM = s.label;
 const BODIES = {
   male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
-  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only 16 muscles. The skull, ribs, shoulder girdle, arm, hand and foot bones, 391 muscles, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (labelled "adapted from male"). They are an approximation: sex differences in their fine shape are NOT represented.' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Skull, ribs, limbs, most muscles and ligaments are adapted from the male model: sex differences in their shape are not shown.' },
 };
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
@@ -50,7 +57,7 @@ const canvas = $('#gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
 renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.5), 2));   // at least 1.5x supersampling so thin structures stay crisp
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.localClippingEnabled = true;
 const scene = new THREE.Scene();
@@ -58,13 +65,13 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219h';
+const DATA_VER = '20261219hr3';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
-const head = new THREE.DirectionalLight(0xffffff, 1.9); head.position.set(0.6, 0.8, 1); camera.add(head);
+const head = new THREE.DirectionalLight(0xffffff, 1.75); head.position.set(0.18, 0.75, 1); camera.add(head);   // near-frontal key: left and right halves of the body are lit alike, so paired structures keep the same colour
 const rim = new THREE.DirectionalLight(0xdfeaff, 0.9); rim.position.set(-0.7, 0.5, -1); camera.add(rim);   // back light: separates each structure from its neighbour
-const fill = new THREE.DirectionalLight(0xbfd6ff, 0.5); fill.position.set(-1, -0.3, 0.6); camera.add(fill);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.55); fill.position.set(-0.45, -0.25, 0.8); camera.add(fill);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 0.45));
 // Soft shadows: one fixed light; its shadow map is redrawn only when what is visible changes (not while orbiting), so rotation stays cheap.
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -73,6 +80,26 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.
 Object.assign(sun.shadow.camera, { left: -1.1, right: 1.1, top: 1.35, bottom: -1.35, near: 0.5, far: 7 });
 scene.add(sun, sun.target);
 let shadowStale = true;
+/* Depth shading (ground-truth ambient occlusion): darkens creases, foramina and the contact lines between neighbouring structures.
+   It is drawn once the view stops moving, so orbiting stays fast. See-through layers (skin, faded parts) do not cast it. */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 16, 16);
+gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = 1.0;
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
+gtao.normalMaterial.clippingPlanes = null;   // set after the section plane exists
+gtao.overrideVisibility = function () {
+  const cache = this._visibilityCache;
+  this.scene.traverse((o) => { cache.set(o, o.visible); if (o.isPoints || o.isLine || (o.isMesh && o.material && o.material.transparent)) o.visible = false; });
+};
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+let aoOn = true, aoDone = false, idleAt = 0;
+function aoRadiusFor() { return Math.min(0.06, Math.max(0.004, 0.011 * camera.position.distanceTo(controls.target))); }
+function drawAO() {
+  gtao.updateGtaoMaterial({ radius: aoRadiusFor(), distanceExponent: 1.6, thickness: 1.2, scale: 1.15, samples: 16, distanceFallOff: 1 });
+  composer.render();
+}
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.88, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
@@ -82,10 +109,11 @@ controls.update();
 const body = new THREE.Group(); scene.add(body);
 const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4);
 const clipPlanes = [plane];
+gtao.normalMaterial.clippingPlanes = clipPlanes;
 
 let manifest = null, epoch = 0;
 const partById = new Map();            // id -> part record
-const nameCount = new Map();
+const nameGroups = new Map();          // lower-case name -> [part ids] (one structure may be several meshes)
 const meshOf = new Map();              // id -> THREE.Mesh
 const sysState = {};                   // id -> {loaded, loading, visible, opacity, meshes[], mats[]}
 for (const s of SYSTEMS) sysState[s.id] = { loaded: false, loading: null, visible: false, opacity: s.opacity ?? 1, meshes: [], mats: [] };
@@ -102,24 +130,56 @@ const markScene = () => { shadowStale = true; dirty = true; };
 
 /* ---------------------------------------------------------------- materials */
 const allMats = new Set();
-function mkMat(color, extra = {}) {
+/* Surface look. cav: the mesh carries a baked per-vertex cavity value (grooves, sutures and foramina darker, ridges lighter).
+   surf 'bone': fine procedural pores (bump + speckle) computed on the GPU from the position, no texture files. */
+const NOISE_GLSL = `
+float hash3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float vnoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1,0,0)), f.x), mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+// octave fades out where it is finer than a pixel, so the grain never shimmers or turns into blocks
+float oct(vec3 p, float fr){ float w = clamp(1.6 - length(fwidth(p * fr)) * 2.2, 0.0, 1.0); return w * (vnoise(p * fr) - 0.5); }
+float poreH(vec3 p){ return 0.5 * oct(p, 420.0) + 0.32 * oct(p, 160.0) + 0.18 * oct(p, 55.0); }
+// relief in metres: each octave's height is proportional to its wavelength, so the surface slope stays small (fine grain, not bumps)
+float poreZ(vec3 p){ return 0.42 * (0.5 * oct(p, 420.0) / 420.0 + 0.25 * oct(p, 160.0) / 160.0 + 0.08 * oct(p, 55.0) / 55.0); }`;
+function mkMat(color, extra = {}, look = {}) {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, clipShadows: true, side: THREE.FrontSide, ...extra });
-  // Darker silhouettes: surfaces seen edge-on shade down, so touching organs and muscles read as separate objects.
-  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ndv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n outgoingLight *= mix(0.6, 1.0, smoothstep(0.0, 0.5, ndv));\n#include <opaque_fragment>'); };
-  m.customProgramCacheKey = () => 'edge1';
+  const cav = !!look.cav, bone = look.surf === 'bone';
+  m.onBeforeCompile = (sh) => {
+    if (cav || bone) {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nattribute float cav;\nvarying float vCav;' : ''}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvObjPos = position;${cav ? '\nvCav = cav;' : ''}`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nvarying float vCav;' : ''}${bone ? NOISE_GLSL : ''}`);
+    }
+    if (cav) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.38, 1.12, smoothstep(0.05, 0.95, vCav));');
+    if (bone) sh.fragmentShader = sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n float pH = poreH(vObjPos); diffuseColor.rgb *= 1.0 + 0.13 * pH;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float pZ = poreZ(vObjPos); float hx = dFdx(pZ), hy = dFdy(pZ);
+   vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
+   vec3 g = sign(det) * (hx * r1 + hy * r2); normal = normalize(abs(det) * normal - g); }`);
+    // Darker silhouettes: surfaces seen edge-on shade down, so touching organs and muscles read as separate objects.
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ndv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n outgoingLight *= mix(0.6, 1.0, smoothstep(0.0, 0.5, ndv));\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => 'edge2' + (cav ? 'c' : '') + (bone ? 'b' : '');
   allMats.add(m); return m;
 }
+const CARTILAGE = /cartilage|intervertebral disc|meniscus|articular dis[ck]|symphysis|nucleus pulposus|annulus fibrosus|labrum|epiglottis/i;
+const TOOTH = /\btooth\b|teeth/i;
 const MAT = {
   sel:   mkMat('#ffb347', { emissive: '#ff8a1f', emissiveIntensity: 0.55 }),
   hover: mkMat('#8fdcff', { emissive: '#2aa9e8', emissiveIntensity: 0.4 }),
   ok:    mkMat('#3ecf8e', { emissive: '#12a366', emissiveIntensity: 0.5 }),
   bad:   mkMat('#ff5d6c', { emissive: '#d9213a', emissiveIntensity: 0.5 }),
 };
-function jitter(hex, id) {
-  let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+// Small per-structure colour variation so neighbours can be told apart. Keyed by the name WITHOUT its side,
+// so a left structure and its right partner always get exactly the same colour (>>> keeps the hash unsigned).
+const pairKey = (p) => p.n.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\((left|right) half\)/g, '').replace(/\s+/g, ' ').trim();
+function jitter(hex, key) {
+  let h = 0; for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
   const c = new THREE.Color(hex), hsl = {}; c.getHSL(hsl);
   hsl.l = Math.min(0.9, Math.max(0.12, hsl.l + (((h % 1000) / 1000) - 0.5) * 0.14));
-  hsl.h = (hsl.h + (((h >> 10) % 100) / 100 - 0.5) * 0.02 + 1) % 1;
+  hsl.h = (hsl.h + (((h >>> 10) % 100) / 100 - 0.5) * 0.02 + 1) % 1;
   return c.setHSL(hsl.h, hsl.s, hsl.l);
 }
 
@@ -144,7 +204,7 @@ const COLOR_RULES = [
   [/ovar/i, '#e8a5b8'], [/uterine tub|fimbria|infundibul|isthmus|salping|mesosalpinx|ostium/i, '#e28bab'], [/uter|cornua|cervi|fundus/i, '#d97a9c'],
   [/vagina/i, '#c85a7b'], [/ligament|mesovarium|cardinal|uterosacral|pouch/i, '#d8c4a6'],
   [/articular cartilage|disk of knee|meniscus|perichond/i, '#bfe3e6'], [/ligament|enthesis|tendon/i, '#d9d3a6'],
-  [/trabecular/i, '#d8c8a2'], [/compact bone|sacrum|coccyx|femur|tibia|fibula|patella|condyle|bone/i, '#efe7d3'],
+  [/trabecular/i, '#d6bd8c'], [/compact bone|sacrum|coccyx|femur|tibia|fibula|patella|condyle|bone/i, '#d8bb86'],
 ];
 function colorFor(p, base) {
   if (sex !== 'female') return base;
@@ -202,21 +262,36 @@ function buildSystem(id, buf) {
   for (const p of manifest.parts) {
     if (p.s !== id) continue;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, p.po, p.vc * 3), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buf, p.no, p.vc * 3), 3, true));
-    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, p.io, p.ic), 1));
+    if (p.q) {
+      // compact format: positions quantised to 16 bits inside the part's own box, 8-bit normals, 16-bit indices when possible
+      const q = new Uint16Array(buf, p.po, p.vc * 3), pos = new Float32Array(p.vc * 3), [x0, y0, z0, x1, y1, z1] = p.qb;
+      const sx = (x1 - x0) / 65535, sy = (y1 - y0) / 65535, sz = (z1 - z0) / 65535;
+      for (let i = 0; i < q.length; i += 3) { pos[i] = x0 + q[i] * sx; pos[i + 1] = y0 + q[i + 1] * sy; pos[i + 2] = z0 + q[i + 2] * sz; }
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, p.no, p.vc * 3), 3, true));
+      g.setIndex(new THREE.BufferAttribute(p.i2 ? new Uint16Array(buf, p.io, p.ic) : new Uint32Array(buf, p.io, p.ic), 1));
+      if (p.co) g.setAttribute('cav', new THREE.BufferAttribute(new Uint8Array(buf, p.co, p.vc), 1, true));
+    } else {
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, p.po, p.vc * 3), 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buf, p.no, p.vc * 3), 3, true));
+      g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, p.io, p.ic), 1));
+    }
     g.computeBoundingSphere();
-    const pc = COLOR_OVERRIDE[p.id] ?? colorFor(p, base);
+    const pc = COLOR_OVERRIDE[p.id] ?? p.col ?? colorFor(p, base);
     // Surface-landmark meshes (e.g. the liver's gastric / renal / colic impressions and capsule) lie exactly on top of the organ's own mesh;
     // without an offset the two surfaces flicker against each other (z-fighting), which showed up as dark patches on the liver.
     const onSurface = sex === 'female' && /impression|surface of liver|bare area|capsule of the liver|porta hepatis/i.test(p.n);
     // The greater omentum is a large sheet that would otherwise hide the whole bowel: draw it see-through.
     // The mouth lining (buccal mucosa) is an opaque sleeve around the jaw and teeth that would hide the mandible: draw it see-through too.
     const k = sex === 'female' ? (/omentum|epiploic/i.test(p.n) ? 0.35 : /^buccal mucosa$/i.test(p.n) ? 0.2 : 1) : 1;
-    const mat = mkMat(jitter(pc, p.id), { transparent: st.opacity * k < 1, opacity: st.opacity * k, depthWrite: st.opacity * k >= 1,
-      ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) });
+    const isSkel = /^skeletal/.test(id), cart = CARTILAGE.test(p.n), tooth = isSkel && TOOTH.test(p.n);
+    const look = { cav: !!p.co, surf: isSkel && !cart && !tooth ? 'bone' : null };
+    const pcol = cart && (isSkel || id === 'connective' || id === 'connective_h') ? '#bccfdc' : tooth ? '#efe9da' : pc;
+    const finish = cart ? { roughness: 0.42 } : tooth ? { roughness: 0.28 } : isSkel ? { roughness: 0.62 } : {};
+    const mat = mkMat(jitter(pcol, pairKey(p)), { ...finish, transparent: st.opacity * k < 1, opacity: st.opacity * k, depthWrite: st.opacity * k >= 1,
+      ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) }, look);
     mat.userData.k = k;
-    const ghost = mkMat(jitter(pc, p.id), { transparent: true, opacity: 0.07, depthWrite: false });
+    const ghost = mkMat(jitter(pcol, pairKey(p)), { transparent: true, opacity: 0.07, depthWrite: false });
     const m = new THREE.Mesh(g, mat);
     m.userData = { id: p.id, sys: id, base: mat, ghost };
     m.castShadow = st.opacity * k >= 1; m.receiveShadow = true;
@@ -231,7 +306,7 @@ function buildSystem(id, buf) {
 function stateMat(m) {
   const id = m.userData.id;
   if (quiz.active && quiz.fb && quiz.fb.has(id)) return quiz.fb.get(id) === 'ok' ? MAT.ok : MAT.bad;
-  if (quiz.active && quiz.hi === id) return MAT.sel;
+  if (quiz.active && quiz.hi && quiz.hi.has(id)) return MAT.sel;
   if (quiz.active && quiz.mode === 'name' && quiz.hi) return m.userData.ghost;   // everything else fades so the target is visible
   if (!quiz.active) {
     if (id === selected) return MAT.sel;
@@ -240,12 +315,18 @@ function stateMat(m) {
   }
   return m.userData.base;
 }
+function replacedNames() {
+  const out = new Set();
+  for (const s of SYSTEMS) if (s.replaces && sysState[s.id].visible) for (const n of s.replaces) out.add(n);
+  return out;
+}
 function refreshAll() {
+  const repl = replacedNames();
   for (const s of SYSTEMS) {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = st.visible && !hidden.has(id) && !(isoMode && selected && !quiz.active && id !== selected);
+      m.visible = st.visible && !hidden.has(id) && !repl.has(partById.get(id).n) && !(isoMode && selected && !quiz.active && id !== selected);
       m.material = stateMat(m);
     }
   }
@@ -296,6 +377,7 @@ function frameBox(box, k = 2.3) {
   flyTo(c, c.clone().add(dir.multiplyScalar(d)));
 }
 const partBox = (p) => new THREE.Box3(new THREE.Vector3(p.b[0], p.b[1], p.b[2]), new THREE.Vector3(p.b[3], p.b[4], p.b[5]));
+const groupBox = (p) => { const b = new THREE.Box3(); for (const i of groupIds(p.n)) b.union(partBox(partById.get(i))); return b; };
 const REGIONS_M = {
   whole:   [[0, 0.88, 0], 3.6],
   head:    [[0, 1.55, 0.02], 0.95],
@@ -332,7 +414,7 @@ function applyCut() {
     plane.constant = flip ? pos : -pos;            // keeps points with n·x >= pos  (or <= when flipped)
   }
   const side = cutAxis === 'off' ? THREE.FrontSide : THREE.DoubleSide;
-  for (const m of allMats) { if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
+  for (const m of [...allMats, gtao.normalMaterial]) { if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
   markScene();
 }
 
@@ -347,7 +429,7 @@ function select(id, { zoom = false } = {}) {
     const p = partById.get(id), s = SYS[p.s];
     $('#infoSys').textContent = s.label; $('#infoSys').style.background = s.color;
     $('#infoName').textContent = p.n;
-    const a = alias(p.n); $('#infoAlt').textContent = a ? `Also called: ${a}` : '';
+    const a = [p.a, alias(p.n)].filter(Boolean).join('; '); $('#infoAlt').textContent = a ? `Also called: ${a}` : '';
     const side = /\bleft\b/i.test(p.n) ? 'Left side' : /\bright\b/i.test(p.n) ? 'Right side' : '';
     $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `Source: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
@@ -392,22 +474,33 @@ function updatePins() {
 
 /* ---------------------------------------------------------------- screenshot */
 $('#shotBtn').onclick = () => {
-  renderer.render(scene, camera);
-  const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
-  const g = c.getContext('2d'); g.fillStyle = '#0f1722'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
-  const sx = c.width / canvas.clientWidth; g.font = `600 ${13 * sx}px system-ui,sans-serif`; g.textBaseline = 'middle';
-  for (const [, el] of pins) {
-    if (el.style.display === 'none') continue;
-    const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform); if (!m) continue;
-    const x = +m[1] * sx, y = +m[2] * sx, sp = el.children[2], dx = parseFloat(sp.style.left) * sx, dy = (parseFloat(sp.style.top) + 12) * sx;
-    g.strokeStyle = '#fff'; g.lineWidth = 1.2 * sx; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke();
-    g.fillStyle = '#ffb347'; g.beginPath(); g.arc(x, y, 4 * sx, 0, 7); g.fill();
-    const t = sp.textContent, tw = g.measureText(t).width + 14 * sx;
-    g.fillStyle = 'rgba(8,12,18,.9)'; g.fillRect(x + dx, y + dy - 11 * sx, tw, 22 * sx);
-    g.fillStyle = '#fff'; g.fillText(t, x + dx + 7 * sx, y + dy);
-  }
-  c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'anatomy-atlas.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  // Render off-screen at up to 4x the screen resolution (bounded by the GPU limits and ~24 megapixels), then draw the labels on top.
+  const w = innerWidth, h = innerHeight, pr0 = renderer.getPixelRatio(), gl = renderer.getContext();
+  const maxSide = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_TEXTURE_SIZE), 8192);
+  let k = Math.min(4, maxSide / Math.max(w, h), Math.sqrt(24e6 / (w * h))); k = Math.max(pr0, Math.floor(k * 4) / 4);
+  const white = $('#shotWhite').checked;
+  try {
+    renderer.setPixelRatio(k); renderer.setSize(w, h, false); composer.setPixelRatio(k); composer.setSize(w, h);
+    renderer.shadowMap.needsUpdate = true;
+    if (aoOn) drawAO(); else renderer.render(scene, camera);
+    const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+    const g = c.getContext('2d'); g.fillStyle = white ? '#ffffff' : '#0f1722'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
+    const sx = c.width / canvas.clientWidth; g.font = `600 ${13 * sx}px system-ui,sans-serif`; g.textBaseline = 'middle';
+    for (const [, el] of pins) {
+      if (el.style.display === 'none') continue;
+      const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(el.style.transform); if (!m) continue;
+      const x = +m[1] * sx, y = +m[2] * sx, sp = el.children[2], dx = parseFloat(sp.style.left) * sx, dy = (parseFloat(sp.style.top) + 12) * sx;
+      g.strokeStyle = white ? '#1b2430' : '#fff'; g.lineWidth = 1.2 * sx; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx, y + dy); g.stroke();
+      g.fillStyle = '#ffb347'; g.beginPath(); g.arc(x, y, 4 * sx, 0, 7); g.fill();
+      const t = sp.textContent, tw = g.measureText(t).width + 14 * sx;
+      g.fillStyle = 'rgba(8,12,18,.9)'; g.fillRect(x + dx, y + dy - 11 * sx, tw, 22 * sx);
+      g.fillStyle = '#fff'; g.fillText(t, x + dx + 7 * sx, y + dy);
+    }
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `anatomy-atlas-${c.width}x${c.height}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  } catch (e) { showError(e); }
+  finally { renderer.setPixelRatio(pr0); renderer.setSize(w, h, false); composer.setPixelRatio(pr0); composer.setSize(w, h); markScene(); }
 };
+$('#aoOn').onchange = (e) => { aoOn = e.target.checked; markDirty(); };
 
 /* ---------------------------------------------------------------- UI: layers, presets, search */
 /* One row per kind of structure. In the female body a row can drive two data layers (real HRA female data + parts adapted from the male reference); the tooltip says which is which. */
@@ -522,11 +615,21 @@ canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; if (hoverId
 
 /* ---------------------------------------------------------------- quiz */
 const TOPIC_SYS = { skeletal: ['skeletal'], muscular: ['muscular'], arterial: ['arterial'], venous: ['venous'], nervous: ['nervous'], organs: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'] };
-const BAD_NAME = /branch|tributary|segment|communicating|portion|part of|ramus|plexus|margin|surface|lobule|trunk of|root of|ciliary|ganglion|tract of|nucleus|area of|tuft|ventricular wall/i;
+const BAD_NAME = /branch|tributary|segment|communicating|portion|part of|ramus|plexus|margin|surface|lobule|trunk of|root of|ciliary|ganglion|tract of|nucleus|area of|tuft|ventricular wall|half\)|\((a|b|c|d|e|f|g|h|i|j|k|sup|inf|frontal|upper lobe|lower lobe|middle lobe)\)$/i;
+// One quiz item per structure NAME: a structure can be drawn as several meshes (e.g. two parts of one muscle), and any of them counts.
+const nkey = (n) => n.toLowerCase();
+function groupIds(n) { return nameGroups.get(nkey(n)) || []; }
 function quizPool(mode) {
   const sys = new Set(); for (const t of quiz.topics) for (const s of TOPIC_SYS[t]) sys.add(s);
-  const minD = mode === 'find' ? 0.045 : 0.025;
-  return manifest.parts.filter(p => sys.has(p.s) && nameCount.get(p.n) === 1 && p._d >= minD && p.n.length <= 44 && !BAD_NAME.test(p.n));
+  const minD = mode === 'find' ? 0.045 : 0.025, seen = new Set(), out = [];
+  for (const p of manifest.parts) {
+    const k = nkey(p.n);
+    if (seen.has(k) || !sys.has(p.s) || p.n.length > 52 || BAD_NAME.test(p.n)) continue;
+    const ids = groupIds(p.n); if (ids.some(i => !sys.has(partById.get(i).s))) continue;
+    const d = Math.max(...ids.map(i => partById.get(i)._d)); if (d < minD) continue;
+    seen.add(k); out.push(p);
+  }
+  return out;
 }
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function stem(n) { return n.toLowerCase().replace(/\b(left|right|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b/g, '').replace(/\s+/g, ' ').trim(); }
@@ -562,9 +665,10 @@ function nextQuestion() {
     $('#qPrompt').textContent = `Find: ${q.n}`; opts.hidden = true;
   } else {
     $('#qPrompt').textContent = 'What is the highlighted structure?'; opts.hidden = false;
-    quiz.hi = q.id; refreshAll(); frameBox(partBox(q), 4.5);
-    const st = stem(q.n);
-    const same = quiz.pool.filter(p => p.id !== q.id && p.s === q.s);
+    quiz.hi = new Set(groupIds(q.n)); refreshAll(); frameBox(groupBox(q), 4.5);
+    const st = stem(q.n), qa = nkey(q.a || '');
+    // never offer a second name for the same structure (its former name, or the same name)
+    const same = quiz.pool.filter(p => nkey(p.n) !== nkey(q.n) && nkey(p.n) !== qa && nkey(p.a || '') !== nkey(q.n) && p.s === q.s);
     const near = same.filter(p => stem(p.n).split(' ').some(w => w.length > 3 && st.includes(w)));
     let ds = shuffle(near).slice(0, 2); ds = ds.concat(shuffle(same.filter(p => !ds.includes(p))).slice(0, 3 - ds.length));
     const choices = shuffle([q, ...ds]);
@@ -583,15 +687,16 @@ function quizClick(id) {
   if (quiz.mode !== 'find' || quiz.answered) return;
   const q = quiz.list[quiz.i];
   if (!id) { const f = $('#qFeedback'); f.textContent = 'Click directly on a structure.'; f.className = ''; return; }
-  if (id === q.id) { quiz.fb.set(id, 'ok'); finishQuestion(true, q, 'Correct!'); }
-  else { quiz.fb.set(q.id, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, `Not quite \u2014 you chose: ${partById.get(id).n}`); frameBox(partBox(q), 3.5); }
+  const ids = groupIds(q.n);
+  if (ids.includes(id)) { for (const i of ids) quiz.fb.set(i, 'ok'); finishQuestion(true, q, 'Correct!'); }
+  else { for (const i of ids) quiz.fb.set(i, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, `Not quite \u2014 you chose: ${partById.get(id).n}`); frameBox(groupBox(q), 3.5); }
 }
 function nameAnswer(btn, c, q) {
   if (quiz.answered) return;
   const ok = c.id === q.id;
   for (const b of $('#qOpts').children) { if (b.textContent === q.n) b.classList.add('ok'); b.disabled = true; }
   if (!ok) btn.classList.add('bad');
-  quiz.fb.set(q.id, 'ok');
+  for (const i of groupIds(q.n)) quiz.fb.set(i, 'ok');
   finishQuestion(ok, q, ok ? 'Correct!' : `That was: ${q.n}`);
 }
 $('#qNext').onclick = () => { quiz.i++; nextQuestion(); };
@@ -631,7 +736,7 @@ $('#tabQuiz').onclick = () => setTab('quiz');
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
-  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
   camera.fov = w < h ? 44 : 32;
   const shift = (w > 760 && !$('#side').classList.contains('closed')) ? 175 : 0;   // keep the body centred beside the panel
   if (shift) camera.setViewOffset(w, h, -shift, 0, w, h); else camera.clearViewOffset();
@@ -646,7 +751,13 @@ function frame(now) {
     if (k >= 1) tween = null; markDirty();
   }
   if (controls.update()) markDirty();
-  if (dirty) { dirty = false; if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; } renderer.render(scene, camera); if (pins.size) updatePins(); }
+  if (dirty) {
+    dirty = false; aoDone = false; idleAt = now + 180;
+    if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; }
+    renderer.render(scene, camera); if (pins.size) updatePins();
+  } else if (aoOn && !aoDone && !tween && now > idleAt) {
+    aoDone = true; renderer.shadowMap.needsUpdate = false; drawAO();
+  }
   requestAnimationFrame(frame);
 }
 
@@ -662,7 +773,7 @@ function disposeBody() {
     }
     sysState[s.id] = { loaded: false, loading: null, visible: false, opacity: s.opacity ?? 1, meshes: [], mats: [] };
   }
-  partById.clear(); nameCount.clear(); meshOf.clear(); hidden.clear(); hoverId = null;
+  partById.clear(); nameGroups.clear(); meshOf.clear(); hidden.clear(); hoverId = null;
   for (const el of pins.values()) el.remove(); pins.clear();
 }
 async function loadBody(next) {
@@ -676,8 +787,8 @@ async function loadBody(next) {
     const mf = await r.json(); if (my !== epoch) return;
     manifest = mf;
     for (const p of manifest.parts) {
-      partById.set(p.id, p); nameCount.set(p.n, (nameCount.get(p.n) || 0) + 1);
-      p._n = norm(p.n + ' ' + alias(p.n)); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
+      partById.set(p.id, p); const k = nkey(p.n); if (!nameGroups.has(k)) nameGroups.set(k, []); nameGroups.get(k).push(p.id);
+      p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '')); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
     }
     for (const s of SYSTEMS) s.label = (sex === 'female' && s.labelF) ? s.labelF : s.labelM;
     const H = Math.max(...manifest.parts.map(p => p.b[4]));
@@ -704,7 +815,7 @@ $('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== s
     resize();
     requestAnimationFrame(frame);
     await loadBody('male');
-    window.__atlas = { THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
+    window.__atlas = { quizClick, groupIds, nextQuestion, composer, gtao, get aoDone() { return aoDone; }, THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
     document.body.dataset.ready = '1';
     if (innerWidth < 760) $('#side').classList.add('closed');
   } catch (e) { showError(e); }
