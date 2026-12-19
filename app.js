@@ -4,12 +4,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
-  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones (HRA female)', color: '#e6dabd', on: true },
-  { id: 'skeletal_h',    label: 'Bones (fitted)',       color: '#d9cfae', femaleOnly: true, on: true },
+  { id: 'skeletal',      label: 'Bones',                labelF: 'Bones: HRA female data', color: '#e6dabd', on: true },
+  { id: 'skeletal_h',    label: 'Bones: adapted from male',       color: '#d9cfae', femaleOnly: true, on: true },
   { id: 'connective',    label: 'Cartilage & ligaments', color: '#7fc7a4' },
-  { id: 'connective_h', label: 'Cartilage & ligaments (fitted)', color: '#7fc7a4', femaleOnly: true },
-  { id: 'muscular_h',    label: 'Muscles (fitted)',     color: '#b9473d', femaleOnly: true },
-  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles (HRA female, 16)', color: '#b9473d' },
+  { id: 'connective_h', label: 'Cartilage & ligaments: adapted from male', color: '#7fc7a4', femaleOnly: true },
+  { id: 'muscular_h',    label: 'Muscles: adapted from male', color: '#b9473d', femaleOnly: true },
+  { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles: HRA female data', color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
@@ -27,7 +27,7 @@ const SYSTEMS = [
 for (const s of SYSTEMS) s.labelM = s.label;
 const BODIES = {
   male:   { dir: 'data/',        sub: 'Adult male reference',                        note: '' },
-  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only 16 muscles. The skull, ribs, shoulder girdle, arm, hand and foot bones, about 400 muscles, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (layers marked "fitted"). They are an approximation: sex differences in their fine shape are NOT represented.' },
+  female: { dir: 'data-female/', sub: 'Adult female reference (partial)',           note: 'Female reference (HRA v1.10) is partial: organs, vessels, nervous system, skin, mouth and eyes are included, but the original skeleton covers only the vertebral column, sternum, pelvis and the femur/knee region and only 16 muscles. The skull, ribs, shoulder girdle, arm, hand and foot bones, 391 muscles, and the cartilage and ligaments are added from the male reference (BodyParts3D) and fitted to this female body by a landmark-based warp (labelled "adapted from male"). They are an approximation: sex differences in their fine shape are NOT represented.' },
 };
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
@@ -177,7 +177,7 @@ async function ensureSystem(id) {
   if (st.loading) return st.loading;
   const info = manifest.systems[id];
   if (!info) return;
-  const cell = document.querySelector(`#layers li[data-s="${id}"] .busy`);
+  const cell = document.querySelector(`#layers li[data-ids~="${id}"] .busy`);
   st.loading = (async () => {
     setLoading(true, `Loading ${SYS[id].label} (${(info.gz / 1e6).toFixed(1)} MB)…`);
     if (cell) cell.textContent = 'loading…';
@@ -211,7 +211,8 @@ function buildSystem(id, buf) {
     // without an offset the two surfaces flicker against each other (z-fighting), which showed up as dark patches on the liver.
     const onSurface = sex === 'female' && /impression|surface of liver|bare area|capsule of the liver|porta hepatis/i.test(p.n);
     // The greater omentum is a large sheet that would otherwise hide the whole bowel: draw it see-through.
-    const k = sex === 'female' && /omentum|epiploic/i.test(p.n) ? 0.35 : 1;
+    // The mouth lining (buccal mucosa) is an opaque sleeve around the jaw and teeth that would hide the mandible: draw it see-through too.
+    const k = sex === 'female' ? (/omentum|epiploic/i.test(p.n) ? 0.35 : /^buccal mucosa$/i.test(p.n) ? 0.2 : 1) : 1;
     const mat = mkMat(jitter(pc, p.id), { transparent: st.opacity * k < 1, opacity: st.opacity * k, depthWrite: st.opacity * k >= 1,
       ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) });
     mat.userData.k = k;
@@ -409,20 +410,40 @@ $('#shotBtn').onclick = () => {
 };
 
 /* ---------------------------------------------------------------- UI: layers, presets, search */
+/* One row per kind of structure. In the female body a row can drive two data layers (real HRA female data + parts adapted from the male reference); the tooltip says which is which. */
+const LAYER_GROUPS = [
+  { label: 'Bones', ids: ['skeletal', 'skeletal_h'] },
+  { label: 'Cartilage & ligaments', ids: ['connective', 'connective_h'] },
+  { label: 'Muscles', ids: ['muscular', 'muscular_h'] },
+];
+function layerRows() {
+  const rows = [], done = new Set();
+  for (const s of SYSTEMS) {
+    if (done.has(s.id) || !manifest.systems[s.id]) continue;
+    const g = LAYER_GROUPS.find(g => g.ids.includes(s.id));
+    const ids = (g ? g.ids : [s.id]).filter(i => manifest.systems[i]);
+    ids.forEach(i => done.add(i));
+    let tip = '';
+    if (sex === 'female' && ids.length > 1) tip = ids.map(i => `${manifest.systems[i].count} ${SYS[i].label.split(': ')[1] || ''}`).join(' + ') + '. Parts adapted from the male reference are an approximation.';
+    else if (sex === 'female' && g && ids[0].endsWith('_h')) tip = 'Adapted from the male reference: an approximation.';
+    rows.push({ ids, label: g ? g.label : s.label, color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
+  }
+  return rows;
+}
 function buildLayerUI() {
   const ul = $('#layers'); ul.innerHTML = '';
-  for (const s of SYSTEMS) {
-    const info = manifest.systems[s.id]; if (!info) continue;
-    const li = document.createElement('li'); li.dataset.s = s.id;
-    li.innerHTML = `<input type="checkbox" aria-label="${s.label}"><span class="nm"><i class="dot" style="display:inline-block;background:${s.color};margin-right:8px"></i>${s.label}<small>${info.count}</small> <span class="busy"></span></span><input type="range" min="5" max="100" value="${Math.round((s.opacity ?? 1) * 100)}" title="Opacity">`;
-    const cb = li.children[0]; cb.onchange = () => setSystemVisible(s.id, cb.checked);
+  for (const r of layerRows()) {
+    const li = document.createElement('li'); li.dataset.ids = r.ids.join(' ');
+    if (r.tip) li.title = r.tip;
+    li.innerHTML = `<input type="checkbox" aria-label="${r.label}"><span class="nm"><i class="dot" style="display:inline-block;background:${r.color};margin-right:8px"></i>${r.label}<small>${r.count}</small> <span class="busy"></span></span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}" title="Opacity">`;
+    const cb = li.children[0]; cb.onchange = () => { const on = cb.checked; return Promise.all(r.ids.map(i => setSystemVisible(i, on))); };
     li.children[1].onclick = () => { cb.checked = !cb.checked; cb.onchange(); };
-    li.children[2].oninput = (e) => setOpacity(s.id, +e.target.value / 100);
+    li.children[2].oninput = (e) => r.ids.forEach(i => setOpacity(i, +e.target.value / 100));
     ul.appendChild(li);
   }
 }
 function updateLayerUI() {
-  for (const li of document.querySelectorAll('#layers li')) { const st = sysState[li.dataset.s]; li.children[0].checked = st.visible || !!st.loading; }
+  for (const li of document.querySelectorAll('#layers li')) { const ids = li.dataset.ids.split(' '); li.children[0].checked = ids.some(i => sysState[i].visible || !!sysState[i].loading); }
 }
 $('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) setLayers(PRESETS[p]); };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
