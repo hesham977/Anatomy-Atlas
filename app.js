@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui3';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui4';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -863,7 +863,7 @@ async function loadBody(next) {
     PRESETS = Object.fromEntries(Object.entries(PRESETS_FULL).map(([k, v]) => [k, v.filter(i => manifest.systems[i])]));
     buildLayerUI();
     $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
-    const note = $('#bodyNote'); note.textContent = sex === 'female' ? t('note_female') : ''; note.hidden = sex !== 'female';
+    $('#bodyNote').hidden = true;
     for (const b of $('#bodySeg').children) b.classList.toggle('on', b.dataset.b === sex);
     for (const b of $('#quizTopics').children) { const off = sex === 'female' && (b.dataset.t === 'muscular' || b.dataset.t === 'nervous'); b.hidden = off; if (off) b.classList.remove('on'); }
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
@@ -1031,7 +1031,7 @@ function changeLang(id) {
   if (manifest) {
     for (const p of manifest.parts) p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '') + ' ' + allNames(p.n));
     $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
-    const note = $('#bodyNote'); note.textContent = sex === 'female' ? t('note_female') : ''; note.hidden = sex !== 'female';
+    $('#bodyNote').hidden = true;
     buildLayerUI(); updateLayerUI();
   }
   for (const [id, el] of pins) { const p = partById.get(id); if (p) el.lastChild.textContent = dn(p.n); }

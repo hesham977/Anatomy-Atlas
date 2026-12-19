@@ -1,7 +1,7 @@
 /* Sign-in, registration and public visit counters (Firebase Auth + Firestore, free Spark plan).
    Loaded after the atlas so it never delays the 3D model. */
-import { firebaseConfig } from './firebase-config.js?v=ui3';
-import { t } from './i18n.js?v=ui3';
+import { firebaseConfig } from './firebase-config.js?v=ui4';
+import { t } from './i18n.js?v=ui4';
 const V = '11.0.2', CDN = `https://www.gstatic.com/firebasejs/${V}`;
 const $ = (s) => document.querySelector(s);
 let A, F, auth, db;
@@ -90,5 +90,6 @@ function showUser(u) {
   else { b.classList.remove('in'); b.innerHTML = `<span data-i18n="au_signin">${t('au_signin')}</span>`; b.title = ''; }
 }
 export function relabel() { setMode(); if (auth) showUser(auth.currentUser); }
-wire();
-boot().catch((e) => console.warn('account', e.message));
+// The desktop (offline) app has no account features: hide them and do nothing.
+if (location.protocol === 'app:') { const b = $('.acct'); if (b) b.hidden = true; }
+else { wire(); boot().catch((e) => console.warn('account', e.message)); }
