@@ -1,0 +1,306 @@
+{
+ "id": "cardio",
+ "title": "Cardiovascular system",
+ "questions": [
+  {
+   "id": "CV01",
+   "stem": "A 58-year-old man has an inferior myocardial infarction with sinus bradycardia. Which artery most likely supplies the sinoatrial node in his heart?",
+   "options": [
+    "Left anterior descending artery",
+    "Right coronary artery",
+    "Circumflex artery in most people",
+    "Posterior interventricular artery from the circumflex",
+    "Left marginal artery"
+   ],
+   "answer": 1,
+   "explanation": "In about 60% of people the SA nodal artery arises from the right coronary artery, and in most people (right dominance) the AV nodal artery also comes from the RCA. Inferior infarcts from RCA occlusion therefore often cause bradycardia and heart block.",
+   "links": [
+    "Trunk of right coronary artery"
+   ]
+  },
+  {
+   "id": "CV02",
+   "stem": "Coronary dominance is defined by which artery gives rise to the:",
+   "options": [
+    "Left marginal artery",
+    "Posterior interventricular (descending) artery",
+    "Sinoatrial nodal artery",
+    "Conus artery",
+    "Anterior interventricular artery"
+   ],
+   "answer": 1,
+   "explanation": "The dominant artery gives the posterior interventricular artery. About 70-80% of hearts are right dominant, 5-10% left dominant (circumflex) and the rest codominant.",
+   "links": []
+  },
+  {
+   "id": "CV03",
+   "stem": "Occlusion of the anterior interventricular (LAD) artery mainly causes infarction of the:",
+   "options": [
+    "Inferior wall of the left ventricle",
+    "Anterior wall of the left ventricle and anterior two-thirds of the septum",
+    "Right atrium",
+    "Posterior wall of the left atrium",
+    "Right ventricle only"
+   ],
+   "answer": 1,
+   "explanation": "The LAD supplies the anterior left ventricle, the apex and the anterior two-thirds of the interventricular septum, including the bundle branches. It is the most commonly occluded coronary artery.",
+   "links": []
+  },
+  {
+   "id": "CV04",
+   "stem": "Most venous blood from the heart wall drains into the right atrium through the:",
+   "options": [
+    "Anterior cardiac veins",
+    "Coronary sinus",
+    "Venae cordis minimae",
+    "Superior vena cava",
+    "Pulmonary veins"
+   ],
+   "answer": 1,
+   "explanation": "The coronary sinus in the posterior atrioventricular groove receives the great, middle and small cardiac veins and opens into the right atrium between the IVC opening and the tricuspid valve.",
+   "links": []
+  },
+  {
+   "id": "CV05",
+   "stem": "Where is the mitral valve best heard with a stethoscope?",
+   "options": [
+    "Right second intercostal space at the sternal edge",
+    "Left second intercostal space at the sternal edge",
+    "Left fifth intercostal space in the midclavicular line (apex)",
+    "Left lower sternal edge",
+    "Right fifth intercostal space"
+   ],
+   "answer": 2,
+   "explanation": "Valve sounds are heard where blood flow carries them, not over the valve itself. Mitral at the apex, tricuspid at the left lower sternal edge, aortic at the right and pulmonary at the left second intercostal space.",
+   "links": []
+  },
+  {
+   "id": "CV06",
+   "stem": "Which structure separates the right atrium's smooth part (sinus venarum) from its rough, pectinate part?",
+   "options": [
+    "Fossa ovalis",
+    "Crista terminalis",
+    "Septomarginal trabecula",
+    "Chordae tendineae",
+    "Limbus of the fossa ovalis"
+   ],
+   "answer": 1,
+   "explanation": "The crista terminalis marks the junction of the embryonic sinus venosus (smooth part) and the primitive atrium (pectinate muscles). The SA node lies at its upper end near the SVC.",
+   "links": []
+  },
+  {
+   "id": "CV07",
+   "stem": "The septomarginal trabecula (moderator band) carries which part of the conducting system?",
+   "options": [
+    "Left bundle branch",
+    "Right bundle branch",
+    "Atrioventricular node",
+    "Bachmann's bundle",
+    "Bundle of His only"
+   ],
+   "answer": 1,
+   "explanation": "The moderator band runs from the septum to the base of the anterior papillary muscle in the right ventricle, carrying the right bundle branch so that the papillary muscle contracts in time.",
+   "links": [
+    "Anterior papillary muscle of right ventricle"
+   ]
+  },
+  {
+   "id": "CV08",
+   "stem": "Which great artery is the first branch of the arch of the aorta?",
+   "options": [
+    "Left common carotid artery",
+    "Brachiocephalic trunk",
+    "Left subclavian artery",
+    "Right subclavian artery",
+    "Thyroidea ima artery always"
+   ],
+   "answer": 1,
+   "explanation": "The arch gives the brachiocephalic trunk, left common carotid and left subclavian arteries, from right to left. The brachiocephalic trunk divides into right subclavian and right common carotid arteries.",
+   "links": [
+    "Arch of aorta"
+   ]
+  },
+  {
+   "id": "CV09",
+   "stem": "The ductus arteriosus connects which two vessels in the fetus?",
+   "options": [
+    "Umbilical vein and IVC",
+    "Pulmonary trunk and arch of the aorta",
+    "Right and left atria",
+    "Aorta and IVC",
+    "Pulmonary veins and left atrium"
+   ],
+   "answer": 1,
+   "explanation": "The ductus arteriosus shunts blood from the pulmonary trunk into the aortic arch, bypassing the lungs. It closes after birth and becomes the ligamentum arteriosum, hooked by the left recurrent laryngeal nerve.",
+   "links": [
+    "Arch of aorta"
+   ]
+  },
+  {
+   "id": "CV10",
+   "stem": "Which fetal shunt carries oxygenated placental blood past the liver?",
+   "options": [
+    "Foramen ovale",
+    "Ductus venosus",
+    "Ductus arteriosus",
+    "Umbilical arteries",
+    "Sinus venosus"
+   ],
+   "answer": 1,
+   "explanation": "The ductus venosus connects the umbilical vein to the IVC. After birth it becomes the ligamentum venosum; the umbilical vein becomes the ligamentum teres.",
+   "links": [
+    "Liver"
+   ]
+  },
+  {
+   "id": "CV11",
+   "stem": "Rib notching on a chest radiograph of a young adult with hypertension in the arms and weak femoral pulses suggests:",
+   "options": [
+    "Patent ductus arteriosus",
+    "Coarctation of the aorta",
+    "Tetralogy of Fallot",
+    "Atrial septal defect",
+    "Transposition of the great arteries"
+   ],
+   "answer": 1,
+   "explanation": "Narrowing of the aorta beyond the left subclavian artery forces blood through collaterals, especially enlarged intercostal arteries that erode the lower borders of the ribs.",
+   "links": []
+  },
+  {
+   "id": "CV12",
+   "stem": "Where is an abdominal aortic aneurysm most commonly found?",
+   "options": [
+    "Above the coeliac trunk",
+    "Between the renal arteries and the aortic bifurcation",
+    "At the origin of the SMA",
+    "In the thoracic aorta only",
+    "At the common iliac arteries only"
+   ],
+   "answer": 1,
+   "explanation": "Most abdominal aortic aneurysms are infrarenal. The aorta bifurcates at L4, level with the umbilicus and the iliac crests.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "CV13",
+   "stem": "The popliteal pulse is best felt:",
+   "options": [
+    "Over the patella",
+    "Deep in the popliteal fossa with the knee flexed",
+    "At the medial malleolus",
+    "Between the first and second metatarsals",
+    "In the femoral triangle"
+   ],
+   "answer": 1,
+   "explanation": "The popliteal artery is the deepest structure in the fossa, lying on the femur and joint capsule. Flexing the knee relaxes the deep fascia so it can be pressed against bone.",
+   "links": []
+  },
+  {
+   "id": "CV14",
+   "stem": "Which vein is used most often for coronary artery bypass grafts?",
+   "options": [
+    "Small saphenous vein",
+    "Great saphenous vein",
+    "Cephalic vein",
+    "Femoral vein",
+    "Basilic vein"
+   ],
+   "answer": 1,
+   "explanation": "The great saphenous vein is long, superficial and of suitable calibre. It is reversed so its valves do not block flow. The internal thoracic artery is the preferred arterial graft.",
+   "links": []
+  },
+  {
+   "id": "CV15",
+   "stem": "The great saphenous vein passes in front of which landmark at the ankle, where it is used for a venous cut-down?",
+   "options": [
+    "Lateral malleolus",
+    "Medial malleolus",
+    "Calcaneal tendon",
+    "Navicular tuberosity",
+    "Head of the fibula"
+   ],
+   "answer": 1,
+   "explanation": "The great saphenous vein lies consistently about 1 cm in front of the medial malleolus, accompanied by the saphenous nerve, which may be injured during cut-down.",
+   "links": []
+  },
+  {
+   "id": "CV16",
+   "stem": "Which veins join to form the portal vein?",
+   "options": [
+    "Splenic and superior mesenteric veins",
+    "Inferior mesenteric and renal veins",
+    "Hepatic veins",
+    "Left gastric and right gastric veins",
+    "Splenic and left renal veins"
+   ],
+   "answer": 0,
+   "explanation": "The portal vein forms behind the neck of the pancreas from the superior mesenteric and splenic veins; the inferior mesenteric vein usually joins the splenic vein.",
+   "links": [
+    "Pancreas"
+   ]
+  },
+  {
+   "id": "CV17",
+   "stem": "In portal hypertension, oesophageal varices form at the anastomosis between which veins?",
+   "options": [
+    "Superior and inferior rectal veins",
+    "Left gastric and oesophageal tributaries of the azygos vein",
+    "Paraumbilical and epigastric veins",
+    "Splenic and left renal veins",
+    "Colic and retroperitoneal veins"
+   ],
+   "answer": 1,
+   "explanation": "The left gastric (portal) vein anastomoses with the oesophageal veins draining to the azygos (systemic) at the lower oesophagus. Raised portal pressure dilates these, and rupture causes severe bleeding.",
+   "links": [
+    "Esophagus"
+   ]
+  },
+  {
+   "id": "CV18",
+   "stem": "The thoracic duct drains into the venous system at:",
+   "options": [
+    "Right subclavian vein",
+    "Junction of the left subclavian and left internal jugular veins",
+    "Superior vena cava directly",
+    "Azygos vein",
+    "Left renal vein"
+   ],
+   "answer": 1,
+   "explanation": "The thoracic duct begins at the cisterna chyli and ascends to empty at the left venous angle, draining all lymph except from the right upper quadrant of the body, which drains through the right lymphatic duct.",
+   "links": [
+    "Left internal jugular vein"
+   ]
+  },
+  {
+   "id": "CV19",
+   "stem": "A deep vein thrombosis in the leg that embolises will first lodge in the:",
+   "options": [
+    "Brain",
+    "Pulmonary arteries",
+    "Kidneys",
+    "Coronary arteries",
+    "Liver"
+   ],
+   "answer": 1,
+   "explanation": "Venous emboli travel through the IVC and right heart into the pulmonary arteries. Only with a right-to-left shunt (e.g. patent foramen ovale) can they reach the systemic circulation (paradoxical embolism).",
+   "links": [
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "CV20",
+   "stem": "The fibrous pericardium is fused inferiorly with which structure?",
+   "options": [
+    "Sternum",
+    "Central tendon of the diaphragm",
+    "Oesophagus",
+    "Vertebral bodies",
+    "Left lung"
+   ],
+   "answer": 1,
+   "explanation": "The fibrous pericardium blends with the central tendon of the diaphragm below and the adventitia of the great vessels above. It is inelastic, so rapid fluid build-up causes cardiac tamponade.",
+   "links": []
+  }
+ ]
+}

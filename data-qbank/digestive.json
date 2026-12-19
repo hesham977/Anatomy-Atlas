@@ -1,0 +1,313 @@
+{
+ "id": "digestive",
+ "title": "Digestive system",
+ "questions": [
+  {
+   "id": "DG01",
+   "stem": "A posterior duodenal ulcer erodes into an artery, causing massive bleeding. Which artery is most likely involved?",
+   "options": [
+    "Splenic artery",
+    "Gastroduodenal artery",
+    "Left gastric artery",
+    "Superior mesenteric artery",
+    "Right gastro-omental artery only"
+   ],
+   "answer": 1,
+   "explanation": "The gastroduodenal artery runs behind the first part of the duodenum. A posterior ulcer can erode it, while anterior ulcers more often perforate into the peritoneal cavity.",
+   "links": [
+    "Trunk of gastroduodenal artery"
+   ]
+  },
+  {
+   "id": "DG02",
+   "stem": "A gastric ulcer on the lesser curvature bleeds. Which artery is most likely eroded?",
+   "options": [
+    "Left gastric artery",
+    "Short gastric arteries",
+    "Gastroduodenal artery",
+    "Right gastro-omental artery",
+    "Splenic artery"
+   ],
+   "answer": 0,
+   "explanation": "The lesser curvature is supplied by the left and right gastric arteries; the left gastric (from the coeliac trunk) is the larger. The greater curvature is supplied by the gastro-omental and short gastric arteries.",
+   "links": [
+    "Stomach"
+   ]
+  },
+  {
+   "id": "DG03",
+   "stem": "Which three arteries arise from the coeliac trunk?",
+   "options": [
+    "Left gastric, splenic and common hepatic",
+    "Superior mesenteric, splenic and renal",
+    "Gastroduodenal, cystic and splenic",
+    "Left gastric, right gastric and hepatic",
+    "Inferior phrenic, splenic and SMA"
+   ],
+   "answer": 0,
+   "explanation": "The coeliac trunk arises at T12 and supplies the foregut through the left gastric, splenic and common hepatic arteries.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "DG04",
+   "stem": "Pain from the midgut (e.g. early appendicitis) is first felt in which region?",
+   "options": [
+    "Epigastrium",
+    "Periumbilical region",
+    "Suprapubic region",
+    "Right shoulder",
+    "Back"
+   ],
+   "answer": 1,
+   "explanation": "Visceral pain is referred to the dermatomes of the segments that supply the organ: foregut to the epigastrium, midgut (T10) to the umbilical region and hindgut to the suprapubic region.",
+   "links": [
+    "Vermiform appendix"
+   ]
+  },
+  {
+   "id": "DG05",
+   "stem": "The base of the appendix is located on the surface at:",
+   "options": [
+    "The midpoint of the inguinal ligament",
+    "McBurney's point, one-third of the way from the anterior superior iliac spine to the umbilicus",
+    "The umbilicus",
+    "The tip of the ninth costal cartilage",
+    "The pubic tubercle"
+   ],
+   "answer": 1,
+   "explanation": "The base of the appendix is constant at the convergence of the taeniae coli on the caecum; the tip is variable (retrocaecal most often). McBurney's point overlies the base.",
+   "links": [
+    "Vermiform appendix"
+   ]
+  },
+  {
+   "id": "DG06",
+   "stem": "Which feature distinguishes the jejunum from the ileum?",
+   "options": [
+    "More Peyer's patches",
+    "Longer vasa recta and fewer arcades",
+    "Thinner wall",
+    "More fat in the mesentery",
+    "Smaller diameter"
+   ],
+   "answer": 1,
+   "explanation": "The jejunum has a thicker wall, wider lumen, more prominent folds, long vasa recta and few arterial arcades. The ileum has more arcades, short vasa recta, more mesenteric fat and Peyer's patches.",
+   "links": []
+  },
+  {
+   "id": "DG07",
+   "stem": "A Meckel's diverticulum is a remnant of which embryonic structure?",
+   "options": [
+    "Urachus",
+    "Vitello-intestinal (omphalomesenteric) duct",
+    "Allantois",
+    "Ductus venosus",
+    "Thyroglossal duct"
+   ],
+   "answer": 1,
+   "explanation": "Meckel's diverticulum occurs in about 2% of people, about 2 feet from the ileocaecal valve on the antimesenteric border, and may contain gastric or pancreatic tissue that causes bleeding.",
+   "links": []
+  },
+  {
+   "id": "DG08",
+   "stem": "Bile flow from the liver to the duodenum passes in which order?",
+   "options": [
+    "Cystic duct, common hepatic duct, pancreatic duct",
+    "Hepatic ducts, common hepatic duct, common bile duct, ampulla of Vater",
+    "Common bile duct, cystic duct, hepatic ducts",
+    "Pancreatic duct, common bile duct, cystic duct",
+    "Accessory duct, minor papilla"
+   ],
+   "answer": 1,
+   "explanation": "Right and left hepatic ducts join to form the common hepatic duct; the cystic duct joins it to form the common bile duct, which joins the main pancreatic duct at the hepatopancreatic ampulla in the second part of the duodenum.",
+   "links": [
+    "Liver"
+   ]
+  },
+  {
+   "id": "DG09",
+   "stem": "In cholecystectomy, Calot's triangle is bounded by the cystic duct, the common hepatic duct and the:",
+   "options": [
+    "Portal vein",
+    "Inferior border of the liver",
+    "Hepatic artery proper",
+    "Duodenum",
+    "Gastroduodenal artery"
+   ],
+   "answer": 1,
+   "explanation": "The hepatobiliary (Calot's) triangle contains the cystic artery, usually from the right hepatic artery. It must be dissected to identify the cystic duct and artery safely.",
+   "links": [
+    "Liver"
+   ]
+  },
+  {
+   "id": "DG10",
+   "stem": "Gallbladder pain may be referred to the right shoulder because:",
+   "options": [
+    "The phrenic nerve (C3-C5) supplies the diaphragmatic peritoneum",
+    "Of the vagus nerve",
+    "Of the intercostal nerves",
+    "Of the greater splanchnic nerve directly",
+    "Of the accessory nerve"
+   ],
+   "answer": 0,
+   "explanation": "Irritation of the diaphragmatic peritoneum is carried by the phrenic nerve and referred to the C4 dermatome over the shoulder.",
+   "links": []
+  },
+  {
+   "id": "DG11",
+   "stem": "Which segment of the liver is the caudate lobe (Couinaud classification)?",
+   "options": [
+    "Segment I",
+    "Segment IV",
+    "Segment V",
+    "Segment VIII",
+    "Segment II"
+   ],
+   "answer": 0,
+   "explanation": "The caudate lobe (segment I) drains directly into the IVC by its own small veins, so it often enlarges in Budd-Chiari syndrome.",
+   "links": [
+    "Caudate lobe of liver"
+   ]
+  },
+  {
+   "id": "DG12",
+   "stem": "The epiploic (omental) foramen has which structure in its anterior boundary?",
+   "options": [
+    "Inferior vena cava",
+    "Hepatoduodenal ligament containing the portal triad",
+    "Caudate lobe",
+    "First part of the duodenum only",
+    "Pancreas"
+   ],
+   "answer": 1,
+   "explanation": "The free edge of the lesser omentum (portal vein, hepatic artery and bile duct) forms the anterior wall; the IVC forms the posterior wall. Compressing it (Pringle manoeuvre) controls liver bleeding.",
+   "links": [
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "DG13",
+   "stem": "Which part of the duodenum is retroperitoneal and crosses in front of the aorta and IVC?",
+   "options": [
+    "First part",
+    "Second part",
+    "Third (horizontal) part",
+    "Fourth part",
+    "Duodenal cap"
+   ],
+   "answer": 2,
+   "explanation": "The third part crosses at L3 between the SMA in front and the aorta behind; it can be compressed in SMA syndrome.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "DG14",
+   "stem": "Which part of the colon is intraperitoneal with a mesentery?",
+   "options": [
+    "Ascending colon",
+    "Descending colon",
+    "Transverse colon",
+    "Rectum lower third",
+    "Hepatic flexure only"
+   ],
+   "answer": 2,
+   "explanation": "The transverse and sigmoid colon have mesenteries and are mobile. The ascending and descending colon are secondarily retroperitoneal.",
+   "links": []
+  },
+  {
+   "id": "DG15",
+   "stem": "Which part of the colon is at the watershed between the superior and inferior mesenteric arteries, prone to ischaemia?",
+   "options": [
+    "Caecum",
+    "Hepatic flexure",
+    "Splenic flexure",
+    "Sigmoid colon",
+    "Ascending colon"
+   ],
+   "answer": 2,
+   "explanation": "At the splenic flexure (Griffiths' point) the marginal artery from the middle colic (SMA) and left colic (IMA) anastomose and may be weak, so ischaemic colitis often affects this area.",
+   "links": []
+  },
+  {
+   "id": "DG16",
+   "stem": "The lower oesophageal sphincter mechanism is supported by which part of the diaphragm?",
+   "options": [
+    "Left crus",
+    "Right crus",
+    "Central tendon",
+    "Median arcuate ligament",
+    "Costal part"
+   ],
+   "answer": 1,
+   "explanation": "Fibres of the right crus encircle the oesophageal hiatus at T10 and act as an external sphincter. A sliding hiatus hernia displaces the gastro-oesophageal junction above the diaphragm.",
+   "links": [
+    "Esophagus"
+   ]
+  },
+  {
+   "id": "DG17",
+   "stem": "Which nerve carries parasympathetic supply to the gut up to about two-thirds of the transverse colon?",
+   "options": [
+    "Pelvic splanchnic nerves",
+    "Vagus nerve",
+    "Greater splanchnic nerve",
+    "Lumbar splanchnic nerves",
+    "Pudendal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The vagus supplies foregut and midgut to near the splenic flexure; the pelvic splanchnic nerves (S2-S4) supply the distal colon and rectum.",
+   "links": []
+  },
+  {
+   "id": "DG18",
+   "stem": "Which salivary gland duct opens opposite the upper second molar?",
+   "options": [
+    "Submandibular duct",
+    "Parotid duct",
+    "Sublingual ducts",
+    "Von Ebner ducts",
+    "Lingual duct"
+   ],
+   "answer": 1,
+   "explanation": "The parotid (Stensen's) duct crosses masseter, pierces buccinator and opens on the cheek opposite the upper second molar. The submandibular (Wharton's) duct opens on the sublingual papilla beside the frenulum.",
+   "links": []
+  },
+  {
+   "id": "DG19",
+   "stem": "The tail of the pancreas lies in which ligament?",
+   "options": [
+    "Hepatoduodenal ligament",
+    "Splenorenal ligament",
+    "Gastrocolic ligament",
+    "Falciform ligament",
+    "Coronary ligament"
+   ],
+   "answer": 1,
+   "explanation": "The tail runs in the splenorenal ligament to the hilum of the spleen, with the splenic vessels. It may be injured during splenectomy.",
+   "links": [
+    "Pancreas",
+    "Spleen"
+   ]
+  },
+  {
+   "id": "DG20",
+   "stem": "Which muscle is the main voluntary component of continence at the anorectal junction?",
+   "options": [
+    "Internal anal sphincter",
+    "Puborectalis",
+    "Iliococcygeus",
+    "Coccygeus",
+    "Obturator internus"
+   ],
+   "answer": 1,
+   "explanation": "Puborectalis forms a sling around the anorectal junction, pulling it forward to create the anorectal angle. It relaxes during defecation.",
+   "links": [
+    "Rectum"
+   ]
+  }
+ ]
+}

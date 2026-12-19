@@ -49,6 +49,31 @@
    "id": "radiology",
    "file": "radiology.json",
    "n": 20
+  },
+  {
+   "id": "cardio",
+   "file": "cardio.json",
+   "n": 20
+  },
+  {
+   "id": "resp",
+   "file": "resp.json",
+   "n": 20
+  },
+  {
+   "id": "digestive",
+   "file": "digestive.json",
+   "n": 20
+  },
+  {
+   "id": "urogenital",
+   "file": "urogenital.json",
+   "n": 20
+  },
+  {
+   "id": "joints",
+   "file": "joints.json",
+   "n": 20
   }
  ]
 }

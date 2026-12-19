@@ -1,0 +1,309 @@
+{
+ "id": "urogenital",
+ "title": "Urogenital system",
+ "questions": [
+  {
+   "id": "UG01",
+   "stem": "A kidney stone is most likely to lodge at which site along the ureter?",
+   "options": [
+    "Renal papilla",
+    "Pelviureteric junction, pelvic brim and vesicoureteric junction",
+    "Middle of the abdominal ureter only",
+    "Bladder neck",
+    "Prostatic urethra"
+   ],
+   "answer": 1,
+   "explanation": "The ureter narrows at the pelviureteric junction, where it crosses the external iliac vessels at the pelvic brim, and where it passes obliquely through the bladder wall (the narrowest point).",
+   "links": [
+    "Right ureter"
+   ]
+  },
+  {
+   "id": "UG02",
+   "stem": "Ureteric colic typically radiates from 'loin to groin' because the ureter is supplied by segments:",
+   "options": [
+    "T5-T7",
+    "T11-L2",
+    "L4-S1",
+    "S2-S4",
+    "C3-C5"
+   ],
+   "answer": 1,
+   "explanation": "Visceral afferents from the ureter enter at T11-L2, so pain is referred along these dermatomes from the flank to the inguinal region and scrotum or labium.",
+   "links": [
+    "Left ureter"
+   ]
+  },
+  {
+   "id": "UG03",
+   "stem": "Which kidney is usually lower, and why?",
+   "options": [
+    "Left, because of the spleen",
+    "Right, because of the liver",
+    "Left, because of the heart",
+    "Right, because of the aorta",
+    "Both at the same level"
+   ],
+   "answer": 1,
+   "explanation": "The right kidney lies slightly lower (about 1-2 cm) because of the large liver above it. Both move down with inspiration.",
+   "links": [
+    "Right kidney",
+    "Liver"
+   ]
+  },
+  {
+   "id": "UG04",
+   "stem": "At the renal hilum, which structure is the most anterior?",
+   "options": [
+    "Renal pelvis",
+    "Renal artery",
+    "Renal vein",
+    "Ureter",
+    "Lymph node"
+   ],
+   "answer": 2,
+   "explanation": "From front to back: renal vein, renal artery, renal pelvis (VAP). The left renal vein is longer than the right, which is why the left kidney is preferred for donation.",
+   "links": [
+    "Left kidney"
+   ]
+  },
+  {
+   "id": "UG05",
+   "stem": "A horseshoe kidney cannot ascend normally because its isthmus is trapped by which artery?",
+   "options": [
+    "Coeliac trunk",
+    "Superior mesenteric artery",
+    "Inferior mesenteric artery",
+    "Renal artery",
+    "Common iliac artery"
+   ],
+   "answer": 2,
+   "explanation": "The fused lower poles form an isthmus that hooks under the inferior mesenteric artery, so the kidney stays low in the abdomen.",
+   "links": []
+  },
+  {
+   "id": "UG06",
+   "stem": "Which region of the bladder remains smooth whether full or empty?",
+   "options": [
+    "Apex",
+    "Trigone",
+    "Dome",
+    "Neck only",
+    "Fundus outside the trigone"
+   ],
+   "answer": 1,
+   "explanation": "The trigone, between the two ureteric orifices and the internal urethral orifice, is smooth and fixed. It develops from the mesonephric ducts rather than the urogenital sinus.",
+   "links": [
+    "Urinary bladder"
+   ]
+  },
+  {
+   "id": "UG07",
+   "stem": "A ruptured bladder at its dome (from a blow to a full bladder) leaks urine into:",
+   "options": [
+    "Retropubic space",
+    "Peritoneal cavity",
+    "Superficial perineal pouch",
+    "Ischio-anal fossa",
+    "Scrotum"
+   ],
+   "answer": 1,
+   "explanation": "The superior surface of the bladder is covered with peritoneum, so rupture of the dome causes intraperitoneal leakage. Extraperitoneal rupture, often with pelvic fractures, leaks into the retropubic space.",
+   "links": [
+    "Urinary bladder"
+   ]
+  },
+  {
+   "id": "UG08",
+   "stem": "Which spinal cord segments control the micturition reflex through parasympathetic fibres?",
+   "options": [
+    "T10-L2",
+    "S2-S4",
+    "L4-L5",
+    "C5-C6",
+    "T1-T4"
+   ],
+   "answer": 1,
+   "explanation": "Pelvic splanchnic nerves (S2-S4) contract the detrusor. Sympathetic fibres (T10-L2) relax it and contract the internal sphincter; the pudendal nerve controls the external sphincter.",
+   "links": [
+    "Urinary bladder"
+   ]
+  },
+  {
+   "id": "UG09",
+   "stem": "The testes develop on the posterior abdominal wall. Which structure guides their descent into the scrotum?",
+   "options": [
+    "Processus vaginalis only",
+    "Gubernaculum",
+    "Urachus",
+    "Mesonephric duct",
+    "Paramesonephric duct"
+   ],
+   "answer": 1,
+   "explanation": "The gubernaculum anchors the testis to the labioscrotal swelling and guides its descent. Failure of descent (cryptorchidism) raises the risk of infertility and cancer.",
+   "links": []
+  },
+  {
+   "id": "UG10",
+   "stem": "A painless scrotal swelling transilluminates and you can get above it. The most likely diagnosis is:",
+   "options": [
+    "Inguinal hernia",
+    "Hydrocele",
+    "Testicular tumour",
+    "Varicocele",
+    "Epididymitis"
+   ],
+   "answer": 1,
+   "explanation": "A hydrocele is fluid in the tunica vaginalis surrounding the testis. It transilluminates, and the cord above it is normal; an inguinal hernia extends up into the canal.",
+   "links": []
+  },
+  {
+   "id": "UG11",
+   "stem": "A left varicocele that appears suddenly in an older man should raise concern for:",
+   "options": [
+    "Right renal tumour",
+    "Left renal tumour obstructing the left renal vein",
+    "Inguinal hernia",
+    "Prostate hypertrophy",
+    "Hydrocele"
+   ],
+   "answer": 1,
+   "explanation": "The left testicular vein drains into the left renal vein at a right angle. A left renal tumour invading the renal vein can block it and cause a new varicocele.",
+   "links": [
+    "Left kidney"
+   ]
+  },
+  {
+   "id": "UG12",
+   "stem": "In testicular torsion, which structure twists, cutting off blood supply?",
+   "options": [
+    "Epididymis only",
+    "Spermatic cord",
+    "Vas deferens only",
+    "Tunica albuginea",
+    "Gubernaculum"
+   ],
+   "answer": 1,
+   "explanation": "Twisting of the spermatic cord occludes the testicular vessels. It often occurs in the 'bell-clapper' deformity with high attachment of the tunica vaginalis, which is usually bilateral.",
+   "links": []
+  },
+  {
+   "id": "UG13",
+   "stem": "Which gland produces most of the volume of semen?",
+   "options": [
+    "Prostate",
+    "Seminal vesicles",
+    "Bulbourethral glands",
+    "Testes",
+    "Epididymis"
+   ],
+   "answer": 1,
+   "explanation": "The seminal vesicles provide about 60-70% of the volume, including fructose for sperm. The prostate provides about 20-30%, including PSA.",
+   "links": []
+  },
+  {
+   "id": "UG14",
+   "stem": "Which part of the uterine tube is normally the narrowest?",
+   "options": [
+    "Infundibulum",
+    "Ampulla",
+    "Isthmus",
+    "Intramural (uterine) part",
+    "Fimbriae"
+   ],
+   "answer": 3,
+   "explanation": "The intramural part within the uterine wall is the narrowest; the isthmus is narrow and thick-walled. The ampulla is the widest and is where fertilisation usually occurs.",
+   "links": []
+  },
+  {
+   "id": "UG15",
+   "stem": "The ovary's lymph drains first to which nodes?",
+   "options": [
+    "Superficial inguinal",
+    "Para-aortic (lumbar)",
+    "Internal iliac",
+    "Sacral",
+    "Deep inguinal"
+   ],
+   "answer": 1,
+   "explanation": "Like the testis, the ovary drains along its vessels to para-aortic nodes at about L1-L2. Lymph from near the uterine horn may also pass along the round ligament to the superficial inguinal nodes.",
+   "links": [
+    "Abdominal aorta"
+   ]
+  },
+  {
+   "id": "UG16",
+   "stem": "The adrenal medulla is innervated by:",
+   "options": [
+    "Postganglionic sympathetic fibres",
+    "Preganglionic sympathetic fibres from the splanchnic nerves",
+    "Vagus nerve",
+    "Phrenic nerve",
+    "Pelvic splanchnic nerves"
+   ],
+   "answer": 1,
+   "explanation": "The medulla's chromaffin cells are modified postganglionic neurones that receive preganglionic fibres directly and release adrenaline and noradrenaline into the blood.",
+   "links": []
+  },
+  {
+   "id": "UG17",
+   "stem": "The right adrenal vein drains directly into the:",
+   "options": [
+    "Right renal vein",
+    "Inferior vena cava",
+    "Right gonadal vein",
+    "Portal vein",
+    "Azygos vein"
+   ],
+   "answer": 1,
+   "explanation": "The short right adrenal vein enters the IVC directly, which makes adrenalectomy on the right technically demanding. The left adrenal vein drains into the left renal vein.",
+   "links": [
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "UG18",
+   "stem": "Which renal structure lies between the renal pyramids and reaches to the renal sinus?",
+   "options": [
+    "Renal papillae",
+    "Renal columns (of Bertin)",
+    "Minor calyces",
+    "Medullary rays",
+    "Cortical labyrinth"
+   ],
+   "answer": 1,
+   "explanation": "Renal columns are extensions of cortex between the pyramids that carry the interlobar vessels. A prominent column can mimic a tumour on imaging.",
+   "links": [
+    "Right kidney"
+   ]
+  },
+  {
+   "id": "UG19",
+   "stem": "A woman's urethra is about how long, contributing to frequent urinary tract infections?",
+   "options": [
+    "1 cm",
+    "4 cm",
+    "10 cm",
+    "18 cm",
+    "25 cm"
+   ],
+   "answer": 1,
+   "explanation": "The female urethra is about 4 cm, compared with about 20 cm in males, and opens close to the vagina and anus, allowing bacteria to ascend easily.",
+   "links": []
+  },
+  {
+   "id": "UG20",
+   "stem": "The round ligament of the uterus passes through which canal to end in the labium majus?",
+   "options": [
+    "Femoral canal",
+    "Inguinal canal",
+    "Obturator canal",
+    "Pudendal canal",
+    "Sacral canal"
+   ],
+   "answer": 1,
+   "explanation": "The round ligament is a remnant of the gubernaculum. It crosses the pelvic brim, passes through the deep ring and inguinal canal, and blends into the labium majus.",
+   "links": []
+  }
+ ]
+}

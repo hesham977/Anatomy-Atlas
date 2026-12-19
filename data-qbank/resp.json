@@ -1,0 +1,294 @@
+{
+ "id": "resp",
+ "title": "Respiratory system",
+ "questions": [
+  {
+   "id": "RS01",
+   "stem": "A child inhales a peanut. In which main bronchus is it most likely to lodge?",
+   "options": [
+    "Left main bronchus",
+    "Right main bronchus",
+    "Trachea above the carina",
+    "Left upper lobe bronchus",
+    "Lingular bronchus"
+   ],
+   "answer": 1,
+   "explanation": "The right main bronchus is wider, shorter and more vertical than the left, so aspirated objects usually enter it.",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "RS02",
+   "stem": "A patient aspirates while lying supine. Which bronchopulmonary segment is most likely affected?",
+   "options": [
+    "Apical segment of the upper lobe",
+    "Superior (apical) segment of the right lower lobe",
+    "Medial segment of the middle lobe",
+    "Anterior basal segment",
+    "Lingula"
+   ],
+   "answer": 1,
+   "explanation": "In the supine position the superior segment bronchus of the lower lobe is the first posterior-pointing branch, so fluid runs into it. In upright patients, the posterior basal segments are affected.",
+   "links": []
+  },
+  {
+   "id": "RS03",
+   "stem": "How many lobes does the left lung have, and what replaces the middle lobe?",
+   "options": [
+    "Three; no replacement",
+    "Two; the lingula of the upper lobe",
+    "Two; the cardiac notch",
+    "Three; the lingula is a lobe",
+    "One; the hilum"
+   ],
+   "answer": 1,
+   "explanation": "The left lung has an upper and lower lobe separated by the oblique fissure. The lingula of the upper lobe corresponds to the right middle lobe.",
+   "links": []
+  },
+  {
+   "id": "RS04",
+   "stem": "At the hilum of the right lung, which structure is usually most superior (eparterial)?",
+   "options": [
+    "Right pulmonary artery",
+    "Right upper lobe bronchus",
+    "Superior pulmonary vein",
+    "Inferior pulmonary vein",
+    "Bronchial artery"
+   ],
+   "answer": 1,
+   "explanation": "On the right, the upper lobe bronchus arises above the pulmonary artery (eparterial bronchus). On the left, the pulmonary artery is the highest structure at the hilum.",
+   "links": []
+  },
+  {
+   "id": "RS05",
+   "stem": "The parietal pleura is sensitive to pain because it is supplied by:",
+   "options": [
+    "Vagus nerve only",
+    "Intercostal and phrenic nerves",
+    "Sympathetic trunk only",
+    "Pulmonary plexus",
+    "Recurrent laryngeal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The costal and peripheral diaphragmatic pleura are supplied by intercostal nerves; the mediastinal and central diaphragmatic pleura by the phrenic nerve, so pain can be referred to the shoulder. Visceral pleura has only autonomic supply.",
+   "links": []
+  },
+  {
+   "id": "RS06",
+   "stem": "A chest drain is inserted into the 'safe triangle'. Where should the needle pass relative to the rib?",
+   "options": [
+    "Along the lower border of the rib above",
+    "Just above the upper border of the rib below",
+    "Through the middle of the intercostal space touching both ribs",
+    "Behind the rib",
+    "Through the rib"
+   ],
+   "answer": 1,
+   "explanation": "The intercostal vein, artery and nerve run in the costal groove under the lower border of each rib. Passing just above the rib below avoids them. The safe triangle lies in the 4th-5th space, between the anterior and mid-axillary lines.",
+   "links": []
+  },
+  {
+   "id": "RS07",
+   "stem": "On full expiration, the lower border of the lung in the midaxillary line lies at about which rib?",
+   "options": [
+    "4th",
+    "6th",
+    "8th",
+    "10th",
+    "12th"
+   ],
+   "answer": 2,
+   "explanation": "A useful rule: the lung lies about two ribs above the pleura — rib 6 (midclavicular), 8 (midaxillary), 10 (paravertebral); the pleura reaches ribs 8, 10 and 12.",
+   "links": []
+  },
+  {
+   "id": "RS08",
+   "stem": "A stab wound just above the medial third of the clavicle can cause a pneumothorax because:",
+   "options": [
+    "The cervical pleura and lung apex rise above the clavicle",
+    "The diaphragm reaches the clavicle",
+    "The trachea ends there",
+    "The azygos vein lies there",
+    "Of the thoracic duct"
+   ],
+   "answer": 0,
+   "explanation": "The cupola of the pleura and apex of the lung project 2-3 cm above the medial third of the clavicle, into the root of the neck, protected only by the suprapleural membrane.",
+   "links": []
+  },
+  {
+   "id": "RS09",
+   "stem": "Which muscle is the main muscle of quiet inspiration?",
+   "options": [
+    "External intercostals",
+    "Diaphragm",
+    "Sternocleidomastoid",
+    "Scalenes",
+    "Internal intercostals"
+   ],
+   "answer": 1,
+   "explanation": "Contraction of the diaphragm lowers its domes and increases the vertical dimension of the thorax. Quiet expiration is mostly passive (elastic recoil).",
+   "links": []
+  },
+  {
+   "id": "RS10",
+   "stem": "The caval opening of the diaphragm lies at which vertebral level?",
+   "options": [
+    "T8",
+    "T10",
+    "T12",
+    "L1",
+    "T6"
+   ],
+   "answer": 0,
+   "explanation": "IVC at T8 (with the right phrenic nerve), oesophagus at T10 (with vagal trunks), aorta at T12 (with thoracic duct and azygos vein): 'I 8 10 eggs at 12'.",
+   "links": [
+    "Inferior vena cava"
+   ]
+  },
+  {
+   "id": "RS11",
+   "stem": "Bronchial arteries supplying the lung tissue usually arise from:",
+   "options": [
+    "Pulmonary trunk",
+    "Thoracic aorta (and third right posterior intercostal artery on the right)",
+    "Internal thoracic arteries",
+    "Subclavian arteries",
+    "Coronary arteries"
+   ],
+   "answer": 1,
+   "explanation": "Bronchial arteries carry oxygenated systemic blood to the bronchi and lung tissue. They are the usual source of massive haemoptysis, treated by bronchial artery embolisation.",
+   "links": []
+  },
+  {
+   "id": "RS12",
+   "stem": "Which cells of the alveoli produce surfactant?",
+   "options": [
+    "Type I pneumocytes",
+    "Type II pneumocytes",
+    "Alveolar macrophages",
+    "Club (Clara) cells",
+    "Goblet cells"
+   ],
+   "answer": 1,
+   "explanation": "Type II pneumocytes secrete surfactant, which lowers surface tension and prevents alveolar collapse. Premature infants lacking surfactant develop respiratory distress syndrome.",
+   "links": []
+  },
+  {
+   "id": "RS13",
+   "stem": "A Pancoast tumour at the lung apex causes ptosis and miosis on the same side by invading:",
+   "options": [
+    "Phrenic nerve",
+    "Cervical sympathetic chain (stellate ganglion)",
+    "Vagus nerve",
+    "Recurrent laryngeal nerve only",
+    "Long thoracic nerve"
+   ],
+   "answer": 1,
+   "explanation": "Apical tumours can invade the sympathetic chain (Horner syndrome) and the lower roots of the brachial plexus (C8-T1), causing pain and wasting of the small muscles of the hand.",
+   "links": []
+  },
+  {
+   "id": "RS14",
+   "stem": "Air in the pleural cavity under tension shifts the mediastinum:",
+   "options": [
+    "Toward the affected side",
+    "Away from the affected side",
+    "Upward only",
+    "No shift",
+    "Posteriorly only"
+   ],
+   "answer": 1,
+   "explanation": "In tension pneumothorax pressure builds on the affected side, pushing the trachea and mediastinum to the opposite side and kinking the great veins, which reduces venous return. Lobar collapse pulls the mediastinum toward the affected side.",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "RS15",
+   "stem": "The carina is normally at which vertebral level, level with the sternal angle?",
+   "options": [
+    "T2",
+    "T4-T5",
+    "T7",
+    "T10",
+    "C6"
+   ],
+   "answer": 1,
+   "explanation": "The trachea bifurcates at about the T4-T5 disc, in the plane of the sternal angle. Widening of the carinal angle may indicate enlarged subcarinal lymph nodes or left atrial enlargement.",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "RS16",
+   "stem": "Which part of the airway is the first to have alveoli in its wall?",
+   "options": [
+    "Terminal bronchiole",
+    "Respiratory bronchiole",
+    "Segmental bronchus",
+    "Lobar bronchus",
+    "Trachea"
+   ],
+   "answer": 1,
+   "explanation": "Respiratory bronchioles are the first part of the respiratory zone, with scattered alveoli. Terminal bronchioles are the last purely conducting airways.",
+   "links": []
+  },
+  {
+   "id": "RS17",
+   "stem": "Which nerve supplies sensation to the mucosa of the bronchi and mediates the cough reflex from the lower airways?",
+   "options": [
+    "Phrenic nerve",
+    "Vagus nerve",
+    "Intercostal nerves",
+    "Glossopharyngeal nerve",
+    "Greater splanchnic nerve"
+   ],
+   "answer": 1,
+   "explanation": "Vagal afferents through the pulmonary plexus carry cough and stretch sensation. Vagal efferents cause bronchoconstriction; sympathetic fibres cause bronchodilation.",
+   "links": []
+  },
+  {
+   "id": "RS18",
+   "stem": "In which part of the lung does tuberculosis typically reactivate in adults?",
+   "options": [
+    "Lower lobe bases",
+    "Apical and posterior segments of the upper lobes",
+    "Lingula",
+    "Middle lobe",
+    "Hilum only"
+   ],
+   "answer": 1,
+   "explanation": "High oxygen tension and poor lymphatic drainage at the apices favour Mycobacterium tuberculosis. Primary infection more often affects the mid and lower zones with hilar nodes.",
+   "links": []
+  },
+  {
+   "id": "RS19",
+   "stem": "The phrenic nerve passes into the thorax in front of which structure?",
+   "options": [
+    "Root of the lung",
+    "Subclavian artery, behind the subclavian vein",
+    "Oesophagus",
+    "Azygos vein",
+    "Sympathetic trunk"
+   ],
+   "answer": 1,
+   "explanation": "The phrenic nerve enters the thorax between the subclavian artery and vein and then descends anterior to the root of the lung. The vagus passes behind the lung root.",
+   "links": []
+  },
+  {
+   "id": "RS20",
+   "stem": "Lymph from the lungs drains first to which nodes before reaching the hilar nodes?",
+   "options": [
+    "Parasternal nodes",
+    "Intrapulmonary and bronchopulmonary nodes",
+    "Axillary nodes",
+    "Supraclavicular nodes directly",
+    "Inguinal nodes"
+   ],
+   "answer": 1,
+   "explanation": "Lung lymph drains through intrapulmonary and bronchopulmonary (hilar) nodes to tracheobronchial nodes, then to bronchomediastinal trunks. Spread to supraclavicular nodes indicates advanced disease.",
+   "links": []
+  }
+ ]
+}

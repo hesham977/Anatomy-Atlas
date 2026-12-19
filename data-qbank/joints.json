@@ -1,0 +1,286 @@
+{
+ "id": "joints",
+ "title": "Joints",
+ "questions": [
+  {
+   "id": "JT01",
+   "stem": "Which ligament is most often injured in an inversion ankle sprain?",
+   "options": [
+    "Deltoid ligament",
+    "Anterior talofibular ligament",
+    "Calcaneofibular ligament only",
+    "Posterior talofibular ligament",
+    "Spring ligament"
+   ],
+   "answer": 1,
+   "explanation": "Inversion with plantarflexion stretches the anterior talofibular ligament first, then the calcaneofibular. The strong deltoid ligament on the medial side is injured in eversion, often with an avulsion fracture.",
+   "links": []
+  },
+  {
+   "id": "JT02",
+   "stem": "A footballer is struck on the lateral side of the knee. Which classic triad of injuries can occur?",
+   "options": [
+    "ACL, LCL, lateral meniscus",
+    "ACL, MCL and medial meniscus",
+    "PCL, LCL, lateral meniscus",
+    "Patellar tendon, quadriceps, ACL",
+    "PCL, popliteus, ACL"
+   ],
+   "answer": 1,
+   "explanation": "A valgus blow tears the MCL, the attached medial meniscus and the ACL ('unhappy triad'). In practice the lateral meniscus is often injured too.",
+   "links": []
+  },
+  {
+   "id": "JT03",
+   "stem": "A positive anterior drawer test of the knee indicates injury to which ligament?",
+   "options": [
+    "Posterior cruciate",
+    "Anterior cruciate",
+    "Medial collateral",
+    "Lateral collateral",
+    "Patellar"
+   ],
+   "answer": 1,
+   "explanation": "The ACL prevents anterior displacement of the tibia on the femur. Excess anterior movement (drawer or Lachman test) suggests ACL rupture; posterior sag suggests PCL injury.",
+   "links": []
+  },
+  {
+   "id": "JT04",
+   "stem": "Which meniscus is more often injured, and why?",
+   "options": [
+    "Lateral, because it is larger",
+    "Medial, because it is attached to the MCL and less mobile",
+    "Lateral, because it is attached to popliteus",
+    "Medial, because it is thinner",
+    "Both equally"
+   ],
+   "answer": 1,
+   "explanation": "The C-shaped medial meniscus is firmly attached to the joint capsule and MCL, so it cannot move away from the femoral condyle during twisting. Popliteus pulls the lateral meniscus away, protecting it.",
+   "links": []
+  },
+  {
+   "id": "JT05",
+   "stem": "Which muscle 'unlocks' the fully extended knee?",
+   "options": [
+    "Quadriceps femoris",
+    "Popliteus",
+    "Gastrocnemius",
+    "Sartorius",
+    "Biceps femoris"
+   ],
+   "answer": 1,
+   "explanation": "Popliteus laterally rotates the femur on the fixed tibia (or medially rotates the tibia), undoing the screw-home locking of full extension so that flexion can begin.",
+   "links": []
+  },
+  {
+   "id": "JT06",
+   "stem": "Which is the most common direction of shoulder (glenohumeral) dislocation?",
+   "options": [
+    "Posterior",
+    "Anterior (subcoracoid)",
+    "Inferior",
+    "Superior",
+    "Intrathoracic"
+   ],
+   "answer": 1,
+   "explanation": "Over 95% are anterior, usually from abduction and lateral rotation, because the capsule is weakest anteroinferiorly. The axillary nerve is at risk.",
+   "links": []
+  },
+  {
+   "id": "JT07",
+   "stem": "Which rotator cuff tendon is most often torn?",
+   "options": [
+    "Supraspinatus",
+    "Infraspinatus",
+    "Teres minor",
+    "Subscapularis",
+    "Long head of biceps"
+   ],
+   "answer": 0,
+   "explanation": "The supraspinatus tendon passes under the coraco-acromial arch, where it is compressed and degenerates (impingement). Patients have a painful arc and weak initiation of abduction.",
+   "links": []
+  },
+  {
+   "id": "JT08",
+   "stem": "Which type of joint is the pubic symphysis?",
+   "options": [
+    "Synovial plane joint",
+    "Secondary cartilaginous (symphysis)",
+    "Primary cartilaginous (synchondrosis)",
+    "Fibrous suture",
+    "Syndesmosis"
+   ],
+   "answer": 1,
+   "explanation": "Symphyses have hyaline cartilage covering the bones and a fibrocartilage disc between them, as in the pubic symphysis and intervertebral discs. Primary cartilaginous joints are growth plates.",
+   "links": []
+  },
+  {
+   "id": "JT09",
+   "stem": "The distal tibiofibular joint is an example of:",
+   "options": [
+    "Synovial hinge joint",
+    "Syndesmosis (fibrous joint)",
+    "Symphysis",
+    "Synovial pivot joint",
+    "Gomphosis"
+   ],
+   "answer": 1,
+   "explanation": "A syndesmosis joins bones with an interosseous membrane or ligament. 'High ankle sprains' injure the distal tibiofibular syndesmosis.",
+   "links": []
+  },
+  {
+   "id": "JT10",
+   "stem": "A child is lifted by the hand and then refuses to use the arm. The radial head has slipped out of which ligament?",
+   "options": [
+    "Ulnar collateral",
+    "Annular ligament",
+    "Radial collateral only",
+    "Interosseous membrane",
+    "Quadrate ligament"
+   ],
+   "answer": 1,
+   "explanation": "In 'pulled elbow' the radial head subluxes from the annular ligament, which encircles it at the proximal radio-ulnar joint. It is reduced by supination and flexion.",
+   "links": []
+  },
+  {
+   "id": "JT11",
+   "stem": "Which ligament of the hip joint is the strongest and prevents hyperextension?",
+   "options": [
+    "Ischiofemoral",
+    "Pubofemoral",
+    "Iliofemoral (Y ligament)",
+    "Ligament of the head of the femur",
+    "Transverse acetabular"
+   ],
+   "answer": 2,
+   "explanation": "The iliofemoral ligament is the strongest ligament in the body and tightens in extension, allowing standing with little muscle effort.",
+   "links": []
+  },
+  {
+   "id": "JT12",
+   "stem": "In a posterior hip dislocation (e.g. a dashboard injury), which nerve is at greatest risk?",
+   "options": [
+    "Femoral nerve",
+    "Sciatic nerve",
+    "Obturator nerve",
+    "Superior gluteal nerve",
+    "Genitofemoral nerve"
+   ],
+   "answer": 1,
+   "explanation": "The flexed, adducted hip is driven backward, and the femoral head can stretch or injure the sciatic nerve lying behind it. The limb appears short, flexed, adducted and medially rotated.",
+   "links": []
+  },
+  {
+   "id": "JT13",
+   "stem": "Which joint allows pronation and supination of the forearm together with the proximal radio-ulnar joint?",
+   "options": [
+    "Humero-ulnar joint",
+    "Distal radio-ulnar joint",
+    "Radiocarpal joint",
+    "Midcarpal joint",
+    "Carpometacarpal joint of the thumb"
+   ],
+   "answer": 1,
+   "explanation": "The radius rotates around the ulna at both radio-ulnar joints (pivot joints), with the triangular fibrocartilage complex stabilising the distal joint.",
+   "links": []
+  },
+  {
+   "id": "JT14",
+   "stem": "Which type of synovial joint is the first carpometacarpal joint of the thumb?",
+   "options": [
+    "Hinge",
+    "Saddle (sellar)",
+    "Ball and socket",
+    "Pivot",
+    "Plane"
+   ],
+   "answer": 1,
+   "explanation": "The saddle-shaped surfaces allow flexion, extension, abduction, adduction and opposition. It is a common site of osteoarthritis.",
+   "links": []
+  },
+  {
+   "id": "JT15",
+   "stem": "The scaphoid is fractured. Which part is at risk of avascular necrosis?",
+   "options": [
+    "Distal pole",
+    "Proximal pole",
+    "Tubercle",
+    "Waist only",
+    "Hamulus"
+   ],
+   "answer": 1,
+   "explanation": "Blood vessels enter the scaphoid mainly at its distal end, so a fracture through the waist can cut off supply to the proximal fragment.",
+   "links": []
+  },
+  {
+   "id": "JT16",
+   "stem": "Which artery is at risk in an intracapsular fracture of the femoral neck, leading to avascular necrosis of the head?",
+   "options": [
+    "Artery of the ligament of the head",
+    "Retinacular branches of the medial circumflex femoral artery",
+    "Perforating arteries",
+    "Lateral femoral cutaneous artery",
+    "Obturator artery trunk"
+   ],
+   "answer": 1,
+   "explanation": "The retinacular arteries, mainly from the medial circumflex femoral, run along the neck under the synovial reflection. In adults the artery of the ligament of the head supplies little.",
+   "links": []
+  },
+  {
+   "id": "JT17",
+   "stem": "Which joint does the knee resemble functionally, despite permitting slight rotation?",
+   "options": [
+    "Pivot joint",
+    "Modified hinge joint",
+    "Saddle joint",
+    "Ball and socket",
+    "Plane joint"
+   ],
+   "answer": 1,
+   "explanation": "The knee is a modified hinge (bicondylar) synovial joint. It mainly flexes and extends, with some rotation when flexed and screw-home locking in extension.",
+   "links": []
+  },
+  {
+   "id": "JT18",
+   "stem": "Inversion and eversion of the foot occur mainly at which joints?",
+   "options": [
+    "Ankle (talocrural) joint",
+    "Subtalar and transverse tarsal joints",
+    "Metatarsophalangeal joints",
+    "Tibiofibular joints",
+    "Tarsometatarsal joints only"
+   ],
+   "answer": 1,
+   "explanation": "The talocrural joint allows plantarflexion and dorsiflexion. Inversion and eversion take place at the subtalar (talocalcaneal) and transverse tarsal (talonavicular and calcaneocuboid) joints.",
+   "links": []
+  },
+  {
+   "id": "JT19",
+   "stem": "The spring (plantar calcaneonavicular) ligament supports which structure?",
+   "options": [
+    "Lateral longitudinal arch",
+    "Head of the talus in the medial longitudinal arch",
+    "Transverse arch only",
+    "Calcaneal tendon",
+    "Fifth metatarsal"
+   ],
+   "answer": 1,
+   "explanation": "The spring ligament runs from the sustentaculum tali to the navicular and supports the head of the talus. Its failure, often with tibialis posterior dysfunction, causes flat foot.",
+   "links": []
+  },
+  {
+   "id": "JT20",
+   "stem": "Hilton's law states that the nerves supplying a joint also supply:",
+   "options": [
+    "The skin of the opposite limb",
+    "The muscles moving the joint and the skin over their insertions",
+    "Only the joint capsule",
+    "The bone marrow",
+    "The blood vessels only"
+   ],
+   "answer": 1,
+   "explanation": "For example, the obturator and femoral nerves supply both the hip and knee, which is why hip disease can present as knee pain.",
+   "links": []
+  }
+ ]
+}
