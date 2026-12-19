@@ -1,0 +1,351 @@
+{
+ "id": "thorax",
+ "title": "Thorax",
+ "questions": [
+  {
+   "id": "TH01",
+   "type": "sba",
+   "stem": "A chest drain is inserted in the mid-axillary line. Why is the needle passed just above the upper border of a rib?",
+   "options": [
+    "To avoid the internal thoracic artery",
+    "To avoid the intercostal vein, artery and nerve, which run along the lower border of the rib",
+    "Because the pleura is thinnest there",
+    "To avoid the long thoracic nerve",
+    "Because the intercostal muscles are absent there"
+   ],
+   "answer": 1,
+   "explanation": "The intercostal vein, artery and nerve (VAN, from above down) run in the costal groove along the inferior border of each rib, between the internal and innermost intercostal muscles. Entering just above a rib keeps the needle away from the main bundle.",
+   "links": []
+  },
+  {
+   "id": "TH02",
+   "type": "sba",
+   "stem": "A peanut is inhaled by a child sitting upright. Into which main bronchus is it most likely to pass?",
+   "options": [
+    "Left main bronchus, because it is longer",
+    "Right main bronchus, because it is wider, shorter and more vertical",
+    "Left main bronchus, because it is more vertical",
+    "Either bronchus equally",
+    "Right main bronchus, because it lies anterior to the oesophagus"
+   ],
+   "answer": 1,
+   "explanation": "The right main bronchus is wider, shorter and runs more vertically than the left, so inhaled foreign bodies usually enter it, most often reaching the right lower lobe (or its posterior segment when supine).",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "TH03",
+   "type": "sba",
+   "stem": "At which vertebral level does the trachea bifurcate in a person lying supine, at the level of the sternal angle?",
+   "options": [
+    "C6",
+    "T2",
+    "T4-T5",
+    "T7",
+    "T10"
+   ],
+   "answer": 2,
+   "explanation": "The plane of the sternal angle (of Louis) passes through the T4-T5 intervertebral disc. It marks the bifurcation of the trachea, the beginning and end of the arch of the aorta, the second costal cartilages and the junction of the superior and inferior mediastinum. In the upright living person the carina may lie a little lower.",
+   "links": [
+    "Manubrium of sternum",
+    "Body of sternum",
+    "Trachea"
+   ]
+  },
+  {
+   "id": "TH04",
+   "type": "sba",
+   "stem": "An ECG shows an inferior myocardial infarction with complete heart block. Occlusion of which artery most likely caused both?",
+   "options": [
+    "Left anterior descending artery",
+    "Left circumflex artery",
+    "Right coronary artery",
+    "Left marginal artery",
+    "Diagonal branch of the anterior interventricular artery"
+   ],
+   "answer": 2,
+   "explanation": "In most people (right-dominant circulation) the right coronary artery supplies the inferior (diaphragmatic) wall and gives the atrioventricular nodal branch, and in about 60% the sinu-atrial nodal branch. Its occlusion can therefore cause an inferior infarction with heart block.",
+   "links": [
+    "Trunk of right coronary artery",
+    "Posterior interventricular branch of right coronary artery"
+   ]
+  },
+  {
+   "id": "TH05",
+   "type": "sba",
+   "stem": "Where is the aortic valve best heard with a stethoscope?",
+   "options": [
+    "Left 2nd intercostal space at the sternal border",
+    "Right 2nd intercostal space at the sternal border",
+    "Left 4th intercostal space at the sternal border",
+    "Left 5th intercostal space in the mid-clavicular line",
+    "Right 4th intercostal space at the sternal border"
+   ],
+   "answer": 1,
+   "explanation": "Valve sounds are heard where the blood flow carries them, not over the valves themselves. Aortic: right 2nd intercostal space; pulmonary: left 2nd; tricuspid: left lower sternal border (4th-5th space); mitral: apex, left 5th intercostal space in the mid-clavicular line.",
+   "links": [
+    "Ascending aorta"
+   ]
+  },
+  {
+   "id": "TH06",
+   "type": "sba",
+   "stem": "Which nerve passes anterior to the root of the lung on its way to the diaphragm?",
+   "options": [
+    "Vagus nerve",
+    "Phrenic nerve",
+    "Recurrent laryngeal nerve",
+    "Greater splanchnic nerve",
+    "Sympathetic trunk"
+   ],
+   "answer": 1,
+   "explanation": "The phrenic nerves (C3-C5) descend anterior to the lung roots, between the fibrous pericardium and mediastinal pleura, and supply the diaphragm. The vagus nerves pass posterior to the lung roots.",
+   "links": [
+    "Diaphragm"
+   ]
+  },
+  {
+   "id": "TH07",
+   "type": "sba",
+   "stem": "Hoarseness develops in a patient with an aneurysm of the arch of the aorta. Which nerve is compressed?",
+   "options": [
+    "Right recurrent laryngeal nerve",
+    "Left recurrent laryngeal nerve",
+    "Left phrenic nerve",
+    "External laryngeal nerve",
+    "Hypoglossal nerve"
+   ],
+   "answer": 1,
+   "explanation": "The left recurrent laryngeal nerve hooks under the arch of the aorta, lateral to the ligamentum arteriosum, before ascending in the tracheo-oesophageal groove. It supplies all the intrinsic laryngeal muscles except cricothyroid, so compression causes vocal fold paralysis and hoarseness. The right recurrent laryngeal nerve hooks under the right subclavian artery.",
+   "links": [
+    "Arch of aorta"
+   ]
+  },
+  {
+   "id": "TH08",
+   "type": "sba",
+   "stem": "A fluid collection in the pleural cavity of an upright patient first accumulates in which recess?",
+   "options": [
+    "Costomediastinal recess",
+    "Costodiaphragmatic recess",
+    "Cupula of the pleura",
+    "Oblique fissure",
+    "Pulmonary ligament"
+   ],
+   "answer": 1,
+   "explanation": "The costodiaphragmatic recess is the lowest part of the pleural cavity in the upright position, so effusions collect there first and blunt the costophrenic angle on a chest radiograph. It extends to about the 8th rib in the mid-clavicular line, the 10th in the mid-axillary line and the 12th posteriorly.",
+   "links": []
+  },
+  {
+   "id": "TH09",
+   "type": "sba",
+   "stem": "Which chamber forms most of the sternocostal (anterior) surface of the heart?",
+   "options": [
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium",
+    "Right atrium",
+    "Both atria equally"
+   ],
+   "answer": 1,
+   "explanation": "The right ventricle forms most of the anterior surface. The left ventricle forms the apex and most of the left border and diaphragmatic surface, and the left atrium forms most of the base (posterior surface), where it lies in front of the oesophagus.",
+   "links": [
+    "Wall of ventricle",
+    "Cavity of right ventricle"
+   ]
+  },
+  {
+   "id": "TH10",
+   "type": "sba",
+   "stem": "An enlarged left atrium, as in mitral stenosis, may cause difficulty in swallowing. Which structure does it compress?",
+   "options": [
+    "Trachea",
+    "Oesophagus",
+    "Thoracic duct",
+    "Azygos vein",
+    "Left main bronchus only"
+   ],
+   "answer": 1,
+   "explanation": "The left atrium forms the posterior surface of the heart and lies directly in front of the oesophagus, separated only by the oblique pericardial sinus. Enlargement indents the oesophagus (seen on a barium swallow) and can cause dysphagia.",
+   "links": [
+    "Esophagus"
+   ]
+  },
+  {
+   "id": "TH11",
+   "type": "sba",
+   "stem": "Through which opening of the diaphragm does the inferior vena cava pass, and at what level?",
+   "options": [
+    "Aortic hiatus at T12",
+    "Oesophageal hiatus at T10",
+    "Caval opening in the central tendon at T8",
+    "Caval opening in the right crus at T10",
+    "Sternocostal triangle at T7"
+   ],
+   "answer": 2,
+   "explanation": "The caval opening lies in the central tendon at T8 and transmits the inferior vena cava and branches of the right phrenic nerve. The oesophageal hiatus (T10) lies in the right crus, and the aortic hiatus (T12) lies behind the median arcuate ligament.",
+   "links": [
+    "Inferior vena cava",
+    "Diaphragm"
+   ]
+  },
+  {
+   "id": "TH12",
+   "type": "sba",
+   "stem": "A patient is stabbed in the 4th left intercostal space near the sternum and develops hypotension, distended neck veins and muffled heart sounds. Where has blood collected?",
+   "options": [
+    "Left pleural cavity",
+    "Pericardial cavity",
+    "Anterior mediastinum outside the pericardium",
+    "Right pleural cavity",
+    "Oblique pericardial sinus only, without cardiac compression"
+   ],
+   "answer": 1,
+   "explanation": "Blood in the pericardial cavity cannot escape the inelastic fibrous pericardium, so it compresses the heart (cardiac tamponade). Beck's triad is hypotension, raised jugular venous pressure and muffled heart sounds. The 4th left intercostal space at the sternal border overlies the right ventricle.",
+   "links": [
+    "Wall of ventricle",
+    "Wall of right atrium",
+    "Wall of left atrium"
+   ]
+  },
+  {
+   "id": "TH13",
+   "type": "sba",
+   "stem": "Which vessel arches over the root of the right lung to drain into the superior vena cava?",
+   "options": [
+    "Hemi-azygos vein",
+    "Azygos vein",
+    "Right brachiocephalic vein",
+    "Right superior pulmonary vein",
+    "Thoracic duct"
+   ],
+   "answer": 1,
+   "explanation": "The azygos vein ascends on the right of the vertebral bodies and arches forward over the root of the right lung at about T4 to enter the superior vena cava. It links the superior and inferior caval systems and is an important collateral route.",
+   "links": [
+    "Azygos vein",
+    "Superior vena cava"
+   ]
+  },
+  {
+   "id": "TH14",
+   "type": "sba",
+   "stem": "Which lobe of the lung lies mainly anterior and is best auscultated over the anterior chest wall below the 4th costal cartilage on the right?",
+   "options": [
+    "Right upper lobe",
+    "Right middle lobe",
+    "Right lower lobe",
+    "Lingula of the left upper lobe",
+    "Left lower lobe"
+   ],
+   "answer": 1,
+   "explanation": "The horizontal fissure runs along the 4th rib and costal cartilage on the right, and the oblique fissure runs from about T3-T4 posteriorly to the 6th costal cartilage anteriorly. The middle lobe lies between them and faces mainly anteriorly. The lower lobes are best heard posteriorly.",
+   "links": [
+    "Middle lobe of right lung"
+   ]
+  },
+  {
+   "id": "TH15",
+   "type": "sba",
+   "stem": "The thoracic duct drains into the venous system at which site?",
+   "options": [
+    "Right subclavian vein",
+    "Junction of the left internal jugular and left subclavian veins",
+    "Superior vena cava",
+    "Azygos vein",
+    "Junction of the right internal jugular and right subclavian veins"
+   ],
+   "answer": 1,
+   "explanation": "The thoracic duct begins at the cisterna chyli (about L1-L2), ascends through the aortic hiatus and posterior mediastinum, crosses to the left at about T4-T5 and ends at the left venous angle. It drains lymph from the whole body except the right upper quadrant (right head, neck, upper limb and right thorax).",
+   "links": []
+  },
+  {
+   "id": "TH16",
+   "type": "sba",
+   "stem": "A newborn has a continuous 'machinery' murmur. Failure of closure of which fetal channel is the most likely cause?",
+   "options": [
+    "Foramen ovale",
+    "Ductus arteriosus",
+    "Ductus venosus",
+    "Umbilical vein",
+    "Sinus venosus"
+   ],
+   "answer": 1,
+   "explanation": "The ductus arteriosus connects the pulmonary trunk to the arch of the aorta and normally closes functionally within days of birth, becoming the ligamentum arteriosum. A patent ductus arteriosus causes a continuous machinery murmur below the left clavicle.",
+   "links": [
+    "Arch of aorta",
+    "Pulmonary trunk"
+   ]
+  },
+  {
+   "id": "TH17",
+   "type": "sba",
+   "stem": "Pain from myocardial ischaemia is commonly referred to the medial side of the left arm. Through which spinal segments do the visceral pain fibres from the heart enter the spinal cord?",
+   "options": [
+    "C3-C5",
+    "T1-T4 (T5)",
+    "T10-L1",
+    "S2-S4",
+    "C5-C6 only"
+   ],
+   "answer": 1,
+   "explanation": "Cardiac pain afferents travel with sympathetic cardiac nerves to the upper thoracic segments (T1-T4/T5). The same segments receive somatic input from the medial arm (T1-T2 via the intercostobrachial and medial cutaneous nerves) and the chest wall, so the pain is referred there.",
+   "links": [
+    "Wall of ventricle"
+   ]
+  },
+  {
+   "id": "TH18",
+   "type": "sba",
+   "stem": "Which muscle is the main muscle of quiet inspiration?",
+   "options": [
+    "External intercostals",
+    "Diaphragm",
+    "Sternocleidomastoid",
+    "Scalenes",
+    "Pectoralis minor"
+   ],
+   "answer": 1,
+   "explanation": "Contraction of the diaphragm lowers its domes and increases the vertical diameter of the thorax, accounting for most of the tidal volume at rest. The intercostals stiffen and raise the ribs; the neck and pectoral muscles act as accessory muscles in forced inspiration.",
+   "links": [
+    "Diaphragm"
+   ]
+  },
+  {
+   "id": "TH19",
+   "type": "sba",
+   "stem": "Which structure is the first branch of the arch of the aorta?",
+   "options": [
+    "Left common carotid artery",
+    "Brachiocephalic trunk",
+    "Left subclavian artery",
+    "Right coronary artery",
+    "Right subclavian artery"
+   ],
+   "answer": 1,
+   "explanation": "From right to left the arch gives the brachiocephalic trunk, the left common carotid artery and the left subclavian artery. The coronary arteries arise from the aortic sinuses of the ascending aorta, before the arch.",
+   "links": [
+    "Brachiocephalic trunk",
+    "Arch of aorta"
+   ]
+  },
+  {
+   "id": "TH20",
+   "type": "sba",
+   "stem": "In an adult, the apex beat is normally felt at which site?",
+   "options": [
+    "Left 2nd intercostal space at the sternal border",
+    "Left 5th intercostal space in the mid-clavicular line",
+    "Left 7th intercostal space in the anterior axillary line",
+    "Xiphisternal junction",
+    "Right 5th intercostal space in the mid-clavicular line"
+   ],
+   "answer": 1,
+   "explanation": "The apex of the heart, formed by the left ventricle, lies behind the left 5th intercostal space about 9 cm from the midline, near the mid-clavicular line. Displacement laterally or downward suggests cardiac enlargement or mediastinal shift.",
+   "links": [
+    "Wall of ventricle",
+    "Cavity of left ventricle"
+   ]
+  }
+ ]
+}

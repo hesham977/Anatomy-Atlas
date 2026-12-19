@@ -9,6 +9,11 @@
    "id": "lower_limb",
    "file": "lower_limb.json",
    "n": 20
+  },
+  {
+   "id": "thorax",
+   "file": "thorax.json",
+   "n": 20
   }
  ]
 }
