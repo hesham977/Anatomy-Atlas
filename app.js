@@ -812,26 +812,23 @@ $('#quizMode').onclick = (e) => {
 $('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
 $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
 
-let radMod = null, histoMod = null;                                     // imaging section (rad.js), loaded on first use
+let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
-  const q = t === 'quiz', r = t === 'rad', h = t === 'histo';
-  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r); $('#tabHisto').classList.toggle('on', h);
+  const q = t === 'quiz', r = t === 'rad';
+  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r);
   $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = !r; $('#radView').hidden = !r;
-  $('#histoPanel').hidden = !h; $('#histoView').hidden = !h;
-  document.body.classList.toggle('rad', r || h);
+  document.body.classList.toggle('rad', r);
   if (!q && quiz.active) leaveQuiz();
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
   if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui13').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
-  if (h && WEB_ONLY) { select(null); (histoMod ? Promise.resolve(histoMod) : import('./histo.js?v=ui13').then(m => (histoMod = m))).then(m => m.openHisto()).catch(showError); }
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => setTab('quiz');
 $('#tabRad').onclick = () => setTab('rad');
-// Histology (and later embryology) is website-only, CC BY-NC-SA material: never shown in the paid desktop app.
-const WEB_ONLY = location.protocol !== 'app:';
-if (WEB_ONLY) $('#tabHisto').onclick = () => setTab('histo'); else $('#tabHisto').remove();
+// Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
+if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo']) $(id)?.remove();
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
@@ -1079,7 +1076,6 @@ function changeLang(id) {
   if (quiz.active && !quiz.answered) nextQuestion();
   sliceUI();
   if (radMod) radMod.radLang();
-  if (histoMod) histoMod.histoLang();
   if (qbMod) qbMod.qbLang();
   $('#hints').hidden = false; resize();
 }

@@ -179,19 +179,9 @@ Changes (the former name stays searchable and is shown as "Also called"):
 - **Display:** colours are now identical for each left/right pair (an integer-overflow bug had tinted all left-side structures).
 
 
-## Histology atlas (website only)
+## Histology and embryology
 
-The Histology tab (`data-histo/`) uses images, label overlays and descriptions from
-**Digital Histology**, Virginia Commonwealth University (project directors Alice S. Pakurar, Ph.D. and John W. Bigbee, Ph.D.;
-https://digitalhistology.org), licensed under the
-[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-
-Changes made: images resized to 1440 px wide and re-encoded as WebP; each image's label overlays cropped and packed into one
-sheet; thumbnails generated; text unchanged except whitespace. Each image in the atlas links to its original page.
-
-Images that Digital Histology credits to other institutions are **not** included, because their copyright stays with those owners,
-except images from the University of Michigan Histology collection, which is itself licensed CC BY-NC-SA 4.0.
-
-This material is non-commercial. It is served only on the free website and is **not** part of the paid offline app.
-The `data-histo/` folder and everything in it are shared under the same licence, CC BY-NC-SA 4.0.
-Build scripts: `tools/histo/`.
+Histology and embryology are separate, non-commercial websites with their own repositories and licences:
+[Virtual Histology Atlas](https://hesham977.github.io/Virtual-Histology-Atlas/) (`hesham977/Virtual-Histology-Atlas`) and
+[Virtual Embryology Atlas](https://hesham977.github.io/Virtual-Embryology-Atlas/) (`hesham977/Virtual-Embryology-Atlas`).
+None of their images are in this repository or in the paid offline app; the 3D atlas only links to them.
