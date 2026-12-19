@@ -1,5 +1,12 @@
 # Attribution
 
+## Copyright of this atlas
+&copy; 2026 Prof. Hesham N. Mustafa. This covers the interface, the software, the packaging and organisation of the data,
+and the adapted female bone, cartilage and muscle models (`data-female/skeletal_h`, `connective_h`, `muscular_h`).
+It does not cover the underlying anatomical data, which remain the property of their owners under the licences below
+(BodyParts3D 4.0 and the Human Reference Atlas: CC BY 4.0; the six BodyParts3D 3.0 lung and liver meshes: CC BY-SA 2.1 Japan, see below).
+Geometry packaged from other open-source work keeps its own licence as stated in this file.
+
 ## Anatomy data
 **BodyParts3D**, © The Database Center for Life Science, licensed under
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
