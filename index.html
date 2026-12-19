@@ -44,6 +44,7 @@
 <div id="sceneBar">
   <div class="scn"><small data-i18n="scene">Scene</small><b id="sceneName"></b></div>
   <div id="sceneChips"></div>
+  <button id="sliceBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="6" y="4" width="12" height="16" rx="3"/></svg><span data-i18n="slice_view">Slice view</span></button>
   <button id="cmpBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span data-i18n="compare">Compare</span></button>
 </div>
 
@@ -61,6 +62,8 @@
 
     <h3><i>1</i><span data-i18n="system_h">System</span></h3>
     <div class="chips pills" id="presets">
+      <button data-p="overview" data-i18n="p_overview">Overview</button>
+      <button data-p="inside" data-i18n="p_inside">Inside the body</button>
       <button data-p="skeleton" data-i18n="p_skeleton">Skeleton</button>
       <button data-p="muscles" data-i18n="p_muscles">Muscles</button>
       <button data-p="vessels" data-i18n="p_vessels">Heart and vessels</button>
@@ -188,6 +191,21 @@
     </div>
   </div>
 </section>
+
+<div id="viewCtl">
+  <button id="zOut" class="icon" data-i18n-title="zoom_out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="zIn" class="icon" data-i18n-title="zoom_in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button id="zReset" class="icon" data-i18n-title="reset_view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+</div>
+
+<div id="sliceAxis" class="seg" hidden><button data-a="tra" data-i18n="c_tra">Transverse</button><button data-a="cor" data-i18n="c_cor">Coronal</button><button data-a="sag" data-i18n="c_sag">Sagittal</button></div>
+<div id="sliceCtl" hidden>
+  <button id="sUp" class="icon"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+  <small id="sTop"></small>
+  <div class="rail"><input id="slicePos" type="range" min="0" max="1000" value="500"><output id="sLabel"></output></div>
+  <small id="sBot"></small>
+  <button id="sDown" class="icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
 
 <div id="hints"><span><kbd data-i18n="h_drag">drag</kbd> <span data-i18n="h_rotate">rotate</span></span><span><kbd data-i18n="h_scroll">scroll</kbd> <span data-i18n="h_zoom">zoom</span></span><span><kbd data-i18n="h_right">right-click</kbd> <span data-i18n="h_pan">pan</span></span><span><kbd data-i18n="h_click">click</kbd> <span data-i18n="h_select">select</span></span></div>
 

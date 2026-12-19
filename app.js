@@ -29,7 +29,7 @@ const SYSTEMS = [
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
-  { id: 'integumentary', label: 'Skin & hair',          labelF: 'Skin & breast', color: '#c3a283', opacity: 0.28 },
+  { id: 'integumentary', label: 'Skin & hair',          labelF: 'Skin & breast', color: '#7d9ab8', opacity: 1 },
   { id: 'pregnancy',     label: 'Pregnancy reference',  color: '#e7b3c2' },
 ];
 for (const s of SYSTEMS) s.labelM = s.label;
@@ -40,6 +40,8 @@ const BODIES = {
 let sex = 'male';
 const SYS = Object.fromEntries(SYSTEMS.map(s => [s.id, s]));
 let PRESETS = {
+  overview: ['integumentary', 'skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'],
+  inside:   ['integumentary', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'arterial', 'venous', 'nervous'],
   skeleton: ['skeletal', 'skeletal_h'],
   muscles:  ['skeletal', 'skeletal_h', 'muscular', 'muscular_h'],
   vessels:  ['skeletal', 'skeletal_h', 'arterial', 'venous', 'cardiac'],
@@ -70,7 +72,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219ui1';
+const DATA_VER = '20261219ui2';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -149,7 +151,7 @@ float poreH(vec3 p){ return 0.5 * oct(p, 420.0) + 0.32 * oct(p, 160.0) + 0.18 * 
 float poreZ(vec3 p){ return 0.42 * (0.5 * oct(p, 420.0) / 420.0 + 0.25 * oct(p, 160.0) / 160.0 + 0.08 * oct(p, 55.0) / 55.0); }`;
 function mkMat(color, extra = {}, look = {}) {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, clipShadows: true, side: THREE.FrontSide, ...extra });
-  const cav = !!look.cav, bone = look.surf === 'bone';
+  const cav = !!look.cav, bone = look.surf === 'bone', glass = !!look.glass;
   m.onBeforeCompile = (sh) => {
     if (cav || bone) {
       sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nattribute float cav;\nvarying float vCav;' : ''}`)
@@ -165,8 +167,13 @@ function mkMat(color, extra = {}, look = {}) {
    vec3 g = sign(det) * (hx * r1 + hy * r2); normal = normalize(abs(det) * normal - g); }`);
     // Darker silhouettes: surfaces seen edge-on shade down, so touching organs and muscles read as separate objects.
     sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ndv = clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);\n outgoingLight *= mix(0.6, 1.0, smoothstep(0.0, 0.5, ndv));\n#include <opaque_fragment>');
+    // Glass skin: see-through in the middle, glowing at the silhouette, so the organs inside stay visible.
+    if (glass) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `float gf = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 2.2);
+ outgoingLight = mix(outgoingLight * 0.5, vec3(0.60, 0.76, 0.95), gf * 0.8);
+ diffuseColor.a *= mix(0.04, 0.78, gf);
+#include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'edge2' + (cav ? 'c' : '') + (bone ? 'b' : '');
+  m.customProgramCacheKey = () => 'edge2' + (cav ? 'c' : '') + (bone ? 'b' : '') + (glass ? 'g' : '');
   allMats.add(m); return m;
 }
 const CARTILAGE = /cartilage|intervertebral disc|meniscus|articular dis[ck]|symphysis|nucleus pulposus|annulus fibrosus|labrum|epiglottis/i;
@@ -302,16 +309,17 @@ function buildSystem(id, buf) {
     // The mouth lining (buccal mucosa) is an opaque sleeve around the jaw and teeth that would hide the mandible: draw it see-through too.
     const k = sex === 'female' ? (/omentum|epiploic/i.test(p.n) ? 0.35 : /^buccal mucosa$/i.test(p.n) ? 0.2 : 1) : 1;
     const isSkel = /^skeletal/.test(id), cart = CARTILAGE.test(p.n), tooth = isSkel && TOOTH.test(p.n);
-    const look = { cav: !!p.co, surf: isSkel && !cart && !tooth ? 'bone' : null };
-    const pcol = cart && (isSkel || id === 'connective' || id === 'connective_h') ? '#bccfdc' : tooth ? '#efe9da' : pc;
+    const glass = id === 'integumentary';
+    const look = { cav: !!p.co && !glass, surf: isSkel && !cart && !tooth ? 'bone' : null, glass };
+    const pcol = glass ? '#5f7894' : cart && (isSkel || id === 'connective' || id === 'connective_h') ? '#bccfdc' : tooth ? '#efe9da' : pc;
     const finish = cart ? { roughness: 0.42 } : tooth ? { roughness: 0.28 } : isSkel ? { roughness: 0.62 } : {};
-    const mat = mkMat(jitter(pcol, pairKey(p)), { ...finish, transparent: st.opacity * k < 1, opacity: st.opacity * k, depthWrite: st.opacity * k >= 1,
+    const mat = mkMat(glass ? new THREE.Color(pcol) : jitter(pcol, pairKey(p)), { ...finish, ...(glass ? { roughness: 0.35, metalness: 0.1 } : {}), transparent: glass || st.opacity * k < 1, opacity: st.opacity * k, depthWrite: !glass && st.opacity * k >= 1,
       ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) }, look);
-    mat.userData.k = k;
+    mat.userData.k = k; mat.userData.glass = glass;
     const ghost = mkMat(jitter(pcol, pairKey(p)), { transparent: true, opacity: 0.07, depthWrite: false });
     const m = new THREE.Mesh(g, mat);
     m.userData = { id: p.id, sys: id, base: mat, ghost };
-    m.castShadow = st.opacity * k >= 1; m.receiveShadow = true;
+    m.castShadow = !glass && st.opacity * k >= 1; m.receiveShadow = !glass;
     m.visible = false; m.matrixAutoUpdate = false; m.updateMatrix();
     body.add(m);
     st.meshes.push(m); st.mats.push(mat); meshOf.set(p.id, m);
@@ -366,8 +374,8 @@ async function setLayers(ids) {
 }
 function setOpacity(id, v) {
   const st = sysState[id]; st.opacity = v;
-  for (const m of st.mats) { const e = v * (m.userData.k ?? 1); m.opacity = e; m.transparent = e < 1; m.depthWrite = e >= 1; m.needsUpdate = true; }
-  for (const mesh of st.meshes) mesh.castShadow = v * (mesh.userData.base.userData.k ?? 1) >= 1;
+  for (const m of st.mats) { const e = v * (m.userData.k ?? 1), g = !!m.userData.glass; m.opacity = e; m.transparent = g || e < 1; m.depthWrite = !g && e >= 1; m.needsUpdate = true; }
+  for (const mesh of st.meshes) mesh.castShadow = !mesh.userData.base.userData.glass && v * (mesh.userData.base.userData.k ?? 1) >= 1;
   markScene();
 }
 
@@ -549,7 +557,8 @@ function buildLayerUI() {
   for (const r of layerRows()) {
     const li = document.createElement('li'); li.dataset.ids = r.ids.join(' ');
     if (r.tip) li.title = r.tip;
-    li.innerHTML = `<div class="lr"><i class="dot" style="background:${r.color}"></i><span class="nm"></span><input type="checkbox" class="sw"><button class="more" aria-label="${t('opacity')}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    const icoId = r.ids[0].replace(/_h$/, ''); const hasIco = ICONS.has(icoId);
+    li.innerHTML = `<div class="lr">${hasIco ? `<img class="ico" src="icons/${icoId}.png" alt="" loading="lazy">` : `<i class="dot" style="background:${r.color}"></i>`}<span class="nm"></span><input type="checkbox" class="sw"><button class="more" aria-label="${t('opacity')}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
       <div class="op"><span>${t('opacity')}</span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}"></div>`;
     li.querySelector('.nm').innerHTML = `${escapeHtml(r.label)}<small>${r.count}</small><span class="busy"></span>`;
     const cb = li.querySelector('.sw'); cb.setAttribute('aria-label', r.label);
@@ -561,6 +570,7 @@ function buildLayerUI() {
   }
   buildSceneChips();
 }
+const ICONS = new Set(['arterial', 'cardiac', 'connective', 'digestive', 'endocrine', 'integumentary', 'lymphatic', 'muscular', 'nervous', 'prostate_hra', 'reproductive', 'respiratory', 'sensory', 'skeletal', 'urinary', 'venous']);
 function escapeHtml(x) { return String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function sysLabel(id) {
   if (id === 'integumentary' && sex === 'female') return t('L_integumentary_f');
@@ -591,19 +601,15 @@ function updateScene() {
   const vis = new Set(SYSTEMS.filter(s => sysState[s.id] && (sysState[s.id].visible || sysState[s.id].loading)).map(s => s.id));
   let name = t('custom'), best = null;
   for (const [k, v] of Object.entries(PRESETS)) { if (k === 'organs') continue; if (v.length && v.length === vis.size && v.every(i => vis.has(i))) best = k; }
-  if (best) name = t('p_' + ({ skeleton: 'skeleton', muscles: 'muscles', vessels: 'vessels', nerves: 'nerves', resp: 'resp', dig: 'dig', uro: 'uro', endo: 'endo', all: 'all' }[best]));
+  if (best) name = t('p_' + (best));
   $('#sceneName').textContent = name;
   for (const b of $('#presets').children) b.classList.toggle('on', b.dataset.p === best);
 }
 $('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) setLayers(PRESETS[p]); };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
 $('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
-$('#cutAxis').onclick = (e) => {
-  const a = e.target.dataset?.a; if (!a) return; cutAxis = a;
-  for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === a);
-  $('#cutPos').disabled = a === 'off'; $('#cutPos').value = 500; applyCut();
-};
-$('#cutPos').oninput = applyCut; $('#cutFlip').onchange = applyCut;
+$('#cutAxis').onclick = (e) => { const a = e.target.dataset?.a; if (!a) return; if (a === 'off') { $('#cutFlip').checked = false; setCut('off'); } else enterSlice(a); };
+$('#cutPos').oninput = () => { applyCut(); sliceUI(); }; $('#cutFlip').onchange = applyCut;
 $('#menuBtn').onclick = () => { $('#side').classList.toggle('closed'); resize(); };
 new MutationObserver(() => document.body.classList.toggle('panelClosed', $('#side').classList.contains('closed'))).observe($('#side'), { attributes: true, attributeFilter: ['class'] });
 
@@ -797,7 +803,8 @@ function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
   camera.fov = w < h ? 44 : 32;
   const shift = (w > 760 && !$('#side').classList.contains('closed')) ? 175 : 0;   // keep the body centred beside the panel
-  if (shift) camera.setViewOffset(w, h, document.documentElement.dir === 'rtl' ? shift : -shift, 0, w, h); else camera.clearViewOffset();
+  const dy = -Math.min(60, Math.round(h * 0.045));   // nudge the body down so the head clears the scene bar
+  camera.setViewOffset(w, h, shift ? (document.documentElement.dir === 'rtl' ? shift : -shift) : 0, dy, w, h);
   camera.updateProjectionMatrix(); markDirty();
 }
 addEventListener('resize', resize);
@@ -858,9 +865,9 @@ async function loadBody(next) {
     for (const b of $('#bodySeg').children) b.classList.toggle('on', b.dataset.b === sex);
     for (const b of $('#quizTopics').children) { const off = sex === 'female' && (b.dataset.t === 'muscular' || b.dataset.t === 'nervous'); b.hidden = off; if (off) b.classList.remove('on'); }
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
-    cutAxis = 'off'; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === 'off'); $('#cutPos').disabled = true; applyCut();
+    setCut('off');
     controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
-    const start = sex === 'male' ? SYSTEMS.filter(s => s.on).map(s => s.id) : ['integumentary', 'skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'];
+    const start = PRESETS_FULL.overview;
     await setLayers(start.filter(i => manifest.systems[i]));
     markDirty();
   } finally { setLoading(false); }
@@ -928,6 +935,40 @@ $('#cmpClose').onclick = () => openCompare(false);
 $('#cmpSwap').onclick = () => { [cmp.a, cmp.b] = [cmp.b, cmp.a]; [cmpIds.a, cmpIds.b] = [cmpIds.b, cmpIds.a]; const A = $('#cmpA'), B = $('#cmpB'); [A.value, B.value] = [B.value, A.value];
   const fa = A.parentElement, fb = B.parentElement, sa = fa.classList.contains('set'), sb = fb.classList.contains('set'); fa.classList.toggle('set', sb); fb.classList.toggle('set', sa); refreshAll(); compareNow(); };
 
+/* ---------------------------------------------------------------- zoom buttons and slice view */
+function dolly(k) { const d = camera.position.clone().sub(controls.target); flyTo(controls.target.clone(), controls.target.clone().add(d.multiplyScalar(k)), 300); }
+$('#zIn').onclick = () => dolly(0.75); $('#zOut').onclick = () => dolly(1.33);
+$('#zReset').onclick = () => { const t = new THREE.Vector3(0, 0.88 * bodyScale, 0); flyTo(t, new THREE.Vector3(0, 1.0 * bodyScale, 3.6 * bodyScale)); };
+function setCut(a) {
+  cutAxis = a; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === a);
+  for (const b of $('#sliceAxis').children) b.classList.toggle('on', b.dataset.a === a);
+  $('#cutPos').disabled = a === 'off'; applyCut(); sliceUI();
+}
+function sliceUI() {
+  const on = cutAxis !== 'off'; $('#sliceCtl').hidden = !on; $('#sliceAxis').hidden = !on; $('#sliceBtn').classList.toggle('on', on);
+  if (!on) return;
+  const v = +$('#cutPos').value; $('#slicePos').value = v;
+  const [, lo, hi] = AX[cutAxis], pos = lo + (hi - lo) * v / 1000, cm = (pos * 100).toFixed(1);
+  const L = { tra: ['top', 'bottom'], cor: ['w_ant', 'w_post'], sag: ['d_left', 'd_right'] }[cutAxis];
+  $('#sTop').textContent = t(L[0]); $('#sBot').textContent = t(L[1]);
+  $('#sLabel').textContent = cutAxis === 'tra' ? t('from_floor', cm) : Math.abs(pos) < 0.0005 ? t('w_level') : t('from_mid', Math.abs(pos * 100).toFixed(1), t(pos > 0 ? L[0] : L[1]).toLowerCase());
+  $('#sLabel').style.top = (100 - v / 10) + '%';
+}
+// Transverse: keep the part below the cut and look at the cut face from above and in front, as in a CT read from the feet.
+function sliceCamera(a) {
+  const tg = controls.target.clone(), d = camera.position.distanceTo(controls.target);
+  const v = { tra: [0, 0.75, 1], cor: [0, 0.15, 1], sag: [1, 0.15, 0.25] }[a];
+  flyTo(tg, tg.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
+}
+function enterSlice(a) { $('#cutPos').value = a === 'tra' ? 640 : 500; $('#cutFlip').checked = a === 'tra'; setCut(a); sliceCamera(a); }
+$('#sliceBtn').onclick = () => { if (cutAxis === 'off') enterSlice('tra'); else { $('#cutFlip').checked = false; setCut('off'); $('#zReset').onclick(); } };
+$('#sliceAxis').onclick = (e) => { const a = e.target.dataset?.a; if (a) enterSlice(a); };
+$('#slicePos').oninput = (e) => { $('#cutPos').value = e.target.value; applyCut(); sliceUI(); };
+const stepSlice = (d) => { $('#cutPos').value = Math.max(0, Math.min(1000, +$('#cutPos').value + d)); applyCut(); sliceUI(); };
+$('#sUp').onclick = () => stepSlice(10); $('#sDown').onclick = () => stepSlice(-10);
+addEventListener('keydown', (e) => { if (cutAxis === 'off' || /INPUT|TEXTAREA/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range') return;
+  if (e.key === 'ArrowUp') { stepSlice(5); e.preventDefault(); } else if (e.key === 'ArrowDown') { stepSlice(-5); e.preventDefault(); } });
+
 /* ---------------------------------------------------------------- language, theme, keyboard */
 const FLAGS = {
   en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
@@ -964,6 +1005,7 @@ function changeLang(id) {
   if (selected) select(selected);
   if (cmp.a) $('#cmpA').value = dn(cmp.a.n); if (cmp.b) $('#cmpB').value = dn(cmp.b.n); compareNow();
   if (quiz.active && !quiz.answered) nextQuestion();
+  sliceUI();
   $('#hints').hidden = false; resize();
 }
 $('#langBtn').onclick = (e) => { e.stopPropagation(); $('#langMenu').hidden = !$('#langMenu').hidden; };
