@@ -65,7 +65,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219hr3';
+const DATA_VER = '20261219hr4';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -242,9 +242,19 @@ async function ensureSystem(id) {
     setLoading(true, `Loading ${SYS[id].label} (${(info.gz / 1e6).toFixed(1)} MB)…`);
     if (cell) cell.textContent = 'loading…';
     try {
-      const r = await fetch(`${info.file}?v=${DATA_VER}`);
-      if (!r.ok) throw new Error(`${info.file}: HTTP ${r.status}`);
-      const buf = await inflate(await r.arrayBuffer());
+      // large systems are stored as several pieces (GitHub web upload limit); join them back
+      const urls = info.parts ? Array.from({ length: info.parts }, (_, i) => `${info.file}.${i}`) : [info.file];
+      const chunks = await Promise.all(urls.map(async (u) => {
+        const r = await fetch(`${u}?v=${DATA_VER}`);
+        if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
+        return new Uint8Array(await r.arrayBuffer());
+      }));
+      let all = chunks[0];
+      if (chunks.length > 1) {
+        all = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+        let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+      }
+      const buf = await inflate(all.buffer);
       if (my !== epoch) return;                 // the body was switched while this file was downloading
       buildSystem(id, buf);
       st.loaded = true;
