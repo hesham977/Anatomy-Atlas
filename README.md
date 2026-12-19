@@ -13,6 +13,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Names checked against FMA and Terminologia Anatomica (TA2); every left/right label checked against the mesh position
 - Region and direction shortcuts; sagittal / coronal / transverse section plane
 - Quiz mode: "Find it" (click the named structure) and "Name it" (multiple choice), with a review list of missed structures
+- **Imaging** tab: 25 real cases with labelled structures: 13 CT (two adult whole-body scans, a 9-year-old and an infant, head, head-and-neck CT angiography, neck, two chest, heart, spine, abdomen-pelvis, pelvis-and-legs CT angiography) and 12 MRI (two whole-body, a child's abdomen, brain 3D T1, cervical and lumbar spine, shoulder, chest-abdomen, abdomen, female pelvis, hip, knee), plus frontal and lateral X-rays simulated from 9 of the CTs. Transverse, coronal and sagittal slices, CT window presets, brightness and contrast by right-drag, names on hover, structure list with "go to centre", and a "Test yourself" mode. TotalSegmentator v3.0.0 data, CC BY 4.0, see `ATTRIBUTION.md`. Each case (1-17 MB) downloads only when chosen; `tools/rad/` rebuilds `data-rad/`.
 
 **Run locally**
 ```

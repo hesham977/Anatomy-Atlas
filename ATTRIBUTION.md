@@ -54,6 +54,53 @@ The **Female** body (`data-female/`) comes from the **Human Reference Atlas (HRA
 - **Kept from version 1.5:** version 1.10 contains only the ilium in the hip bone, so the eight pubis and ischium meshes (compact and trabecular bone, left and right) of version 1.5 (DOI https://doi.org/10.48539/HBM352.BTSQ.586) were kept to keep the hip bone complete. They are lower-resolution than the version 1.10 ilium (1,300 to 2,900 triangles each); positions agree with the version 1.10 ilium to within a millimetre or two.
 - **Scope: partial.** Included: vertebral column (atlas to the sixth lumbar vertebra named in the source, with 48 disc and nucleus pulposus meshes), sternum and manubrium, sacrum, coccyx, hip bone, femur, tibia, fibula and patella with knee ligaments, 16 muscles (eye muscles and rectus femoris with its tendon); pelvic organs (uterus, ovaries, tubes, vagina), digestive tract with the oral cavity (teeth, gums, tongue, palate, salivary glands), urinary, respiratory, cardiac, vascular, lymphatic and sensory structures, the Allen brain parcellation, spinal cord, skin and breast. There is no skull, no rib cage and almost no muscle: for those use the Male body.
 
+## Imaging section (CT, MRI, simulated X-ray)
+Files in `data-rad/` (about 160 MB, 25 cases; each case downloads only when chosen), built by `tools/rad/` (`fetch_cases.py`, then `build_rad.py`).
+- **CT** cases come from the *TotalSegmentator CT dataset* **version 3.0.0** (Wasserthal J, Department of Research and Analysis, University Hospital Basel),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), DOI https://doi.org/10.5281/zenodo.22688904.
+  Reference: Wasserthal J, Breit HC, Meyer MT, et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. *Radiol Artif Intell.* 2023;5(5):e230024. https://doi.org/10.1148/ryai.230024
+- **MRI** cases come from the *TotalSegmentator MRI dataset* **version 3.0.0** (Wasserthal J, Akinci D'Antonoli T, University Hospital Basel),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), DOI https://doi.org/10.5281/zenodo.22688334.
+  Reference: Akinci D'Antonoli T, Berger LK, Indrakanti AK, et al. TotalSegmentator MRI: robust sequence-independent segmentation of multiple anatomic structures in MRI. *Radiology.* 2025;314(2):e241613. https://doi.org/10.1148/radiol.241613
+
+| Modality | Case | Region | Sex | Age | Contrast / sequence | Labelled structures | Simulated X-ray |
+|---|---|---|---|---|---|---|---|
+| CT | `s0777` | whole body | m | 74 | contrast | 114 | yes |
+| CT | `s1159` | whole body | f | 50 | contrast | 113 | yes |
+| CT | `s1580` | whole body | m | 9 | no contrast | 114 | yes |
+| CT | `s1700` | whole body | f | <1 | no contrast | 111 | yes |
+| CT | `s1194` | head | m | 19 |  | 8 |  |
+| CT | `s0849` | head and neck CT angiography | m | 81 | contrast | 58 |  |
+| CT | `s0021` | neck | m | 45 | no contrast | 62 | yes |
+| CT | `s1278` | chest | m | 60 | no contrast | 89 | yes |
+| CT | `s0788` | chest | f | 65 | no contrast | 98 | yes |
+| CT | `s0977` | heart | m | 69 | contrast | 72 |  |
+| CT | `s1338` | spine | m | 81 | no contrast | 89 |  |
+| CT | `s0030` | abdomen and pelvis | f | 74 | no contrast | 78 | yes |
+| CT | `s1121` | pelvis and lower limbs CT angiography | f | 32 | contrast | 56 | yes |
+| MR | `s1036` | whole body | m | 51 | T1 | 49 |  |
+| MR | `s1112` | whole body | f | 34 | T1 | 47 |  |
+| MR | `s0854` | abdomen | m | 7 | T1 | 41 |  |
+| MR | `s0055` | brain | m | 28 | T1 3D | 4 |  |
+| MR | `s0428` | cervical spine | f | 38 | T2 | 9 |  |
+| MR | `s0607` | lumbar spine | f | 66 | T2 | 30 |  |
+| MR | `s0146` | shoulder | m | 44 | T1 | 8 |  |
+| MR | `s0511` | chest and abdomen | m | 51 | BSSFP | 31 |  |
+| MR | `s0219` | abdomen | m | 71 | T2 | 44 |  |
+| MR | `s0206` | pelvis | f | 52 | T2 | 31 |  |
+| MR | `s0557` | hip | m | 70 | T1 | 19 |  |
+| MR | `s0379` | knee | f | 51 | STIR | 1 |  |
+
+Sex, age and scanner settings are as listed in the datasets' `meta.csv`. "Contrast" is judged from the aortic attenuation (median above 150 HU).
+MRI weightings are judged from the listed TR/TE and the image contrast (fat, fluid), as the datasets do not name the sequences.
+- **Adaptations**: volumes reoriented to radiological display and cropped to the body; CT table and outside air set to -1024 HU; CT intensities stored in 8 bits by a
+  piecewise-linear table (about 2.2 HU per step between -150 and 260 HU, coarser outside); MRI in-plane pixels no finer than 0.6 mm, intensities stored in 8 bits;
+  in whole-body MRI the brightness of each acquisition station is matched to its neighbour at the join. Segmentations are merged into one label map;
+  structures with fewer than 20 voxels in a case are left out. Label names are rewritten in TA/FMA English (e.g. "autochthon" = deep (intrinsic) back muscles).
+- **Simulated X-rays** (`xr_*`): digitally reconstructed radiographs computed here from the CT cases marked above: parallel projection, attenuation from HU
+  (bone boosted 1.6x above water), intravenous contrast removed from soft-tissue structures (capped at 55 HU), then large-kernel range compression and mild edge
+  enhancement. For each pixel the labels give the two structures that attenuate the ray most. These are teaching images, **not acquired radiographs**.
+
 ## Code
 - Viewer (`index.html`, `style.css`, `app.js`): written for this atlas.
 - [three.js](https://threejs.org) (MIT), files in `vendor/` unmodified, see `vendor/LICENSE-three.txt`.

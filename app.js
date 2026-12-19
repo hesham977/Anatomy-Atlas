@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui5';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui6';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -790,15 +790,20 @@ $('#quizMode').onclick = (e) => { if (e.target.dataset.m) for (const b of $('#qu
 $('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
 $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
 
+let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
-  const q = t === 'quiz';
-  $('#tabExplore').classList.toggle('on', !q); $('#tabQuiz').classList.toggle('on', q);
-  $('#explorePanel').hidden = q; $('#quizPanel').hidden = !q;
+  const q = t === 'quiz', r = t === 'rad';
+  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r);
+  $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = !r; $('#radView').hidden = !r;
+  document.body.classList.toggle('rad', r);
   if (!q && quiz.active) leaveQuiz();
+  if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui6').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => setTab('quiz');
+$('#tabRad').onclick = () => setTab('rad');
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
@@ -1039,6 +1044,7 @@ function changeLang(id) {
   if (cmp.a) $('#cmpA').value = dn(cmp.a.n); if (cmp.b) $('#cmpB').value = dn(cmp.b.n); compareNow();
   if (quiz.active && !quiz.answered) nextQuestion();
   sliceUI();
+  if (radMod) radMod.radLang();
   $('#hints').hidden = false; resize();
 }
 $('#langBtn').onclick = (e) => { e.stopPropagation(); $('#langMenu').hidden = !$('#langMenu').hidden; };

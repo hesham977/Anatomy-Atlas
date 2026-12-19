@@ -347,3 +347,56 @@ a.pill.offl{display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;b
   border:1px solid rgba(228,192,126,.45);background:linear-gradient(180deg,var(--b-top),var(--b-bot));box-shadow:inset 0 1px 0 var(--b-hi),0 2px 0 var(--b-edge),0 6px 14px rgba(0,0,0,.28)}
 a.pill.offl:hover{filter:brightness(1.12)} a.pill.offl:active{transform:translateY(2px)}
 @media (max-width:1180px){ a.pill.offl span{display:none} a.pill.offl{width:42px;padding:0;justify-content:center} }
+
+/* ------------------------------------------------------------------ imaging section (CT, MRI, X-ray) */
+body.rad #sceneBar,body.rad #viewCtl,body.rad #studyBar,body.rad #hints,body.rad #info,body.rad #sliceCtl,body.rad #sliceAxis,body.rad #labels,body.rad #bodySeg,body.rad #cmp{display:none!important}
+#radView{position:fixed;inset:0;z-index:10;background:#000;padding-top:calc(var(--top) + 6px);padding-left:calc(var(--side) + 28px)}
+[dir=rtl] #radView{padding-left:0;padding-right:calc(var(--side) + 28px)}
+body.panelClosed #radView{padding-left:0} [dir=rtl] body.panelClosed #radView{padding-right:0}
+#radCv{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#radOri b{position:absolute;font:800 15px/18px system-ui,sans-serif;color:#e4c07e;text-shadow:0 1px 3px #000;pointer-events:none;transform:translateX(-50%)}
+#radOri b:nth-child(3),#radOri b:nth-child(4){transform:none}
+#radView>#radOri{position:absolute;inset:0;pointer-events:none;top:calc(var(--top) + 6px);left:calc(var(--side) + 28px)}
+[dir=rtl] #radView>#radOri{left:0;right:calc(var(--side) + 28px)}
+body.panelClosed #radView>#radOri{left:0}
+#radHead{position:absolute;top:calc(var(--top) + 14px);left:calc(var(--side) + 44px);color:#d9dde3;font-size:12.5px;font-weight:600;letter-spacing:.2px;text-shadow:0 1px 3px #000;pointer-events:none}
+[dir=rtl] #radHead{left:auto;right:calc(var(--side) + 44px)}
+body.panelClosed #radHead{left:16px}
+#radTip{position:absolute;z-index:3;pointer-events:none;background:rgba(14,15,18,.92);color:#eef0f3;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 10px;font-size:13px;max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#radTip small{color:#aab1bb}
+#radView>#radTip{margin-top:calc(var(--top) + 6px);margin-left:calc(var(--side) + 28px)}
+[dir=rtl] #radView>#radTip{margin-left:0}
+body.panelClosed #radView>#radTip{margin-left:0}
+#radBusy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);color:var(--txt)}
+#radSliceBox{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 7px;border-radius:999px;background:rgba(20,21,25,.8);border:1px solid rgba(255,255,255,.14)}
+[dir=rtl] #radSliceBox{right:auto;left:16px}
+#radSliceBox .rail{height:min(42vh,320px);width:34px;display:flex;justify-content:center}
+#radSlice{writing-mode:vertical-lr;direction:rtl;width:34px;height:100%;margin:0;accent-color:var(--gold)}
+#radSliceBox button.icon{width:34px;height:34px}
+.seg.wide{display:flex} .seg.wide button{flex:1}
+#radPanel #radOp{width:100%;margin:8px 0 2px}
+#radPanel .row{display:flex;gap:8px;margin-top:10px} #radPanel .row button{flex:1}
+#radQ .qopts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+#radQ .qopts button{white-space:normal;font-size:13px;padding:8px 9px;text-align:start}
+#radQ .qopts button.ok{background:linear-gradient(180deg,#43d98f,#28a868);color:#06200f;font-weight:700}
+#radQ .qopts button.bad{background:linear-gradient(180deg,#ff7b86,#d9424f);color:#2b0509;font-weight:700}
+#radQ .qfb{font-size:13px;color:var(--mut);margin:4px 0 8px} #radQ>button.gold{width:100%}
+#radFilter{width:100%;margin:2px 0 8px;padding:8px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font:inherit}
+#radList{list-style:none;margin:0 0 10px;padding:0;max-height:320px;overflow:auto;border-radius:12px;border:1px solid var(--line);scrollbar-width:thin}
+#radList li{display:flex;align-items:center;gap:9px;padding:5px 10px;font-size:13px;cursor:pointer}
+#radList li:hover{background:var(--panel2)} #radList li.on{background:rgba(228,192,126,.18);color:var(--gold);font-weight:700}
+#radList li.grp{cursor:default;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);padding-top:10px;background:none}
+#radList i,#radSel>i{width:10px;height:10px;border-radius:3px;flex:none}
+#radSel{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2)}
+#radSel>i{margin-top:5px}
+#radSel>div{flex:1;display:flex;flex-direction:column;gap:1px} #radSel small{color:var(--mut)} #radSel small.la{font-style:italic}
+#radAbout p{margin:8px 0;font-size:13px}
+@media (max-width:760px){
+  #radView,[dir=rtl] #radView{padding-left:0;padding-right:0}
+  #radView>#radOri,[dir=rtl] #radView>#radOri{left:0;right:0}
+  #radHead,[dir=rtl] #radHead{left:12px;right:auto}
+  #radView>#radTip{margin-left:0}
+  #radSliceBox{right:8px}
+}
+#radCase{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;cursor:pointer}
+#radCase option{background:#1b1c20;color:#eef0f3}
