@@ -265,6 +265,7 @@ async function nextQ() {
 
 /* ---------------------------------------------------------------- entry points */
 export async function openHisto() {
+  if (location.protocol === 'app:') return;   // website only
   if (!started) { started = true; wire(); }
   if (!IDX) { $('#hBusy').hidden = false; IDX = await (await get('index.json')).json(); $('#hBusy').hidden = true; buildNav(); home(); }
   else if (S.i >= 0 && img) { fit(); draw(); }

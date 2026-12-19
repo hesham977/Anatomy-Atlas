@@ -824,12 +824,14 @@ function setTab(t) {
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
   if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui13').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
-  if (h) { select(null); (histoMod ? Promise.resolve(histoMod) : import('./histo.js?v=ui13').then(m => (histoMod = m))).then(m => m.openHisto()).catch(showError); }
+  if (h && WEB_ONLY) { select(null); (histoMod ? Promise.resolve(histoMod) : import('./histo.js?v=ui13').then(m => (histoMod = m))).then(m => m.openHisto()).catch(showError); }
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => setTab('quiz');
 $('#tabRad').onclick = () => setTab('rad');
-$('#tabHisto').onclick = () => setTab('histo');
+// Histology (and later embryology) is website-only, CC BY-NC-SA material: never shown in the paid desktop app.
+const WEB_ONLY = location.protocol !== 'app:';
+if (WEB_ONLY) $('#tabHisto').onclick = () => setTab('histo'); else $('#tabHisto').remove();
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
