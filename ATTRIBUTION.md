@@ -55,7 +55,7 @@ The **Female** body (`data-female/`) comes from the **Human Reference Atlas (HRA
 - **Scope: partial.** Included: vertebral column (atlas to the sixth lumbar vertebra named in the source, with 48 disc and nucleus pulposus meshes), sternum and manubrium, sacrum, coccyx, hip bone, femur, tibia, fibula and patella with knee ligaments, 16 muscles (eye muscles and rectus femoris with its tendon); pelvic organs (uterus, ovaries, tubes, vagina), digestive tract with the oral cavity (teeth, gums, tongue, palate, salivary glands), urinary, respiratory, cardiac, vascular, lymphatic and sensory structures, the Allen brain parcellation, spinal cord, skin and breast. There is no skull, no rib cage and almost no muscle: for those use the Male body.
 
 ## Imaging section (CT, MRI, simulated X-ray)
-Files in `data-rad/` (about 160 MB, 25 cases; each case downloads only when chosen), built by `tools/rad/` (`fetch_cases.py`, then `build_rad.py`).
+Files in `data-rad/` (about 250 MB, 42 cases; each case downloads only when chosen), built by `tools/rad/` (`fetch_cases.py`, then `build_rad.py`).
 - **CT** cases come from the *TotalSegmentator CT dataset* **version 3.0.0** (Wasserthal J, Department of Research and Analysis, University Hospital Basel),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), DOI https://doi.org/10.5281/zenodo.22688904.
   Reference: Wasserthal J, Breit HC, Meyer MT, et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. *Radiol Artif Intell.* 2023;5(5):e230024. https://doi.org/10.1148/ryai.230024
@@ -67,29 +67,46 @@ Files in `data-rad/` (about 160 MB, 25 cases; each case downloads only when chos
 |---|---|---|---|---|---|---|---|
 | CT | `s0777` | whole body | m | 74 | contrast | 114 | yes |
 | CT | `s1159` | whole body | f | 50 | contrast | 113 | yes |
+| CT | `s0790` | whole body | f | 37 | contrast | 113 | yes |
+| CT | `s1845` | whole body | f | 16 | contrast | 110 | yes |
 | CT | `s1580` | whole body | m | 9 | no contrast | 114 | yes |
+| CT | `s1621` | whole body | m | 3 | no contrast | 107 | yes |
 | CT | `s1700` | whole body | f | <1 | no contrast | 111 | yes |
 | CT | `s1194` | head | m | 19 |  | 8 |  |
 | CT | `s0849` | head and neck CT angiography | m | 81 | contrast | 58 |  |
 | CT | `s0021` | neck | m | 45 | no contrast | 62 | yes |
 | CT | `s1278` | chest | m | 60 | no contrast | 89 | yes |
 | CT | `s0788` | chest | f | 65 | no contrast | 98 | yes |
+| CT | `s0115` | chest CT angiography | m | 51 | contrast | 90 | yes |
 | CT | `s0977` | heart | m | 69 | contrast | 72 |  |
+| CT | `s1052` | heart and thoracic aorta | m | 73 | contrast | 86 |  |
 | CT | `s1338` | spine | m | 81 | no contrast | 89 |  |
 | CT | `s0030` | abdomen and pelvis | f | 74 | no contrast | 78 | yes |
+| CT | `s0119` | abdomen and pelvis | m | 42 | no contrast | 82 | yes |
 | CT | `s1121` | pelvis and lower limbs CT angiography | f | 32 | contrast | 56 | yes |
 | MR | `s1036` | whole body | m | 51 | T1 | 49 |  |
 | MR | `s1112` | whole body | f | 34 | T1 | 47 |  |
+| MR | `s0682` | whole body | f | 1 | T1 | 43 |  |
 | MR | `s0854` | abdomen | m | 7 | T1 | 41 |  |
 | MR | `s0055` | brain | m | 28 | T1 3D | 4 |  |
+| MR | `s0761` | brain | f | 15 | T2 | 7 |  |
+| MR | `s0378` | neck | f | 47 | T2 | 10 |  |
 | MR | `s0428` | cervical spine | f | 38 | T2 | 9 |  |
+| MR | `s0593` | thoracic spine | f | 45 | T2 | 22 |  |
 | MR | `s0607` | lumbar spine | f | 66 | T2 | 30 |  |
+| MR | `s0390` | sacrum and sacro-iliac joints | f | 50 | T1 | 24 |  |
 | MR | `s0146` | shoulder | m | 44 | T1 | 8 |  |
+| MR | `s0076` | elbow | m | 80 | T1 | 1 |  |
+| MR | `s0431` | wrist | f | 81 | T1 | 0 |  |
+| MR | `s0288` | chest | f | 50 | T1 | 30 |  |
+| MR | `s0118` | breasts and chest | f | 49 | T2 | 11 |  |
 | MR | `s0511` | chest and abdomen | m | 51 | BSSFP | 31 |  |
 | MR | `s0219` | abdomen | m | 71 | T2 | 44 |  |
 | MR | `s0206` | pelvis | f | 52 | T2 | 31 |  |
 | MR | `s0557` | hip | m | 70 | T1 | 19 |  |
+| MR | `s0398` | thigh | m | 47 | T1 | 14 |  |
 | MR | `s0379` | knee | f | 51 | STIR | 1 |  |
+| MR | `s0134` | ankle | m | 34 | T1 | 0 |  |
 
 Sex, age and scanner settings are as listed in the datasets' `meta.csv`. "Contrast" is judged from the aortic attenuation (median above 150 HU).
 MRI weightings are judged from the listed TR/TE and the image contrast (fat, fluid), as the datasets do not name the sequences.
