@@ -409,3 +409,25 @@ body.panelClosed #radView>#radTip{margin-left:0}
 @media (max-width:1320px) and (min-width:1201px){ .search{flex-basis:200px} .search kbd{display:none} #top{gap:7px} }
 @media (max-width:1200px){ .bt span{display:block} #top{flex-wrap:wrap;height:auto;row-gap:8px} .search{order:9;flex:1 1 100%;margin:0} .search kbd{display:inline} .brand{margin-inline-end:auto} }
 #radList li.none{cursor:default;color:var(--mut);font-size:12.5px;line-height:1.45;padding:10px 12px}
+
+/* ------------------------------------------------------------------ question bank */
+#qbCard{position:fixed;z-index:16;right:16px;top:calc(var(--top) + 64px);width:min(460px,calc(100vw - 32px));max-height:calc(100vh - var(--top) - 90px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:14px 18px;backdrop-filter:blur(16px);box-shadow:var(--shadow);scrollbar-width:thin}
+[dir=rtl] #qbCard{right:auto;left:16px}
+#qbStem{font-size:15.5px;line-height:1.5;margin:12px 0 10px;font-weight:600;direction:ltr;text-align:left}
+#qbOpts{display:grid;gap:7px;margin:6px 0;direction:ltr}
+#qbOpts button{padding:10px 12px;font-size:14px;white-space:normal;text-align:left;line-height:1.35}
+#qbOpts button.ok{background:linear-gradient(180deg,#5fe3a3,var(--ok));color:#03180e;font-weight:700}
+#qbOpts button.bad{background:linear-gradient(180deg,#ff8a95,var(--bad));color:#2a0308;font-weight:700}
+#qbFb{margin:10px 0 6px;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);direction:ltr;text-align:left}
+#qbFb b.ok{color:var(--ok)} #qbFb b.bad{color:var(--bad)}
+#qbFb p{margin:6px 0;font-size:13.5px;line-height:1.55;color:var(--txt)}
+#qbNext{width:100%;padding:10px;margin-top:4px}
+#qbEnd{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(5,6,8,.65);backdrop-filter:blur(4px)}
+#qbEnd .card{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:22px 26px;max-width:560px;width:calc(100vw - 30px);max-height:84vh;overflow:auto}
+#qbMissed{padding:0;list-style:none;direction:ltr;text-align:left}
+#qbMissed li{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+#qbMissed li p{margin:4px 0} #qbMissed li b{color:var(--ok)}
+#qbEnd .row{display:flex;gap:8px;margin-top:12px} #qbEnd .row button{flex:1}
+#qbEnd[hidden],#qbCard[hidden]{display:none}
+@media (max-width:760px){ #qbCard,[dir=rtl] #qbCard{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:62vh} }

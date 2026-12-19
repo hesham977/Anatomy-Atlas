@@ -1,0 +1,342 @@
+{
+ "id": "upper_limb",
+ "title": "Upper limb",
+ "questions": [
+  {
+   "id": "UL01",
+   "type": "sba",
+   "stem": "A 24-year-old man falls on his outstretched hand. Examination shows tenderness in the anatomical snuffbox. Radiographs taken on the day of injury are normal. Which bone is most likely fractured?",
+   "options": [
+    "Lunate",
+    "Scaphoid",
+    "Trapezium",
+    "Distal radius",
+    "Hamate"
+   ],
+   "answer": 1,
+   "explanation": "The scaphoid forms the floor of the anatomical snuffbox and is the most commonly fractured carpal bone after a fall on the outstretched hand. Early radiographs are often normal. Its blood supply enters distally, so a waist fracture can deprive the proximal pole of blood and lead to avascular necrosis.",
+   "links": [
+    "Right scaphoid",
+    "Left scaphoid"
+   ]
+  },
+  {
+   "id": "UL02",
+   "type": "sba",
+   "stem": "After a fracture of the shaft of the humerus, a patient cannot extend the wrist or the metacarpophalangeal joints, but can still extend the elbow. Which nerve is injured?",
+   "options": [
+    "Axillary nerve",
+    "Musculocutaneous nerve",
+    "Radial nerve in the radial groove",
+    "Posterior interosseous nerve",
+    "Ulnar nerve at the elbow"
+   ],
+   "answer": 2,
+   "explanation": "The radial nerve runs in the radial (spiral) groove of the humerus with the profunda brachii artery. A mid-shaft fracture injures it after most of its branches to triceps have arisen, so elbow extension is largely spared while the wrist and finger extensors are paralysed (wrist drop). A posterior interosseous nerve lesion spares extensor carpi radialis longus, so wrist extension (with radial deviation) is preserved.",
+   "links": [
+    "Right humerus",
+    "Left humerus"
+   ]
+  },
+  {
+   "id": "UL03",
+   "type": "sba",
+   "stem": "A 30-year-old woman has a fracture of the surgical neck of the humerus. Which nerve is most at risk?",
+   "options": [
+    "Radial nerve",
+    "Axillary nerve",
+    "Suprascapular nerve",
+    "Long thoracic nerve",
+    "Median nerve"
+   ],
+   "answer": 1,
+   "explanation": "The axillary nerve, with the posterior circumflex humeral artery, passes through the quadrangular space and winds around the surgical neck of the humerus. Injury weakens abduction (deltoid) and lateral rotation (teres minor) and causes sensory loss over the 'regimental badge' area on the lateral upper arm.",
+   "links": [
+    "Right humerus",
+    "Left humerus"
+   ]
+  },
+  {
+   "id": "UL04",
+   "type": "sba",
+   "stem": "After a mastectomy with axillary node clearance, a patient's scapula protrudes from the chest wall when she pushes against a wall. Which muscle is paralysed?",
+   "options": [
+    "Trapezius",
+    "Rhomboid major",
+    "Serratus anterior",
+    "Latissimus dorsi",
+    "Pectoralis minor"
+   ],
+   "answer": 2,
+   "explanation": "The long thoracic nerve (C5-C7) runs on the superficial surface of serratus anterior on the medial wall of the axilla, where it can be injured during axillary surgery. Serratus anterior holds the medial border of the scapula against the thoracic wall; its paralysis causes a 'winged' scapula.",
+   "links": [
+    "Right serratus anterior",
+    "Left serratus anterior"
+   ]
+  },
+  {
+   "id": "UL05",
+   "type": "sba",
+   "stem": "A man cuts the front of his wrist on glass. He cannot oppose the thumb, and sensation is lost over the palmar aspect of the lateral three and a half digits. Sensation over the thenar eminence is normal. Why is the thenar skin spared?",
+   "options": [
+    "It is supplied by the radial nerve only",
+    "It is supplied by the palmar cutaneous branch of the median nerve, which passes superficial to the flexor retinaculum",
+    "It is supplied by the lateral cutaneous nerve of the forearm only",
+    "The recurrent branch of the median nerve supplies it",
+    "The ulnar nerve supplies it"
+   ],
+   "answer": 1,
+   "explanation": "The palmar cutaneous branch of the median nerve arises above the wrist and passes superficial to the flexor retinaculum to supply the skin of the central palm and thenar eminence. It is therefore spared in carpal tunnel syndrome and in many low lacerations that injure the main trunk. The recurrent (motor) branch supplies the thenar muscles, not skin.",
+   "links": []
+  },
+  {
+   "id": "UL06",
+   "type": "sba",
+   "stem": "A patient with a lesion of the ulnar nerve at the elbow cannot hold a sheet of paper between the thumb and the side of the index finger without flexing the thumb interphalangeal joint (Froment's sign). Which muscle is weak?",
+   "options": [
+    "Flexor pollicis longus",
+    "Abductor pollicis brevis",
+    "Adductor pollicis",
+    "Opponens pollicis",
+    "First lumbrical"
+   ],
+   "answer": 2,
+   "explanation": "Adductor pollicis is supplied by the deep branch of the ulnar nerve. When it is weak, the patient compensates with flexor pollicis longus (median nerve, anterior interosseous branch), which flexes the thumb interphalangeal joint.",
+   "links": []
+  },
+  {
+   "id": "UL07",
+   "type": "sba",
+   "stem": "A newborn delivered after shoulder dystocia holds the right arm adducted, medially rotated, with the elbow extended and the forearm pronated ('waiter's tip'). Which part of the brachial plexus is injured?",
+   "options": [
+    "Lower trunk (C8-T1)",
+    "Upper trunk (C5-C6)",
+    "Posterior cord",
+    "Medial cord",
+    "Middle trunk (C7) alone"
+   ],
+   "answer": 1,
+   "explanation": "Erb-Duchenne palsy results from excessive widening of the angle between the head and the shoulder, stretching or tearing the upper trunk (C5-C6). Loss of deltoid, supraspinatus, infraspinatus, biceps and brachialis produces the waiter's-tip posture. Lower trunk injury (Klumpke palsy) affects the intrinsic hand muscles.",
+   "links": []
+  },
+  {
+   "id": "UL08",
+   "type": "sba",
+   "stem": "Which structure passes through the carpal tunnel?",
+   "options": [
+    "Ulnar nerve",
+    "Ulnar artery",
+    "Tendon of flexor carpi radialis within the main tunnel",
+    "Tendon of flexor pollicis longus",
+    "Tendon of palmaris longus"
+   ],
+   "answer": 3,
+   "explanation": "The carpal tunnel contains the median nerve and nine tendons: flexor pollicis longus and the four tendons each of flexor digitorum superficialis and profundus. The ulnar nerve and artery pass through Guyon's canal, palmaris longus passes superficial to the flexor retinaculum, and flexor carpi radialis runs in its own compartment within the retinaculum.",
+   "links": []
+  },
+  {
+   "id": "UL09",
+   "type": "sba",
+   "stem": "A clavicle fracture typically occurs at the junction of its middle and lateral thirds. The lateral fragment is displaced inferiorly. What mainly pulls it down?",
+   "options": [
+    "Sternocleidomastoid",
+    "Weight of the upper limb",
+    "Trapezius",
+    "Subclavius",
+    "Deltoid alone"
+   ],
+   "answer": 1,
+   "explanation": "The medial fragment is elevated by sternocleidomastoid, while the lateral fragment is pulled down by the weight of the upper limb (and drawn medially by pectoralis major). Trapezius, attached to the lateral clavicle, cannot support the limb's weight across the fracture.",
+   "links": [
+    "Right clavicle",
+    "Left clavicle"
+   ]
+  },
+  {
+   "id": "UL10",
+   "type": "sba",
+   "stem": "Which muscle initiates abduction of the arm in the first 15 degrees and is the most commonly torn rotator cuff tendon?",
+   "options": [
+    "Infraspinatus",
+    "Teres minor",
+    "Supraspinatus",
+    "Subscapularis",
+    "Teres major"
+   ],
+   "answer": 2,
+   "explanation": "Supraspinatus (suprascapular nerve) initiates abduction, after which deltoid takes over. Its tendon passes beneath the acromion and coraco-acromial arch, where impingement and degeneration make it the most frequently torn rotator cuff tendon. Teres major is not a rotator cuff muscle.",
+   "links": [
+    "Right supraspinatus",
+    "Left supraspinatus"
+   ]
+  },
+  {
+   "id": "UL11",
+   "type": "sba",
+   "stem": "A supracondylar fracture of the humerus in a child is followed by severe forearm pain on passive finger extension and a cold hand. Which artery is most likely compromised?",
+   "options": [
+    "Radial artery",
+    "Profunda brachii artery",
+    "Brachial artery",
+    "Ulnar artery",
+    "Axillary artery"
+   ],
+   "answer": 2,
+   "explanation": "The brachial artery lies anterior to the distal humerus and can be kinked or torn by the displaced fragment. Forearm ischaemia can lead to compartment syndrome and, if untreated, Volkmann's ischaemic contracture. The median nerve (often its anterior interosseous branch) is also at risk.",
+   "links": [
+    "Right brachial artery",
+    "Left brachial artery"
+   ]
+  },
+  {
+   "id": "UL12",
+   "type": "sba",
+   "stem": "Which nerve supplies the skin over the dorsum of the hand in the first web space (between thumb and index finger)?",
+   "options": [
+    "Median nerve",
+    "Ulnar nerve",
+    "Superficial branch of the radial nerve",
+    "Lateral cutaneous nerve of the forearm",
+    "Posterior interosseous nerve"
+   ],
+   "answer": 2,
+   "explanation": "The superficial branch of the radial nerve supplies the lateral dorsum of the hand, including the first dorsal web space, which is the autonomous zone used to test radial nerve sensation. The posterior interosseous nerve is motor (with joint branches) and has no cutaneous territory.",
+   "links": []
+  },
+  {
+   "id": "UL13",
+   "type": "sba",
+   "stem": "The cephalic vein drains into which vessel?",
+   "options": [
+    "Basilic vein",
+    "Brachial vein",
+    "Axillary vein",
+    "Subclavian vein directly",
+    "Internal jugular vein"
+   ],
+   "answer": 2,
+   "explanation": "The cephalic vein runs in the deltopectoral groove, pierces the clavipectoral fascia and drains into the axillary vein. The basilic vein joins the brachial veins to form the axillary vein at the lower border of teres major.",
+   "links": [
+    "Right cephalic vein",
+    "Left cephalic vein"
+   ]
+  },
+  {
+   "id": "UL14",
+   "type": "sba",
+   "stem": "A boundary of the quadrangular space is formed by:",
+   "options": [
+    "Long head of biceps",
+    "Teres major",
+    "Lateral head of triceps alone",
+    "Coracobrachialis",
+    "Medial border of the scapula"
+   ],
+   "answer": 1,
+   "explanation": "The quadrangular space is bounded by teres minor above, teres major below, the long head of triceps medially and the surgical neck of the humerus laterally. It transmits the axillary nerve and the posterior circumflex humeral vessels.",
+   "links": [
+    "Right teres major",
+    "Left teres major"
+   ]
+  },
+  {
+   "id": "UL15",
+   "type": "sba",
+   "stem": "A patient cannot flex the distal interphalangeal joints of the index and middle fingers after an injury in the proximal forearm, but sensation in the hand is normal. Which nerve is injured?",
+   "options": [
+    "Ulnar nerve",
+    "Anterior interosseous nerve",
+    "Median nerve at the wrist",
+    "Radial nerve",
+    "Musculocutaneous nerve"
+   ],
+   "answer": 1,
+   "explanation": "The anterior interosseous nerve, a motor branch of the median nerve, supplies the lateral half of flexor digitorum profundus, flexor pollicis longus and pronator quadratus. It has no cutaneous branch, so sensation is preserved; patients cannot make an 'OK' sign.",
+   "links": []
+  },
+  {
+   "id": "UL16",
+   "type": "sba",
+   "stem": "Which muscle is the chief supinator of the flexed forearm?",
+   "options": [
+    "Supinator",
+    "Biceps brachii",
+    "Brachioradialis",
+    "Brachialis",
+    "Pronator teres"
+   ],
+   "answer": 1,
+   "explanation": "Biceps brachii is the most powerful supinator when the elbow is flexed (e.g. turning a screwdriver). Supinator acts in all positions, especially for slow, unresisted supination with the elbow extended. Brachialis does not rotate the forearm.",
+   "links": [
+    "Long head of right biceps brachii",
+    "Short head of right biceps brachii"
+   ]
+  },
+  {
+   "id": "UL17",
+   "type": "sba",
+   "stem": "A fall on the outstretched hand causes a dorsally displaced fracture of the distal radius about 2 cm above the wrist, giving a 'dinner-fork' deformity. What is this fracture called?",
+   "options": [
+    "Smith fracture",
+    "Colles fracture",
+    "Barton fracture",
+    "Monteggia fracture",
+    "Galeazzi fracture"
+   ],
+   "answer": 1,
+   "explanation": "A Colles fracture is a transverse fracture of the distal radius with dorsal displacement and angulation of the distal fragment. A Smith fracture is the reverse (volar displacement). Monteggia and Galeazzi are forearm shaft fractures with dislocation of the radial head and of the distal radio-ulnar joint, respectively.",
+   "links": [
+    "Right radius",
+    "Left radius"
+   ]
+  },
+  {
+   "id": "UL18",
+   "type": "sba",
+   "stem": "Which artery forms the main contribution to the superficial palmar arch?",
+   "options": [
+    "Radial artery",
+    "Ulnar artery",
+    "Anterior interosseous artery",
+    "Princeps pollicis artery",
+    "Deep palmar branch of the ulnar artery"
+   ],
+   "answer": 1,
+   "explanation": "The superficial palmar arch is formed mainly by the ulnar artery and completed (variably) by the superficial palmar branch of the radial artery. The deep palmar arch is formed mainly by the radial artery.",
+   "links": [
+    "Right ulnar artery",
+    "Left ulnar artery"
+   ]
+  },
+  {
+   "id": "UL19",
+   "type": "sba",
+   "stem": "Which muscles flex the metacarpophalangeal joints and extend the interphalangeal joints of the fingers?",
+   "options": [
+    "Flexor digitorum superficialis",
+    "Extensor digitorum",
+    "Lumbricals and interossei",
+    "Flexor digitorum profundus",
+    "Palmaris brevis"
+   ],
+   "answer": 2,
+   "explanation": "The lumbricals and interossei pass anterior to the metacarpophalangeal joints and insert into the extensor expansions dorsal to the interphalangeal joints, so they flex the MCP joints and extend the IP joints. Their loss (e.g. in ulnar or combined median and ulnar lesions) produces clawing.",
+   "links": []
+  },
+  {
+   "id": "UL20",
+   "type": "sba",
+   "stem": "The anatomical snuffbox is bounded posteriorly (dorsally) by the tendon of:",
+   "options": [
+    "Abductor pollicis longus",
+    "Extensor pollicis brevis",
+    "Extensor pollicis longus",
+    "Extensor carpi radialis longus",
+    "Extensor indicis"
+   ],
+   "answer": 2,
+   "explanation": "The snuffbox is bounded anteriorly (volarly) by abductor pollicis longus and extensor pollicis brevis, and posteriorly by extensor pollicis longus. Its floor is formed by the scaphoid and trapezium, and the radial artery crosses it.",
+   "links": []
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+/* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
+   Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
+import { t, dn } from './i18n.js?v=ui9';
+
+const $ = (s) => document.querySelector(s);
+const DIR = 'data-qbank/', VER = 'q1';
+let INDEX = null, api = null;
+const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [] };
+const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const get = async (f) => { const r = await fetch(`${DIR}${f}?v=${VER}`); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
+
+/* panel: the sets to draw from */
+export async function qbInit(appApi) {
+  api = appApi;
+  if (!INDEX) INDEX = await get('index.json');
+  const box = $('#qbSets');
+  if (!box.children.length) {
+    INDEX.sets.forEach((s, k) => {
+      const b = document.createElement('button'); b.dataset.s = s.id; if (k === 0) b.classList.add('on');
+      b.onclick = () => { b.classList.toggle('on'); if (!box.querySelector('.on')) b.classList.add('on'); };
+      box.appendChild(b);
+    });
+  }
+  qbLang();
+}
+export function qbLang() {
+  if (!INDEX) return;
+  for (const b of $('#qbSets').children) { const s = INDEX.sets.find(x => x.id === b.dataset.s); b.textContent = `${t('qs_' + s.id)} (${s.n})`; }
+  if ($('#qbCard') && !$('#qbCard').hidden) render();
+}
+
+/* session */
+export async function qbStart(len) {
+  const ids = [...document.querySelectorAll('#qbSets .on')].map(b => b.dataset.s);
+  const sets = await Promise.all(ids.map(id => get(INDEX.sets.find(s => s.id === id).file)));
+  const all = sets.flatMap(s => s.questions);
+  S.list = shuffle(all).slice(0, len); S.i = 0; S.score = 0; S.missed = [];
+  $('#qbEnd').hidden = true; $('#qbCard').hidden = false;
+  next();
+}
+function next() {
+  S.answered = false;
+  if (S.i >= S.list.length) return end();
+  const q = S.list[S.i];
+  S.order = shuffle(q.options.map((_, k) => k));
+  render();
+}
+function render() {
+  const q = S.list[S.i]; if (!q) return;
+  $('#qbProg').textContent = t('question_n', S.i + 1, S.list.length);
+  $('#qbScore').textContent = t('score', S.score);
+  $('#qbStem').textContent = q.stem;
+  const box = $('#qbOpts'); box.innerHTML = '';
+  S.order.forEach((k) => {
+    const b = document.createElement('button'); b.textContent = q.options[k]; b.dataset.k = k;
+    b.onclick = () => answer(k);
+    if (S.answered) { b.disabled = true; if (k === q.answer) b.classList.add('ok'); else if (k === S.picked) b.classList.add('bad'); }
+    box.appendChild(b);
+  });
+  const fb = $('#qbFb');
+  if (S.answered) {
+    const ok = S.picked === q.answer;
+    fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b><p>${esc(q.explanation)}</p>`;
+    if (q.links && q.links.length) {
+      const s3 = document.createElement('button'); s3.className = 'link'; s3.textContent = t('qb_show3d');
+      s3.onclick = () => api.showByName(q.links);
+      fb.appendChild(s3);
+    }
+    fb.hidden = false;
+    const n = $('#qbNext'); n.hidden = false; n.textContent = S.i + 1 >= S.list.length ? t('finish') : t('next');
+  } else { fb.hidden = true; $('#qbNext').hidden = true; }
+}
+function answer(k) {
+  if (S.answered) return;
+  const q = S.list[S.i];
+  S.answered = true; S.picked = k;
+  if (k === q.answer) S.score++; else S.missed.push(q);
+  render();
+  $('#qbFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function end() {
+  $('#qbCard').hidden = true;
+  const box = $('#qbEnd'); box.hidden = false;
+  $('#qbEndTitle').textContent = t('qb_done', S.score, S.list.length);
+  const ul = $('#qbMissed'); ul.innerHTML = '';
+  for (const q of S.missed) {
+    const li = document.createElement('li');
+    li.innerHTML = `<p>${esc(q.stem)}</p><b>${esc(q.options[q.answer])}</b><p class="hint">${esc(q.explanation)}</p>`;
+    ul.appendChild(li);
+  }
+  $('#qbRetry').hidden = !S.missed.length;
+}
+export function qbClose() { $('#qbCard').hidden = true; $('#qbEnd').hidden = true; }
+
+/* wire the card's own buttons once */
+$('#qbNext').onclick = () => { S.i++; next(); };
+$('#qbExit').onclick = () => end();
+$('#qbRetry').onclick = () => { S.list = shuffle(S.missed.slice()); S.i = 0; S.score = 0; S.missed = []; $('#qbEnd').hidden = true; $('#qbCard').hidden = false; next(); };
+$('#qbEndClose').onclick = () => qbClose();
