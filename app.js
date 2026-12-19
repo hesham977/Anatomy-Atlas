@@ -357,7 +357,7 @@ function refreshAll() {
       m.material = stateMat(m);
     }
   }
-  updateLayerUI(); markScene();
+  updateLayerUI(); if (typeof splitK !== 'undefined' && splitK) applySplit(); markScene();
 }
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
 
@@ -424,7 +424,7 @@ function goRegion(k) {
 }
 function goDir(k) {
   const t = controls.target.clone(), d = camera.position.distanceTo(controls.target);
-  const v = { front: [0, 0.05, 1], back: [0, 0.05, -1], right: [-1, 0.05, 0], left: [1, 0.05, 0], top: [0, 1, 0.001] }[k];
+  const v = { front: [0, 0.05, 1], back: [0, 0.05, -1], right: [-1, 0.05, 0], left: [1, 0.05, 0], top: [0, 1, 0.001], q34: [-0.75, 0.1, 0.75], side: [-1, 0.05, 0] }[k];
   flyTo(t, t.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
 }
 
@@ -460,6 +460,8 @@ function select(id, { zoom = false } = {}) {
     const a = [shown !== p.n ? `${t('en_name')}: ${p.n}` : '', [p.a, alias(p.n)].filter(Boolean).length ? `${t('also_called')}: ${[p.a, alias(p.n)].filter(Boolean).join('; ')}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#infoAlt').textContent = a;
     const side = /\bleft\b/i.test(p.n) ? t('left_side') : /\bright\b/i.test(p.n) ? t('right_side') : '';
+    { const b = groupBox(p), z = b.getSize(new THREE.Vector3()); const cm = (v) => (v * 100).toFixed(1);
+      $('#infoDim').innerHTML = `${escapeHtml(t('dims'))}: <b>${cm(z.x)} × ${cm(z.z)} × ${cm(z.y)} cm</b>`; }
     $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `${t('source')}: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
     if (zoom) frameBox(partBox(p));
@@ -934,6 +936,37 @@ $('#cmpBtn').onclick = () => openCompare($('#cmp').hidden);
 $('#cmpClose').onclick = () => openCompare(false);
 $('#cmpSwap').onclick = () => { [cmp.a, cmp.b] = [cmp.b, cmp.a]; [cmpIds.a, cmpIds.b] = [cmpIds.b, cmpIds.a]; const A = $('#cmpA'), B = $('#cmpB'); [A.value, B.value] = [B.value, A.value];
   const fa = A.parentElement, fb = B.parentElement, sa = fa.classList.contains('set'), sb = fb.classList.contains('set'); fa.classList.toggle('set', sb); fb.classList.toggle('set', sa); refreshAll(); compareNow(); };
+
+/* ---------------------------------------------------------------- study bar: views, exploded view, stepping */
+$('#viewSeg').onclick = (e) => { const v = e.target.dataset?.v; if (!v) return; goDir(v); for (const b of $('#viewSeg').children) b.classList.toggle('on', b === e.target); };
+// Exploded view: each structure moves away from the centre of everything shown, in proportion to its distance.
+var splitK = 0;
+function applySplit() {
+  const vis = []; const c = new THREE.Vector3(), all = new THREE.Box3();
+  const FR = new Set(['skeletal', 'skeletal_h', 'integumentary']), onlyOrg = SYSTEMS.some(s => sysState[s.id].visible && !FR.has(s.id));
+  for (const s of SYSTEMS) if (sysState[s.id].visible && !(onlyOrg && FR.has(s.id))) for (const m of sysState[s.id].meshes) { vis.push(m); all.union(partBox(partById.get(m.userData.id))); }
+  all.getCenter(c);
+  // with organs on screen, the frame (skeleton, skin) stays put and only the organs separate
+  const FRAME = new Set(['skeletal', 'skeletal_h', 'integumentary']);
+  const keep = SYSTEMS.some(s => sysState[s.id].visible && !FRAME.has(s.id));
+  for (const s of SYSTEMS) for (const m of sysState[s.id].meshes) {
+    if (splitK && sysState[s.id].visible && !(keep && FRAME.has(s.id))) { const pc = partBox(partById.get(m.userData.id)).getCenter(new THREE.Vector3()); m.position.copy(pc.sub(c).multiplyScalar(splitK)); }
+    else m.position.set(0, 0, 0);
+    m.updateMatrix();
+  }
+  markScene();
+}
+$('#splitK').oninput = (e) => { splitK = +e.target.value / 100 * 0.9; $('#splitOut').textContent = e.target.value + '%'; applySplit(); };
+// Step through the structures of the selected one's system, ordered from head to foot.
+function stepStructure(dir) {
+  if (!selected) return; const p0 = partById.get(selected);
+  const seen = new Set(), list = [];
+  for (const m of sysState[p0.s].meshes) { const p = partById.get(m.userData.id); const k = nkey(p.n); if (seen.has(k) || hidden.has(p.id) || (p.id !== p0.id && (p._d < 0.03 || BAD_NAME.test(p.n)))) continue; seen.add(k); list.push(p); }
+  list.sort((a, b) => (b.b[4] + b.b[1]) - (a.b[4] + a.b[1]) || a.n.localeCompare(b.n));
+  const i = list.findIndex(p => nkey(p.n) === nkey(p0.n)); const nx = list[(i + dir + list.length) % list.length];
+  if (nx) select(nx.id, { zoom: true });
+}
+$('#bPrev').onclick = () => stepStructure(-1); $('#bNext').onclick = () => stepStructure(1);
 
 /* ---------------------------------------------------------------- zoom buttons and slice view */
 function dolly(k) { const d = camera.position.clone().sub(controls.target); flyTo(controls.target.clone(), controls.target.clone().add(d.multiplyScalar(k)), 300); }

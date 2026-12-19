@@ -293,3 +293,52 @@ body.panelClosed #sliceAxis{left:20px}
 #sLabel{position:absolute;right:calc(100% + 14px);white-space:nowrap;padding:7px 12px;border-radius:12px;font-weight:700;font-size:13px;background:var(--panel);border:1px solid var(--gold);box-shadow:var(--shadow);transform:translateY(-50%)}
 [dir=rtl] #sLabel{right:auto;left:calc(100% + 14px)}
 @media (max-width:760px){ #viewCtl{display:none} #sliceCtl .rail{height:30vh} }
+
+/* ------------------------------------------------------------------ study bar, info stepping, size */
+#studyBar{position:fixed;z-index:12;bottom:16px;left:calc(var(--side) + 30px);right:20px;margin:0 auto;width:max-content;display:flex;align-items:center;gap:12px;padding:6px 8px;
+  border-radius:999px;background:var(--panel);border:1px solid var(--line2);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+body.panelClosed #studyBar{left:20px}
+[dir=rtl] #studyBar{left:20px;right:calc(var(--side) + 30px)} [dir=rtl] body.panelClosed #studyBar{right:20px}
+#studyBar .seg{border:none;background:none;box-shadow:none;padding:0;backdrop-filter:none}
+#studyBar .split{display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--mut);font-size:13px;font-weight:600;border-inline-start:1px solid var(--line2)}
+#studyBar .split input{width:130px}
+#studyBar output{font-variant-numeric:tabular-nums;color:var(--gold);min-width:34px;font-size:12px}
+#hints{bottom:72px}
+body.hasInfo #studyBar{opacity:.25}
+body.hasInfo #studyBar:hover{opacity:1}
+.itop{display:flex;align-items:center;gap:8px;padding-inline-end:34px}
+.step{display:flex;gap:6px;margin-inline-start:auto}
+button.icon.tiny{width:28px;height:28px}
+button.icon.tiny svg{width:14px;height:14px}
+[dir=rtl] .step svg{transform:scaleX(-1)}
+.dim{font-size:12.5px;color:var(--txt);margin-top:6px}
+.dim b{color:var(--gold);font-weight:700}
+@media (max-width:980px){ #studyBar{left:12px;right:12px} #studyBar .split input{width:90px} }
+@media (max-width:760px){ #studyBar{bottom:10px;gap:4px} #studyBar .seg button{padding:6px 9px;font-size:12px} body.hasInfo #studyBar{display:none} }
+
+/* ------------------------------------------------------------------ account and statistics */
+.acct{position:relative}
+#signBtn{height:42px;padding:0 16px;border-radius:999px;font-weight:700}
+#signBtn.in{padding:0;width:42px;justify-content:center;background:linear-gradient(180deg,var(--b-top),var(--b-bot));color:var(--txt)}
+#signBtn .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold2))}
+#userMenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;min-width:230px;padding:14px;display:flex;flex-direction:column;gap:4px;
+  background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+#userMenu small{color:var(--mut);margin-bottom:8px}
+#authDlg{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(5,6,8,.6);backdrop-filter:blur(4px)}
+#authDlg .card{position:relative;width:min(400px,calc(100vw - 30px));background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:22px;padding:24px 26px;box-shadow:var(--shadow)}
+#authDlg h2{margin:0 0 16px;font-size:22px}
+.gwide{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border-radius:14px;font-weight:600}
+.gwide svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--faint);font-size:12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
+#auForm{display:flex;flex-direction:column;gap:9px}
+#auForm input{height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font:inherit;font-size:15px;outline:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.2)}
+#auForm input:focus{border-color:var(--gold)}
+#auForm .big{margin-top:6px}
+#auMsg{min-height:18px;margin:10px 0 0;font-size:13px}
+#auMsg.bad{color:var(--bad)} #auMsg.ok{color:var(--ok)}
+.aul{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#stats{display:flex;justify-content:space-around;gap:8px;margin-top:16px;padding:10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+#stats span{display:flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}
+#stats svg{width:16px;height:16px;color:var(--gold)}
+@media (max-width:760px){ #signBtn{height:38px;padding:0 12px;font-size:13px} }
