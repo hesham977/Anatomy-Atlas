@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui6';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui7';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -799,7 +799,7 @@ function setTab(t) {
   if (!q && quiz.active) leaveQuiz();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui6').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui7').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => setTab('quiz');
@@ -867,7 +867,7 @@ async function loadBody(next) {
     setBodyScale(sex === 'male' ? 1 : H / H_MALE);
     PRESETS = Object.fromEntries(Object.entries(PRESETS_FULL).map(([k, v]) => [k, v.filter(i => manifest.systems[i])]));
     buildLayerUI();
-    $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
+    setSub();
     $('#bodyNote').hidden = true;
     for (const b of $('#bodySeg').children) b.classList.toggle('on', b.dataset.b === sex);
     for (const b of $('#quizTopics').children) { const off = sex === 'female' && (b.dataset.t === 'muscular' || b.dataset.t === 'nervous'); b.hidden = off; if (off) b.classList.remove('on'); }
@@ -1007,6 +1007,12 @@ $('#sUp').onclick = () => stepSlice(10); $('#sDown').onclick = () => stepSlice(-
 addEventListener('keydown', (e) => { if (cutAxis === 'off' || /INPUT|TEXTAREA/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range') return;
   if (e.key === 'ArrowUp') { stepSlice(5); e.preventDefault(); } else if (e.key === 'ArrowDown') { stepSlice(-5); e.preventDefault(); } });
 
+/* header subtitle: the author; the body reference goes to the Male / Female buttons' tooltips */
+function setSub() {
+  $('#sub').textContent = 'Prof. Hesham N. Mustafa';
+  for (const b of $('#bodySeg').children) b.title = t(b.dataset.b === 'male' ? 'sub_male' : 'sub_female');
+}
+setSub();
 /* ---------------------------------------------------------------- language, theme, keyboard */
 const FLAGS = {
   en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
@@ -1035,7 +1041,7 @@ function changeLang(id) {
   setLangCode(id); applyStatic(); buildLangMenu();
   if (manifest) {
     for (const p of manifest.parts) p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '') + ' ' + allNames(p.n));
-    $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
+    setSub();
     $('#bodyNote').hidden = true;
     buildLayerUI(); updateLayerUI();
   }

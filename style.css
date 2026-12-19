@@ -400,3 +400,11 @@ body.panelClosed #radView>#radTip{margin-left:0}
 }
 #radCase{width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font:inherit;font-size:13px;cursor:pointer}
 #radCase option{background:#1b1c20;color:#eef0f3}
+
+/* header: never wrap labels; with the Imaging tab the bar needs more room, so compact it earlier */
+.brand{flex:none} .bt b,.bt span,a.pill.offl span,#top .seg button,#signBtn{white-space:nowrap}
+@media (max-width:1480px){ a.pill.offl span{display:none} a.pill.offl{width:42px;padding:0;justify-content:center} .search{flex-basis:320px} }
+@media (max-width:1280px){ .search{flex-basis:240px} }
+#top>button,#top>a.pill,#top>.acct,#top>.lang,#top>nav,#top>.seg,#themeBtn,#menuBtn{flex:none}
+@media (max-width:1320px) and (min-width:1201px){ .search{flex-basis:200px} .search kbd{display:none} #top{gap:7px} }
+@media (max-width:1200px){ .bt span{display:block} #top{flex-wrap:wrap;height:auto;row-gap:8px} .search{order:9;flex:1 1 100%;margin:0} .search kbd{display:inline} .brand{margin-inline-end:auto} }
