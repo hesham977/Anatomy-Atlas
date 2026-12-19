@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -44,6 +45,10 @@ let PRESETS = {
   vessels:  ['skeletal', 'skeletal_h', 'arterial', 'venous', 'cardiac'],
   nerves:   ['skeletal', 'skeletal_h', 'nervous'],
   organs:   ['skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
+  resp:     ['skeletal', 'skeletal_h', 'respiratory'],
+  dig:      ['skeletal', 'skeletal_h', 'digestive'],
+  uro:      ['skeletal', 'skeletal_h', 'urinary', 'reproductive'],
+  endo:     ['skeletal', 'skeletal_h', 'endocrine'],
   all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
@@ -65,7 +70,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219hr4';
+const DATA_VER = '20261219ui1';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -171,6 +176,8 @@ const MAT = {
   hover: mkMat('#8fdcff', { emissive: '#2aa9e8', emissiveIntensity: 0.4 }),
   ok:    mkMat('#3ecf8e', { emissive: '#12a366', emissiveIntensity: 0.5 }),
   bad:   mkMat('#ff5d6c', { emissive: '#d9213a', emissiveIntensity: 0.5 }),
+  cmpA:  mkMat('#f1c75b', { emissive: '#c98f12', emissiveIntensity: 0.6 }),
+  cmpB:  mkMat('#4fd3e6', { emissive: '#1597b0', emissiveIntensity: 0.6 }),
 };
 // Small per-structure colour variation so neighbours can be told apart. Keyed by the name WITHOUT its side,
 // so a left structure and its right partner always get exactly the same colour (>>> keeps the hash unsigned).
@@ -239,7 +246,7 @@ async function ensureSystem(id) {
   if (!info) return;
   const cell = document.querySelector(`#layers li[data-ids~="${id}"] .busy`);
   st.loading = (async () => {
-    setLoading(true, `Loading ${SYS[id].label} (${(info.gz / 1e6).toFixed(1)} MB)…`);
+    setLoading(true, t('loading_x', sysLabel(id), (info.gz / 1e6).toFixed(1)));
     if (cell) cell.textContent = 'loading…';
     try {
       // large systems are stored as several pieces (GitHub web upload limit); join them back
@@ -319,6 +326,8 @@ function stateMat(m) {
   if (quiz.active && quiz.hi && quiz.hi.has(id)) return MAT.sel;
   if (quiz.active && quiz.mode === 'name' && quiz.hi) return m.userData.ghost;   // everything else fades so the target is visible
   if (!quiz.active) {
+    if (cmp.a && cmpIds.a.has(id)) return MAT.cmpA;
+    if (cmp.b && cmpIds.b.has(id)) return MAT.cmpB;
     if (id === selected) return MAT.sel;
     if (id === hoverId) return MAT.hover;
     if (focusMode && selected) return m.userData.ghost;
@@ -434,14 +443,16 @@ const infoEl = $('#info');
 function select(id, { zoom = false } = {}) {
   const prev = selected; selected = id;
   if (!id) { focusMode = false; isoMode = false; }
-  infoEl.hidden = !id;
+  infoEl.hidden = !id; document.body.classList.toggle('hasInfo', !!id);
   if (id) {
     const p = partById.get(id), s = SYS[p.s];
-    $('#infoSys').textContent = s.label; $('#infoSys').style.background = s.color;
-    $('#infoName').textContent = p.n;
-    const a = [p.a, alias(p.n)].filter(Boolean).join('; '); $('#infoAlt').textContent = a ? `Also called: ${a}` : '';
-    const side = /\bleft\b/i.test(p.n) ? 'Left side' : /\bright\b/i.test(p.n) ? 'Right side' : '';
-    $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `Source: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
+    $('#infoSys').textContent = sysLabel(p.s); $('#infoSys').style.background = s.color;
+    const shown = dn(p.n); $('#infoName').textContent = shown;
+    const la = latinOf(p.n); $('#infoLa').textContent = la && lang() !== 'la' ? `TA: ${la}` : '';
+    const a = [shown !== p.n ? `${t('en_name')}: ${p.n}` : '', [p.a, alias(p.n)].filter(Boolean).length ? `${t('also_called')}: ${[p.a, alias(p.n)].filter(Boolean).join('; ')}` : ''].filter(Boolean).join('  \u00b7  ');
+    $('#infoAlt').textContent = a;
+    const side = /\bleft\b/i.test(p.n) ? t('left_side') : /\bright\b/i.test(p.n) ? t('right_side') : '';
+    $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `${t('source')}: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
     if (zoom) frameBox(partBox(p));
   }
@@ -462,7 +473,7 @@ function addPin(id) {
   if (pins.has(id) || quiz.active) return;
   const p = partById.get(id);
   const el = document.createElement('div'); el.className = 'lb';
-  el.innerHTML = '<u></u><i></i><span></span>'; el.lastChild.textContent = p.n;
+  el.innerHTML = '<u></u><i></i><span></span>'; el.lastChild.textContent = dn(p.n); el.dataset.n = p.n;
   el.lastChild.title = 'Click to remove'; el.lastChild.onclick = () => { el.remove(); pins.delete(id); markDirty(); };
   labelsEl.appendChild(el); pins.set(id, el); markDirty();
 }
@@ -529,7 +540,7 @@ function layerRows() {
     let tip = '';
     if (sex === 'female' && ids.length > 1) tip = ids.map(i => `${manifest.systems[i].count} ${SYS[i].label.split(': ')[1] || ''}`).join(' + ') + '. Parts adapted from the male reference are an approximation.';
     else if (sex === 'female' && g && ids[0].endsWith('_h')) tip = 'Adapted from the male reference: an approximation.';
-    rows.push({ ids, label: g ? g.label : s.label, color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
+    rows.push({ ids, label: sysLabel(g ? g.ids[0].replace('_h', '') : s.id), color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
   }
   return rows;
 }
@@ -538,15 +549,51 @@ function buildLayerUI() {
   for (const r of layerRows()) {
     const li = document.createElement('li'); li.dataset.ids = r.ids.join(' ');
     if (r.tip) li.title = r.tip;
-    li.innerHTML = `<input type="checkbox" aria-label="${r.label}"><span class="nm"><i class="dot" style="display:inline-block;background:${r.color};margin-right:8px"></i>${r.label}<small>${r.count}</small> <span class="busy"></span></span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}" title="Opacity">`;
-    const cb = li.children[0]; cb.onchange = () => { const on = cb.checked; return Promise.all(r.ids.map(i => setSystemVisible(i, on))); };
-    li.children[1].onclick = () => { cb.checked = !cb.checked; cb.onchange(); };
-    li.children[2].oninput = (e) => r.ids.forEach(i => setOpacity(i, +e.target.value / 100));
+    li.innerHTML = `<div class="lr"><i class="dot" style="background:${r.color}"></i><span class="nm"></span><input type="checkbox" class="sw"><button class="more" aria-label="${t('opacity')}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+      <div class="op"><span>${t('opacity')}</span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}"></div>`;
+    li.querySelector('.nm').innerHTML = `${escapeHtml(r.label)}<small>${r.count}</small><span class="busy"></span>`;
+    const cb = li.querySelector('.sw'); cb.setAttribute('aria-label', r.label);
+    cb.onchange = () => { const on = cb.checked; return Promise.all(r.ids.map(i => setSystemVisible(i, on))); };
+    li.querySelector('.nm').onclick = () => { cb.checked = !cb.checked; cb.onchange(); };
+    li.querySelector('.more').onclick = () => li.classList.toggle('open');
+    li.querySelector('.op input').oninput = (e) => r.ids.forEach(i => setOpacity(i, +e.target.value / 100));
     ul.appendChild(li);
   }
+  buildSceneChips();
+}
+function escapeHtml(x) { return String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function sysLabel(id) {
+  if (id === 'integumentary' && sex === 'female') return t('L_integumentary_f');
+  const k = 'L_' + id.replace(/_h$/, ''); const v = t(k); return v === k ? SYS[id].label : v;
 }
 function updateLayerUI() {
-  for (const li of document.querySelectorAll('#layers li')) { const ids = li.dataset.ids.split(' '); li.children[0].checked = ids.some(i => sysState[i].visible || !!sysState[i].loading); }
+  for (const li of document.querySelectorAll('#layers li')) { const ids = li.dataset.ids.split(' '); li.querySelector('.sw').checked = ids.some(i => sysState[i].visible || !!sysState[i].loading); }
+  updateScene();
+}
+/* Scene bar: the current view's name and one-tap extra layers, as on the best atlases. */
+const SCENE_ADD = ['muscular', 'arterial', 'venous', 'nervous', 'lymphatic', 'connective'];
+function buildSceneChips() {
+  const box = $('#sceneChips'); box.innerHTML = '';
+  for (const id of SCENE_ADD) {
+    const ids = [id, id + '_h'].filter(i => manifest.systems[i]); if (!ids.length) continue;
+    const b = document.createElement('button'); b.dataset.ids = ids.join(' ');
+    b.innerHTML = `<i style="background:${SYS[id].color}"></i><span></span>`;
+    b.onclick = () => { const on = !ids.some(i => sysState[i].visible); Promise.all(ids.map(i => setSystemVisible(i, on))); };
+    box.appendChild(b);
+  }
+  updateScene();
+}
+function updateScene() {
+  for (const b of document.querySelectorAll('#sceneChips button')) {
+    const ids = b.dataset.ids.split(' '), on = ids.some(i => sysState[i] && (sysState[i].visible || sysState[i].loading));
+    b.classList.toggle('on', on); b.lastChild.textContent = (on ? '' : '+ ') + sysLabel(ids[0]);
+  }
+  const vis = new Set(SYSTEMS.filter(s => sysState[s.id] && (sysState[s.id].visible || sysState[s.id].loading)).map(s => s.id));
+  let name = t('custom'), best = null;
+  for (const [k, v] of Object.entries(PRESETS)) { if (k === 'organs') continue; if (v.length && v.length === vis.size && v.every(i => vis.has(i))) best = k; }
+  if (best) name = t('p_' + ({ skeleton: 'skeleton', muscles: 'muscles', vessels: 'vessels', nerves: 'nerves', resp: 'resp', dig: 'dig', uro: 'uro', endo: 'endo', all: 'all' }[best]));
+  $('#sceneName').textContent = name;
+  for (const b of $('#presets').children) b.classList.toggle('on', b.dataset.p === best);
 }
 $('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) setLayers(PRESETS[p]); };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
@@ -558,6 +605,7 @@ $('#cutAxis').onclick = (e) => {
 };
 $('#cutPos').oninput = applyCut; $('#cutFlip').onchange = applyCut;
 $('#menuBtn').onclick = () => { $('#side').classList.toggle('closed'); resize(); };
+new MutationObserver(() => document.body.classList.toggle('panelClosed', $('#side').classList.contains('closed'))).observe($('#side'), { attributes: true, attributeFilter: ['class'] });
 
 const qEl = $('#q'), resEl = $('#results');
 let resList = [], resSel = 0;
@@ -577,14 +625,14 @@ function renderResults() {
   resEl.innerHTML = '';
   resList.forEach((p, i) => {
     const li = document.createElement('li'); if (i === resSel) li.className = 'sel';
-    li.innerHTML = '<span></span><small></small>'; li.children[0].textContent = p.n; li.children[1].textContent = SYS[p.s].label;
+    li.innerHTML = '<span><i></i><b></b></span><small></small>'; li.querySelector('i').style.background = SYS[p.s].color; li.querySelector('b').textContent = dn(p.n); li.querySelector('b').style.fontWeight = '500'; li.children[1].textContent = sysLabel(p.s);
     li.onmousedown = (e) => { e.preventDefault(); chooseResult(p); };
     resEl.appendChild(li);
   });
   resEl.hidden = resList.length === 0;
 }
 async function chooseResult(p) {
-  resEl.hidden = true; qEl.value = p.n; qEl.blur();
+  resEl.hidden = true; qEl.value = dn(p.n); qEl.blur();
   if (window.innerWidth < 760) $('#side').classList.add('closed');
   await ensureSystem(p.s).catch(showError);
   sysState[p.s].visible = true; hidden.delete(p.id);
@@ -618,7 +666,7 @@ canvas.addEventListener('pointermove', (e) => {
   const now = performance.now(); if (now - lastMove < 70) return; lastMove = now;
   const id = pick(e.clientX, e.clientY);
   if (id !== hoverId) { const old = hoverId; hoverId = id; if (old) refreshMesh(old); if (id) refreshMesh(id); }
-  if (id) { tipEl.textContent = partById.get(id).n; tipEl.style.left = (e.clientX + 14) + 'px'; tipEl.style.top = (e.clientY + 16) + 'px'; tipEl.hidden = false; canvas.style.cursor = 'pointer'; }
+  if (id) { tipEl.textContent = dn(partById.get(id).n); tipEl.style.left = (e.clientX + 14) + 'px'; tipEl.style.top = (e.clientY + 16) + 'px'; tipEl.hidden = false; canvas.style.cursor = 'pointer'; }
   else { tipEl.hidden = true; canvas.style.cursor = ''; }
 });
 canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; if (hoverId) { const o = hoverId; hoverId = null; refreshMesh(o); } });
@@ -668,13 +716,13 @@ function nextQuestion() {
   quiz.answered = false; quiz.fb = new Map(); quiz.hi = null; refreshAll();
   if (quiz.i >= quiz.list.length) return endQuiz();
   const q = quiz.list[quiz.i];
-  $('#qProg').textContent = `Question ${quiz.i + 1} / ${quiz.list.length}`; $('#qScore').textContent = `Score ${quiz.score}`;
+  $('#qProg').textContent = t('question_n', quiz.i + 1, quiz.list.length); $('#qScore').textContent = t('score', quiz.score);
   $('#qFeedback').textContent = ''; $('#qFeedback').className = ''; $('#qNext').hidden = true;
   const opts = $('#qOpts'); opts.innerHTML = '';
   if (quiz.mode === 'find') {
-    $('#qPrompt').textContent = `Find: ${q.n}`; opts.hidden = true;
+    $('#qPrompt').textContent = t('find_x', dn(q.n)); opts.hidden = true;
   } else {
-    $('#qPrompt').textContent = 'What is the highlighted structure?'; opts.hidden = false;
+    $('#qPrompt').textContent = t('what_is'); opts.hidden = false;
     quiz.hi = new Set(groupIds(q.n)); refreshAll(); frameBox(groupBox(q), 4.5);
     const st = stem(q.n), qa = nkey(q.a || '');
     // never offer a second name for the same structure (its former name, or the same name)
@@ -682,40 +730,40 @@ function nextQuestion() {
     const near = same.filter(p => stem(p.n).split(' ').some(w => w.length > 3 && st.includes(w)));
     let ds = shuffle(near).slice(0, 2); ds = ds.concat(shuffle(same.filter(p => !ds.includes(p))).slice(0, 3 - ds.length));
     const choices = shuffle([q, ...ds]);
-    for (const c of choices) { const b = document.createElement('button'); b.textContent = c.n; b.onclick = () => nameAnswer(b, c, q); opts.appendChild(b); }
+    for (const c of choices) { const b = document.createElement('button'); b.textContent = dn(c.n); b.dataset.id = c.id; b.onclick = () => nameAnswer(b, c, q); opts.appendChild(b); }
   }
 }
 function finishQuestion(correct, q, msg) {
   quiz.answered = true;
   if (correct) quiz.score++; else quiz.missed.push(q);
-  $('#qScore').textContent = `Score ${quiz.score}`;
+  $('#qScore').textContent = t('score', quiz.score);
   const f = $('#qFeedback'); f.textContent = msg; f.className = correct ? 'ok' : 'bad';
-  const n = $('#qNext'); n.hidden = false; n.textContent = quiz.i + 1 >= quiz.list.length ? 'Finish' : 'Next';
+  const n = $('#qNext'); n.hidden = false; n.textContent = quiz.i + 1 >= quiz.list.length ? t('finish') : t('next');
   refreshAll();
 }
 function quizClick(id) {
   if (quiz.mode !== 'find' || quiz.answered) return;
   const q = quiz.list[quiz.i];
-  if (!id) { const f = $('#qFeedback'); f.textContent = 'Click directly on a structure.'; f.className = ''; return; }
+  if (!id) { const f = $('#qFeedback'); f.textContent = t('click_direct'); f.className = ''; return; }
   const ids = groupIds(q.n);
-  if (ids.includes(id)) { for (const i of ids) quiz.fb.set(i, 'ok'); finishQuestion(true, q, 'Correct!'); }
-  else { for (const i of ids) quiz.fb.set(i, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, `Not quite \u2014 you chose: ${partById.get(id).n}`); frameBox(groupBox(q), 3.5); }
+  if (ids.includes(id)) { for (const i of ids) quiz.fb.set(i, 'ok'); finishQuestion(true, q, t('correct')); }
+  else { for (const i of ids) quiz.fb.set(i, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, t('you_clicked', dn(partById.get(id).n))); frameBox(groupBox(q), 3.5); }
 }
 function nameAnswer(btn, c, q) {
   if (quiz.answered) return;
   const ok = c.id === q.id;
-  for (const b of $('#qOpts').children) { if (b.textContent === q.n) b.classList.add('ok'); b.disabled = true; }
+  for (const b of $('#qOpts').children) { if (b.dataset.id === q.id) b.classList.add('ok'); b.disabled = true; }
   if (!ok) btn.classList.add('bad');
   for (const i of groupIds(q.n)) quiz.fb.set(i, 'ok');
-  finishQuestion(ok, q, ok ? 'Correct!' : `That was: ${q.n}`);
+  finishQuestion(ok, q, ok ? t('correct') : t('it_was', dn(q.n)));
 }
 $('#qNext').onclick = () => { quiz.i++; nextQuestion(); };
 function endQuiz() {
   $('#quizBar').hidden = true; quiz.hi = null; quiz.fb = new Map();
   const n = quiz.list.length, pc = Math.round(100 * quiz.score / n);
   $('#endTitle').textContent = `${quiz.score} / ${n}  (${pc}%)`;
-  $('#endText').textContent = quiz.missed.length ? 'Structures to review:' : 'Perfect score!';
-  const ul = $('#endMissed'); ul.innerHTML = ''; for (const p of quiz.missed) { const li = document.createElement('li'); li.textContent = p.n; ul.appendChild(li); }
+  $('#endText').textContent = quiz.missed.length ? t('to_review') : t('perfect');
+  const ul = $('#endMissed'); ul.innerHTML = ''; for (const p of quiz.missed) { const li = document.createElement('li'); li.textContent = dn(p.n); ul.appendChild(li); }
   $('#endRetry').hidden = quiz.missed.length === 0;
   $('#quizEnd').hidden = false; refreshAll();
 }
@@ -749,7 +797,7 @@ function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
   camera.fov = w < h ? 44 : 32;
   const shift = (w > 760 && !$('#side').classList.contains('closed')) ? 175 : 0;   // keep the body centred beside the panel
-  if (shift) camera.setViewOffset(w, h, -shift, 0, w, h); else camera.clearViewOffset();
+  if (shift) camera.setViewOffset(w, h, document.documentElement.dir === 'rtl' ? shift : -shift, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix(); markDirty();
 }
 addEventListener('resize', resize);
@@ -791,22 +839,22 @@ async function loadBody(next) {
   if (quiz.active) { await leaveQuiz(); setTab('explore'); }
   select(null); disposeBody();
   sex = next; const B = BODIES[sex];
-  setLoading(true, `Loading ${sex} body\u2026`);
+  setLoading(true, t('loading'));
   try {
     const r = await fetch(`${B.dir}manifest.json?v=${DATA_VER}`); if (!r.ok) throw new Error(`Cannot load ${B.dir}manifest.json (HTTP ${r.status})`);
     const mf = await r.json(); if (my !== epoch) return;
     manifest = mf;
     for (const p of manifest.parts) {
       partById.set(p.id, p); const k = nkey(p.n); if (!nameGroups.has(k)) nameGroups.set(k, []); nameGroups.get(k).push(p.id);
-      p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '')); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
+      p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '') + ' ' + allNames(p.n)); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
     }
     for (const s of SYSTEMS) s.label = (sex === 'female' && s.labelF) ? s.labelF : s.labelM;
     const H = Math.max(...manifest.parts.map(p => p.b[4]));
     setBodyScale(sex === 'male' ? 1 : H / H_MALE);
     PRESETS = Object.fromEntries(Object.entries(PRESETS_FULL).map(([k, v]) => [k, v.filter(i => manifest.systems[i])]));
     buildLayerUI();
-    $('#sub').textContent = B.sub;
-    const note = $('#bodyNote'); note.textContent = B.note; note.hidden = !B.note;
+    $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
+    const note = $('#bodyNote'); note.textContent = sex === 'female' ? t('note_female') : ''; note.hidden = sex !== 'female';
     for (const b of $('#bodySeg').children) b.classList.toggle('on', b.dataset.b === sex);
     for (const b of $('#quizTopics').children) { const off = sex === 'female' && (b.dataset.t === 'muscular' || b.dataset.t === 'nervous'); b.hidden = off; if (off) b.classList.remove('on'); }
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
@@ -819,14 +867,128 @@ async function loadBody(next) {
 }
 $('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== sex) loadBody(b).catch(showError); };
 
+/* ---------------------------------------------------------------- compare two structures (measured on the model) */
+var cmp = { a: null, b: null }, cmpIds = { a: new Set(), b: new Set() };
+function cmpSearchSetup(key) {
+  const inp = $(key === 'a' ? '#cmpA' : '#cmpB'), box = inp.parentElement, ul = box.querySelector('.cres'); let list = [], sel = 0;
+  const render = () => {
+    ul.innerHTML = '';
+    list.forEach((p, i) => { const li = document.createElement('li'); if (i === sel) li.className = 'sel'; li.innerHTML = '<span></span><small></small>'; li.children[0].textContent = dn(p.n); li.children[1].textContent = sysLabel(p.s); li.onmousedown = (e) => { e.preventDefault(); choose(p); }; ul.appendChild(li); });
+    ul.hidden = !list.length;
+  };
+  const choose = async (p) => {
+    ul.hidden = true; inp.value = dn(p.n); inp.blur(); cmp[key] = p; cmpIds[key] = new Set(groupIds(p.n)); box.classList.add('set');
+    await ensureSystem(p.s).catch(showError); sysState[p.s].visible = true; for (const i of cmpIds[key]) hidden.delete(i);
+    refreshAll(); compareNow();
+  };
+  inp.oninput = () => { list = search(inp.value).slice(0, 10); sel = 0; render(); if (!inp.value) { cmp[key] = null; cmpIds[key] = new Set(); box.classList.remove('set'); refreshAll(); compareNow(); } };
+  inp.onkeydown = (e) => {
+    if (e.key === 'ArrowDown') { sel = Math.min(list.length - 1, sel + 1); render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
+    else if (e.key === 'Enter' && list[sel]) choose(list[sel]);
+    else if (e.key === 'Escape') ul.hidden = true;
+  };
+  inp.onblur = () => setTimeout(() => (ul.hidden = true), 120);
+}
+cmpSearchSetup('a'); cmpSearchSetup('b');
+function groupPoints(ids, max = 2500) {
+  const pts = [];
+  for (const i of ids) { const m = meshOf.get(i); if (!m) continue; const a = m.geometry.attributes.position; const step = Math.max(1, Math.floor(a.count * ids.size / max));
+    for (let k = 0; k < a.count; k += step) pts.push(a.getX(k), a.getY(k), a.getZ(k)); }
+  return pts;
+}
+function compareNow() {
+  const out = $('#cmpOut');
+  if (!cmp.a || !cmp.b) { out.innerHTML = `<p class="hint">${escapeHtml(t('cmp_hint'))}</p>`; return; }
+  const A = cmp.a, B = cmp.b;
+  const box = (ids) => { const b = new THREE.Box3(); for (const i of ids) { const p = partById.get(i); b.union(new THREE.Box3(new THREE.Vector3(p.b[0], p.b[1], p.b[2]), new THREE.Vector3(p.b[3], p.b[4], p.b[5]))); } return b; };
+  const ba = box(cmpIds.a), bb = box(cmpIds.b), ca = ba.getCenter(new THREE.Vector3()), cb = bb.getCenter(new THREE.Vector3());
+  const words = [], tol = 0.006;
+  // vertical: compare centres, but only call it superior/inferior when the ranges are clearly offset
+  const dy = ca.y - cb.y; if (Math.abs(dy) > tol) words.push(dy > 0 ? 'w_sup' : 'w_inf'); else words.push('w_level');
+  const dz = ca.z - cb.z; if (Math.abs(dz) > tol) words.push(dz > 0 ? 'w_ant' : 'w_post');
+  const sameSide = Math.sign(ca.x) === Math.sign(cb.x) || Math.abs(ca.x) < 0.01 || Math.abs(cb.x) < 0.01;
+  if (!sameSide) words.push('w_opp');
+  else { const dx = Math.abs(ca.x) - Math.abs(cb.x); if (Math.abs(dx) > tol) words.push(dx < 0 ? 'w_med' : 'w_lat'); }
+  // closest surface distance from sampled vertices
+  let d = Infinity; const pa = groupPoints(cmpIds.a), pb = groupPoints(cmpIds.b);
+  for (let i = 0; i < pa.length; i += 3) for (let j = 0; j < pb.length; j += 3) { const x = pa[i] - pb[j], y = pa[i + 1] - pb[j + 1], z = pa[i + 2] - pb[j + 2]; const q = x * x + y * y + z * z; if (q < d) d = q; }
+  d = Math.sqrt(d) * 1000;
+  const size = (b) => (Math.max(...b.getSize(new THREE.Vector3()).toArray()) * 100).toFixed(1) + ' cm';
+  const dist = d < 1.5 ? t('touching') : (d < 100 ? d.toFixed(1) + ' mm' : (d / 10).toFixed(1) + ' cm');
+  out.innerHTML = `<h5></h5><div class="rel">${words.map(w => `<span>${escapeHtml(t(w))}</span>`).join('')}</div>
+    <dl><dt>${escapeHtml(t('closest'))}</dt><dd>${dist}</dd>
+    <dt>${escapeHtml(t('largest'))}</dt><dd><i style="background:#f1c75b"></i>${size(ba)} &nbsp; <i style="background:#4fd3e6"></i>${size(bb)}</dd></dl>`;
+  out.querySelector('h5').textContent = t('rel_of', dn(A.n), dn(B.n));
+  frameBox(ba.clone().union(bb), 2.6);
+}
+function openCompare(on) { $('#cmp').hidden = !on; $('#cmpBtn').classList.toggle('on', on); if (on) { select(null); $('#cmpA').focus(); } else { cmp = { a: null, b: null }; cmpIds = { a: new Set(), b: new Set() }; $('#cmpA').value = $('#cmpB').value = ''; for (const f of document.querySelectorAll('#cmp .cf')) f.classList.remove('set'); compareNow(); refreshAll(); } }
+$('#cmpBtn').onclick = () => openCompare($('#cmp').hidden);
+$('#cmpClose').onclick = () => openCompare(false);
+$('#cmpSwap').onclick = () => { [cmp.a, cmp.b] = [cmp.b, cmp.a]; [cmpIds.a, cmpIds.b] = [cmpIds.b, cmpIds.a]; const A = $('#cmpA'), B = $('#cmpB'); [A.value, B.value] = [B.value, A.value];
+  const fa = A.parentElement, fb = B.parentElement, sa = fa.classList.contains('set'), sb = fb.classList.contains('set'); fa.classList.toggle('set', sb); fb.classList.toggle('set', sa); refreshAll(); compareNow(); };
+
+/* ---------------------------------------------------------------- language, theme, keyboard */
+const FLAGS = {
+  en: '<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>',
+  fr: '<svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>',
+  es: '<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>',
+  pt: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009C3B"/><path d="M15 3 27 10 15 17 3 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg>',
+  de: '<svg viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>',
+  ar: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#1d1f24"/><rect x=".75" y=".75" width="28.5" height="18.5" rx="2" fill="none" stroke="#c99a4e" stroke-width="1.5"/><text x="15" y="15" font-size="13" text-anchor="middle" fill="#e4c07e" font-family="Tahoma,Arial">ع</text></svg>',
+  zh: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#EE1C25"/><path d="M5 2.5l1.1 3.3H9.6L6.8 7.8 7.9 11 5 9 2.1 11l1.1-3.2L.4 5.8h3.5z" fill="#FFFF00"/></svg>',
+  ja: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg>',
+  ko: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0z" fill="#0047A0"/><g stroke="#000" stroke-width="1.1"><path d="M4 4.5l3-2M4.8 5.7l3-2M5.6 6.9l3-2M22.4 13.1l3-2M23.2 14.3l3-2M24 15.5l3-2M4 15.5l3 2M22.4 6.9l3 -2M24 4.5l3 2"/></g></svg>',
+  hi: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#FF9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/></svg>',
+  la: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#1d1f24"/><rect x=".75" y=".75" width="28.5" height="18.5" rx="2" fill="none" stroke="#c99a4e" stroke-width="1.5"/><text x="15" y="14" font-size="9" font-weight="700" text-anchor="middle" fill="#e4c07e" font-family="Georgia,serif">LA</text></svg>',
+};
+function buildLangMenu() {
+  const ul = $('#langMenu'); ul.innerHTML = '';
+  for (const L of LANGS) {
+    const li = document.createElement('li'); li.dir = L.rtl ? 'rtl' : 'ltr'; li.className = L.id === lang() ? 'on' : '';
+    li.innerHTML = `<span class="flag">${FLAGS[L.id]}</span><span></span>`; li.lastChild.textContent = L.name;
+    li.onclick = () => { ul.hidden = true; changeLang(L.id); };
+    ul.appendChild(li);
+  }
+  $('#langFlag').innerHTML = FLAGS[lang()];
+}
+function changeLang(id) {
+  setLangCode(id); applyStatic(); buildLangMenu();
+  if (manifest) {
+    for (const p of manifest.parts) p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '') + ' ' + allNames(p.n));
+    $('#sub').textContent = t(sex === 'male' ? 'sub_male' : 'sub_female');
+    const note = $('#bodyNote'); note.textContent = sex === 'female' ? t('note_female') : ''; note.hidden = sex !== 'female';
+    buildLayerUI(); updateLayerUI();
+  }
+  for (const [id, el] of pins) { const p = partById.get(id); if (p) el.lastChild.textContent = dn(p.n); }
+  if (selected) select(selected);
+  if (cmp.a) $('#cmpA').value = dn(cmp.a.n); if (cmp.b) $('#cmpB').value = dn(cmp.b.n); compareNow();
+  if (quiz.active && !quiz.answered) nextQuestion();
+  $('#hints').hidden = false; resize();
+}
+$('#langBtn').onclick = (e) => { e.stopPropagation(); $('#langMenu').hidden = !$('#langMenu').hidden; };
+addEventListener('click', (e) => { if (!e.target.closest('.lang')) $('#langMenu').hidden = true; });
+$('#themeBtn').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next; try { localStorage.setItem('atlas.theme', next); } catch { /* storage blocked */ }
+  markDirty();
+};
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qEl.focus(); qEl.select(); } });
+setLangCode(initialLang()); applyStatic(); buildLangMenu();
+
+/* the top bar can wrap on small screens: keep everything below it */
+new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('#top').offsetHeight + 'px')).observe($('#top'));
+
 /* ---------------------------------------------------------------- boot */
 (async function boot() {
   try {
     resize();
     requestAnimationFrame(frame);
+    await loadNames(`data/names.json?v=${DATA_VER}`); applyStatic();
     await loadBody('male');
     window.__atlas = { quizClick, groupIds, nextQuestion, composer, gtao, get aoDone() { return aoDone; }, THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
     document.body.dataset.ready = '1';
     if (innerWidth < 760) $('#side').classList.add('closed');
   } catch (e) { showError(e); }
 })();
+
