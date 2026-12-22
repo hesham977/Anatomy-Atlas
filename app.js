@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui13';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui14';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -786,7 +786,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui13').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui14').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -808,34 +808,53 @@ $('#quizMode').onclick = (e) => {
   $('#quizPanel .hint').hidden = mcq || cs;
   $('#quizStart').textContent = t(cs ? 'cs_random' : 'start_quiz');
   if (mcq || cs) qbLoad().then(q => cs && q.csInit()).catch(showError);
+  syncTop();
 };
+// the three quiz keys of the top bar share one panel: light the one that matches its mode
+function syncTop() {
+  const q = !$('#quizPanel').hidden, m = $('#quizMode .on').dataset.m;
+  $('#goQb').classList.toggle('on', q && m === 'mcq'); $('#goCs').classList.toggle('on', q && m === 'case'); $('#tabQuiz').classList.toggle('on', q && m !== 'mcq' && m !== 'case');
+}
+async function openQuiz(m) {
+  if (quiz.active) await leaveQuiz();
+  if (qbMod) qbMod.qbClose();
+  setTab('quiz');
+  const now = $('#quizMode .on').dataset.m;
+  if (m ? now !== m : now === 'mcq' || now === 'case') $(`#quizMode [data-m=${m || 'find'}]`).click();
+}
 $('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
 $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
 
 let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
   const q = t === 'quiz', r = t === 'rad';
-  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabQuiz').classList.toggle('on', q); $('#tabRad').classList.toggle('on', r);
+  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabRad').classList.toggle('on', r);
   $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = !r; $('#radView').hidden = !r;
+  syncTop();
   document.body.classList.toggle('rad', r);
   if (!q && quiz.active) leaveQuiz();
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui13').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui14').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
-$('#tabQuiz').onclick = () => setTab('quiz');
+$('#tabQuiz').onclick = () => openQuiz();
+$('#goQb').onclick = () => openQuiz('mcq');
+$('#goCs').onclick = () => openQuiz('case');
 $('#tabRad').onclick = () => setTab('rad');
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
-if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo']) $(id)?.remove();
+if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
   camera.fov = w < h ? 44 : 32;
   const shift = (w > 760 && !$('#side').classList.contains('closed')) ? 175 : 0;   // keep the body centred beside the panel
-  const dy = -Math.min(60, Math.round(h * 0.045));   // nudge the body down so the head clears the scene bar
+  // fit the body between the top bar (two rows, plus the scene bar) and the view controls at the bottom
+  const top = $('#top').offsetHeight + 60, bot = 78;
+  camera.zoom = w < h ? Math.max(0.6, 1 - Math.max(0, top - 124) / h) : Math.max(0.6, Math.min(1, (h - top - bot) / (h * 0.845)));
+  const dy = -Math.round((top - bot) / 2 - h * 0.015);
   camera.setViewOffset(w, h, shift ? (document.documentElement.dir === 'rtl' ? shift : -shift) : 0, dy, w, h);
   camera.updateProjectionMatrix(); markDirty();
 }
@@ -1090,7 +1109,7 @@ addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLow
 setLangCode(initialLang()); applyStatic(); buildLangMenu();
 
 /* the top bar can wrap on small screens: keep everything below it */
-new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('#top').offsetHeight + 'px')).observe($('#top'));
+new ResizeObserver(() => { document.documentElement.style.setProperty('--top', $('#top').offsetHeight + 'px'); resize(); }).observe($('#top'));
 
 /* ---------------------------------------------------------------- boot */
 (async function boot() {

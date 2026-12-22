@@ -500,3 +500,45 @@ body.panelClosed #histoView{padding-left:0} [dir=rtl] body.panelClosed #histoVie
 .seg a.tab:hover{color:var(--txt)}
 .seg a.tab.on{color:var(--goldTxt);background:linear-gradient(180deg,#f3d79f,var(--gold) 45%,var(--gold2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 0 #7a5420,0 6px 14px rgba(201,154,78,.3)}
 @media (max-width:760px){ .seg a.tab{padding:6px 10px;font-size:13px} }
+
+/* ------------------------------------------------------------------ main sections: raised keys under the top bar */
+#top{height:auto;flex-wrap:wrap;row-gap:10px}
+.top3d{order:10;flex:1 1 100%;display:flex;gap:9px;margin:0 0 8px}
+button.b3d{--j1:#f0cf92;--j2:#b98639;--j3:#6d4a18;position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 13px 0 8px;border:0;border-radius:13px;
+  font-weight:650;font-size:13.8px;letter-spacing:.15px;white-space:nowrap;color:#eceae4;text-shadow:0 1px 1px rgba(0,0,0,.55);
+  background:linear-gradient(180deg,#43464d 0,#303339 46%,#25272c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.055),inset 0 -9px 14px -9px rgba(0,0,0,.5),0 4px 0 #131418,0 5px 0 rgba(255,255,255,.05),0 12px 20px -4px rgba(0,0,0,.6);
+  transform:translateY(-2px);transition:transform .12s ease,box-shadow .12s ease,color .15s,background .15s}
+[dir=rtl] button.b3d{padding:0 8px 0 13px;letter-spacing:0}
+button.b3d::before{content:"";position:absolute;inset:1px 1px 54% 1px;border-radius:12px 12px 40% 40%/12px 12px 9px 9px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.015));pointer-events:none}
+button.b3d svg{position:relative;width:29px;height:29px;padding:6px;flex:none;box-sizing:border-box;border-radius:50%;fill:none;stroke:#fffdf7;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+  background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 34%),linear-gradient(165deg,var(--j1),var(--j2) 55%,var(--j3));box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.09),0 3px 6px rgba(0,0,0,.5),inset 0 -2px 4px rgba(0,0,0,.35)}
+button.b3d span{position:relative}
+button.b3d i{position:relative;font-style:normal;font-size:11.5px;font-weight:700;color:#d8b777;font-variant-numeric:tabular-nums;opacity:.95}
+button.b3d i:empty{display:none}
+button.b3d:hover{color:#fff;filter:none;background:linear-gradient(180deg,#4e525a 0,#393c43 46%,#2b2d33 100%)}
+button.b3d:active{transform:translateY(2px);box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 0 0 #131418,0 3px 6px rgba(0,0,0,.4)}
+button.b3d.on{color:#2a1d07;text-shadow:0 1px 0 rgba(255,255,255,.35);transform:translateY(0);outline:0;background:linear-gradient(180deg,#f7e2b4 0,#e4c07e 42%,#c99a4e 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 12px -8px rgba(92,58,10,.5),0 2px 0 #7a5420,0 8px 20px -2px rgba(201,154,78,.42)}
+button.b3d.on i{color:#5b3d0d}
+button.b3d.sap{--j1:#8fb0ee;--j2:#3f63b5;--j3:#1f3570} button.b3d.gar{--j1:#ec9fb4;--j2:#b0436a;--j3:#651f3a} button.b3d.ame{--j1:#c3a9ec;--j2:#7450b3;--j3:#402a6b}
+button.b3d.eme{--j1:#a3d6a0;--j2:#47875a;--j3:#234c32} button.b3d.tea{--j1:#8fd3cf;--j2:#2f8a89;--j3:#154b4c} button.b3d.cop{--j1:#f0b493;--j2:#b8603a;--j3:#6a301a}
+button.b3d:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+:root[data-theme=light] button.b3d:not(.on){color:#2b2a27;text-shadow:0 1px 0 #fff;background:linear-gradient(180deg,#fff 0,#f7f5f0 46%,#e9e5dc 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(90,72,40,.16),inset 0 -8px 12px -8px rgba(120,98,60,.22),0 4px 0 #c9c1b1,0 11px 18px -5px rgba(60,48,25,.3)}
+:root[data-theme=light] button.b3d:not(.on):hover{background:linear-gradient(180deg,#fff 0,#fcfaf6 46%,#f1ede4 100%)}
+:root[data-theme=light] button.b3d:not(.on) i{color:#93661f}
+@media (max-width:1380px){ .top3d{gap:7px} button.b3d{gap:7px;padding:0 10px 0 6px;font-size:13px} [dir=rtl] button.b3d{padding:0 6px 0 10px} button.b3d svg{width:27px;height:27px} button.b3d i{font-size:11px} }
+@media (max-width:1180px){ button.b3d i{display:none} }
+@media (max-width:760px){
+  .top3d{display:grid;grid-template-columns:repeat(12,1fr);gap:9px 7px;margin:0 0 6px} button.b3d,[dir=rtl] button.b3d{grid-column:span 4;height:38px;padding:0 5px;gap:5px;font-size:11.5px;line-height:1.08;white-space:normal;letter-spacing:0;border-radius:11px}
+  button.b3d svg{width:21px;height:21px;padding:4px}
+  .top3d button.b3d:nth-child(n+4){grid-column:span 3} .top3d.five button.b3d:nth-child(n+4){grid-column:span 6}
+}
+@media (prefers-reduced-motion:reduce){ button.b3d{transition:none} }
+@media (max-width:980px){ #top .tabs{order:8} }
+@media (max-width:760px){ #top .tabs{flex:1 1 auto} #top .tabs .tab{flex:1;justify-content:center} }
+@media (min-width:1201px) and (max-width:1420px){ #top{column-gap:7px} #top .search{flex:1 1 120px;min-width:110px} #top .seg button,#top .seg a.tab{padding:7px 11px} #top .brand{margin-inline-end:0} }
+@media (max-width:760px){ #top{row-gap:7px} #top .seg{padding:3px} #top .seg button,#top .seg a.tab{padding:5px 9px;font-size:12.5px} #top .search{height:38px} }
+@media (max-width:760px){ #bodySeg{order:9} #top .search{flex:1 1 150px} #top .search kbd{display:none} #themeBtn{margin-inline-start:auto} }
+@media (max-width:760px){ #top .search{min-width:0} #q{width:60px} }
