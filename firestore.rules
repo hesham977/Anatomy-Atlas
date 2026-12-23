@@ -2,13 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Public counters: anyone may read; a write may only add 1 to one or more counters.
-    // site = 3D Anatomy Atlas, histology = Virtual Histology Atlas, embryology = Virtual Embryology Atlas.
+    // site = 3D Anatomy Atlas, histology = Virtual Histology Atlas, embryology = Virtual Embryology Atlas,
+    // radiology = Virtual Radiology Atlas.
     match /stats/{page} {
-      allow read: if page in ['site', 'histology', 'embryology'];
-      allow create: if page in ['site', 'histology', 'embryology']
+      allow read: if page in ['site', 'histology', 'embryology', 'radiology'];
+      allow create: if page in ['site', 'histology', 'embryology', 'radiology']
         && request.resource.data.keys().hasOnly(['views', 'visitors', 'users'])
         && request.resource.data.views == 1;
-      allow update: if page in ['site', 'histology', 'embryology']
+      allow update: if page in ['site', 'histology', 'embryology', 'radiology']
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views', 'visitors', 'users'])
         && request.resource.data.views == resource.data.views + 1
         && (request.resource.data.get('visitors', 0) == resource.data.get('visitors', 0)
