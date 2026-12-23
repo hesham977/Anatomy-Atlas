@@ -19,6 +19,7 @@ Anatomy data (data/, data-female/) is NOT covered by the MIT licence. It keeps t
 - BodyParts3D 4.0, (c) The Database Center for Life Science - CC BY 4.0
 - Human Reference Atlas 3D Reference Object Library (HuBMAP) - CC BY 4.0
 - Z-Anatomy muscles (data/muscular_z.bin.gz, data-female/muscular_z.bin.gz), adapted - CC BY-SA 4.0
+- Dissection photographs (data-gal/): Bassett Collection, Lane Medical Library, Stanford University - CC BY-SA 4.0 (website only)
 - BodyParts3D 3.0 (six organs, entries with "src":"BodyParts3D 3.0") - CC BY-SA 2.1 Japan
 - three.js (vendor/) - MIT, see vendor/LICENSE-three.txt
 Full credits and the list of changes are in ATTRIBUTION.md. Keep them when you reuse the data.

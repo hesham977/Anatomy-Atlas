@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui17';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui18';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -74,7 +74,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui16';
+const DATA_VER = '20261223ui18';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -788,7 +788,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui17').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui18').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -827,20 +827,23 @@ async function openQuiz(m) {
 $('#quizLen').onclick = (e) => { if (e.target.dataset.n) for (const b of $('#quizLen').children) b.classList.toggle('on', b === e.target); };
 $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return; const on = document.querySelectorAll('#quizTopics .on'); if (b.classList.contains('on') && on.length === 1) return; b.classList.toggle('on'); };
 
+let galMod = null;                                     // dissection photographs (gallery.js)
 let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
-  const q = t === 'quiz', r = t === 'rad';
-  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabRad').classList.toggle('on', r);
-  $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = !r; $('#radView').hidden = !r;
+  const q = t === 'quiz', g = t === 'gal', r = t === 'rad' || g;   // the gallery and the imaging viewer both cover the 3D stage
+  $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabRad').classList.toggle('on', r && !g); $('#tabGal').classList.toggle('on', g);
+  $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = $('#radView').hidden = !r || g; $('#galPanel').hidden = $('#galView').hidden = !g;
   syncTop();
-  document.body.classList.toggle('rad', r);
+  document.body.classList.toggle('rad', r); document.body.classList.toggle('gal', g);
   if (!q && quiz.active) leaveQuiz();
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui17').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui18').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui18').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
+$('#tabGal').onclick = () => setTab('gal');
 $('#tabQuiz').onclick = () => openQuiz();
 $('#goQb').onclick = () => openQuiz('mcq');
 $('#goCs').onclick = () => openQuiz('case');
@@ -848,6 +851,7 @@ $('#goCs').onclick = () => openQuiz('case');
 $('#tabRad').onclick = () => { if (location.protocol === 'app:') setTab('rad'); else location.href = 'https://hesham977.github.io/Virtual-Radiology-Atlas/'; };
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
+if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
 /* ---------------------------------------------------------------- loop */
 function resize() {
@@ -1098,6 +1102,7 @@ function changeLang(id) {
   if (quiz.active && !quiz.answered) nextQuestion();
   sliceUI();
   if (radMod) radMod.radLang();
+  if (galMod) galMod.galLang();
   if (qbMod) qbMod.qbLang();
   $('#hints').hidden = false; resize();
 }

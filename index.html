@@ -6,7 +6,7 @@
 <title>3D Anatomy Atlas</title>
 <meta name="description" content="Free, open-source interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui17">
+<link rel="stylesheet" href="style.css?v=ui18">
 <script>try{var th=localStorage.getItem('atlas.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
@@ -36,8 +36,9 @@
     <a id="tabEmbryo" class="tab" href="https://hesham977.github.io/Virtual-Embryology-Atlas/" data-i18n="embryo">Embryology</a>
     <a id="tabRadio" class="tab" href="https://hesham977.github.io/Virtual-Radiology-Atlas/" data-i18n="rad_nav">Radiology</a>
   </nav>
-  <div class="top3d five" role="tablist">
+  <div class="top3d six" role="tablist">
     <button id="tabExplore" class="b3d on" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
+    <button id="tabGal" class="b3d gar" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">260</i></button>
     <button id="tabRad" class="b3d sap" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4.500"/><path d="M12 7.500v9"/></svg><span data-i18n="rad">Imaging</span><i>CT · MRI · X-ray</i></button>
     <button id="tabQuiz" class="b3d ame" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
     <button id="goQb" class="b3d tea" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>300</i></button>
@@ -167,6 +168,16 @@
     <p class="hint" data-i18n="quiz_hint"></p>
   </section>
 
+  <section id="galPanel" hidden>
+    <input id="galQ" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="gal_find">
+    <h4 data-i18n="region">Region</h4>
+    <div class="chips" id="galR"></div>
+    <h4 data-i18n="gal_topic">Topic</h4>
+    <div class="chips" id="galS"></div>
+    <p class="hint" data-i18n="gal_about"></p>
+    <p class="hint">Photographs, key drawings and legends: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection of Stereoscopic Images of Human Anatomy</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; one image of each stereo pair, converted to WebP.</p>
+  </section>
+
   <section id="radPanel" hidden>
     <h3><i>1</i><span data-i18n="rad_mod">Modality</span></h3>
     <div class="seg wide" id="radMod"><button data-m="ct" class="on" data-i18n="m_ct">CT</button><button data-m="mr" data-i18n="m_mr">MRI</button><button data-m="xr" data-i18n="m_xr">X-ray</button></div>
@@ -198,6 +209,7 @@
   <footer>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the adapted female bone, cartilage and muscle models. Underlying anatomical data remain the property of their owners under the licences below.</p>
     <p>Added muscles (abdominal wall, face, mastication, back): <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, fitted to this body.</p>
+    <p>Dissection photos: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
     <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free and open source (code: MIT, see <a href="LICENSE">LICENSE</a>). Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
   </footer>
 </aside>
@@ -257,6 +269,18 @@
   </div>
 </section>
 
+<section id="galView" hidden>
+  <div id="galScroll"><p id="galN"></p><div id="galGrid"></div><button id="galMore" class="gold" data-i18n="gal_more" hidden>Show more</button></div>
+  <article id="galOne" hidden>
+    <div class="gbar"><button id="goBack" data-i18n="gal_back">All photos</button><span id="goPos"></span><button id="goHide"></button><button id="goPrev" class="icon tiny" data-i18n-title="prev_s"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="goNext" class="icon tiny" data-i18n-title="next_s"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <h2 id="goU" dir="ltr"></h2><p id="goT" class="gt" dir="ltr"></p>
+    <div class="gpair"><img id="goP"><img id="goK"></div>
+    <p id="goD" dir="ltr"></p>
+    <ol id="goL" dir="ltr"></ol>
+    <p class="hint"><a id="goSrc" target="_blank" rel="noopener"></a> &middot; CC BY-SA 4.0</p>
+  </article>
+  <div id="galZoom" hidden><img alt=""></div>
+</section>
 <section id="radView" hidden>
   <canvas id="radCv" aria-label="Imaging viewer"></canvas>
   <div id="radOri"><b></b><b></b><b></b><b></b></div>
@@ -311,7 +335,7 @@
 
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui17"></script>
-<script type="module" src="account.js?v=ui17"></script>
+<script type="module" src="app.js?v=ui18"></script>
+<script type="module" src="account.js?v=ui18"></script>
 </body>
 </html>

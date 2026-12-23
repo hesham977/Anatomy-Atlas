@@ -38,6 +38,15 @@ transversus abdominis, quadratus lumborum, the muscles of mastication, the muscl
 - Check: muscles present in both sources land on this atlas's own version within a median of about 1 to 3.5 mm when only the bones are used for the fit; the order external oblique, internal oblique, transversus abdominis (outside to inside) was confirmed around the abdominal wall. Small deep muscles (pterygoids, facial muscles) are schematic in the source.
 - These two files, as adapted, are shared under the same licence, CC BY-SA 4.0. They are kept separate from the CC BY 4.0 data and are not part of the paid offline app.
 
+## Dissection photographs (Bassett Collection)
+Files in `data-gal/` (`index.json` and `img/`), built by `tools/build_gallery.py`. Shown in the "Dissection photos" section of the website only; they are not part of the paid offline app.
+- Source: **Bassett Collection of Stereoscopic Images of Human Anatomy** (David L. Bassett, MD; photography William B. Gruber), Lane Medical Library, Stanford University,
+  https://lane.stanford.edu/biomed-resources/bassett/, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) as stated on the collection's pages.
+- Each item keeps its Bassett number and links to its page in the collection. The titles, descriptions and numbered legends are the collection's own text, unchanged apart from spacing; where one number marks several structures, the "Upper pointer / Lower pointer" wording of the source is kept.
+- Changes: one image of each stereo pair is used; the black border of the photograph and the white border of the key drawing are cropped; both are converted to WebP. Nothing is drawn on the photographs.
+- Region and topic filters come from the collection's own index. The photographs date from 1948 to 1962, and some legend terms follow the nomenclature of that time.
+- These files, as adapted, are shared under the same licence, CC BY-SA 4.0.
+
 ## Lungs and liver (BodyParts3D 3.0)
 The packaged 4.0 geometry does not include the lungs or the liver parenchyma. These six structures (upper, middle and lower lobes of the
 right lung, upper and lower lobes of the left lung, and the liver; FMA7333, FMA7383, FMA7337, FMA7370, FMA7371, FMA7197) were taken from
