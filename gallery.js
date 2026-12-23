@@ -1,6 +1,6 @@
 /* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend.
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py. */
-import { t } from './i18n.js?v=ui22';
+import { t } from './i18n.js?v=ui24';
 const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g1', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, list = [], shown = 0, cur = -1, hide = false;

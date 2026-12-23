@@ -95,3 +95,28 @@ TYPO={'ievator':'levator','lessor':'lesser','processs':'process','supeficial':'s
 'foamina':'foramina','vertibral':'vertebral','serratys':'serratus','mulitfidus':'multifidus','tubercule':'tubercle','chylli':'chyli','supercilli':'supercilii','bulh':'bulb','lowerpointer':'lower pointer','cavit':'cavity'}
 
 TYPO.update({'u]na':'ulna'})
+T+=[(r'occipitalis major nerve','greater occipital nerve'),(r'occipitalis minor nerve','lesser occipital nerve'),(r'occipitalis vein','occipital vein'),(r'occipitalis artery','occipital artery')]
+TYPO.update({'venus':'venous'})
+T+=[(r'\bclava\b','gracile tubercle'),(r'spinal medulla','spinal cord'),(r'sinus circularis','intercavernous sinuses'),(r'brachium (of )?(the )?inferior quadrigemin\w+','brachium of inferior colliculus'),
+(r'brachium (of )?(the )?superior quadrigemin\w+','brachium of superior colliculus'),(r'cerebral auditory aqueduct','cerebral aqueduct'),(r'massa intermedia','interthalamic adhesion'),(r'mesencephalon','midbrain')]
+TYPO.update({'hom':'horn'})
+T+=[(r'fissura collateralis|collateral fissure','collateral sulcus'),(r'longitudinal fissure \(cerebral\)','longitudinal cerebral fissure'),(r'amygdaloid nucleus','amygdaloid body (amygdala)')]
+T+=[(r'dentate fascia|fascia dentata','dentate gyrus'),(r'parolfactory area','subcallosal area (paraolfactory area)')]
+T+=[(r'medial frontal gyrus','middle frontal gyrus (the source writes "medial" for the Latin medius = middle)','Head'),(r'medial temporal gyrus','middle temporal gyrus (the source writes "medial" for the Latin medius = middle)','Head')]
+T+=[(r'(superior|inferior) quadrigeminal brachium','brachium of superior / inferior colliculus'),(r'taenia thalami','taenia thalami (attachment line of the roof of the third ventricle; still used)')]
+T+=[(r'hypothalamic nucleus','subthalamic nucleus (old name: nucleus hypothalamicus, body of Luys; it is not part of the hypothalamus)','Head'),(r'corpus luysi','subthalamic nucleus')]
+TYPO.update({'callosurn':'callosum','chorioideum':'choroideum'})
+T+=[(r'area parolfactoria','subcallosal area (paraolfactory area)'),(r'substantia perforata anterior','anterior perforated substance')]
+T+=[(r'anterior medullary velum','superior medullary velum'),(r'posterior medullary velum','inferior medullary velum'),(r'quadrigeminal plate','tectal plate (lamina tecti)')]
+TYPO.update({'oft':'off'})
+T+=[(r'nucleus hypothalamicus','subthalamic nucleus (old name; not part of the hypothalamus)')]
+T+=[(r'centrum medianum','centromedian nucleus of thalamus'),(r'gyrus cinguli','cingulate gyrus')]
+T+=[(r'corpus fornicis','body of fornix'),(r'supracallosal gyrus','indusium griseum (supracallosal gyrus)')]
+T+=[(r'molecular stratum','molecular layer'),(r'posterior rhinal fissure','rhinal sulcus')]
+T+=[(r'pyramis (?:of )?\[?\(?medullae? oblongata(?:e|ta)?\]?\)?','pyramid of medulla oblongata','Head')]
+TYPO.update({'occulomotor':'oculomotor'})
+TYPO.update({'ambiguous':'ambiguus'})
+T+=[(r'posterior cerebellar incis(?:ure|ura)','posterior cerebellar notch','Head'),(r'calamus scriptorius','calamus scriptorius (inferior, pen-shaped end of the rhomboid fossa; still used)','Head'),(r'genu \(internal\)|genu internal','internal genu of facial nerve','Head'),(r'quadrangular lobe(?!\w)','quadrangular lobule','Head'),(r'descending root \(mesencephalic\)','mesencephalic tract of trigeminal nerve','Head'),(r'median eminence(?! (?:of )?(?:the )?rhomboid)','medial eminence of rhomboid fossa','Head')]
+TYPO.update({'brach':'branch'})
+T+=[(r'semioval centrum','centrum semiovale','Head'),(r'root arch|root of arch','pedicle of vertebral arch')]
+T+=[(r'(?:anterior|posterior|inferior|ant\.) pyramidal surface','surface of the petrous part of the temporal bone','Head'),(r'(?:superior|posterior) pyramidal angle','border of the petrous part of the temporal bone','Head'),(r'mastoid incis(?:ure|ura)','mastoid notch','Head'),(r'frontal tuber(?!\w)','frontal tuber (frontal eminence)','Head'),(r'parietal tuber(?!\w)','parietal tuber (parietal eminence)','Head'),(r'ethmoidal incis(?:ure|ura)','ethmoidal notch of frontal bone','Head'),(r'supraorbital incis(?:ure|ura)','supraorbital notch','Head'),(r'surface malaris','lateral surface of zygomatic bone','Head')]

@@ -1,0 +1,199 @@
+{
+"2-5": {
+"9": "Optic nerve (II)",
+"12": "Olfactory tract"
+},
+"2-7": {
+"1": "Stratum zonale of thalamus"
+},
+"12-3": {
+"14": "Fornix (crus) (cut across)"
+},
+"12-7": {
+"6": "Anterior commissure"
+},
+"22-4": {
+"7": "Pyramid of medulla oblongata (cut across)"
+},
+"24-7": {
+"8": "Facial nerve (VII)"
+},
+"24-5": {
+"23": "Medullary substance of biventral lobule (dorsal paraflocculus)"
+},
+"24-6": {
+"10": "Cervical part of spinal cord (cut across)"
+},
+"29-6": {
+"11": "Vestibulocochlear nerve (VIII)"
+},
+"30-2": {
+"20": "Vestibulocochlear nerve (VIII) vestibular part"
+},
+"218-3": {
+"2": "Accessory nerve (XI)"
+},
+"55-5": {
+"20": "Upper pointer: Oculomotor nerve (III) within subarachnoid space • Lower pointer: Oculomotor nerve (III) within cavernous sinus"
+},
+"27-6": {
+"9": "Superior semilunar lobe (crus I ansiform lobule)"
+},
+"160-2": {
+"2": "Crus of clitoris (note branches of deep artery of clitoris on cut section of crus)"
+},
+"32-7": {
+"14": "Arch of cervical vertebra III (cut across)",
+"18": "Root arch of cervical vertebra IV",
+"19": "Anterior tubercle cervical vertebra IV",
+"21": "Posterior tubercle cervical vertebra IV",
+"24": "Root arch of cervical vertebra V",
+"26": "Superior articular surface of cervical vertebra VI"
+},
+"30-6": {
+"13": "Central lobule and ala of central lobule"
+},
+"75-6": {
+"+31": "Spine of scapula"
+},
+"205-1": {
+"+27": "(This number is not used on the drawing)"
+},
+"184-4": {
+"d": [
+"branch (18)",
+"branch (8)"
+]
+},
+"40-3": {
+"11": "Petrosal part (its number is printed as a single \"1\" on the drawing, between 10 and 12)"
+},
+"43-4": {
+"only": [
+2,
+4,
+6,
+8,
+10,
+12,
+14,
+16,
+18
+]
+},
+"62-6": {
+"head": [
+1,
+2,
+3
+],
+"d": [
+"",
+"A. Malleus. B. Incus. C. Stapes."
+]
+},
+"62-7": {
+"head": [
+1,
+2,
+3
+],
+"d": [
+"",
+"A. Malleus. B. Incus. C. Stapes."
+]
+},
+"63-1": {
+"head": [
+1,
+2,
+3
+],
+"d": [
+"artery Malleus",
+"A. Malleus"
+]
+},
+"85-6": {
+"head": [
+1,
+21,
+32
+],
+"pre": 1
+},
+"85-7": {
+"head": [
+1,
+12,
+21
+],
+"pre": 1
+},
+"87-1": {
+"head": [
+1,
+6
+],
+"pre": 1
+},
+"87-2": {
+"head": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"16": "Second (distal) phalanx of thumb",
+"17": "First (proximal) phalanx of thumb"
+},
+"175-5": {
+"head": [
+1,
+14,
+22
+],
+"pre": 1
+},
+"175-6": {
+"head": [
+1,
+17,
+25
+],
+"pre": 1
+},
+"41-4": {
+"9": "Jugular process"
+},
+"41-3": {
+"7": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
+},
+"41-5": {
+"17": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
+},
+"41-1": {
+"15": "Semicanal of tensor tympani muscle"
+},
+"47-2": {
+"15": "Bony substance (cementum)"
+},
+"87-3": {
+"head": [
+1,
+2,
+3,
+4,
+5,
+6
+],
+"4": "Distal phalanx of thumb",
+"5": "Proximal phalanx of thumb",
+"d": [
+"H. Index",
+"II. Index"
+]
+}
+}
