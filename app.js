@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui19';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui20';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -56,6 +56,7 @@ let PRESETS = {
   dig:      ['skeletal', 'skeletal_h', 'digestive'],
   uro:      ['skeletal', 'skeletal_h', 'urinary', 'reproductive'],
   endo:     ['skeletal', 'skeletal_h', 'endocrine'],
+  brain:    ['brain_hra'],
   all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'muscular_z', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
@@ -77,7 +78,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui19';
+const DATA_VER = '20261223ui20';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -370,6 +371,7 @@ async function setSystemVisible(id, on) {
   if (on) await ensureSystem(id).catch(showError);
   sysState[id].visible = on && sysState[id].loaded;
   refreshAll();
+  if (id === 'brain_hra' && sysState[id].visible) frameBrain();
 }
 async function setLayers(ids) {
   const want = new Set(ids);
@@ -612,7 +614,11 @@ function updateScene() {
   $('#sceneName').textContent = name;
   for (const b of $('#presets').children) b.classList.toggle('on', b.dataset.p === best);
 }
-$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) setLayers(PRESETS[p]); };
+// Brain view: only the detailed brain, framed close, with the orbit centre on the brain so it turns around itself.
+function brainBox() { const b = new THREE.Box3(); for (const p of manifest.parts) if (p.s === 'brain_hra' || p.id.startsWith('Allen_')) b.union(partBox(p)); return b; }
+function frameBrain() { const b = brainBox(); if (!b.isEmpty()) frameBox(b, 1.7); }
+async function brainView() { await setLayers(manifest.systems.brain_hra ? ['brain_hra'] : ['nervous']); select(null); frameBrain(); }
+$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p) setLayers(PRESETS[p]); };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
 $('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
 $('#cutAxis').onclick = (e) => { const a = e.target.dataset?.a; if (!a) return; if (a === 'off') { $('#cutFlip').checked = false; setCut('off'); } else enterSlice(a); };
@@ -791,7 +797,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui19').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui20').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -842,8 +848,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui19').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui19').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui20').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui20').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

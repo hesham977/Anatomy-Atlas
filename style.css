@@ -566,3 +566,8 @@ body.panelClosed #galScroll,body.panelClosed #galOne{inset-inline-start:0}
 @media (max-width:760px){ #galView{padding-inline-start:0} #galScroll,#galOne{inset-inline-start:0;padding:6px 12px 24px} #galGrid{grid-template-columns:repeat(2,1fr);gap:10px} .gpair{grid-template-columns:1fr} .gpair img{height:auto;max-height:60vh} #goL{columns:1}
   .top3d.six button.b3d:nth-child(n){grid-column:span 4} }
 #goD,#goL,.gpair,#galOne h2,#galOne .gt{margin-right:auto;margin-left:0}
+
+/* ui20: the scene name and quick-add chips are gone (the layer list does the same); only Slice view and Compare stay, so the 3D view has more room */
+#sceneBar .scn,#sceneChips{display:none}
+#sceneBar{left:auto;right:20px;margin:0;padding:6px}
+[dir=rtl] #sceneBar{right:auto;left:20px;padding:6px}

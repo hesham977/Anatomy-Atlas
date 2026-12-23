@@ -45,6 +45,7 @@ const D = {
   p_skeleton: ['Skeleton', 'Squelette', 'Esqueleto', 'Esqueleto', 'Skelett', 'الهيكل العظمي', '骨骼', '骨格', '골격', 'कंकाल'],
   p_muscles: ['Muscles', 'Muscles', 'Músculos', 'Músculos', 'Muskeln', 'العضلات', '肌肉', '筋', '근육', 'मांसपेशियाँ'],
   p_vessels: ['Heart and vessels', 'Cœur et vaisseaux', 'Corazón y vasos', 'Coração e vasos', 'Herz und Gefäße', 'القلب والأوعية', '心脏与血管', '心臓と血管', '심장과 혈관', 'हृदय और वाहिकाएँ'],
+  p_brain: ['Brain (detailed)', 'Cerveau (détaillé)', 'Cerebro (detallado)', 'Cérebro (detalhado)', 'Gehirn (detailliert)', 'المخ (مفصّل)', '脑（详细）', '脳（詳細）', '뇌(상세)', 'मस्तिष्क (विस्तृत)'],
   p_nerves: ['Nervous system', 'Système nerveux', 'Sistema nervioso', 'Sistema nervoso', 'Nervensystem', 'الجهاز العصبي', '神经系统', '神経系', '신경계', 'तंत्रिका तंत्र'],
   p_organs: ['Organs', 'Organes', 'Órganos', 'Órgãos', 'Organe', 'الأعضاء', '器官', '臓器', '장기', 'अंग'],
   p_resp: ['Respiratory', 'Respiratoire', 'Respiratorio', 'Respiratório', 'Atmung', 'التنفسي', '呼吸系统', '呼吸器', '호흡계', 'श्वसन'],
