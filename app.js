@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui15';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui16';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -15,6 +15,8 @@ const SYSTEMS = [
   { id: 'connective_h', label: 'Cartilage & ligaments: adapted from male', color: '#7fc7a4', femaleOnly: true },
   { id: 'muscular_h',    label: 'Muscles: adapted from male', color: '#b9473d', femaleOnly: true },
   { id: 'muscular',      label: 'Muscles',              labelF: 'Muscles: HRA female data', color: '#b9473d' },
+  // Muscles missing from BodyParts3D (abdominal wall, mastication, facial expression, latissimus dorsi...): Z-Anatomy, CC BY-SA 4.0, kept in its own file.
+  { id: 'muscular_z',    label: 'Muscles: Z-Anatomy',    color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
@@ -43,7 +45,7 @@ let PRESETS = {
   overview: ['integumentary', 'skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive'],
   inside:   ['integumentary', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'arterial', 'venous', 'nervous'],
   skeleton: ['skeletal', 'skeletal_h'],
-  muscles:  ['skeletal', 'skeletal_h', 'muscular', 'muscular_h'],
+  muscles:  ['skeletal', 'skeletal_h', 'muscular', 'muscular_h', 'muscular_z'],
   vessels:  ['skeletal', 'skeletal_h', 'arterial', 'venous', 'cardiac'],
   nerves:   ['skeletal', 'skeletal_h', 'nervous'],
   organs:   ['skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
@@ -51,7 +53,7 @@ let PRESETS = {
   dig:      ['skeletal', 'skeletal_h', 'digestive'],
   uro:      ['skeletal', 'skeletal_h', 'urinary', 'reproductive'],
   endo:     ['skeletal', 'skeletal_h', 'endocrine'],
-  all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
+  all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'muscular_z', 'arterial', 'venous', 'nervous', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
 const ALIASES = [[/fibularis/gi, 'peroneus'], [/fibular/gi, 'peroneal']];
@@ -72,7 +74,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui15';
+const DATA_VER = '20261223ui16';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -538,7 +540,7 @@ $('#aoOn').onchange = (e) => { aoOn = e.target.checked; markDirty(); };
 const LAYER_GROUPS = [
   { label: 'Bones', ids: ['skeletal', 'skeletal_h'] },
   { label: 'Cartilage & ligaments', ids: ['connective', 'connective_h'] },
-  { label: 'Muscles', ids: ['muscular', 'muscular_h'] },
+  { label: 'Muscles', ids: ['muscular', 'muscular_h', 'muscular_z'] },
 ];
 function layerRows() {
   const rows = [], done = new Set();
@@ -550,7 +552,7 @@ function layerRows() {
     let tip = '';
     if (sex === 'female' && ids.length > 1) tip = ids.map(i => `${manifest.systems[i].count} ${SYS[i].label.split(': ')[1] || ''}`).join(' + ') + '. Parts adapted from the male reference are an approximation.';
     else if (sex === 'female' && g && ids[0].endsWith('_h')) tip = 'Adapted from the male reference: an approximation.';
-    rows.push({ ids, label: sysLabel(g ? g.ids[0].replace('_h', '') : s.id), color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
+    rows.push({ ids, label: sysLabel(g ? g.ids[0].replace(/_[hz]$/, '') : s.id), color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
   }
   return rows;
 }
@@ -559,7 +561,7 @@ function buildLayerUI() {
   for (const r of layerRows()) {
     const li = document.createElement('li'); li.dataset.ids = r.ids.join(' ');
     if (r.tip) li.title = r.tip;
-    const icoId = r.ids[0].replace(/_h$/, ''); const hasIco = ICONS.has(icoId);
+    const icoId = r.ids[0].replace(/_[hz]$/, ''); const hasIco = ICONS.has(icoId);
     li.innerHTML = `<div class="lr">${hasIco ? `<img class="ico" src="icons/${icoId}.png" alt="" loading="lazy">` : `<i class="dot" style="background:${r.color}"></i>`}<span class="nm"></span><input type="checkbox" class="sw"><button class="more" aria-label="${t('opacity')}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
       <div class="op"><span>${t('opacity')}</span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}"></div>`;
     li.querySelector('.nm').innerHTML = `${escapeHtml(r.label)}<small>${r.count}</small><span class="busy"></span>`;
@@ -576,7 +578,7 @@ const ICONS = new Set(['arterial', 'cardiac', 'connective', 'digestive', 'endocr
 function escapeHtml(x) { return String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function sysLabel(id) {
   if (id === 'integumentary' && sex === 'female') return t('L_integumentary_f');
-  const k = 'L_' + id.replace(/_h$/, ''); const v = t(k); return v === k ? SYS[id].label : v;
+  const k = 'L_' + id.replace(/_[hz]$/, ''); const v = t(k); return v === k ? SYS[id].label : v;
 }
 function updateLayerUI() {
   for (const li of document.querySelectorAll('#layers li')) { const ids = li.dataset.ids.split(' '); li.querySelector('.sw').checked = ids.some(i => sysState[i].visible || !!sysState[i].loading); }
@@ -587,7 +589,7 @@ const SCENE_ADD = ['muscular', 'arterial', 'venous', 'nervous', 'lymphatic', 'co
 function buildSceneChips() {
   const box = $('#sceneChips'); box.innerHTML = '';
   for (const id of SCENE_ADD) {
-    const ids = [id, id + '_h'].filter(i => manifest.systems[i]); if (!ids.length) continue;
+    const ids = [id, id + '_h', id + '_z'].filter(i => manifest.systems[i]); if (!ids.length) continue;
     const b = document.createElement('button'); b.dataset.ids = ids.join(' ');
     b.innerHTML = `<i style="background:${SYS[id].color}"></i><span></span>`;
     b.onclick = () => { const on = !ids.some(i => sysState[i].visible); Promise.all(ids.map(i => setSystemVisible(i, on))); };
@@ -680,7 +682,7 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; if (hoverId) { const o = hoverId; hoverId = null; refreshMesh(o); } });
 
 /* ---------------------------------------------------------------- quiz */
-const TOPIC_SYS = { skeletal: ['skeletal'], muscular: ['muscular'], arterial: ['arterial'], venous: ['venous'], nervous: ['nervous'], organs: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'] };
+const TOPIC_SYS = { skeletal: ['skeletal'], muscular: ['muscular', 'muscular_z'], arterial: ['arterial'], venous: ['venous'], nervous: ['nervous'], organs: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'] };
 const BAD_NAME = /branch|tributary|segment|communicating|portion|part of|ramus|plexus|margin|surface|lobule|trunk of|root of|ciliary|ganglion|tract of|nucleus|area of|tuft|ventricular wall|half\)|\((a|b|c|d|e|f|g|h|i|j|k|sup|inf|frontal|upper lobe|lower lobe|middle lobe)\)$/i;
 // One quiz item per structure NAME: a structure can be drawn as several meshes (e.g. two parts of one muscle), and any of them counts.
 const nkey = (n) => n.toLowerCase();
@@ -786,7 +788,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui15').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui16').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -836,7 +838,7 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui15').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui16').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => openQuiz();

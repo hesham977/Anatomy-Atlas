@@ -30,6 +30,14 @@ no shape is invented (manifest field `sm` = levels applied). Data are stored com
 structure's own box (steps of about 0.01 mm), 8-bit normals.
 Part names are the FMA/BodyParts3D English names, corrected as listed under "Scientific review"; the "Also called" line shows former names and alternatives (e.g. Fibularis = Peroneus).
 
+## Muscles missing from BodyParts3D (Z-Anatomy)
+76 parts per body (`data/muscular_z.bin.gz`, `data-female/muscular_z.bin.gz`, entries with `"s":"muscular_z"`): latissimus dorsi, rectus abdominis, pyramidalis, internal oblique,
+transversus abdominis, quadratus lumborum, the muscles of mastication, the muscles of facial expression, occipitofrontalis with the epicranial aponeurosis, multifidus, dorsal interossei of the foot and extensor digitorum brevis.
+- Source: **Z-Anatomy - The libre 3D atlas of anatomy**, https://github.com/Z-Anatomy/Models-of-human-anatomy, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); derived in part from BodyParts3D, (c) The Database Center for Life Science.
+- Changes: exported from Blender, small meshes subdivided, and every part fitted to this atlas's skeleton with a smooth deformation computed from 137 matching bones and neighbouring muscles; names set to Terminologia Anatomica style. The female parts were then deformed to the female body: sex differences in muscle shape are not shown.
+- Check: muscles present in both sources land on this atlas's own version within a median of about 1 to 3.5 mm when only the bones are used for the fit; the order external oblique, internal oblique, transversus abdominis (outside to inside) was confirmed around the abdominal wall. Small deep muscles (pterygoids, facial muscles) are schematic in the source.
+- These two files, as adapted, are shared under the same licence, CC BY-SA 4.0. They are kept separate from the CC BY 4.0 data and are not part of the paid offline app.
+
 ## Lungs and liver (BodyParts3D 3.0)
 The packaged 4.0 geometry does not include the lungs or the liver parenchyma. These six structures (upper, middle and lower lobes of the
 right lung, upper and lower lobes of the left lung, and the liver; FMA7333, FMA7383, FMA7337, FMA7370, FMA7371, FMA7197) were taken from
@@ -178,7 +186,7 @@ Changes (the former name stays searchable and is shown as "Also called"):
 - **Female identifiers (not shown in the viewer):** FMA ids of the round ligaments of the uterus and of the inferior pulmonary veins swapped to match the names; inferior mesenteric vein, superior rectal vein and ileocolic artery given their own UBERON ids.
 - **Display:** colours are now identical for each left/right pair (an integer-overflow bug had tinted all left-side structures).
 
-- **Second review against standard textbooks and atlases (23 December 2026):** male and female part names corrected where the mesh shape and course did not fit the source label (for example deep femoral, medial and lateral circumflex femoral and fibular arteries, segmental vessels of the lungs, liver segments, parts of digastric, eight brain regions on each side in the female, anterior and posterior walls of the uterus, main and accessory pancreatic ducts); five duplicate male meshes removed from the list (2,243 parts remain).
+- **Second review against standard textbooks and atlases (23 December 2026):** male and female part names corrected where the mesh shape and course did not fit the source label (for example deep femoral, medial and lateral circumflex femoral and fibular arteries, segmental vessels of the lungs, liver segments, parts of digastric, eight brain regions on each side in the female, anterior and posterior walls of the uterus, main and accessory pancreatic ducts); five duplicate male meshes removed from the list (2,243 parts remained before the Z-Anatomy muscles were added).
 - **Imaging labels:** in CT s1621 the vertebral ends of ribs 8 to 12 were renumbered; two impossible source labels were removed (prostate in the female infant s1700, gluteus maximus at the shoulder in s1278).
 
 ## Histology and embryology
