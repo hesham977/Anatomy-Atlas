@@ -6,7 +6,7 @@
 <title>3D Anatomy Atlas</title>
 <meta name="description" content="Free, open-source interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui16">
+<link rel="stylesheet" href="style.css?v=ui17">
 <script>try{var th=localStorage.getItem('atlas.theme');if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
@@ -34,6 +34,7 @@
     <a id="tabAnat" class="tab on" href="./" data-i18n="anat3d">3D Anatomy</a>
     <a id="tabHisto" class="tab" href="https://hesham977.github.io/Virtual-Histology-Atlas/" data-i18n="histo">Histology</a>
     <a id="tabEmbryo" class="tab" href="https://hesham977.github.io/Virtual-Embryology-Atlas/" data-i18n="embryo">Embryology</a>
+    <a id="tabRadio" class="tab" href="https://hesham977.github.io/Virtual-Radiology-Atlas/" data-i18n="rad_nav">Radiology</a>
   </nav>
   <div class="top3d five" role="tablist">
     <button id="tabExplore" class="b3d on" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
@@ -310,7 +311,7 @@
 
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui16"></script>
-<script type="module" src="account.js?v=ui16"></script>
+<script type="module" src="app.js?v=ui17"></script>
+<script type="module" src="account.js?v=ui17"></script>
 </body>
 </html>
