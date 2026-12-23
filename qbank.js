@@ -1,9 +1,9 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { t, dn } from './i18n.js?v=ui14';
+import { t, dn } from './i18n.js?v=ui15';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-qbank/', VER = 'q1';
+const DIR = 'data-qbank/', VER = 'q2';
 let INDEX = null, CASES = null, api = null;
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

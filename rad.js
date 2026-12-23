@@ -2,10 +2,10 @@
    Data: TotalSegmentator v3.0.0 (CT and MRI datasets, CC BY 4.0), packaged by tools/build_rad.py.
    Volumes are stored vol[z][y][x]: x toward the patient's left, y toward posterior, z toward inferior,
    so every view is drawn in radiological convention (patient's right on the viewer's left, anterior on the left of sagittal views). */
-import { t, dn, latinOf } from './i18n.js?v=ui14';
+import { t, dn, latinOf } from './i18n.js?v=ui15';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-rad/', VER = 'r3';
+const DIR = 'data-rad/', VER = 'r4';
 const PLANES = { ax: 'c_tra', cor: 'c_cor', sag: 'c_sag' };
 const GROUPS = ['bone', 'cartilage', 'muscle', 'heart', 'artery', 'vein', 'resp', 'dig', 'uro', 'repro', 'endo', 'nerve', 'finding'];
 const ORIENT = { ax: ['A', 'P', 'R', 'L'], cor: ['S', 'I', 'R', 'L'], sag: ['S', 'I', 'A', 'P'], ap: ['S', 'I', 'R', 'L'], lat: ['S', 'I', 'A', 'P'] };

@@ -6,7 +6,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Orbit / zoom / pan with mouse or touch; tap a structure to select it, double-click to zoom to it
 - Male / Female switch at the top (the female model combines the HRA female organs with male-derived bones fitted to it, and says so inside the app)
 - 14 body-system layers with per-layer opacity (bones, cartilage and ligaments, muscles, arteries, veins, brain and nerves, heart, organs, skin...); each layer downloads only when first switched on
-- Search across all structures (2,248 male, 1,610 female), also by former or alternative names; focus, isolate or hide any structure
+- Search across all structures (2,243 male, 1,610 female), also by former or alternative names; focus, isolate or hide any structure
 - Full-resolution BodyParts3D 4.0 geometry (about 10 million triangles in the male body), with depth shading (ambient occlusion) once the view is still
 - Optional "Prostate zones & ducts" layer (Human Reference Atlas, Visible Human Male)
 - Pinned labels and "Save image": a PNG at up to 4x screen resolution with your labels, optionally on a white background for print

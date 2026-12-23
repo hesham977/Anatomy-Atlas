@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui14';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui15';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -72,7 +72,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261219ui2';
+const DATA_VER = '20261223ui15';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -454,7 +454,7 @@ function select(id, { zoom = false } = {}) {
   infoEl.hidden = !id; document.body.classList.toggle('hasInfo', !!id);
   if (id) {
     const p = partById.get(id), s = SYS[p.s];
-    $('#infoSys').textContent = sysLabel(p.s); $('#infoSys').style.background = s.color;
+    $('#infoSys').textContent = sysLabel(p.ds || p.s); $('#infoSys').style.background = s.color;
     const shown = dn(p.n); $('#infoName').textContent = shown;
     const la = latinOf(p.n); $('#infoLa').textContent = la && lang() !== 'la' ? `TA: ${la}` : '';
     const a = [shown !== p.n ? `${t('en_name')}: ${p.n}` : '', [p.a, alias(p.n)].filter(Boolean).length ? `${t('also_called')}: ${[p.a, alias(p.n)].filter(Boolean).join('; ')}` : ''].filter(Boolean).join('  \u00b7  ');
@@ -786,7 +786,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui14').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui15').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -836,7 +836,7 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui14').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui15').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabQuiz').onclick = () => openQuiz();

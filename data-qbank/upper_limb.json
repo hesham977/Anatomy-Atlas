@@ -77,7 +77,7 @@
   {
    "id": "UL05",
    "type": "sba",
-   "stem": "A man cuts the front of his wrist on glass. He cannot oppose the thumb, and sensation is lost over the palmar aspect of the lateral three and a half digits. Sensation over the thenar eminence is normal. Why is the thenar skin spared?",
+   "stem": "A woman has long-standing carpal tunnel syndrome. Opposition of the thumb is weak, and sensation is lost over the palmar aspect of the lateral three and a half digits. Sensation over the thenar eminence is normal. Why is the thenar skin spared?",
    "options": [
     "It is supplied by the radial nerve only",
     "It is supplied by the palmar cutaneous branch of the median nerve, which passes superficial to the flexor retinaculum",
@@ -86,7 +86,7 @@
     "The ulnar nerve supplies it"
    ],
    "answer": 1,
-   "explanation": "The palmar cutaneous branch of the median nerve arises above the wrist and passes superficial to the flexor retinaculum to supply the skin of the central palm and thenar eminence. It is therefore spared in carpal tunnel syndrome and in many low lacerations that injure the main trunk. The recurrent (motor) branch supplies the thenar muscles, not skin.",
+   "explanation": "The palmar cutaneous branch of the median nerve arises above the wrist and passes superficial to the flexor retinaculum to supply the skin of the central palm and thenar eminence. It is therefore spared in carpal tunnel syndrome, although a superficial cut at the wrist can divide it. The recurrent (motor) branch supplies the thenar muscles, not skin.",
    "links": []
   },
   {

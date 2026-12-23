@@ -92,7 +92,7 @@
     "Fundus outside the trigone"
    ],
    "answer": 1,
-   "explanation": "The trigone, between the two ureteric orifices and the internal urethral orifice, is smooth and fixed. It develops from the mesonephric ducts rather than the urogenital sinus.",
+   "explanation": "The trigone, between the two ureteric orifices and the internal urethral orifice, is smooth and fixed. It develops from the absorbed ends of the mesonephric ducts, while the rest of the bladder comes from the urogenital sinus; its lining is later replaced by endodermal epithelium.",
    "links": [
     "Urinary bladder"
    ]
@@ -203,7 +203,7 @@
   },
   {
    "id": "UG14",
-   "stem": "Which part of the uterine tube is normally the narrowest?",
+   "stem": "Which part of the uterine tube lies within the wall of the uterus and has the narrowest lumen?",
    "options": [
     "Infundibulum",
     "Ampulla",

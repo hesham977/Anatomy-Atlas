@@ -178,6 +178,8 @@ Changes (the former name stays searchable and is shown as "Also called"):
 - **Female identifiers (not shown in the viewer):** FMA ids of the round ligaments of the uterus and of the inferior pulmonary veins swapped to match the names; inferior mesenteric vein, superior rectal vein and ileocolic artery given their own UBERON ids.
 - **Display:** colours are now identical for each left/right pair (an integer-overflow bug had tinted all left-side structures).
 
+- **Second review against standard textbooks and atlases (23 December 2026):** male and female part names corrected where the mesh shape and course did not fit the source label (for example deep femoral, medial and lateral circumflex femoral and fibular arteries, segmental vessels of the lungs, liver segments, parts of digastric, eight brain regions on each side in the female, anterior and posterior walls of the uterus, main and accessory pancreatic ducts); five duplicate male meshes removed from the list (2,243 parts remain).
+- **Imaging labels:** in CT s1621 the vertebral ends of ribs 8 to 12 were renumbered; two impossible source labels were removed (prostate in the female infant s1700, gluteus maximus at the shoulder in s1278).
 
 ## Histology and embryology
 

@@ -69,7 +69,7 @@
    "id": "C02",
    "region": "upper_limb",
    "title": "Numb fingers at night",
-   "scenario": "A 48-year-old pregnant typist wakes at night with tingling in the thumb, index and middle fingers, relieved by shaking the hand. Tapping the front of the wrist reproduces the tingling. Sensation over the thenar eminence is normal.",
+   "scenario": "A 32-year-old pregnant typist wakes at night with tingling in the thumb, index and middle fingers, relieved by shaking the hand. Tapping the front of the wrist reproduces the tingling. Sensation over the thenar eminence is normal.",
    "questions": [
     {
      "stem": "Which nerve is compressed?",
@@ -490,7 +490,7 @@
      "id": "C08b"
     },
     {
-     "stem": "Which muscle mainly causes the lateral rotation of the leg?",
+     "stem": "Which of these muscles helps to rotate the distal fragment laterally?",
      "options": [
       "Gluteus medius",
       "Iliopsoas",
@@ -499,7 +499,7 @@
       "Gracilis"
      ],
      "answer": 1,
-     "explanation": "Iliopsoas, attached to the lesser trochanter, flexes and laterally rotates the distal fragment.",
+     "explanation": "The short lateral rotators of the hip and iliopsoas (attached to the lesser trochanter) turn the distal fragment laterally, while the thigh muscles pull it upward and shorten the limb.",
      "links": [],
      "id": "C08c"
     },
@@ -1330,7 +1330,7 @@
    "id": "C21",
    "region": "pelvis",
    "title": "Pelvic pain and a missed period",
-   "scenario": "A 28-year-old woman whose period is 7 weeks late has sudden severe lower abdominal pain, shoulder-tip pain and fainting. Her pregnancy test is positive and ultrasound shows an empty uterus with fluid in the pelvis.",
+   "scenario": "A 28-year-old woman whose last period was 7 weeks ago has sudden severe lower abdominal pain, shoulder-tip pain and fainting. Her pregnancy test is positive and ultrasound shows an empty uterus with fluid in the pelvis.",
    "questions": [
     {
      "stem": "What is the most likely diagnosis?",
@@ -2054,7 +2054,7 @@
       "Ophthalmic division of trigeminal",
       "Facial",
       "Mandibular",
-      "Greater auricular"
+      "Great auricular"
      ],
      "answer": 1,
      "explanation": "V1 runs in the lateral wall of the sinus and supplies the forehead.",
@@ -2253,7 +2253,7 @@
     {
      "stem": "Which landmark helps the surgeon find CN XI in the triangle?",
      "options": [
-      "Junction of upper and middle thirds of the posterior border of SCM (Erb's point region)",
+      "Junction of upper and middle thirds of the posterior border of SCM, just above the nerve point (Erb's point)",
       "Clavicle midpoint",
       "Mastoid tip",
       "Hyoid bone",

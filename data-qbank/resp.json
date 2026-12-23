@@ -90,7 +90,7 @@
   },
   {
    "id": "RS07",
-   "stem": "On full expiration, the lower border of the lung in the midaxillary line lies at about which rib?",
+   "stem": "At the end of quiet expiration, the lower border of the lung in the midaxillary line lies at about which rib?",
    "options": [
     "4th",
     "6th",
@@ -264,7 +264,7 @@
   },
   {
    "id": "RS19",
-   "stem": "The phrenic nerve passes into the thorax in front of which structure?",
+   "stem": "At the thoracic inlet, the phrenic nerve enters the thorax in front of which structure?",
    "options": [
     "Root of the lung",
     "Subclavian artery, behind the subclavian vein",
@@ -281,13 +281,13 @@
    "stem": "Lymph from the lungs drains first to which nodes before reaching the hilar nodes?",
    "options": [
     "Parasternal nodes",
-    "Intrapulmonary and bronchopulmonary nodes",
+    "Intrapulmonary (pulmonary) nodes",
     "Axillary nodes",
     "Supraclavicular nodes directly",
     "Inguinal nodes"
    ],
    "answer": 1,
-   "explanation": "Lung lymph drains through intrapulmonary and bronchopulmonary (hilar) nodes to tracheobronchial nodes, then to bronchomediastinal trunks. Spread to supraclavicular nodes indicates advanced disease.",
+   "explanation": "Lung lymph drains through intrapulmonary nodes along the lobar bronchi to the bronchopulmonary (hilar) nodes, then to tracheobronchial and paratracheal nodes and the bronchomediastinal trunks. Spread to supraclavicular nodes indicates advanced disease.",
    "links": []
   }
  ]
