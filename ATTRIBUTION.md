@@ -217,3 +217,8 @@ None of their images are in this repository or in the paid offline app; the 3D a
 
 ### Imaging moved out (ui21)
 The CT, MRI and X-ray cases (`data-rad/`, about 250 MB) are no longer part of this site. They live in the Virtual Radiology Atlas (https://hesham977.github.io/Virtual-Radiology-Atlas/), which carries their credits; the Imaging button opens it.
+
+### Reference review of the new content (ui22)
+- **Brain regions and added muscles:** the 180 distinct names were searched in ten reference books (Gray's Anatomy 42e, Moore 9e, Snell regions 10e and neuroanatomy 9e, Blumenfeld 3e, Netter, Gray's Clinical Neuroanatomy and three neuroanatomy atlases). 124 occur word for word; the other 56 were checked one by one. Seven groups of brain names were reworded to book usage (`tools/fix_brain_names_ui22.py`): basilar pons, pontine tegmentum, deep cerebellar nuclei, midline nuclear complex of thalamus, paracentral lobule rostral/caudal part, pyramid of medulla oblongata, tegmentum of medulla oblongata.
+- **Gallery legends:** the 8,677 distinct legend names were matched against 34 reference books. Names not found word for word that occur three or more times were read one by one; the rest were screened by a vocabulary check. Result: about 285 older terms now get a "Current terminology" note (some only in the body region where they apply), and about 110 spelling or scanning errors in the source text were corrected word by word (`tools/terms.py`). 921 photos carry at least one note. The 22 photos whose legend the source translated from Latin say so.
+- Still relies on the author: names used once or twice were not read one by one, and the position of the numbers on the drawings is under review separately.
