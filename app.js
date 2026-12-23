@@ -5,7 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui18';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui19';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -28,6 +28,9 @@ const SYSTEMS = [
   // Optional detail: prostate zones and ducts from the Human Reference Atlas (Visible Human Male), fitted into this body.
   // While it is shown, the simpler BodyParts3D prostate is hidden so the two never overlap.
   { id: 'prostate_hra',  label: 'Prostate zones & ducts (detailed)', color: '#c45a7c', replaces: ['Prostate'] },
+  // Optional detail: 141 brain regions per side from the Human Reference Atlas brain (Allen Human Reference Atlas 3D, 2020; CC BY 4.0), fitted to this body's brain.
+  // While it is shown, the BodyParts3D brain parts it covers are hidden so the two never overlap.
+  { id: 'brain_hra',     label: 'Brain regions (detailed atlas)', color: '#e6b84f', replaces: ["Anterior commissure", "Anterior part of left superior temporal gyrus", "Anterior part of right superior temporal gyrus", "Brachium of left inferior colliculus", "Brachium of left superior colliculus", "Brachium of right inferior colliculus", "Brachium of right superior colliculus", "Cerebellum", "Cerebral aqueduct", "Cerebral peduncle", "Corpus callosum", "Fourth ventricle", "Habenula", "Hippocampal commissure (commissure of fornix)", "Hypothalamus", "Interpeduncular fossa", "Interventricular foramen", "Lamina terminalis", "Left amygdala", "Left angular gyrus", "Left caudate nucleus", "Left cingulate gyrus", "Left fornix of forebrain", "Left fusiform gyrus", "Left globus pallidus", "Left hippocampus", "Left inferior colliculus", "Left inferior frontal gyrus", "Left inferior temporal gyrus", "Left insula", "Left internal capsule", "Left lateral geniculate body", "Left lateral ventricle", "Left medial geniculate body", "Left middle frontal gyrus", "Left middle temporal gyrus", "Left occipital lobe", "Left parahippocampal gyrus", "Left postcentral gyrus", "Left precentral gyrus", "Left putamen", "Left stria medullaris of thalamus", "Left stria terminalis", "Left superior colliculus", "Left superior frontal gyrus", "Left superior parietal lobule", "Left supramarginal gyrus", "Left thalamus", "Mammillary body", "Midbrain", "Orbital gyrus", "Pons", "Posterior commissure", "Posterior part of left superior temporal gyrus", "Posterior part of right superior temporal gyrus", "Right amygdala", "Right angular gyrus", "Right caudate nucleus", "Right cingulate gyrus", "Right fornix of forebrain", "Right fusiform gyrus", "Right globus pallidus", "Right hippocampus", "Right inferior colliculus", "Right inferior frontal gyrus", "Right inferior temporal gyrus", "Right insula", "Right internal capsule", "Right lateral geniculate body", "Right lateral ventricle", "Right medial geniculate body", "Right middle frontal gyrus", "Right middle temporal gyrus", "Right occipital lobe", "Right parahippocampal gyrus", "Right postcentral gyrus", "Right precentral gyrus", "Right putamen", "Right stria medullaris of thalamus", "Right stria terminalis", "Right superior colliculus", "Right superior frontal gyrus", "Right superior parietal lobule", "Right supramarginal gyrus", "Right thalamus", "Septum of telencephalon", "Third ventricle", "Tuber cinereum", "White matter of left cerebral hemisphere", "White matter of right cerebral hemisphere"] },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
@@ -74,7 +77,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui18';
+const DATA_VER = '20261223ui19';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -788,7 +791,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui18').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui19').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -839,8 +842,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui18').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui18').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui19').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui19').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

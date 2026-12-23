@@ -64,6 +64,7 @@ const D = {
   L_urinary: ['Urinary', 'Appareil urinaire', 'Aparato urinario', 'Sistema urinário', 'Harnorgane', 'الجهاز البولي', '泌尿系统', '泌尿器', '비뇨계', 'मूत्र तंत्र'],
   L_reproductive: ['Reproductive', 'Appareil génital', 'Aparato genital', 'Sistema genital', 'Geschlechtsorgane', 'الجهاز التناسلي', '生殖系统', '生殖器', '생식계', 'प्रजनन तंत्र'],
   L_prostate_hra: ['Prostate zones & ducts (detailed)', 'Zones et canaux de la prostate (détaillé)', 'Zonas y conductos de la próstata (detallado)', 'Zonas e ductos da próstata (detalhado)', 'Prostatazonen und -gänge (detailliert)', 'مناطق البروستاتا وقنواتها (مفصّل)', '前列腺分区与导管（详细）', '前立腺の区域と導管（詳細）', '전립샘 구역과 관(상세)', 'प्रोस्टेट के क्षेत्र और नलिकाएँ (विस्तृत)'],
+  L_brain_hra: ['Brain regions (detailed atlas)', 'Régions du cerveau (atlas détaillé)', 'Regiones del cerebro (atlas detallado)', 'Regiões do cérebro (atlas detalhado)', 'Hirnregionen (detaillierter Atlas)', 'مناطق المخ (أطلس مفصّل)', '脑区（详细图谱）', '脳の領域（詳細アトラス）', '뇌 영역(상세 아틀라스)', 'मस्तिष्क के क्षेत्र (विस्तृत एटलस)'],
   L_endocrine: ['Endocrine', 'Glandes endocrines', 'Glándulas endocrinas', 'Glândulas endócrinas', 'Hormondrüsen', 'الغدد الصماء', '内分泌腺', '内分泌腺', '내분비샘', 'अंतःस्रावी ग्रंथियाँ'],
   L_lymphatic: ['Lymphatic', 'Système lymphatique', 'Sistema linfático', 'Sistema linfático', 'Lymphsystem', 'الجهاز اللمفي', '淋巴系统', 'リンパ系', '림프계', 'लसीका तंत्र'],
   L_sensory: ['Eyes & ears', 'Yeux et oreilles', 'Ojos y oídos', 'Olhos e orelhas', 'Augen und Ohren', 'العينان والأذنان', '眼与耳', '眼と耳', '눈과 귀', 'आँखें और कान'],
