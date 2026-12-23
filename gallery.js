@@ -1,6 +1,6 @@
 /* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend.
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py. */
-import { t } from './i18n.js?v=ui20';
+import { t } from './i18n.js?v=ui21';
 const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g1', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, list = [], shown = 0, cur = -1, hide = false;
@@ -53,6 +53,9 @@ function show(i) {
   $('#goP').src = img(x.b); $('#goP').alt = `${x.t}. ${x.u}`; $('#goK').src = img(x.b, 'k'); $('#goK').alt = t('gal_key');
   const ol = $('#goL'); ol.innerHTML = '';
   x.l.forEach((n, k) => { const li = el('li'), s = el('span', hide ? 'cov' : '', n); li.value = k + 1; li.append(s); li.onclick = () => s.classList.toggle('cov', false); ol.append(li); });
+  // Current names for older terms used by the author (the author's text itself is left unchanged). Hidden during self-test.
+  const nt = $('#goN'); nt.innerHTML = ''; nt.hidden = hide || !(x.n && x.n.length);
+  if (!nt.hidden) { nt.append(el('b', '', t('gal_terms'))); const ul = el('ul'); for (const [o, n] of x.n) { const li = el('li'); li.append(el('i', '', o), ' → ', el('span', '', n)); ul.append(li); } nt.append(ul); }
   $('#goHide').textContent = t(hide ? 'gal_show' : 'gal_hide'); $('#goHide').classList.toggle('on', hide);
   $('#goSrc').textContent = `Bassett Collection, ${x.b}`; $('#goSrc').href = `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
   o.scrollTop = 0; for (const n of [i + 1, i - 1]) if (list[n]) new Image().src = img(list[n].b);

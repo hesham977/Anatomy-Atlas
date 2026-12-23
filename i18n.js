@@ -348,6 +348,7 @@ const D = {
   gal_n: ["{a} photos", "{a} photos", "{a} fotos", "{a} fotos", "{a} Fotos", "{a} صورة", "{a} 张照片", "{a} 枚", "사진 {a}장", "{a} चित्र"],
   gal_more: ["Show more", "Afficher plus", "Mostrar más", "Mostrar mais", "Mehr anzeigen", "عرض المزيد", "显示更多", "さらに表示", "더 보기", "और दिखाएँ"],
   gal_back: ["All photos", "Toutes les photos", "Todas las fotos", "Todas as fotos", "Alle Fotos", "كل الصور", "所有照片", "すべての写真", "모든 사진", "सभी चित्र"],
+  gal_terms: ['Current terminology', 'Terminologie actuelle', 'Terminología actual', 'Terminologia atual', 'Aktuelle Terminologie', 'المصطلحات الحالية', '现行术语', '現行の用語', '현재 용어', 'वर्तमान शब्दावली'],
   gal_hide: ["Hide names (self-test)", "Masquer les noms (test)", "Ocultar nombres (prueba)", "Ocultar nomes (teste)", "Namen ausblenden (Selbsttest)", "إخفاء الأسماء (اختبر نفسك)", "隐藏名称（自测）", "名称を隠す（自己テスト）", "이름 숨기기(자가 테스트)", "नाम छिपाएँ (स्व-परीक्षण)"],
   gal_show: ["Show names", "Afficher les noms", "Mostrar nombres", "Mostrar nomes", "Namen einblenden", "إظهار الأسماء", "显示名称", "名称を表示", "이름 표시", "नाम दिखाएँ"],
   gal_key: ["Numbered key drawing", "Dessin numéroté", "Dibujo numerado", "Desenho numerado", "Nummerierte Zeichnung", "رسم مرقّم", "编号示意图", "番号付き図", "번호가 매겨진 그림", "क्रमांकित रेखाचित्र"],

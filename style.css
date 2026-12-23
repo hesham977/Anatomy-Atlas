@@ -571,3 +571,8 @@ body.panelClosed #galScroll,body.panelClosed #galOne{inset-inline-start:0}
 #sceneBar .scn,#sceneChips{display:none}
 #sceneBar{left:auto;right:20px;margin:0;padding:6px}
 [dir=rtl] #sceneBar{right:auto;left:20px;padding:6px}
+
+#goN{margin:12px 0 0;padding:10px 14px;border:1px solid rgba(240,200,110,.28);border-radius:12px;background:rgba(240,200,110,.07);font-size:.9rem}
+#goN b{display:block;margin-bottom:4px;color:var(--gold,#e9c46a)}
+#goN ul{margin:0;padding-inline-start:18px}
+#goN i{opacity:.8}
