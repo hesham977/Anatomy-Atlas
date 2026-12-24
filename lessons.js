@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui54';
+import { t } from './i18n.js?v=ui55';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -10,7 +10,7 @@ export const active = () => !!cur;
 export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
 const S2 = { B: ['skeletal', 'skeletal_h'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h','arterial_z'], V: ['venous', 'venous_h','venous_z'], N: ['nerves_z'], J: ['joints_z'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z'], T: ['attach_z'],
-  H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'], P: ['repro_s', 'prostate_hra'] };
+  H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'], P: ['repro_s', 'prostate_hra'], Z: ['neuro'] };
 const BONE = ['#7db7ea', '#8ed49b', '#f3c553', '#ee8d7c', '#b99fe6', '#5fcfc6', '#f4a55f', '#e085a8', '#a9cb5f', '#7297e0', '#d9b38c', '#76c7a0'];
 const FLESH = ['#dd5349', '#ee9a3d', '#4aa3e2', '#58bb77', '#a877d8', '#e6bf3a', '#df6fa4', '#3cb7ae', '#a98060', '#7f8fe8', '#b9cf4c', '#c24a63', '#5fb0c4', '#d98a6a'];
 const flesh = (i) => { const P = [...map.values()].some(v => v.y === 'A' && v.k > 1) ? FLESH.filter(c => !/dd5349|c24a63/.test(c)) : FLESH; return P[i % P.length]; };   // no red muscles beside red arteries
@@ -20,7 +20,7 @@ const sideOf = (n) => /\bleft\b/i.test(n) ? 'l' : /\bright\b/i.test(n) ? 'r' : '
 // the bones of the female model carry other names: read them like those of the male model
 const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const FBAD = /\((sup|inf|frontal|trabecular bone)\)|enthesis|perichondrial|nucleus pulposus|articular cartilage|^(patellar surface|intercondylar fossa)|ligament|menisci/;
-function boneName(n) { let b = bare(n); if (C.sex() !== 'female') return b; if (FBAD.test(b)) return ''; b = b.replace(/^(ilium|ischium|pubis) \(compact bone\)$/, 'hip bone ($1)').replace(/^(cervical|thoracic|lumbar) vertebra c?(\d+)$/, (m, a, k) => `${ORD[k]} ${a} vertebra`).replace(/ \(c[12]\)$/, ''); return b === 'sternum' ? 'body of sternum and xiphoid process' : b; }
+function boneName(n) { let b = bare(n); if (C.sex() !== 'female') return b; if (FBAD.test(b)) return ''; b = b.replace(/^(ilium|ischium|pubis) \(compact bone\)$/, 'hip bone ($1)').replace(/^(cervical|thoracic|lumbar) vertebra c?(\d+)$/, (m, a, k) => `${ORD[k]} ${a} vertebra`).replace(/ \(c[12]\)$/, ''); if (/^intervertebral dis[ck] between the extra/.test(b)) b = 'intervertebral disc of fifth lumbar vertebra (extra)'; if (/^extra lumbar-type vertebra/.test(b)) b = 'fifth lumbar vertebra (extra)'; return b === 'sternum' ? 'body of sternum and xiphoid process' : b; }
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
@@ -78,7 +78,7 @@ export function material(id, base) {                                     // the 
   if (v.y === 'S') { if (!mats.has('skin')) mats.set('skin', C.mkMat('#5f7894', { roughness: 0.35, metalness: 0.1, transparent: true, opacity: 1, depthWrite: false, side: C.THREE.BackSide }, { glass: true, near: NEAR })); return mats.get('skin'); }   // only the far wall of the body: it never lies in front of the structures
   const key = [v.k === 1 ? 'g' : 's' + v.y, c || base.color.getHexString(), v.k === 1 ? '' : p.n, v.y === 'B' ? 1 : 0, p.co ? 1 : 0].join('|'); if (mats.has(key)) return mats.get(key);
   const m = v.k === 1 ? C.mkMat(c || '#' + base.color.getHexString(), { transparent: true, opacity: v.y === 'B' ? 0.17 : 0.13, depthWrite: false, roughness: 0.4 })
-    : C.mkMat(c ? C.jitter(c, v.y === 'B' ? '' : bare(p.n)) : base.color.clone(), { roughness: c ? 0.3 : 0.42, metalness: 0.02 }, { fat: v.y === 'N' || v.y === 'L' ? 1 : v.y === 'A' || v.y === 'V' ? 0.45 : 0, bias: v.y === 'J' ? 0.006 : v.y === 'T' ? 0.0008 : v.y === 'F' && /sheath|bursa/.test(p.n) ? 0.0015 : 0, cav: !!p.co, surf: v.y === 'B' && !c && !/cartilage|disc|tooth/.test(p.n) ? 'bone' : null });
+    : C.mkMat(c ? C.jitter(c, v.y === 'B' || q.flat ? '' : bare(p.n)) : base.color.clone(), { roughness: c ? 0.3 : 0.42, metalness: 0.02 }, { fat: v.y === 'N' || v.y === 'L' ? 1 : v.y === 'A' || v.y === 'V' ? 0.45 : 0, bias: v.y === 'J' ? 0.006 : v.y === 'T' ? 0.0008 : v.y === 'F' && /sheath|bursa/.test(p.n) ? 0.0015 : 0, cav: !!p.co, surf: v.y === 'B' && !c && !/cartilage|disc|tooth/.test(p.n) ? 'bone' : null });
   mats.set(key, m); return m;
 }
 export async function go(m, l, i, keep, stay) {                       // stay: the reader chose this body himself

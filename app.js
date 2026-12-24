@@ -5,13 +5,13 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui54';
-import * as sec from './brainsec.js?v=ui54';
-import * as xsec from './cordsec.js?v=ui54';
-import * as figs from './neurofig.js?v=ui54';
-import * as net from './net.js?v=ui54';
-import * as names3 from './names3d.js?v=ui54';
-import * as les from './lessons.js?v=ui54';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui55';
+import * as sec from './brainsec.js?v=ui55';
+import * as xsec from './cordsec.js?v=ui55';
+import * as figs from './neurofig.js?v=ui55';
+import * as net from './net.js?v=ui55';
+import * as names3 from './names3d.js?v=ui55';
+import * as les from './lessons.js?v=ui55';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -36,7 +36,7 @@ const SYSTEMS = [
   { id: 'fascia_z',      label: 'Fascia, bursae & tendon sheaths', color: '#c9b7d8' },
   { id: 'attach_z',      label: 'Muscle attachments (red origin, blue insertion)', color: '#e0483e' },
   { id: 'nodes_z',       label: 'Lymph nodes',          color: '#74cf86' },
-  { id: 'organs_z',      label: 'Pleura, omenta, mesocolon & conducting system', labelF: 'Conducting system of the heart', color: '#e6c267' },
+  { id: 'organs_z',      label: 'Pleura, omenta, sinuses, pharynx, tonsils, parathyroids & conducting system', labelF: 'Sinuses, pharynx, tonsils, parathyroids & conducting system', color: '#e6c267' },
   { id: 'cardiac',       label: 'Heart',                color: '#c75b59' },
   { id: 'respiratory',   label: 'Respiratory',          color: '#86c6d8' },
   { id: 'digestive',     label: 'Digestive',            color: '#dc9a62' },
@@ -107,7 +107,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261224ui54';
+const DATA_VER = '20261224ui55';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -719,7 +719,7 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   area: () => {
     const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
     const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = R('#sliceAxis'), T2 = sb || sa ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
-    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h); if (wide) for (const q of [inf, lc, cp, sl, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h, lc && !wide ? lc.top - 10 : h); if (wide) for (const q of [inf, lc, cp, sl, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
     return { l, r, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120) };
   } });
 // lectures: the topics of the course as ready 3D pictures (lessons.js, data-les)
@@ -1044,7 +1044,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui54').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui55').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1095,8 +1095,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui54').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui54').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui55').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui55').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
