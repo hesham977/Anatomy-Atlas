@@ -1513,7 +1513,8 @@
   "3": "Medial superior genicular arteries (duplicated)",
   "18": "Lateral superior genicular artery",
   "11": "Medial inferior genicular artery",
-  "23": "Lateral inferior genicular artery"
+  "23": "Lateral inferior genicular artery",
+  "17": "Muscular branch of popliteal artery (cut off)"
  },
  "191-4": {
   "12": "Medial superior genicular artery"
@@ -1733,7 +1734,8 @@
   "18": "1st metatarsal bone"
  },
  "203-6": {
-  "3": "Upper pointer: Transverse tibiofibular ligament • Lower pointer: Lateral malleolar surface of trochlea of talus"
+  "3": "Upper pointer: Transverse tibiofibular ligament • Lower pointer: Lateral malleolar surface of trochlea of talus",
+  "8": "Upper pointer: Posterior articular surface of calcaneus for talus (within opened subtalar joint) • Lower pointer: Calcaneus"
  },
  "204-1": {
   "21": "Middle articular surface of calcaneus for talus (also see 19)"
@@ -1880,10 +1882,19 @@
   "1": "Superior ganglion of vagus nerve (X)",
   "7": "Inferior ganglion of vagus nerve (X)",
   "10": "Superior root of ansa cervicalis",
-  "6": "Posterior belly of digastric muscle"
+  "6": "Posterior belly of digastric muscle",
+  "d": [
+   "The anterior internal vertebral venous plexus (18) and the longus colli and longus capitis muscles has been preserved",
+   "The anterior external vertebral venous plexus (18) and the longus colli and longus capitis muscles have been preserved"
+  ]
  },
  "81-1": {
-  "7": "Nodose ganglion of vagus nerve (X)"
+  "7": "Nodose ganglion of vagus nerve (X)",
+  "18": "Upper pointer: Rectus capitis anterior muscle • Lower pointer: Anterior external vertebral venous plexus",
+  "d": [
+   "The anterior vertebral venous plexus (18)",
+   "The anterior external vertebral venous plexus (18)"
+  ]
  },
  "219-2": {
   "d": [
@@ -2161,5 +2172,8 @@
  },
  "7-7": {
   "4": "Subcallosal gyrus (peduncle of corpus callosum)"
+ },
+ "211-3": {
+  "5": "External vertebral venous plexus (injected, therefore red in this specimen)"
  }
 }
