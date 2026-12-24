@@ -5,13 +5,13 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui52';
-import * as sec from './brainsec.js?v=ui52';
-import * as xsec from './cordsec.js?v=ui52';
-import * as figs from './neurofig.js?v=ui52';
-import * as net from './net.js?v=ui52';
-import * as names3 from './names3d.js?v=ui52';
-import * as les from './lessons.js?v=ui52';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui53';
+import * as sec from './brainsec.js?v=ui53';
+import * as xsec from './cordsec.js?v=ui53';
+import * as figs from './neurofig.js?v=ui53';
+import * as net from './net.js?v=ui53';
+import * as names3 from './names3d.js?v=ui53';
+import * as les from './lessons.js?v=ui53';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -36,7 +36,7 @@ const SYSTEMS = [
   { id: 'fascia_z',      label: 'Fascia, bursae & tendon sheaths', color: '#c9b7d8' },
   { id: 'attach_z',      label: 'Muscle attachments (red origin, blue insertion)', color: '#e0483e' },
   { id: 'nodes_z',       label: 'Lymph nodes',          color: '#74cf86' },
-  { id: 'organs_z',      label: 'Pleura, omenta & mesocolon', color: '#e6c267' },
+  { id: 'organs_z',      label: 'Pleura, omenta, mesocolon & conducting system', labelF: 'Conducting system of the heart', color: '#e6c267' },
   { id: 'cardiac',       label: 'Heart',                color: '#c75b59' },
   { id: 'respiratory',   label: 'Respiratory',          color: '#86c6d8' },
   { id: 'digestive',     label: 'Digestive',            color: '#dc9a62' },
@@ -107,7 +107,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261224ui52';
+const DATA_VER = '20261224ui53';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -724,14 +724,16 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   } });
 // lectures: the topics of the course as ready 3D pictures (lessons.js, data-les)
 let lesBack = null;
-les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, error: showError, names: (v) => { names3.set(v); $('#nameBtn').classList.toggle('on', v); }, namesOn: () => names3.shown(),
-  enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
-  leave: () => { if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
+les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, names: (v) => { names3.set(v); $('#nameBtn').classList.toggle('on', v); }, namesOn: () => names3.shown(),
+  clear: () => names3.set(names3.shown()),
+  enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
+  leave: () => { names3.set(names3.shown()); controls.minDistance = 0.12; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
   link: (k, v) => lesLink(k, v) });
 async function lesLink(k, v) {
   if (k === 'gal') { les.close(); setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const q = $('#galQ'); q.value = ''; q.dispatchEvent(new Event('input')); [...$('#galR').children].find(b => b.textContent.startsWith(v))?.click(); }
   else if (k === 'brain') { les.close(); await brainView(); const [m, z] = v.split(':'); brainSet(m, null, z); }
   else if (k === 'repro') { les.close(); reproView(v); }
+  else if (k === 'lec') { const [m, l, i] = v.split('.'); les.go(m, l - 1, i - 1); }
   else if (k === 'mcq') { les.close(); await openQuiz('mcq'); await qbLoad(); if (v) for (const b of $('#qbSets').children) b.classList.toggle('on', b.dataset.s === v); }
   else if (k === 'case') { les.close(); openQuiz('case'); }
   else window.open(`https://hesham977.github.io/Virtual-${{ histo: 'Histology', embryo: 'Embryology', rad: 'Radiology' }[k]}-Atlas/`, '_blank', 'noopener');
@@ -1042,7 +1044,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui52').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui53').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1093,8 +1095,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui52').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui52').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui53').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui53').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1188,7 +1190,7 @@ async function loadBody(next) {
     setCut('off');
     controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
     const start = PRESETS_FULL.overview;
-    if (les.active()) les.again(); else await setLayers(start.filter(i => manifest.systems[i]));
+    if (les.active()) les.again(); else if (!les.resume()) await setLayers(start.filter(i => manifest.systems[i]));
     markDirty();
   } finally { setLoading(false); }
 }

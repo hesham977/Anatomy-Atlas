@@ -13,7 +13,7 @@ export function clear() { items = []; draw(); }
 
 /* ---------------------------------------------------------------- wording */
 // the side is part of the name where the right and the left structure are not mirror images of each other
-const KEEP = /ventric|atri(um|al|a)\b|coronary|cardiac|marginal (vein|artery|branch)|\bgastric|\bgastro-?epip|colic|hepat|portal|cusp|leaflet|valve|liver|\blungs?\b|bronch|pulmonary|segmental|lingular|lobar|basal (seg|art|vein)|thym|brachiocephalic|papillary|circumflex branch|interventricular|biliary/i;
+const KEEP = /bundle branch|lymphatic duct|ventric|atri(um|al|a)\b|coronary|cardiac|marginal (vein|artery|branch)|\bgastric|\bgastro-?epip|colic|hepat|portal|cusp|leaflet|valve|liver|\blungs?\b|bronch|pulmonary|segmental|lingular|lobar|basal (seg|art|vein)|thym|brachiocephalic|papillary|circumflex branch|interventricular|biliary/i;
 const PAIR = /\b(left|right)\b\s*|\s*\((left|right) (half|part)\)|\s*\((left|right)\)/gi;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const ORG = /^(digestive|respiratory|urinary|reproductive|endocrine|lymphatic|cardiac)$/;

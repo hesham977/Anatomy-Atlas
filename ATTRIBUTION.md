@@ -39,6 +39,9 @@ Part names are the FMA/BodyParts3D English names, corrected as listed under "Sci
 
 ## Lectures (`lessons.js`, `data-les/`)
 - Texts, tables and picture settings written for this atlas by Prof. Hesham N. Mustafa's project and checked against standard textbooks; no text or picture of any textbook or course slide is reproduced.
+- **X-ray pictures** (`data-les/img/*.webp`): Mikael Häggström, M.D., Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): normal hand, wrist, elbow, hip, knee and foot; reduced in size, names and lines added for this atlas. The shoulder and the ankle mortise are the Bassett photographs 88-2 and 178-5 (CC BY-SA 4.0, see below).
+- **Drawn for this atlas** from the standard anatomical course, on the bones and vessels of the model: thoracic duct, cisterna chyli, right lymphatic duct, vagus nerves in the neck and chest with the esophageal plexus, recurrent, internal and external laryngeal nerves, cervical part of the sympathetic trunk, greater splanchnic nerves, conducting system of the heart, pericardium, ligamentum arteriosum, upper parts of the common carotid artery and internal jugular vein, cervical part of the internal carotid artery, superior thyroid, superior laryngeal, lingual, ascending pharyngeal, posterior auricular and superior thoracic arteries, lateral and medial cords of the brachial plexus with the roots of the median nerve.
+- **Names corrected:** the posterior papillary muscle of the left ventricle (male model) and the anterior papillary muscle of the right ventricle (female model) carried wrong names in the source models.
 
 ## Muscles missing from BodyParts3D (Z-Anatomy)
 76 parts per body (`data/muscular_z.bin.gz`, `data-female/muscular_z.bin.gz`, entries with `"s":"muscular_z"`): latissimus dorsi, rectus abdominis, pyramidalis, internal oblique,

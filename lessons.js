@@ -1,11 +1,13 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui52';
+import { t } from './i18n.js?v=ui53';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
+let early = null;
 export const active = () => !!cur;
+export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
 const S2 = { B: ['skeletal', 'skeletal_h'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h','arterial_z'], V: ['venous', 'venous_h','venous_z'], N: ['nerves_z'], J: ['joints_z'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z'], T: ['attach_z'],
   H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'] };
@@ -28,7 +30,7 @@ export function init(ctx) {
   $('#lesPrev').onclick = () => step(-1); $('#lesNext').onclick = () => step(1);
   $('#lesTopic').onchange = (e) => go(cur.m, cur.l, +e.target.value);
   $('#lesDirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) look(d); };
-  $('#lesNames').onclick = () => { C.names(!C.namesOn()); $('#lesNames').classList.toggle('on', C.namesOn()); };
+  $('#lesNames').onclick = () => { C.names(!C.namesOn()); $('#lesNames').classList.toggle('on', C.namesOn()); if (picK >= 0) pic(picK); };
   $('#lesFacts').onclick = () => { cardOn = !cardOn; paintCard(); setTimeout(() => look(dirK), 30); };
   $('#lesMenu').onclick = (e) => { const b = e.target.closest('button'); if (e.target.id === 'lesMenu' || b?.id === 'lesMenuX') return hideMenu(); if (!b) return; if (b.dataset.mod) return menu(b.dataset.mod); if (b.dataset.go) { const [m, l, i] = b.dataset.go.split('|'); hideMenu(); go(m, +l, +i); } };
   $('#lesCard').onclick = (e) => { const r = e.target.closest('[data-tok]'); if (r) { const id = [...map].find(([, v]) => v.k === 3 && v.key === r.dataset.tok)?.[0]; if (id) C.select(C.selected() === id ? null : id); return; } const g = e.target.closest('[data-link]'); if (g) { const [k, v] = g.dataset.link.split('|'); C.link(k, v); } };
@@ -50,7 +52,7 @@ async function menu(m) {
 function step(d) { const L = MOD.get(cur.m).lectures; let { l, i } = cur; i += d; if (i < 0) { l--; if (l < 0) return menu(); i = L[l].topics.length - 1; } else if (i >= L[l].topics.length) { l++; i = 0; if (l >= L.length) return menu(); } go(cur.m, l, i); }
 
 /* ---------------------------------------------------------------- one topic */
-function rx(tok) { return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
+function rx(tok) { if (tok[0] === '@') tok = tok.slice(1); return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
 function resolve(q) {
   map = new Map(); side = q.side || 'r'; const P = C.manifest().parts, bones = new Set();
   const by = {}; for (const p of P) (by[p.s] ||= []).push(p);
@@ -59,12 +61,12 @@ function resolve(q) {
     for (const raw of g.x) {
       i++; const [tok, col] = raw.split('#');
       const r = rx(tok), sd = g.side || side, knee = g.y === 'J' && C.sex() === 'female';   // the female knee has its own menisci and ligaments among the bones
-      for (const s of knee ? [...S2.J, 'skeletal'] : S2[g.y]) for (const p of by[s] || []) { const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(nm) || (g.no && g.no.some(n => rx(n).test(nm)))) continue;
+      for (const s of knee ? [...S2.J, 'skeletal'] : S2[g.y]) for (const p of by[s] || []) { const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(tok[0] === '@' ? p.n : nm) || (g.no && g.no.some(n => rx(n).test(n[0] === '@' ? p.n : nm)))) continue;
         const o = map.get(p.id); if (o && o.k >= g.k) continue; map.set(p.id, { k: g.k, y: g.y, key: g.y + i, tok, c: col ? '#' + col : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? '#5fb3d9' : /anterior cruciate/i.test(p.n) ? '#9fd8d0' : /posterior cruciate/i.test(p.n) ? '#a6d69a' : '#d8cfa4') : null, i }); if (g.y === 'B' && g.k > 1) bones.add(p.id); }
     }
   }
-  box = new C.THREE.Box3(); const fb = q.fit ? q.fit.map(rx) : null; let any = false;
-  for (const [id, v] of map) { const p = C.part(id); if (v.y === 'S') continue; if (fb ? fb.some(r => r.test(v.y === 'B' ? boneName(p.n) : bare(p.n))) && v.k > 0 : v.k === 3) { box.union(C.partBox(p)); any = true; } }
+  box = new C.THREE.Box3(); const fb = q.fit ? q.fit.map(x => [rx(x), x[0] === '@']) : null; let any = false;
+  for (const [id, v] of map) { const p = C.part(id); if (v.y === 'S') continue; if (fb ? fb.some(([r, raw]) => r.test(raw ? p.n : v.y === 'B' ? boneName(p.n) : bare(p.n))) && v.k > 0 : v.k === 3) { box.union(C.partBox(p)); any = true; } }
   if (!any) for (const [id, v] of map) if (v.k > 1) box.union(C.partBox(C.part(id)));
   if (q.crop) { const s = box.getSize(new C.THREE.Vector3()), [a, b] = q.crop, y = box.min.y; box.min.y = y + s.y * a; box.max.y = y + s.y * b; }
   const bc = box.getCenter(new C.THREE.Vector3()); NEAR.value = new C.THREE.Vector4(bc.x, bc.y, bc.z, box.getSize(new C.THREE.Vector3()).length() / 2);
@@ -79,33 +81,50 @@ export function material(id, base) {                                     // the 
     : C.mkMat(c ? C.jitter(c, v.y === 'B' ? '' : bare(p.n)) : base.color.clone(), { roughness: c ? 0.3 : 0.42, metalness: 0.02 }, { fat: v.y === 'N' || v.y === 'L' ? 1 : v.y === 'A' || v.y === 'V' ? 0.45 : 0, bias: v.y === 'J' ? 0.006 : v.y === 'T' ? 0.0008 : v.y === 'F' && /sheath|bursa/.test(p.n) ? 0.0015 : 0, cav: !!p.co, surf: v.y === 'B' && !c && !/cartilage|disc|tooth/.test(p.n) ? 'bone' : null });
   mats.set(key, m); return m;
 }
-export async function go(m, l, i, keep) {
+export async function go(m, l, i, keep, stay) {                       // stay: the reader chose this body himself
+  if (!C.manifest()) { early = [m, l, i]; return; }                      // a link to a topic was opened before the model arrived
   const my = ++tr;
   try {
     await index(); const d = await mod(m); if (my !== tr) return; const L = d.lectures[l], q = L?.topics[i]; if (!q) return menu();
     if (q.go) { const was = !!cur; if (was) close(); return C.link(...q.go); }
+    if (q.b && !stay && C.sex() !== q.b) { early = [m, l, i]; return C.body(q.b); }   // this topic is shown on the body that has the parts
     MUS ||= await C.net.json(`data-les/muscles.json?v=${C.ver}`); const lk = C.sex(); LMK[lk] ||= await C.net.json(`data-les/marks-${lk}.json?v=${C.ver}`); if (my !== tr) return;
-    const first = !cur; cur = { m, l, i, q, L, d }; const bones = resolve(q);
+    const first = !cur; C.clear(); cur = { m, l, i, q, L, d }; const bones = resolve(q);
     marks = !q.lm ? [] : LMK[lk].filter(x => (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b }));
     document.body.classList.add('lesson'); $('#lesBar').hidden = false; if (first) C.enter(); C.select(null);
     try { history.replaceState(null, '', `#lecture=${m}.${l + 1}.${i + 1}`); } catch { /* framed page */ }
-    bar(); paintCard();
-    const ids = [...new Set([...map.keys()].map(id => C.part(id).s))]; C.refresh(); if (!keep) look(q.d?.[0] || 'ant', first);
+    bar(); paintCard(); pic(-1);
+    const ids = [...new Set([...map.keys()].map(id => C.part(id).s))]; C.refresh(); if (!keep) look(q.px ? 'x0' : q.d?.[0] || 'ant', first);
     await C.setLayers(ids); if (my !== tr) return; C.refresh();
   } catch (e) { C.error(e); }
 }
-export function again() { if (cur) { mats.clear(); go(cur.m, cur.l, cur.i); } }   // the other body was opened
+export function again() { mats.clear(); if (!resume() && cur) go(cur.m, cur.l, cur.i, false, true); }   // the other body was opened
 export function dropMats() { for (const m of mats.values()) C.drop(m); mats.clear(); }
-export function close() { if (!cur) return; tr++; cur = null; map = new Map(); marks = []; document.body.classList.remove('lesson'); $('#lesBar').hidden = $('#lesCard').hidden = true; hideMenu(); try { history.replaceState(null, '', location.pathname + location.search); } catch { /* framed page */ } dropMats(); C.leave(); }
-export function look(k) { dirK = k; for (const b of $('#lesDirs').children) b.classList.toggle('on', b.dataset.d === k); const v = DIR[k][1], s = side === 'l' ? -1 : 1; if (box && !box.isEmpty()) C.fitBox(box, new C.THREE.Vector3(v[0] * s, v[1], v[2])); }
+export function close() { if (!cur) return; tr++; cur = null; map = new Map(); marks = []; document.body.classList.remove('lesson'); $('#lesBar').hidden = $('#lesCard').hidden = true; pic(-1); hideMenu(); try { history.replaceState(null, '', location.pathname + location.search); } catch { /* framed page */ } dropMats(); C.leave(); }
+export function look(k) { dirK = k; if (/^x\d/.test(k)) { pic(+k.slice(1)); for (const b of $('#lesDirs').children) b.classList.toggle('on', b.dataset.d === k); return; } pic(-1); for (const b of $('#lesDirs').children) b.classList.toggle('on', b.dataset.d === k); const v = DIR[k][1], s = side === 'l' ? -1 : 1; if (box && !box.isEmpty()) C.fitBox(cur?.q.z ? box.clone().expandByVector(box.getSize(new C.THREE.Vector3()).multiplyScalar((1 / cur.q.z - 1) / 2)) : box, new C.THREE.Vector3(v[0] * s, v[1], v[2])); }
 export const getMarks = () => cur ? marks : [];
 export const unnamed = (id) => cur && level(id) === 2;
+
+/* ---------------------------------------------------------------- X-ray pictures with names (percent of the picture) */
+let picK = -1;
+function pic(k) {
+  const el = $('#lesPic'), x = k >= 0 ? cur?.q.px?.[k] : null; picK = x ? k : -1; el.hidden = !x; document.body.classList.toggle('xray', !!x); if (!x) { el.innerHTML = ''; return; }
+  const A = C.area(), W = innerWidth, H = innerHeight, phone = W <= 760, card = cardOn && !phone ? $('#lesCard').getBoundingClientRect().right + 8 : 8, top = $('#lesBar').getBoundingClientRect().bottom + 8, bot = phone && cardOn ? $('#lesCard').getBoundingClientRect().top - 6 : H - 8;
+  const sw = W - card - (phone ? 8 : 64), sh = bot - top - 20, show = C.namesOn(), fs = phone ? 9.5 : 13, col = show ? (phone ? 92 : 190) : 0, k1 = Math.min(sh / x.h, (sw - 2 * col) / x.w), w = x.w * k1, h = x.h * k1, l = (sw - w) / 2, L = [[], []];
+  if (show) for (const [n, a, b] of x.l) L[a < 50 ? 0 : 1].push({ n, x: l + w * a / 100, y: h * b / 100 });
+  const out = []; if (Math.abs(L[0].length - L[1].length) > 3) { const [a, b] = L[0].length > L[1].length ? [0, 1] : [1, 0]; L[a].sort((p, q) => a ? p.x - q.x : q.x - p.x); while (L[a].length > L[b].length + 1) L[b].push(L[a].shift()); }
+  L.forEach((g, s) => { g.sort((a, b) => a.y - b.y); const st = Math.min(fs * 1.75, h / Math.max(1, g.length)); let y = 0; g.forEach((q, i) => { q.t = Math.max(q.y, i ? y + st : fs); y = q.t; }); const over = y - (h - 3); if (over > 0) for (let i = g.length - 1, m = h - 3; i >= 0; i--) { g[i].t = Math.min(g[i].t, m); m = g[i].t - st; }
+    const e = s ? l + w + 14 : l - 14; for (const q of g) { const f = Math.min(fs, (col - 16) / (q.n.length * 0.55)); out.push(`<path d="M${e.toFixed(1)} ${(q.t - 4).toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${phone ? 2 : 3}"/><text x="${(s ? e + 5 : e - 5).toFixed(1)}" y="${q.t.toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${s ? 'start' : 'end'}">${esc(q.n)}</text>`); } });
+  el.style.cssText = `left:${card}px;top:${top}px;width:${sw}px;height:${bot - top}px`;
+  el.innerHTML = `<img src="${x.f}?v=${C.ver}" alt="${esc(x.t)}" style="left:${l}px;width:${w}px;height:${h}px"><svg style="width:${sw}px;height:${h}px" viewBox="0 0 ${sw} ${h}">${out.join('')}</svg><p>${esc(x.t)} · <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.c)}</a></p>`;
+}
+addEventListener('resize', () => { if (picK >= 0) pic(picK); });
 
 /* ---------------------------------------------------------------- bar and card */
 function bar() {
   const { L, q, i, l, d } = cur; $('#lesPick').innerHTML = `<small>${esc(d.t)} · ${l + 1}</small><b>${esc(L.t)}</b>`;
   $('#lesTopic').innerHTML = L.topics.map((x, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${k + 1}. ${esc(x.t)}</option>`).join('');
-  const D = [...new Set([...(q.d || ['ant']), ...(q.dx || ['ant', 'post', 'lat', 'med'])])]; $('#lesDirs').innerHTML = D.map(k => `<button data-d="${k}">${DIR[k][0]}</button>`).join('');
+  const D = [...new Set([...(q.d || ['ant']), ...(q.dx || ['ant', 'post', 'lat', 'med'])])]; $('#lesDirs').innerHTML = (q.px || []).map((x, k) => `<button data-d="x${k}">${esc(x.b)}</button>`).join('') + (q.px ? D.slice(0, 2) : D).map(k => `<button data-d="${k}">${DIR[k][0]}</button>`).join('');
   $('#lesNames').classList.toggle('on', C.namesOn());
 }
 function musOf(p) { let n = bare(p.n).replace(/ muscles?$/, ''); for (const k of [n, n.replace(/^.*? (?:head|part|belly) of /, ''), n.replace(/^(?:first|second|third|fourth) /, '')]) if (MUS[k]) return [k, MUS[k]]; return null; }
