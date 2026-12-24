@@ -5,9 +5,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui40';
-import * as sec from './brainsec.js?v=ui40';
-import * as xsec from './cordsec.js?v=ui40';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui41';
+import * as sec from './brainsec.js?v=ui41';
+import * as xsec from './cordsec.js?v=ui41';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -35,6 +35,8 @@ const SYSTEMS = [
   { id: 'brain_hra',     label: 'Brain regions (detailed atlas)', color: '#e6b84f', replaces: ["Anterior commissure", "Anterior part of left superior temporal gyrus", "Anterior part of right superior temporal gyrus", "Brachium of left inferior colliculus", "Brachium of left superior colliculus", "Brachium of right inferior colliculus", "Brachium of right superior colliculus", "Cerebellum", "Cerebral aqueduct", "Cerebral peduncle", "Corpus callosum", "Fourth ventricle", "Habenula", "Hippocampal commissure (commissure of fornix)", "Hypothalamus", "Interpeduncular fossa", "Interventricular foramen", "Lamina terminalis", "Left amygdala", "Left angular gyrus", "Left caudate nucleus", "Left cingulate gyrus", "Left fornix of forebrain", "Left fusiform gyrus", "Left globus pallidus", "Left hippocampus", "Left inferior colliculus", "Left inferior frontal gyrus", "Left inferior temporal gyrus", "Left insula", "Left internal capsule", "Left lateral geniculate body", "Left lateral ventricle", "Left medial geniculate body", "Left middle frontal gyrus", "Left middle temporal gyrus", "Left occipital lobe", "Left parahippocampal gyrus", "Left postcentral gyrus", "Left precentral gyrus", "Left putamen", "Left stria medullaris of thalamus", "Left stria terminalis", "Left superior colliculus", "Left superior frontal gyrus", "Left superior parietal lobule", "Left supramarginal gyrus", "Left thalamus", "Mammillary body", "Midbrain", "Orbital gyrus", "Pons", "Posterior commissure", "Posterior part of left superior temporal gyrus", "Posterior part of right superior temporal gyrus", "Right amygdala", "Right angular gyrus", "Right caudate nucleus", "Right cingulate gyrus", "Right fornix of forebrain", "Right fusiform gyrus", "Right globus pallidus", "Right hippocampus", "Right inferior colliculus", "Right inferior frontal gyrus", "Right inferior temporal gyrus", "Right insula", "Right internal capsule", "Right lateral geniculate body", "Right lateral ventricle", "Right medial geniculate body", "Right middle frontal gyrus", "Right middle temporal gyrus", "Right occipital lobe", "Right parahippocampal gyrus", "Right postcentral gyrus", "Right precentral gyrus", "Right putamen", "Right stria medullaris of thalamus", "Right stria terminalis", "Right superior colliculus", "Right superior frontal gyrus", "Right superior parietal lobule", "Right supramarginal gyrus", "Right thalamus", "Septum of telencephalon", "Third ventricle", "Tuber cinereum", "White matter of left cerebral hemisphere", "White matter of right cerebral hemisphere"] },
   // Spinal cord, spinal and cranial nerve roots, cranial nerve nuclei and tracts: drawn for this atlas (tools/build_cord.py) along each model's own canal and brain.
   { id: 'cord',          label: 'Spinal cord & nerve roots', color: '#e8c46a' },
+  // Sections and dissections of the reproductive system for the study view (tools/repro); never shown inside the whole body.
+  { id: 'repro_s',       label: 'Reproductive: sections & dissections', color: '#d98fae' },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
@@ -61,6 +63,7 @@ let PRESETS = {
   uro:      ['skeletal', 'skeletal_h', 'urinary', 'reproductive'],
   endo:     ['skeletal', 'skeletal_h', 'endocrine'],
   brain:    ['brain_hra', 'cord'],
+  repro:    ['reproductive', 'repro_s'],
   all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'muscular_z', 'arterial', 'venous', 'nervous', 'cord', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'lymphatic', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
@@ -82,7 +85,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui40';
+const DATA_VER = '20261223ui41';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -355,20 +358,25 @@ function stateMat(m) {
 }
 const st0 = (m) => sysState[m.userData.sys].opacity < 1;
 let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
-function brainOnly() { const v = SYSTEMS.filter(s => sysState[s.id]?.visible && s.id !== 'cord' && !(s.id === 'skeletal' && sec.getBones())).map(s => s.id); return !quiz.active && v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); }
+const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord'];
+function brainOnly() {
+  const all = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); if (quiz.active) return false;
+  if (all.includes('repro_s') && all.every(s => s === 'repro_s' || s === 'reproductive')) { sec.setKind('repro'); return true; }
+  const v = all.filter(s => s !== 'cord' && !(s === 'skeletal' && sec.getBones())), b = v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); if (b) sec.setKind('brain'); return b;
+}
 function replacedNames() {
   const out = new Map();                                              // name -> the detailed layer that takes its place
   for (const s of SYSTEMS) if (s.replaces && sysState[s.id].visible) for (const n of s.replaces) out.set(n, s.id);
   return out;
 }
 function refreshAll() {
-  const was = brainOn; brainOn = brainOnly(); if (was !== brainOn) brainMode();
+  const was = brainOn, wk = sec.getKind(); brainOn = brainOnly(); if (was !== brainOn || (brainOn && wk !== sec.getKind())) brainMode();
   const repl = replacedNames();
   for (const s of SYSTEMS) {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'cord' && sec.inner(partById.get(id)));
+      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || (s.id === 'cord' && sec.inner(partById.get(id))));
       m.material = stateMat(m);
     }
   }
@@ -633,13 +641,15 @@ function updateScene() {
 // Brain view: only the detailed brain, framed close, with the orbit centre on the brain so it turns around itself.
 function brainBox() { const b = new THREE.Box3(); for (const p of manifest.parts) if (p.s === 'brain_hra' || p.id.startsWith('Allen_')) b.union(partBox(p)); return b; }
 function frameBrain() { if (!brainOn) { const b = brainBox(); if (!b.isEmpty()) frameBox(b, 1.7); return; } brainLook(sec.getMode() === 'sec' ? null : brainDir); }
-async function brainView() { await sec.load().catch(showError); sec.setBones(false); await setLayers([sex === 'male' ? 'brain_hra' : 'nervous', 'cord']); select(null); if (sec.getMode() !== 'gyri' || cutAxis !== 'off') brainSet('gyri'); else frameBrain(); }
+async function reproView(m) { sec.setBones(false); sec.setKind('repro'); await setLayers(['reproductive', 'repro_s']); select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } brainDir = 'ant'; brainSet(m || 'r_org'); }
+async function brainView() {
+  if (sec.getKind() !== 'brain') brainDir = 'rl'; sec.setKind('brain'); await sec.load().catch(showError); sec.setBones(false); await setLayers([sex === 'male' ? 'brain_hra' : 'nervous', 'cord']); select(null); if (sec.getMode() !== 'gyri' || cutAxis !== 'off') brainSet('gyri'); else frameBrain(); }
 
 /* ---------------------------------------------------------------- brain study view: gyri, lobes, functional areas, ventricles, brain stem, sections */
 let brainDir = 'rl';
-const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]] };
-const BVIEWS = { gyri: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'll', 'ant', 'sup', 'post'], stem: ['ant', 'post', 'rl', 'll'], nerves: ['ant', 'inf', 'rl', 'll', 'post'], nuc: ['post', 'rl', 'll', 'ant'], cord: ['post', 'ant', 'rl', 'll'], motor: ['ant', 'rl', 'll', 'post'], sens: ['post', 'rl', 'll', 'ant'], xsec: [] };
-sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => m.userData.sys === (sex === 'male' ? 'brain_hra' : 'nervous') || m.userData.sys === 'cord'), sex: () => sex,
+const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]], ob: ['Oblique', [0.75, 0.25, 0.8]], ob2: ['Oblique', [0.55, -0.8, 0.45]] };
+const BVIEWS = { gyri: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'll', 'ant', 'sup', 'post'], stem: ['ant', 'post', 'rl', 'll'], nerves: ['ant', 'inf', 'rl', 'll', 'post'], nuc: ['post', 'rl', 'll', 'ant'], cord: ['post', 'ant', 'rl', 'll'], motor: ['ant', 'rl', 'll', 'post'], sens: ['post', 'rl', 'll', 'ant'], r_org: ['ant', 'rl', 'll', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'ob', 'post'], r_cs: ['ant', 'ob'], r_pen: ['ob', 'll', 'ant', 'inf'], r_ps: ['ant', 'ob'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'] };
+sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
   busy: () => !brainOn || xsec.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
@@ -647,14 +657,14 @@ function brainArea() {
 }
 function brainExtent() {
   const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
-  for (const c of brainCorners()) { c.project(camera); const x = (c.x * 0.5 + 0.5) * w, y = (-c.y * 0.5 + 0.5) * h; e.l = Math.min(e.l, x); e.r = Math.max(e.r, x); e.t = Math.min(e.t, y); e.b = Math.max(e.b, y); }
+  for (const c of brainCorners(true)) { c.project(camera); const x = (c.x * 0.5 + 0.5) * w, y = (-c.y * 0.5 + 0.5) * h; e.l = Math.min(e.l, x); e.r = Math.max(e.r, x); e.t = Math.min(e.t, y); e.b = Math.max(e.b, y); }
   return e;
 }
-function brainCorners() {
+function brainCorners(all) {                          // all: with the far ends of ligaments and vessels, for the columns of names
   const md = sec.getMode(), z = sec.getZoom(); if (!sec.cordMode() && md !== 'stem') return sec.corners();
   let b = new THREE.Box3(); const r = [];
   if (sec.ZOOMS[md]?.length) { if (z === 'brain') return sec.corners(); b = sec.regionBox(partBox); if (z === 'all' && md !== 'cord') for (const c of sec.corners()) b.expandByPoint(c); }
-  else for (const m of [...sysState[sex === 'male' ? 'brain_hra' : 'nervous'].meshes, ...sysState.cord.meshes]) if (m.visible && !(/^(CORD_cn11|CORD_n_11)/.test(m.userData.id) || (!/^[rl]l$/.test(brainDir) && /^(HB_|Allen_)olf/.test(m.userData.id)))) b.union(partBox(partById.get(m.userData.id)));
+  else for (const m of studySys().flatMap(i => sysState[i]?.meshes || [])) if (m.visible && !(all ? /^RM_dd|^RD_(cf|dd|sl_|rl_)/ : /^RM_(fat|dd|sl|rl|pt)|^RD_(cf|dd|sl_|us_|rl_)|^RO_(mm|sl|ur|ii|rl|uv|ul|bl)/).test(m.userData.id) && !(/^(CORD_cn11|CORD_n_11)/.test(m.userData.id) || (!/^[rl]l$/.test(brainDir) && /^(HB_|Allen_)olf/.test(m.userData.id)))) b.union(partBox(partById.get(m.userData.id)));
   if (b.isEmpty()) return sec.corners(); for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) r.push(new THREE.Vector3(x, y, z)); return r;
 }
 // look from a direction and fill the free area, with room for the names on both sides
@@ -672,12 +682,12 @@ function brainLook(k) {
   flyTo(t, t.clone().addScaledVector(dir, dist));
 }
 function brainSet(m, a) {
-  if (sec.CORDMODES.has(m) && !sysState.cord.visible) { ensureSystem('cord').then(() => { if (!sysState.cord.loaded) return; sysState.cord.visible = true; brainSet(m, a); }).catch(showError); return; }
+  if (sec.getKind() === 'brain' && sec.CORDMODES.has(m) && !sysState.cord.visible) { ensureSystem('cord').then(() => { if (!sysState.cord.loaded) return; sysState.cord.visible = true; brainSet(m, a); }).catch(showError); return; }
   if (sec.getBones() && m !== 'cord') { sec.setBones(false); sysState.skeletal.visible = false; }
   const was = sec.getMode();
   if (m === 'sec') { sec.setMode('sec', false); cutAxis = 'off'; brainAxis(a || 'tra'); return; }
   if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); }
-  const v = BVIEWS[m]; if (was !== m && (!v.includes(brainDir) || m === 'func' || m === 'stem' || sec.CORDMODES.has(m) || sec.CORDMODES.has(was) || was === 'sec')) brainDir = v[0];
+  const v = BVIEWS[m]; if (was !== m && (!v.includes(brainDir) || m === 'func' || m === 'stem' || sec.CORDMODES.has(m) || sec.CORDMODES.has(was) || /^r_/.test(m) || was === 'sec')) brainDir = v[0];
   sec.setMode(m, brainDir === 'md'); refreshAll(); brainBar(); brainLook(brainDir);
 }
 function brainAxis(a) { $('#cutFlip').checked = true; const [lo, hi] = sec.RANGE[a]; $('#cutPos').value = (sec.START[a] - lo) / (hi - lo) * 1000; setCut(a); refreshAll(); brainBar(); brainLook(null); }
@@ -690,22 +700,24 @@ function brainSliceUI() {
   for (const b of document.querySelectorAll('#bbViews [data-mm]')) b.classList.toggle('on', Math.abs(+b.dataset.mm - mm) < 2.6);
 }
 function brainMode() {                                 // entering or leaving the brain study view
-  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
-  if (brainOn) { sec.load().then(() => { brainBar(); sec.invalidate(); if (cutAxis !== 'off') brainSet('sec'); }).catch(showError); brainBar(); }
-  else { xsec.close(); sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec') sec.setMode('gyri', false); }
+  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; controls.minDistance = brainOn && sec.getKind() === 'repro' ? 0.04 : 0.12; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
+  if (brainOn && sec.getKind() === 'repro') { brainBar(); sec.invalidate(); }
+  else if (brainOn) { sec.load().then(() => { brainBar(); sec.invalidate(); if (cutAxis !== 'off') brainSet('sec'); }).catch(showError); brainBar(); }
+  else { xsec.close(); sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec' || sec.getKind() === 'repro') sec.setKind('brain'), sec.setMode('gyri', false); }
 }
 function brainBar() {
   xsec.close();
   const m = sec.getMode(), M = $('#bbModes'), V = $('#bbViews'); M.replaceChildren(); V.replaceChildren();
   const mk = (box, text, on, f, d = {}) => { const b = document.createElement('button'); b.textContent = text; b.classList.toggle('on', on); Object.assign(b.dataset, d); b.onclick = f; box.appendChild(b); return b; };
-  for (const [k, n] of sec.MODES) mk(M, n, k === m, () => brainSet(k));
+  for (const [k, n] of sec.modes()) mk(M, n, k === m, () => brainSet(k));
   if (m === 'sec') {
     for (const [a, n] of [['tra', 'Horizontal'], ['cor', 'Coronal'], ['sag', 'Sagittal']]) mk(V, n, a === cutAxis, () => brainAxis(a)).className += ' ax';
     V.appendChild(document.createElement('i'));
     for (const [mm, n] of sec.LEVELS[cutAxis] || []) mk(V, n, false, () => { const [lo, hi] = sec.RANGE[cutAxis]; $('#cutPos').value = (mm - lo) / (hi - lo) * 1000; applyCut(); sliceUI(); brainLook(null); }, { mm });
-  } else for (const k of BVIEWS[m]) mk(V, BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
+  } else for (const k of BVIEWS[m]) mk(V, m === 'r_med' ? 'Right half, cut face' : m === 'r_tes' && k === 'rl' ? 'Opened from the side' : m === 'r_per' || m === 'r_vul' ? (k === 'inf' ? 'From below' : 'Oblique') : BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
   if (sec.ZOOMS[m]?.length) { V.appendChild(document.createElement('i')); for (const [k, n] of sec.ZOOMS[m]) mk(V, n, k === sec.getZoom(), () => { sec.setZoom(k); brainBar(); brainLook(brainDir); }); }
   V.appendChild(document.createElement('i'));
+  if (m === 'r_med') mk(V, 'Fat', sec.getFat(), () => { sec.setFat(!sec.getFat()); refreshAll(); brainBar(); }).className += ' tg';
   if (m === 'cord') { mk(V, 'Vertebrae', sec.getBones(), async () => { const on = !sec.getBones(); if (on) { await ensureSystem('skeletal').catch(showError); if (!sysState.skeletal.loaded) return; } sec.setBones(on); sysState.skeletal.visible = on; refreshAll(); brainBar(); }).className += ' tg'; }
   if (/^(cord|motor|sens)$/.test(m)) mk(V, 'Cross-sections', false, () => xsec.open()).className += ' tg';
   if (m === 'sec') mk(V, 'Colours', !sec.isNatural(), () => { sec.setNatural(!sec.isNatural()); refreshAll(); applyCut(); brainBar(); sliceUI(); }).className += ' tg';
@@ -713,12 +725,15 @@ function brainBar() {
   $('#bbNote').textContent = { vent: 'CSF flow: lateral ventricles → interventricular foramina → 3rd ventricle → cerebral aqueduct → 4th ventricle → apertures → subarachnoid space', func: 'Brodmann areas (BA) follow the gyri; their true borders vary between people. Language areas are usually on the left.',
     nerves: 'CN III–X and XII leave the brain stem (CN IV from the back); the spinal root of CN XI arises from cord segments C1–C5.', nuc: 'Red: somatic motor · Orange: branchial motor · Violet: parasympathetic · Blue: sensory. Schematic shapes at their positions.',
     cord: 'Roots leave at their own foramina: C1–C7 above, C8 and all others below the vertebra of the same number. Below the conus they form the cauda equina.',
+    r_org: 'Whole organs in their place. Open a section or a dissection from the buttons above.', r_med: 'The right half of the pelvis, seen from the cut face.', r_tes: 'Seminiferous tubules → straight tubules → rete testis → efferent ductules → duct of epididymis → ductus deferens. Tubules are drawn thicker than in life.',
+    r_cord: 'The coverings are cut at different levels on the left side and complete on the right side.', r_pen: 'The coverings are removed step by step from the root towards the glans.', r_ps: 'Section through the body of the penis. Dorsal side up.', r_cs: 'Section through the spermatic cord.', r_ure: 'Bladder, prostate and proximal urethra opened from in front.',
+    r_ute: 'Opened from behind: the posterior half of the uterus and vagina is removed; the left tube and ovary are opened. The vagina is drawn in line with the uterus.', r_ova: 'All stages are shown together for teaching; in life they follow one another. Small follicles are enlarged.', r_vul: 'Labia are drawn slightly apart to show the vestibule.', r_per: 'Superficial perineal pouch: erectile tissue, muscles and glands.',
     motor: 'Motor cortex → corona radiata → internal capsule → cerebral peduncle → basilar pons → pyramid → decussation (about 85–90 %) → lateral corticospinal tract', sens: 'Blue / green: touch, vibration and position sense, crossing in the medulla. Violet: pain and temperature, crossing in the cord.' }[m] || '';
   if (cutAxis !== 'off') brainSliceUI();
   if (innerWidth <= 760) for (const x of [M, V]) { const b = x.querySelector('.on'); if (b) x.scrollLeft = b.offsetLeft - x.offsetLeft - (x.clientWidth - b.offsetWidth) / 2; }
 }
 
-$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p) { const far = brainOn; setLayers(PRESETS[p]).then(() => { if (far && !brainOn) $('#zReset').onclick(); }); } };
+$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p === 'repro') reproView(); else if (p) { const far = brainOn; setLayers(PRESETS[p]).then(() => { if (far && !brainOn) $('#zReset').onclick(); }); } };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
 $('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
 $('#cutAxis').onclick = (e) => { const a = e.target.dataset?.a; if (!a) return; if (a === 'off') { $('#cutFlip').checked = false; setCut('off'); } else enterSlice(a); };
@@ -754,6 +769,7 @@ function renderResults() {
 async function chooseResult(p) {
   resEl.hidden = true; qEl.value = dn(p.n); qEl.blur();
   if (window.innerWidth < 760) $('#side').classList.add('closed');
+  if (p.s === 'repro_s' || (p.s === 'reproductive' && brainOn && sec.getKind() === 'repro')) { await reproView(sec.rModeOf(p)); select(p.id); return; }
   if (p.s === 'cord' && (sec.inner(p) || brainOn)) { if (!brainOn) await brainView(); brainSet(sec.modeOf(p)); select(p.id); return; }   // nuclei and tracts lie inside: shown in the study view
   await ensureSystem(p.s).catch(showError);
   sysState[p.s].visible = true; hidden.delete(p.id);
@@ -899,7 +915,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui40').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui41').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -950,8 +966,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui40').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui40').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui41').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui41').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

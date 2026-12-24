@@ -20,7 +20,7 @@ export function init(ctx) {
   C = ctx;
   svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'secLabels'; document.body.appendChild(svg);
 }
-export const ready = () => !!vol;
+export const ready = () => kind === 'repro' || !!vol;
 export async function load() {
   if (vol) return; if (loading) return loading;
   loading = (async () => {
@@ -214,9 +214,27 @@ function sectionItems() {
 
 /* ---------------------------------------------------------------- whole brain: gyri, lobes, functional areas, ventricles, brain stem
    The names come from a small off-screen picture in which every pixel knows its part, its functional area and its place, so only what is visible is named. */
-let mode = 'gyri', medial = false;
+let mode = 'gyri', medial = false, kind = 'brain';
 export const MODES = [['gyri', 'Gyri & sulci'], ['lobes', 'Lobes'], ['func', 'Functional areas'], ['vent', 'Ventricles'], ['stem', 'Brain stem'], ['nerves', 'Cranial nerves'], ['nuc', 'CN nuclei'], ['cord', 'Spinal cord'], ['motor', 'Motor tract'], ['sens', 'Sensory tracts'], ['sec', 'Sections']];
 export const getMode = () => mode;
+/* the same study view for the reproductive system: sections and dissections of the 'repro_s' layer */
+const R_ = {
+  male: [['r_org', 'Organs', /^(RD_(?!cf|ta_|pp_|da_|gn_)|FJ31[34])/], ['r_med', 'Median section', /^RM_/], ['r_tes', 'Testis & epididymis', /^RT_/], ['r_cord', 'Spermatic cord', /^RD_(cf|ta|pp|da|gn|dd_|te|e[hbt]|at)/], ['r_cs', 'Cord section', /^RC_/], ['r_pen', 'Penis', /^RP_/], ['r_ps', 'Penis section', /^RX_/], ['r_ure', 'Prostate & urethra', /^RU_/], ['r_per', 'Perineum', /^RI_|^RD_(bug|ur_memb)/]],
+  female: [['r_org', 'Organs', /^RD_/], ['r_med', 'Median section', /^RM_/], ['r_ute', 'Uterus, tubes & vessels', /^RO_/], ['r_ova', 'Ovary', /^RO_(ot|oc|om|f[gcoa210]|cl|ca|ch|ol|fi[mo]|tif|tam|pli|ms|mv|oa|vn)_R/], ['r_vul', 'External genitalia', /^RV_/], ['r_per', 'Deep perineum', /^RI_/]] };
+const REPRO = new Set([...R_.male, ...R_.female].map(e => e[0]));
+export const setKind = (k) => { if (k !== kind) { kind = k; items = []; } if ((kind === 'repro') !== REPRO.has(mode)) setMode(kind === 'repro' ? 'r_org' : 'gyri', false); };
+export const getKind = () => kind;
+export const modes = () => kind === 'repro' ? R_[C.sex()] : MODES;
+export const rModeOf = (p) => (/^RO_/.test(p.id) && R_[C.sex()].find(e => e[0] === 'r_ova' && e[2].test(p.id)) || R_[C.sex()].find(e => (e[0] !== 'r_org' || p.s === 'reproductive') && e[2].test(p.id)))?.[0] || 'r_org';
+let fat = true; export const getFat = () => fat; export const setFat = (f) => { fat = f; };
+const rShow = (p) => (R_[C.sex()].find(e => e[0] === mode) || R_[C.sex()][0])[2].test(p.id) && (fat || p.id !== 'RM_fat');
+const rLabel = (p) => { let t = p.n.replace(/^(Right|Left) ovary: (\w)/, (a, b, c) => mode === 'r_ova' ? c.toUpperCase() : 'Ovary: ' + c).replace(/^(Right|Left) (\w)/, (a, b, c) => c.toUpperCase()).replace(/ of (right|left) (ductus|uterine)/, ' of $2').replace(/ \((opened view|outline)\)/, ''); return [t, p.col]; };
+// spaces, pouches and levels without a part of their own: body millimetres
+const RMARK = {
+  male: { r_med: [['Retropubic space', 0, 862, 1], ['Rectovesical pouch', 0, 889, -52], ['Cavity of urinary bladder', 0, 892, -8], ['Ampulla of rectum', 0, 885, -62], ['Superficial perineal pouch', 0, 836.5, -27]], r_tes: [['Cavity of tunica vaginalis', -17, 787, 64.4]], r_pen: [], r_ure: [['Internal urethral orifice', 0, 868, -17]] },
+  female: { r_med: [['Vesico-uterine pouch', -12.6, 817.2, -50], ['Recto-uterine pouch (of Douglas)', -12.6, 812, -107], ['Anterior fornix of vagina', -12.6, 804, -79], ['Posterior fornix of vagina', -12.6, 807.5, -101.5], ['Cavity of uterus', -12.6, 834.5, -52.5], ['External os of uterus', -12.6, 808, -90], ['Internal os of uterus', -12.6, 823, -68.7], ['Cavity of urinary bladder', -12.6, 806, -36], ['Retropubic space', -12.6, 776, -45], ['Vestibule of vagina', -12.6, 742.5, -58], ['Rectovaginal septum', -12.6, 785, -92]],
+    r_ute: [['Fundus of uterus', -12.5, 861, -55], ['Cavity of uterus', -12.5, 844, -54], ['Internal os', -12.5, 816, -54.5], ['Cervical canal', -11.5, 803, -53.5], ['External os', -12.5, 790, -55], ['Lateral fornix of vagina', 1.2, 795, -53], ['Uterine horn (cornu)', 7.5, 850, -55], ['Abdominal ostium of uterine tube', 60.5, 833, -57]],
+    r_ova: [['Hilum of ovary', 41.5, 845.2, -62]], r_vul: [['Interlabial sulcus', -2.2, 737.6, -56], ['Anterior commissure of labia majora', -12.5, 750, -29], ['Site of perineal body', -12.5, 739.6, -92]], r_per: [] } };
 export const isMedial = () => medial;
 const LOBE = [
   ['Insula', '#8f86c9', /nsula/i],
@@ -246,7 +264,7 @@ const KIND = [['seg', /^CORD_seg|^VH_F_/], ['gh', /^CORD_ghost/], ['root', /^COR
 const kindC = (p) => (p._k ||= KIND.find(e => e[1].test(p.id))[0]);
 const SHOWS = { nerves: ['cn'], nuc: ['nuc', 'cn'], cord: ['seg', 'root', 'fil'], motor: ['motor', 'gh'], sens: ['sens', 'gh'] };
 export const CORDMODES = new Set(Object.keys(SHOWS));
-export const cordMode = () => CORDMODES.has(mode);
+export const cordMode = () => CORDMODES.has(mode) || REPRO.has(mode);
 // parts that lie inside the brain or cord: shown only in the study view
 export const inner = (p) => p.s === 'cord' && (/^(nuc|motor|sens|gh)$/.test(kindC(p)) || /^CORD_(cn2|chiasm|infund|pituit)/.test(p.id));
 export const modeOf = (p) => ({ nuc: 'nuc', motor: 'motor', sens: 'sens', cn: 'nerves' })[kindC(p)] || 'cord';
@@ -258,7 +276,7 @@ const ZR = { cerv: ['C1', 'T1'], thor: ['T2', 'T12'], lum: ['T12', 'S5'], cauda:
 const segName = (p) => p.id.startsWith('CORD_seg_') ? p.id.slice(9) : (/^[CTLS]\d/.exec(p.n)?.[0] || (() => { const w = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eigh?th', 'ninth', 'tenth', 'eleventh', 'twelfth'].findIndex(q => new RegExp('^' + q, 'i').test(p.n)); return (/thoracic/i.test(p.n) ? 'T' : /lumbar/i.test(p.n) ? 'L' : 'S') + (w + 1); })());
 // box of the region to look at: { min, max } in body space
 export function regionBox(boxOf) {
-  if (zoomK === 'brain') return null; const b = new C.THREE.Box3(), e = new C.THREE.Vector3();
+  if (REPRO.has(mode) || zoomK === 'brain') return null; const b = new C.THREE.Box3(), e = new C.THREE.Vector3();
   if (zoomK === 'bs') { for (const p of [[-24, -52, -72], [-24, -2, 8], [24, -52, -72], [24, -2, 8]]) b.expandByPoint(toBody(...p)); return b.expandByVector(e.set(0, 0.006, 0)); }
   const R = ZR[zoomK]; for (const p of C.partById.values()) if (isCord(p)) {
     const k = kindC(p); if (zoomK === 'all' ? SHOWS[mode].includes(k) : zoomK === 'cauda' ? /fil|root/.test(k) && /_(L[3-5]|S\d|Co)_|filum/.test(p.id) : k === 'seg' && (() => { const s = segName(p), o = (q) => 'CTLSz'.indexOf(q[0]) * 20 + +q.slice(1) || 0; return s !== 'Co' && o(s) >= o(R[0]) && o(s) <= o(R[1]); })()) b.union(boxOf(p));
@@ -286,6 +304,7 @@ const MARK = {
 const mix = new Map();
 const glassMat = (c, o) => { const k = c + o; if (!mix.has(k)) { const m = C.mkMat(c, { transparent: true, opacity: o, depthWrite: false }); m.userData.sg = 1; mix.set(k, m); } return mix.get(k); };
 function cordMaterial(m, p) {
+  if (REPRO.has(mode)) return null;
   if (isBone(p)) return glassMat('#e6d9bd', 0.13);
   if (isCord(p)) { const k = kindC(p); if (k === 'gh') return glassMat('#e9d9c6', 0.17); if (k === 'seg') { const s = segName(p); return get('seg' + s[0] + (s === 'Co'), s === 'Co' ? REG.S[1] : REG[s[0]][1], {}, m); } if (mode === 'nuc' && k === 'cn') return glassMat(p.col, 0.3); return null; }
   const n = core(p);
@@ -298,6 +317,7 @@ function cordMaterial(m, p) {
 }
 // parts that do not belong to the current picture
 export function hides(p) {
+  if (REPRO.has(mode)) return !/^repro/.test(p.s) || !rShow(p);
   if (isBone(p)) return !(bones && cordMode());
   if (isCord(p)) return !cordMode() || !SHOWS[mode].includes(kindC(p));
   if (cordMode()) { if (!isBrain(p)) return true; const n = core(p); if (mode === 'motor' || mode === 'sens') return /capsule|White matter|ventricle|aqueduct|canal/.test(n); return !(STEM.some(e => e[2].test(n)) || (mode === 'nerves' && /^Olfactory (bulb|tract)/.test(n))) || (mode === 'nuc' && /halam|geniculate|Pineal|Habenul|region|Optic|ventricle/.test(n)); }
@@ -351,6 +371,7 @@ function surfaceItems() {
   const T = table(), G = [null], key = new Map(), pg = new Uint16Array(w * h), pid = new Uint16Array(w * h), nm = list.map(m => m && core(C.partById.get(m.userData.id)));
   const grp = (i, fa) => {
     const p = C.partById.get(list[i].userData.id), n = nm[i], right = p.id.endsWith('_L'); let t, c, s = right ? 'r' : 'l';
+    if (REPRO.has(mode)) { if (p.id === 'RM_fat') return 0; const e = rLabel(p), k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: true }); } return key.get(k); }
     if (/White matter/.test(n) || isBone(p)) return 0;
     if (cordMode()) { const e = isCord(p) ? cordLabel(p) : mode === 'nerves' ? STEM.find(e => e[2].test(n) && !/ventricle|^Hypothalamus$/.test(e[0])) || (/lfactory/.test(n) ? [n, '#f4e6b0'] : null) : mode === 'cord' ? ['Brain stem and diencephalon', '#dcc3ae'] : null; if (!e) return 0; const k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: isCord(p) }); } return key.get(k); }
     if (mode === 'func' && fa) { t = D.fa[fa]; c = FCOL[fa]; if (/^Broca/.test(t)) t = right ? 'Area opposite Broca (BA 44, 45), right side' : "Broca's area (BA 44, 45)"; if (/^Wernicke/.test(t)) t = right ? 'Area opposite Wernicke (posterior BA 22), right side' : "Wernicke's area (posterior BA 22)"; }
@@ -371,6 +392,7 @@ function surfaceItems() {
   }
   items = [...seen.values()];
   if (mode === 'vent') for (const [t, q] of [['Interventricular foramen (of Monro)', D.pt.ivf], ['Lateral recess and aperture (of Luschka)', D.pt.lat], ['Median aperture (of Magendie), site', D.pt.med]]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -8000, p: toBody(sideShown() * Math.abs(q[0]), q[1], q[2]), s: 0 });
+  for (const [t, ...q] of RMARK[C.sex()]?.[mode] || []) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: _p().set(q[0] / 1000, q[1] / 1000, q[2] / 1000), s: 0 });
   if (MARK[mode] && (zoomK === 'all' || zoomK === 'brain' || zoomK === 'bs')) for (const [t, ...q] of MARK[mode]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: toBody(...q), s: 0 });
   if (mode === 'cord') { const c = D.cord[C.sex()], at = (s) => { for (const p of C.partById.values()) if (isCord(p) && kindC(p) === 'seg' && segName(p) === s) return _p().set((p.b[0] + p.b[3]) / 2, (p.b[1] + p.b[4]) / 2, (p.b[2] + p.b[5]) / 2); };
     if (zoomK === 'all') items.push({ text: 'Cervical enlargement (C5–T1)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('C6'), s: 0 }, { text: 'Lumbosacral enlargement (L1–S3)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('L3'), s: 0 });
