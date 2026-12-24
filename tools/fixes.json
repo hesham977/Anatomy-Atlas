@@ -122,7 +122,9 @@
 21,
 32
 ],
-"pre": 1
+"pre": 1,
+"16": "Humerus: anteromedial surface",
+"38": "Ulna: head"
 },
 "85-7": {
 "head": [
@@ -130,7 +132,9 @@
 12,
 21
 ],
-"pre": 1
+"pre": 1,
+"7": "Ulna: head",
+"12": "Radius: head"
 },
 "87-1": {
 "head": [
@@ -598,5 +602,227 @@
 },
 "131-7": {
 "21": "Anulus fibrosus of intervertebral disc Th. V-VI"
+},
+"80-5": {
+"21": "Atlantoaxial joint cavity",
+"22": "Atlantoaxial (atlantoepistrophic) joint capsule"
+},
+"218-2": {
+"21": "Lateral atlantoaxial joint cavity",
+"22": "Joint capsule (together 21 and 22 form lateral atlantoaxial joint)",
+"d": [
+"An apical ligament of the dens was well defined",
+"An apical ligament of the dens was not well defined"
+]
+},
+"81-4": {
+"6": "Longissimus capitis muscle (cut across)",
+"24": "Superior pharyngeal constrictor muscle"
+},
+"81-6": {
+"4": "Gray rami communicantes (to cervical nerve II-III, which have been cut away)"
+},
+"82-5": {
+"d": [
+"the stylomandibular ligament (11)",
+"the stylohyoid ligament (11)"
+]
+},
+"82-6": {
+"21": "Vestibule of larynx"
+},
+"83-2": {
+"13": "Vestibule of larynx"
+},
+"83-3": {
+"19": "Vestibule of larynx"
+},
+"83-4": {
+"3": "Vestibule of larynx",
+"10": "Rima glottidis (intermembranous part)",
+"17": "Rima glottidis (intercartilaginous part)"
+},
+"84-1": {
+"14": "Rima glottidis",
+"21": "Cricoarytenoid joint capsule"
+},
+"84-2": {
+"21": "Cricothyroid joint capsule"
+},
+"83-6": {
+"23": "Median cricothyroid ligament"
+},
+"83-7": {
+"33": "Median cricothyroid ligament",
+"36": "Tracheal mucosa"
+},
+"84-3": {
+"2": "Upper pointer: Lesser horn hyoid bone • Lower pointer: Joint capsule between lesser and greater horns",
+"18": "Anterior ceratocricoid ligament (of cricothyroid joint)"
+},
+"84-7": {
+"12": "Colliculus of arytenoid cartilage"
+},
+"55-1": {
+"23": "Palpebral fissure"
+},
+"86-3": {
+"8": "Anteromedial surface"
+},
+"86-5": {
+"6": "Tuberosity of radius",
+"10": "Tuberosity of ulna",
+"3": "Head of radius",
+"5": "Neck of radius",
+"4": "Articular circumference of radius",
+"11": "Body of ulna"
+},
+"86-7": {
+"u": "Right radius and ulna, anterior view of distal parts",
+"1": "Anterior margin of radius",
+"2": "Anterior surface of radius",
+"3": "Carpal articular surface of radius",
+"4": "Styloid process of radius",
+"5": "Anterior margin of ulna",
+"6": "Anterior surface of ulna",
+"7": "Articular circumference of ulna",
+"8": "Styloid process of ulna",
+"9": "Head of ulna"
+},
+"87-6": {
+"11": "Capitate bone (its number is printed as a second \"1\" at the bottom of the drawing)"
+},
+"88-4": {
+"3": "Epiphysis of capitulum of humerus"
+},
+"88-5": {
+"3": "Epiphysis of capitulum of humerus"
+},
+"88-7": {
+"8": "Dorsal carpal rete"
+},
+"91-3": {
+"7": "Lower trunk (5, 6 and 7 pertain to the supraclavicular part of brachial plexus)"
+},
+"92-3": {
+"3": "Conoid ligament (together 1, 2 and 3 make up the coracoclavicular ligament)"
+},
+"92-6": {
+"3": "Lateral brachial cutaneous nerve"
+},
+"97-4": {
+"4": "Lateral antebrachial cutaneous nerve"
+},
+"90-4": {
+"d": [
+"have cervical been resected",
+"have been resected"
+]
+},
+"93-5": {
+"7": "Branch of transverse cervical artery to trapezius (refer to 93-1)"
+},
+"93-7": {
+"5": "Lateral brachial cutaneous nerve (cut off)",
+"6": "Triceps brachii muscle (lateral head)",
+"8": "Infraspinatus muscle"
+},
+"93-6": {
+"13": "Supraspinatus muscle"
+},
+"94-3": {
+"16": "Coracobrachialis muscle and short head of biceps brachii muscle"
+},
+"95-3": {
+"2": "Acromioclavicular ligament (acromioclavicular joint)",
+"11": "Short head biceps brachii muscle",
+"u": "Right biceps muscle, anterior view"
+},
+"95-6": {
+"5": "Superior ulnar collateral artery"
+},
+"96-4": {
+"19": "Radial artery (anomalous high origin from brachial artery)"
+},
+"96-1": {
+"5": "Intercostobrachial nerve"
+},
+"124-5": {
+"1": "Branches of apical branch right pulmonary artery (cut off; refer to no. 3 in previous view)",
+"4": "Anterior branch right pulmonary artery (cut off; refer to no. 5 in previous view)"
+},
+"159-5": {
+"15": "Subcutaneous part (13-15 refer to the external anal sphincter)"
+},
+"97-1": {
+"u": "Superficial layer of flexor muscles, right forearm"
+},
+"97-2": {
+"u": "Relation of flexor muscles to radial border of right forearm"
+},
+"97-5": {
+"9": "Palmar branch of ulnar nerve"
+},
+"98-2": {
+"7": "Area of insertion of pronator teres muscle (upper pointer at the left edge; its number is missing on the original drawing)",
+"8": "Flexor digitorum superficialis muscle (radial head) (lower pointer at the left edge; its number is missing on the original drawing)"
+},
+"98-4": {
+"5": "Muscular branch ulnar artery"
+},
+"98-7": {
+"4": "Extensor carpi radialis brevis muscle (tendon of insertion)"
+},
+"99-4": {
+"10": "Nutrient artery of ulna"
+},
+"100-3": {
+"11": "Anterior interosseous artery",
+"14": "Medial intermuscular septum"
+},
+"135-1": {
+"20": "Cut edge of anterior layer of rectus sheath"
+},
+"148-3": {
+"5": "Upper pointer: Celiac plexus • Lower pointer: Posterior pancreaticoduodenal artery"
+},
+"158-6": {
+"12": "Tendon of origin of gracilis muscle"
+},
+"163-2": {
+"1": "Ureter"
+},
+"185-4": {
+"19": "Cutaneous branch of anterior femoral nerve"
+},
+"216-7": {
+"4": "Posterior atlanto-occipital membrane"
+},
+"100-2": {
+"7": "Biceps brachii muscle (tendon of insertion)"
+},
+"100-6": {
+"11": "Capitulum of humerus"
+},
+"100-7": {
+"3": "Capitulum of humerus"
+},
+"101-2": {
+"7": "Dorsal digital nerve of radial nerve"
+},
+"101-4": {
+"9": "Palmar cutaneous branch of median nerve"
+},
+"102-2": {
+"11": "Muscular branch of median nerve (recurrent branch; source of nerve labeled at 5)"
+},
+"103-1": {
+"u": "Synovial sheath in carpal canal for tendon of flexor pollicis longus muscle (radial bursa)"
+},
+"103-6": {
+"6": "Distal phalanx (phalanx III; periosteum removed)"
+},
+"105-6": {
+"u": "Insertion of second lumbrical and second dorsal interosseous muscles on lateral side of middle finger"
 }
 }
