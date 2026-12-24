@@ -5,9 +5,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui41';
-import * as sec from './brainsec.js?v=ui41';
-import * as xsec from './cordsec.js?v=ui41';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui42';
+import * as sec from './brainsec.js?v=ui42';
+import * as xsec from './cordsec.js?v=ui42';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -37,6 +37,8 @@ const SYSTEMS = [
   { id: 'cord',          label: 'Spinal cord & nerve roots', color: '#e8c46a' },
   // Sections and dissections of the reproductive system for the study view (tools/repro); never shown inside the whole body.
   { id: 'repro_s',       label: 'Reproductive: sections & dissections', color: '#d98fae' },
+  // Pelvis of a living woman from MRI (audreybyrd, Oklahoma State University 2022, CC BY 4.0): its own mode in the female study view.
+  { id: 'pelvis_mri',    label: 'Real pelvis from MRI', color: '#d98fae', femaleOnly: true },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
@@ -85,7 +87,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui41';
+const DATA_VER = '20261223ui42';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -358,10 +360,10 @@ function stateMat(m) {
 }
 const st0 = (m) => sysState[m.userData.sys].opacity < 1;
 let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
-const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord'];
+const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s', 'pelvis_mri'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord'];
 function brainOnly() {
   const all = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); if (quiz.active) return false;
-  if (all.includes('repro_s') && all.every(s => s === 'repro_s' || s === 'reproductive')) { sec.setKind('repro'); return true; }
+  if (all.includes('repro_s') && all.every(s => /^(repro|pelvis_mri)/.test(s))) { sec.setKind('repro'); return true; }
   const v = all.filter(s => s !== 'cord' && !(s === 'skeletal' && sec.getBones())), b = v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); if (b) sec.setKind('brain'); return b;
 }
 function replacedNames() {
@@ -376,7 +378,7 @@ function refreshAll() {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || (s.id === 'cord' && sec.inner(partById.get(id))));
+      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || s.id === 'pelvis_mri' || (s.id === 'cord' && sec.inner(partById.get(id))));
       m.material = stateMat(m);
     }
   }
@@ -574,7 +576,7 @@ const LAYER_GROUPS = [
 function layerRows() {
   const rows = [], done = new Set();
   for (const s of SYSTEMS) {
-    if (done.has(s.id) || !manifest.systems[s.id]) continue;
+    if (done.has(s.id) || !manifest.systems[s.id] || s.id === 'repro_s' || s.id === 'pelvis_mri') continue;   // the last two belong to the study view
     const g = LAYER_GROUPS.find(g => g.ids.includes(s.id));
     const ids = (g ? g.ids : [s.id]).filter(i => manifest.systems[i]);
     ids.forEach(i => done.add(i));
@@ -648,7 +650,7 @@ async function brainView() {
 /* ---------------------------------------------------------------- brain study view: gyri, lobes, functional areas, ventricles, brain stem, sections */
 let brainDir = 'rl';
 const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]], ob: ['Oblique', [0.75, 0.25, 0.8]], ob2: ['Oblique', [0.55, -0.8, 0.45]] };
-const BVIEWS = { gyri: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'll', 'ant', 'sup', 'post'], stem: ['ant', 'post', 'rl', 'll'], nerves: ['ant', 'inf', 'rl', 'll', 'post'], nuc: ['post', 'rl', 'll', 'ant'], cord: ['post', 'ant', 'rl', 'll'], motor: ['ant', 'rl', 'll', 'post'], sens: ['post', 'rl', 'll', 'ant'], r_org: ['ant', 'rl', 'll', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'ob', 'post'], r_cs: ['ant', 'ob'], r_pen: ['ob', 'll', 'ant', 'inf'], r_ps: ['ant', 'ob'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'] };
+const BVIEWS = { gyri: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'll', 'ant', 'sup', 'post'], stem: ['ant', 'post', 'rl', 'll'], nerves: ['ant', 'inf', 'rl', 'll', 'post'], nuc: ['post', 'rl', 'll', 'ant'], cord: ['post', 'ant', 'rl', 'll'], motor: ['ant', 'rl', 'll', 'post'], sens: ['post', 'rl', 'll', 'ant'], r_org: ['ant', 'rl', 'll', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'ob', 'post'], r_cs: ['ant', 'ob'], r_pen: ['ob', 'll', 'ant', 'inf'], r_ps: ['ant', 'ob'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'], r_mri: ['ant', 'post', 'rl', 'll', 'sup', 'inf'] };
 sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
   busy: () => !brainOn || xsec.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
 function brainArea() {
@@ -682,6 +684,7 @@ function brainLook(k) {
   flyTo(t, t.clone().addScaledVector(dir, dist));
 }
 function brainSet(m, a) {
+  if (m === 'r_mri' && !sysState.pelvis_mri.visible) { ensureSystem('pelvis_mri').then(() => { if (!sysState.pelvis_mri.loaded || !brainOn) return; sysState.pelvis_mri.visible = true; brainSet(m, a); }).catch(showError); return; }
   if (sec.getKind() === 'brain' && sec.CORDMODES.has(m) && !sysState.cord.visible) { ensureSystem('cord').then(() => { if (!sysState.cord.loaded) return; sysState.cord.visible = true; brainSet(m, a); }).catch(showError); return; }
   if (sec.getBones() && m !== 'cord') { sec.setBones(false); sysState.skeletal.visible = false; }
   const was = sec.getMode();
@@ -717,6 +720,7 @@ function brainBar() {
   } else for (const k of BVIEWS[m]) mk(V, m === 'r_med' ? 'Right half, cut face' : m === 'r_tes' && k === 'rl' ? 'Opened from the side' : m === 'r_per' || m === 'r_vul' ? (k === 'inf' ? 'From below' : 'Oblique') : BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
   if (sec.ZOOMS[m]?.length) { V.appendChild(document.createElement('i')); for (const [k, n] of sec.ZOOMS[m]) mk(V, n, k === sec.getZoom(), () => { sec.setZoom(k); brainBar(); brainLook(brainDir); }); }
   V.appendChild(document.createElement('i'));
+  if (m === 'r_mri') for (const [k, n] of [['bones', 'Bones'], ['art', 'Arteries'], ['ner', 'Nerves']]) mk(V, n, sec.mriGet(k), () => { sec.mriSet(k, !sec.mriGet(k)); refreshAll(); brainBar(); brainLook(brainDir); }).className += ' tg';
   if (m === 'r_med') mk(V, 'Fat', sec.getFat(), () => { sec.setFat(!sec.getFat()); refreshAll(); brainBar(); }).className += ' tg';
   if (m === 'cord') { mk(V, 'Vertebrae', sec.getBones(), async () => { const on = !sec.getBones(); if (on) { await ensureSystem('skeletal').catch(showError); if (!sysState.skeletal.loaded) return; } sec.setBones(on); sysState.skeletal.visible = on; refreshAll(); brainBar(); }).className += ' tg'; }
   if (/^(cord|motor|sens)$/.test(m)) mk(V, 'Cross-sections', false, () => xsec.open()).className += ' tg';
@@ -727,6 +731,7 @@ function brainBar() {
     cord: 'Roots leave at their own foramina: C1–C7 above, C8 and all others below the vertebra of the same number. Below the conus they form the cauda equina.',
     r_org: 'Whole organs in their place. Open a section or a dissection from the buttons above.', r_med: 'The right half of the pelvis, seen from the cut face.', r_tes: 'Seminiferous tubules → straight tubules → rete testis → efferent ductules → duct of epididymis → ductus deferens. Tubules are drawn thicker than in life.',
     r_cord: 'The coverings are cut at different levels on the left side and complete on the right side.', r_pen: 'The coverings are removed step by step from the root towards the glans.', r_ps: 'Section through the body of the penis. Dorsal side up.', r_cs: 'Section through the spermatic cord.', r_ure: 'Bladder, prostate and proximal urethra opened from in front.',
+    r_mri: 'Living 25-year-old woman, high-resolution MRI. Model: audreybyrd, Oklahoma State University (CC BY 4.0). Switch the bones off to see the organs.',
     r_ute: 'Opened from behind: the posterior half of the uterus and vagina is removed; the left tube and ovary are opened. The vagina is drawn in line with the uterus.', r_ova: 'All stages are shown together for teaching; in life they follow one another. Small follicles are enlarged.', r_vul: 'Labia are drawn slightly apart to show the vestibule.', r_per: 'Superficial perineal pouch: erectile tissue, muscles and glands.',
     motor: 'Motor cortex → corona radiata → internal capsule → cerebral peduncle → basilar pons → pyramid → decussation (about 85–90 %) → lateral corticospinal tract', sens: 'Blue / green: touch, vibration and position sense, crossing in the medulla. Violet: pain and temperature, crossing in the cord.' }[m] || '';
   if (cutAxis !== 'off') brainSliceUI();
@@ -769,7 +774,7 @@ function renderResults() {
 async function chooseResult(p) {
   resEl.hidden = true; qEl.value = dn(p.n); qEl.blur();
   if (window.innerWidth < 760) $('#side').classList.add('closed');
-  if (p.s === 'repro_s' || (p.s === 'reproductive' && brainOn && sec.getKind() === 'repro')) { await reproView(sec.rModeOf(p)); select(p.id); return; }
+  if (p.s === 'pelvis_mri' || p.s === 'repro_s' || (p.s === 'reproductive' && brainOn && sec.getKind() === 'repro')) { await reproView(sec.rModeOf(p)); select(p.id); return; }
   if (p.s === 'cord' && (sec.inner(p) || brainOn)) { if (!brainOn) await brainView(); brainSet(sec.modeOf(p)); select(p.id); return; }   // nuclei and tracts lie inside: shown in the study view
   await ensureSystem(p.s).catch(showError);
   sysState[p.s].visible = true; hidden.delete(p.id);
@@ -915,7 +920,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui41').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui42').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -966,8 +971,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui41').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui41').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui42').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui42').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

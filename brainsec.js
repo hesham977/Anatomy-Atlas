@@ -220,14 +220,16 @@ export const getMode = () => mode;
 /* the same study view for the reproductive system: sections and dissections of the 'repro_s' layer */
 const R_ = {
   male: [['r_org', 'Organs', /^(RD_(?!cf|ta_|pp_|da_|gn_)|FJ31[34])/], ['r_med', 'Median section', /^RM_/], ['r_tes', 'Testis & epididymis', /^RT_/], ['r_cord', 'Spermatic cord', /^RD_(cf|ta|pp|da|gn|dd_|te|e[hbt]|at)/], ['r_cs', 'Cord section', /^RC_/], ['r_pen', 'Penis', /^RP_/], ['r_ps', 'Penis section', /^RX_/], ['r_ure', 'Prostate & urethra', /^RU_/], ['r_per', 'Perineum', /^RI_|^RD_(bug|ur_memb)/]],
-  female: [['r_org', 'Organs', /^RD_/], ['r_med', 'Median section', /^RM_/], ['r_ute', 'Uterus, tubes & vessels', /^RO_/], ['r_ova', 'Ovary', /^RO_(ot|oc|om|f[gcoa210]|cl|ca|ch|ol|fi[mo]|tif|tam|pli|ms|mv|oa|vn)_R/], ['r_vul', 'External genitalia', /^RV_/], ['r_per', 'Deep perineum', /^RI_/]] };
+  female: [['r_org', 'Organs', /^RD_/], ['r_med', 'Median section', /^RM_/], ['r_ute', 'Uterus, tubes & vessels', /^RO_/], ['r_ova', 'Ovary', /^RO_(ot|oc|om|f[gcoa210]|cl|ca|ch|ol|fi[mo]|tif|tam|pli|ms|mv|oa|vn)_R/], ['r_vul', 'External genitalia', /^RV_/], ['r_per', 'Deep perineum', /^RI_/], ['r_mri', 'Real pelvis (MRI)', /^MR_/]] };
 const REPRO = new Set([...R_.male, ...R_.female].map(e => e[0]));
 export const setKind = (k) => { if (k !== kind) { kind = k; items = []; } if ((kind === 'repro') !== REPRO.has(mode)) setMode(kind === 'repro' ? 'r_org' : 'gyri', false); };
 export const getKind = () => kind;
 export const modes = () => kind === 'repro' ? R_[C.sex()] : MODES;
 export const rModeOf = (p) => (/^RO_/.test(p.id) && R_[C.sex()].find(e => e[0] === 'r_ova' && e[2].test(p.id)) || R_[C.sex()].find(e => (e[0] !== 'r_org' || p.s === 'reproductive') && e[2].test(p.id)))?.[0] || 'r_org';
+const MRI = { bones: /^MR_(hip|fem|sac|L\d|si_|sym|hj_|d[45S1])/, art: /^MR_(ao|ci|ei|fa|pf|ii)/, ner: /^MR_(du|rl|fn|lf|ls|sp|sg|sn|dr)/ }, mriOn = { bones: true, art: true, ner: true };
+export const mriGet = (k) => mriOn[k]; export const mriSet = (k, v) => { mriOn[k] = v; };
 let fat = true; export const getFat = () => fat; export const setFat = (f) => { fat = f; };
-const rShow = (p) => (R_[C.sex()].find(e => e[0] === mode) || R_[C.sex()][0])[2].test(p.id) && (fat || p.id !== 'RM_fat');
+const rShow = (p) => (R_[C.sex()].find(e => e[0] === mode) || R_[C.sex()][0])[2].test(p.id) && (fat || p.id !== 'RM_fat') && !(mode === 'r_mri' && Object.keys(MRI).some(k => !mriOn[k] && MRI[k].test(p.id)));
 const rLabel = (p) => { let t = p.n.replace(/^(Right|Left) ovary: (\w)/, (a, b, c) => mode === 'r_ova' ? c.toUpperCase() : 'Ovary: ' + c).replace(/^(Right|Left) (\w)/, (a, b, c) => c.toUpperCase()).replace(/ of (right|left) (ductus|uterine)/, ' of $2').replace(/ \((opened view|outline)\)/, ''); return [t, p.col]; };
 // spaces, pouches and levels without a part of their own: body millimetres
 const RMARK = {
@@ -317,7 +319,7 @@ function cordMaterial(m, p) {
 }
 // parts that do not belong to the current picture
 export function hides(p) {
-  if (REPRO.has(mode)) return !/^repro/.test(p.s) || !rShow(p);
+  if (REPRO.has(mode)) return !/^(repro|pelvis_mri)/.test(p.s) || !rShow(p);
   if (isBone(p)) return !(bones && cordMode());
   if (isCord(p)) return !cordMode() || !SHOWS[mode].includes(kindC(p));
   if (cordMode()) { if (!isBrain(p)) return true; const n = core(p); if (mode === 'motor' || mode === 'sens') return /capsule|White matter|ventricle|aqueduct|canal/.test(n); return !(STEM.some(e => e[2].test(n)) || (mode === 'nerves' && /^Olfactory (bulb|tract)/.test(n))) || (mode === 'nuc' && /halam|geniculate|Pineal|Habenul|region|Optic|ventricle/.test(n)); }
