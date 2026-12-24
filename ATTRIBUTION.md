@@ -268,3 +268,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - `neuroshape.js`: outlines cut from the same Allen reference brain by `tools/build_shapes.py`.
 - `neurofig.js`: diagrams, tables and lecture topic list written and drawn for this atlas. No picture or text of a book, lecture or website was copied.
 - `data-qbank/neuro.json`: 42 further questions written for this atlas (`tools/add_neuro_questions.py`).
+- Checked against reference books (ui47): the 42 questions and the main statements of the diagrams and tables were compared with Snell's Clinical Neuroanatomy 9e, Blumenfeld 3e, Gray's Anatomy 42e, Gray's Clinical Neuroanatomy, Haines 9e and embryology textbooks; differences were corrected.

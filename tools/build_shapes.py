@@ -14,7 +14,7 @@ def con(S,ii,ox,oy,sm=1.2,eps=.35,mn=6,fill=False):
         if len(p)>2: d+='M'+'L'.join(f'{x:.1f} {-y:.1f}' for x,y in p)+'Z'
     return d
 O={}
-A,B,D=sl(0,-3.2),sl(1,-13),sl(2,6); M0=sl(0,-1)
+A,B,D=sl(0,-3.2),sl(1,-13),sl(2,4.5); M0=sl(0,-1)
 AL=ids('.'); bs='pons|Pontine|medulla|midbrain|peduncle|collicul|nigra|red nuc|olive|yramid|pretect|aqueduct'
 O['mid']=dict(cerebrum=con(A,ids('.',bs+'|cerebell|ventricle|hindbrain|thal|canal|olfactory|geniculate|pineal|haben|HTH'),o[1],o[2],1.2,.5,40,3),cc=con(A,ids('corpus callosum'),o[1],o[2]),thal=con(A,ids('thal|nuclear complex','HTH|hypothal'),o[1],o[2],1.5,.4,20,2),hyp=con(A,ids('HTH|hypothal'),o[1],o[2],1.5,.4,8),pin=con(M0,ids('pineal'),o[1],o[2],1,.3,3),
   mb=con(A,ids('midbrain|collicul|nigra|red nuc|pretect|cerebral peduncle'),o[1],o[2],1.4,.4,20,2),pons=con(A,ids('pons|pontine','cerebell'),o[1],o[2],1.4,.4,30,2),med=con(A,ids('medulla|olive|yramid','canal'),o[1],o[2],1.4,.4,20,2),cbl=con(A,ids('cerebell|hindbrain','peduncle'),o[1],o[2],1.0,.4,20,1),cbw=con(A,ids('hindbrain'),o[1],o[2],.8,.4,6),
