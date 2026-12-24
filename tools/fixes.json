@@ -352,7 +352,8 @@
   "23": "Flexor digitorum profundus muscle (fourth finger)"
  },
  "108-2": {
-  "11": "Extensor indicis muscle (cut off)"
+  "11": "Extensor indicis muscle (cut off)",
+  "9": "Head of ulna"
  },
  "115-3": {
   "10": "Serratus anterior muscle (middle part, cut across)"
@@ -1015,7 +1016,8 @@
   "d": [
    " The abbreviation \"a.p.d.\" is used in the legend below to indicate the \"arteria pulmonalis dextra\".",
    ""
-  ]
+  ],
+  "6": "Posterior and lateral basal branches of right pulmonary artery"
  },
  "126A-7": {
   "5": "Radiate ligament of head of rib (cut through)",
@@ -1960,5 +1962,23 @@
    "blood vessels of the sacrum."
   ],
   "14": "Superior fascia of pelvic diaphragm"
+ },
+ "105-7": {
+  "9": "Location of head of ulna"
+ },
+ "106-1": {
+  "10": "Head of ulna"
+ },
+ "108-1": {
+  "15": "Head of ulna"
+ },
+ "109-1": {
+  "4": "Head of ulna"
+ },
+ "109-3": {
+  "19": "Position of head of ulna"
+ },
+ "109-7": {
+  "6": "Head of ulna"
  }
 }
