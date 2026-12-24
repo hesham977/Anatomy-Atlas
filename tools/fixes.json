@@ -112,7 +112,7 @@
 3
 ],
 "d": [
-"artery Malleus",
+"Artery Malleus",
 "A. Malleus"
 ]
 },
@@ -365,10 +365,15 @@
 "14": "Superficial epigastric vein (cut end obscured by Scarpa's fascia)"
 },
 "142-5": {
-"10": "Muscular layer (longitudinal) (note dissected area between pointers)"
+"10": "Muscular layer (longitudinal) (note dissected area between pointers)",
+"6": "Pylorus (circular fibers of pyloric sphincter exposed)"
 },
 "144-7": {
-"20": "Upper pointer: Caudate process • Lower pointer: Peritoneum cut at line of reflection onto vena cava"
+"20": "Upper pointer: Caudate process • Lower pointer: Peritoneum cut at line of reflection onto vena cava",
+"d": [
+"boundary on the epiploic",
+"boundary of the epiploic"
+]
 },
 "58-3": {
 "11": "Ciliary muscle (meridional fibers)"
@@ -500,7 +505,8 @@
 "19": "Upper pointer: Sphenomandibular ligament • Middle pointer: Inferior alveolar artery (course within mandibular canal obscured by inferior alveolar nerve) • Lower pointer: Inferior alveolar nerve"
 },
 "69-1": {
-"10": "Lower molar II (tilted anteriorly as result of extraction of first molar)"
+"10": "Lower molar II (tilted anteriorly as result of extraction of first molar)",
+"7": "Upper molar I (protruding below normal position; see note above)"
 },
 "71-1": {
 "21": "Angular artery and vein"
@@ -785,10 +791,19 @@
 "14": "Medial intermuscular septum"
 },
 "135-1": {
-"20": "Cut edge of anterior layer of rectus sheath"
+"20": "Cut edge of anterior layer of rectus sheath",
+"d": [
+"contribution of each of the formation",
+"contribution of each to the formation"
+]
 },
 "148-3": {
-"5": "Upper pointer: Celiac plexus • Lower pointer: Posterior pancreaticoduodenal artery"
+"5": "Upper pointer: Celiac plexus • Lower pointer: Posterior pancreaticoduodenal artery",
+"17": "Suspensory muscle of duodenum",
+"d": [
+"The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated.The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2.",
+"The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated. The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2."
+]
 },
 "158-6": {
 "12": "Tendon of origin of gracilis muscle"
@@ -884,7 +899,7 @@
 },
 "113-7": {
 "d": [
-"artery Manubrium",
+"Artery Manubrium",
 "A. Manubrium"
 ]
 },
@@ -892,7 +907,8 @@
 "12": "Artery of ductus deferens"
 },
 "165-6": {
-"5": "Artery of ductus deferens"
+"5": "Artery of ductus deferens",
+"6": "Tail of epididymis (duct of epididymis dissected and teased apart)"
 },
 "159-6": {
 "18": "Artery of vestibular bulb"
@@ -1033,5 +1049,259 @@
 "layer of deep within",
 "layer deep within"
 ]
+},
+"135-5": {
+"13": "Cremasteric fascia (cremaster muscle visible through fascia)"
+},
+"136-6": {
+"7": "Fascia covering obturator internus muscle",
+"5": "Upper pointer: Ductus deferens (accompanied by artery of ductus deferens and filaments from pelvic plexus of nerves) • Lower pointer: Medial umbilical ligament (obliterated umbilical artery)"
+},
+"136-7": {
+"10": "Inguinal ligament (white band in depths of dissected wall; it has been elevated)"
+},
+"165-7": {
+"9": "Lobules of epididymis (conical lobules)"
+},
+"138-2": {
+"13": "Femoral artery and vein (within vascular lacuna)",
+"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)"
+},
+"186-3": {
+"13": "Femoral artery and vein (within vascular lacuna)",
+"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)"
+},
+"138-3": {
+"3": "Ligamentum teres (of liver) (exposed on inner aspect of reflected peritoneum; note abundant extraperitoneal fat in adjacent area)",
+"16": "External oblique muscle",
+"17": "Internal oblique muscle"
+},
+"137-4": {
+"7": "Scarpa's fascia (cut across; fascia continues into labium majus)",
+"d": [
+"*(11)",
+"(11)"
+]
+},
+"138-6": {
+"4": "Fundus of gallbladder"
+},
+"137-7": {
+"u": "Inguinal canal (continued)."
+},
+"143-2": {
+"8": "Ileocecal junction"
+},
+"143-3": {
+"4": "Taenia mesocolica (4 to 6: taeniae coli)"
+},
+"142-2": {
+"d": [
+"gastric articles",
+"gastric arteries"
+]
+},
+"143-5": {
+"d": [
+"elevated to form its usual",
+"elevated from its usual"
+]
+},
+"145-7": {
+"d": [
+"The inferior mesenteric vein and artery (4,17)",
+"The superior mesenteric vein and artery (14,17)"
+]
+},
+"146-1": {
+"d": [
+"and superior parts of the duodenum",
+"and the superior part of the duodenum"
+]
+},
+"147-2": {
+"d": [
+"passed out in the duodenum",
+"passed out into the duodenum"
+],
+"12": "Sacrum"
+},
+"146-5": {
+"d": [
+"Glandular tissue of the head and part of the body of the pancreas has been removed. Openings have been cut in the bile ducts, gall bladder and main pancreatic duct. Blood vessels to the anterior and posterior aspects of the duodenum have been preserved. The biliary ducts are shown in earlier stages of dissection in views 145-3 and 146-4",
+"The dissection of the pancreas is continued in its body and tail. Glandular tissue has been removed to expose the pancreatic duct (6), the splenic artery and its branches (5, 12, 16) and the splenic vein (7, 14)."
+]
+},
+"145-6": {
+"u": "General view of organs in situ, stomach removed"
+},
+"147-3": {
+"u": "Dissection of duodenum; interior of descending part; duodenal papillae",
+"4": "Mucous membrane of duodenum (pointer on cut edge of a circular fold)"
+},
+"145-3": {
+"20": "Left pointer: Left branch of hepatic artery • Right pointer: Vestibule of omental bursa"
+},
+"145-1": {
+"6": "Perivascular fibrous capsule (surrounding branches of portal vein, hepatic artery and bile duct; upper pointer, superior lateral segmental branches of left lobe; lower pointer, inferior lateral segmental branches of left lobe"
+},
+"146-4": {
+"12": "Horizontal part of duodenum"
+},
+"147-4": {
+"9": "Longitudinal muscle layer of duodenum",
+"10": "Mucous membrane of duodenum (visible through opening cut in wall of duodenum)"
+},
+"147-5": {
+"3": "Duodenum (pointer on longitudinal muscle layer of duodenum)",
+"7": "Mucous membrane of duodenum"
+},
+"148-5": {
+"4": "Fatty capsule"
+},
+"149-6": {
+"9": "Ureteric branch of renal artery"
+},
+"161-2": {
+"5": "Ureteric opening"
+},
+"170-7": {
+"3": "Right pointer: Ureteric opening • Left pointer: Interureteric fold (dissected to show muscle fibers continuous with longitudinal muscle of ureter)",
+"4": "Right pointer: Fundus of bladder • Left pointer: Ureteric opening"
+},
+"147-6": {
+"d": [
+"The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric veins opens into the superior mesenteric instead of the more common arrangement which it drains into the splenic vein.",
+"The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric vein opens into the superior mesenteric instead of the more common arrangement in which it drains into the splenic vein."
+]
+},
+"149-1": {
+"d": [
+"The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) id demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter.",
+"The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) is demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter."
+],
+"u": "Fascial relations of left kidney, close-up anterior view"
+},
+"150-6": {
+"d": [
+"The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained. although its upper part has been resected to expose the lumbocostal arches of the diaphragm.",
+"The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained, although its upper part has been resected to expose the lumbocostal arches of the diaphragm."
+]
+},
+"151-1": {
+"24": "Major calyx (upper)",
+"26": "Major calyx (middle)",
+"28": "Major calyx (lower)"
+},
+"151-2": {
+"7": "Polar artery to right kidney (source of some inferior suprarenal arteries; see previous views)"
+},
+"151-4": {
+"14": "Right aorticorenal ganglion",
+"d": [
+"The inferior vena cava have been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection.",
+"The inferior vena cava has been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection."
+]
+},
+"152-2": {
+"13": "Pleura (visible in interval between edges of diaphragmatic muscle)"
+},
+"152-4": {
+"8": "Right crus of diaphragm (cut off and reflected laterally; note line of pleural reflection on medial surface of diaphragm)",
+"d": [
+"The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of intervertebral disk between the eleventh and twelfth thoracic vertebrae.",
+"The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of the intervertebral disk between the eleventh and twelfth thoracic vertebrae."
+]
+},
+"154-1": {
+"11": "Left pointer: Lateral sacral crest • Right pointer: Pelvic surface of sacrum"
+},
+"184-6": {
+"3": "Right kidney",
+"13": "Body of third lumbar vertebra (covered by anterior longitudinal ligament)"
+},
+"220-6": {
+"24": "Left pointer: Sympathetic trunk (cut off, also see 11) • Right pointer: Ramus communicans"
+},
+"69-2": {
+"26": "Upper molar I (below normal position; see note with previous view)"
+},
+"104-5": {
+"26": "Deep palmar branch ulnar artery (anomalous origin more distal than usual; see 22 above)"
+},
+"155-3": {
+"6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)"
+},
+"215-1": {
+"6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)"
+},
+"171-6": {
+"19": "Rectum (opened; note outer longitudinal and inner circular layers of smooth muscle visible in cut section of wall)"
+},
+"171-7": {
+"22": "External anal sphincter muscle (divided; see labels numbered 12, 16, 18)"
+},
+"151-6": {
+"d": [
+"The left psoas major has been detached from its spinal origins and turned laterally . Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed.",
+"The left psoas major has been detached from its spinal origins and turned laterally. Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed."
+]
+},
+"152-1": {
+"d": [
+"This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebral and the disk below it to join the sympathetic trunk.",
+"This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebra and the disk below it to join the sympathetic trunk."
+]
+},
+"152-5": {
+"d": [
+"The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys has also been excised. On the left side of psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view.",
+"The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys have also been excised. On the left side the psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view."
+]
+},
+"156-5": {
+"2": "Pubic symphysis (no cavity present in central area of symphysis)",
+"3": "Pubic tubercle (sectioned)"
+},
+"154-5": {
+"4": "Auricular surface"
+},
+"154-6": {
+"4": "Auricular surface"
+},
+"209-1": {
+"4": "Auricular surface"
+},
+"209-2": {
+"4": "Auricular surface"
+},
+"156-1": {
+"31": "Upper pointer: Sacral hiatus • Lower pointer: Superficial dorsal sacrococcygeal ligament"
+},
+"182-1": {
+"15": "Articular capsule (retracted; pointer on zona orbicularis)"
+},
+"157-3": {
+"u": "Superficial perineal space"
+},
+"158-4": {
+"7": "Tendon of obturator internus muscle (cut off close to lesser sciatic foramen; gemelli muscles removed)",
+"8": "Obturator internus muscle (exposed in situ; area of origin from bone lies anterior to muscular branches of obturator vessels)"
+},
+"161-1": {
+"24": "Anterior wall of vagina (left pointer: inner surface; right pointer: cut edge)"
+},
+"160-1": {
+"d": [
+"umbilicovesical fascia behind the transversalis",
+"umbilicovesical fascia behind and the transversalis"
+]
+},
+"162-1": {
+"11": "Anterior lip of external os of uterus",
+"18": "Posterior wall of vagina (inner surface)"
+},
+"162-3": {
+"3": "Sacrum (upper pointer, auricular surface; lower pointer, lateral crest)"
 }
 }
