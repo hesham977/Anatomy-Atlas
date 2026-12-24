@@ -253,7 +253,8 @@
   "7": "Epistropheal arch (vertebral arch of axis)"
  },
  "49-1": {
-  "34": "Greater auricular nerve"
+  "34": "Greater auricular nerve",
+  "37": "External jugular vein (seen through platysma)"
  },
  "49-4": {
   "11": "Muscle orbicularis oris",
@@ -379,7 +380,8 @@
   "d": [
    "boundary on the epiploic",
    "boundary of the epiploic"
-  ]
+  ],
+  "1": "Fibrous appendix of liver (at attachment of left triangular ligament)"
  },
  "58-3": {
   "11": "Ciliary muscle (meridional fibers)"
@@ -420,7 +422,8 @@
   "1": "Cribriform plate (pointer indicates fascicles of olfactory nerve)"
  },
  "59-4": {
-  "12": "Sulcus of crus of helix"
+  "12": "Sulcus of crus of helix",
+  "6": "Cervical fascia covering sternocleidomastoid muscle"
  },
  "59-6": {
   "18": "Auricular branch of posterior auricular artery"
@@ -680,7 +683,8 @@
  },
  "83-7": {
   "33": "Median cricothyroid ligament",
-  "36": "Tracheal mucosa"
+  "36": "Tracheal mucosa",
+  "26": "Left pointer: Left lamina of thyroid cartilage • Right pointer: Cervical fascia"
  },
  "84-3": {
   "2": "Upper pointer: Lesser horn hyoid bone • Lower pointer: Joint capsule between lesser and greater horns",
@@ -869,7 +873,8 @@
   "14": "Left pointer: Head of ulna • Right pointer: Extensor digiti minimi muscle (tendon)"
  },
  "110-2": {
-  "3": "Carpometacarpal joint capsule"
+  "3": "Carpometacarpal joint capsule",
+  "16": "Position of trapezium bone (covered by ligaments)"
  },
  "110-3": {
   "11": "Capsule of carpometacarpal joint of thumb"
@@ -2175,5 +2180,29 @@
  },
  "211-3": {
   "5": "External vertebral venous plexus (injected, therefore red in this specimen)"
+ },
+ "51-7": {
+  "14": "Cervical fascia (over nape of neck)",
+  "15": "Superficial fascia (subcutaneous tissue, cut edge)"
+ },
+ "59-1": {
+  "4": "Optic papilla (optic disc)",
+  "9": "Physiological cup of optic disc"
+ },
+ "81-2": {
+  "14": "Rectus capitis anterior muscle",
+  "17": "Longus capitis muscle"
+ },
+ "95-1": {
+  "5": "Cavity of shoulder joint"
+ },
+ "95-2": {
+  "5": "Upper pointer: Cavity of shoulder joint • Lower pointer: Glenoid labrum"
+ },
+ "138-4": {
+  "12": "Upper pointer: Left triangular ligament • Lower pointer: Fibrous appendix of liver (at attachment of left triangular ligament)"
+ },
+ "144-6": {
+  "5": "Fibrous appendix of liver (at attachment of left triangular ligament)"
  }
 }

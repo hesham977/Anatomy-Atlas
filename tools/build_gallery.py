@@ -161,6 +161,8 @@ def ofs(s):
 for x in I: x['l']=[ofs(l) for l in x['l']]; x['d']=x['d'].replace('attachement','attachment'); x['u']=x['u'].rstrip(' .')
 for x in I:   # the title was cut at the hyphen of "one-year-old"
     if x['t']=='Arteries of vertebral column of one': x['t']='Arteries of vertebral column of one-year-old infant'; x['u']=x['u'].replace('Year-old infant - ','')
+
+for x in I: x['d']=re.sub(r'\s*(?:The c|C)lose-up views[^.]* are to be found as follows$','',x['d'])   # the list that followed is not in the source
 from merge import merge; merge(I)   # photographs that the source shows twice
 for x in I:   # term notes: same wording as the final labels ("of" may have been added); a note whose term is no longer on the page is dropped
     w=re.sub(r'\s+',' ',' '.join([x['t'],x['u'],x['d'],*x['l']])); N=[]
