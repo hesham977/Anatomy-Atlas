@@ -1,1517 +1,1964 @@
 {
-"2-5": {
-"9": "Optic nerve (II)",
-"12": "Olfactory tract"
-},
-"2-7": {
-"1": "Stratum zonale of thalamus",
-"6": "Subthalamic nucleus (cut across)"
-},
-"12-3": {
-"14": "Fornix (crus) (cut across)"
-},
-"12-7": {
-"6": "Anterior commissure"
-},
-"22-4": {
-"7": "Pyramid of medulla oblongata (cut across)"
-},
-"24-7": {
-"8": "Facial nerve (VII)"
-},
-"24-5": {
-"23": "Medullary substance of biventral lobule (dorsal paraflocculus)"
-},
-"24-6": {
-"10": "Cervical part of spinal cord (cut across)"
-},
-"29-6": {
-"11": "Vestibulocochlear nerve (VIII)"
-},
-"30-2": {
-"20": "Vestibulocochlear nerve (VIII) vestibular part"
-},
-"218-3": {
-"2": "Accessory nerve (XI)"
-},
-"55-5": {
-"20": "Upper pointer: Oculomotor nerve (III) within subarachnoid space • Lower pointer: Oculomotor nerve (III) within cavernous sinus"
-},
-"27-6": {
-"9": "Superior semilunar lobe (crus I ansiform lobule)",
-"13": "Anterior medullary velum (turned medially to expose the brachium conjunctivum (superior cerebellar peduncle))"
-},
-"160-2": {
-"2": "Crus of clitoris (note branches of deep artery of clitoris on cut section of crus)"
-},
-"32-7": {
-"14": "Arch of cervical vertebra III (cut across)",
-"18": "Pedicle of arch of cervical vertebra IV",
-"19": "Anterior tubercle cervical vertebra IV",
-"21": "Posterior tubercle cervical vertebra IV",
-"24": "Pedicle of arch of cervical vertebra V",
-"26": "Superior articular surface of cervical vertebra VI"
-},
-"30-6": {
-"13": "Central lobule and ala of central lobule"
-},
-"75-6": {
-"+31": "Spine of scapula"
-},
-"205-1": {
-"+27": "(This number is not used on the drawing)"
-},
-"184-4": {
-"d": [
-"branch (18)",
-"branch (8)"
-]
-},
-"40-3": {
-"11": "Petrosal part (its number is printed as a single \"1\" on the drawing, between 10 and 12)"
-},
-"43-4": {
-"only": [
-2,
-4,
-6,
-8,
-10,
-12,
-14,
-16,
-18
-]
-},
-"62-6": {
-"head": [
-1,
-2,
-3
-],
-"d": [
-"",
-"A. Malleus. B. Incus. C. Stapes."
-]
-},
-"62-7": {
-"head": [
-1,
-2,
-3
-],
-"d": [
-"",
-"A. Malleus. B. Incus. C. Stapes."
-]
-},
-"63-1": {
-"head": [
-1,
-2,
-3
-],
-"d": [
-"Artery Malleus",
-"A. Malleus"
-]
-},
-"85-6": {
-"head": [
-1,
-21,
-32
-],
-"pre": 1,
-"16": "Humerus: anteromedial surface",
-"38": "Ulna: head"
-},
-"85-7": {
-"head": [
-1,
-12,
-21
-],
-"pre": 1,
-"7": "Ulna: head",
-"12": "Radius: head"
-},
-"87-1": {
-"head": [
-1,
-6
-],
-"pre": 1
-},
-"87-2": {
-"head": [
-1,
-2,
-3,
-4,
-5,
-6
-],
-"16": "Second (distal) phalanx of thumb",
-"17": "First (proximal) phalanx of thumb"
-},
-"175-5": {
-"head": [
-1,
-14,
-22
-],
-"pre": 1
-},
-"175-6": {
-"head": [
-1,
-17,
-25
-],
-"pre": 1
-},
-"41-4": {
-"9": "Jugular process"
-},
-"41-3": {
-"7": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
-},
-"41-5": {
-"17": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
-},
-"41-1": {
-"15": "Semicanal of tensor tympani muscle"
-},
-"47-2": {
-"15": "Bony substance (cementum)"
-},
-"87-3": {
-"head": [
-1,
-2,
-3,
-4,
-5,
-6
-],
-"4": "Distal phalanx of thumb",
-"5": "Proximal phalanx of thumb",
-"d": [
-"H. Index",
-"II. Index"
-]
-},
-"48-1": {
-"12": "Spinous process of vertebra prominens (cervical vertebra VII)"
-},
-"48-2": {
-"9": "Vertebra prominens (cervical vertebra VII)",
-"2": "Superior articular surface of epistropheus (axis)"
-},
-"47-3": {
-"4": "Premolar I"
-},
-"46-6": {
-"11": "Buccinator crest"
-},
-"80-7": {
-"19": "Cervical nerve II"
-},
-"131-6": {
-"15": "Spinous process vertebra Th. V"
-},
-"156-2": {
-"3": "Femoral nerve"
-},
-"181-3": {
-"13": "Sacral nerve I (emerging from anterior (pelvic) sacral foramen)"
-},
-"185-2": {
-"4": "Body of vertebra L. V (cut in sagittal plane)"
-},
-"79-1": {
-"13": "Spinalis thoracis muscle",
-"12": "Longissimus thoracis muscle"
-},
-"218-7": {
-"15": "Upper pointer: Inferior articular process vertebra Th. IX • Lower pointer: Superior articular process vertebra Th. X"
-},
-"126A-6": {
-"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
-"19": "Upper pointer: Quadratus lumborum muscle • Lower pointer: Psoas major muscle"
-},
-"220-5": {
-"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
-"8": "Least splanchnic nerve"
-},
-"48-6": {
-"7": "Epistropheal arch (vertebral arch of axis)"
-},
-"49-1": {
-"34": "Greater auricular nerve"
-},
-"49-4": {
-"11": "Muscle orbicularis oris",
-"21": "Zygomatic head of levator labii superioris muscle"
-},
-"50-6": {
-"13": "Arachnoid mater (extending into optic canal)"
-},
-"54-1": {
-"2": "Position of trochlea of superior oblique muscle",
-"15": "Roof of optic canal (upper root of lesser wing of sphenoid bone)"
-},
-"54-2": {
-"2": "Trochlea of superior oblique muscle"
-},
-"54-3": {
-"21": "Trochlea of superior oblique muscle"
-},
-"54-4": {
-"3": "Trochlea of superior oblique muscle",
-"11": "Posterior ethmoidal artery"
-},
-"54-5": {
-"1": "Trochlea of superior oblique muscle"
-},
-"56-7": {
-"3": "Trochlea of superior oblique muscle"
-},
-"53-4": {
-"2": "Superior oblique muscle (trochlea, covered by fascia)"
-},
-"53-7": {
-"1": "Trochlea of superior oblique muscle (tendon removed)",
-"8": "Superior tarsal branch of zygomatico-orbital artery (this vessel has only minute branches communicating with lacrimal artery (7))"
-},
-"53-3": {
-"2": "Supratrochlear nerve and trochlea of superior oblique muscle (covered by fascia)"
-},
-"57-1": {
-"3": "Upper pointer: Trochlea of superior oblique muscle (covered by fascia) • Lower pointer: Superior oblique muscle (in background)"
-},
-"54-7": {
-"16": "Upper pointer: Position of macula lutea in interior of eyeball (marked by arrow) • Lower pointer: Insertion of inferior oblique muscle"
-},
-"72-4": {
-"9": "Upper pointer: Infraorbital margin • Lower pointer: Nasolacrimal duct (opened)",
-"12": "Upper pointer: Nasopalatine nerve and posterior septal nasal artery • Lower pointer: Cut edge of hard palate",
-"13": "Upper pointer: Common nasal meatus • Lower pointer: Inferior nasal concha",
-"15": "Cribriform plate of ethmoid bone",
-"16": "Right optic nerve (II)",
-"20": "Posterior superior lateral nasal branches of sphenopalatine ganglion",
-"23": "Left pointer: Sphenopalatine ganglion • Right pointer: Nerve of pterygoid canal (Vidian nerve)",
-"27": "Levator veli palatini muscle",
-"28": "Tensor veli palatini muscle",
-"29": "Greater palatine artery (bony pterygopalatine canal removed)"
-},
-"25-6": {
-"14": "Tributary of petrosal vein (for continuation of this vein see reel 28-6)"
-},
-"35-2": {
-"18": "Mastoid cells (extending into temporal bone (squamous part))"
-},
-"54-6": {
-"11": "Optic nerve (II) (elevated)"
-},
-"106-6": {
-"15": "Muscular branches of radial nerve (to extensor carpi ulnaris muscle)"
-},
-"120-6": {
-"4": "Left semilunar cusp (together 2-4 make up the pulmonary valve)",
-"20": "Upper pointer: Right semilunar cusp • Lower pointer: Posterior semilunar cusp (of aortic valve)",
-"23": "Anterior cusp tricuspid valve"
-},
-"158-1": {
-"19": "Sacrotuberous ligament (cut across)"
-},
-"169-1": {
-"5": "Obturator internus muscle (fibers of origin of muscle lodged in cleft between obturator fascia (2) and periosteum (6))"
-},
-"164-2": {
-"17": "Ampulla of uterine tube (indicated by two pointers, it tapers abruptly medially into the isthmus (15))"
-},
-"38-2": {
-"24": "Nasal opening of nasolacrimal canal visible through window cut in inferior concha"
-},
-"55-6": {
-"20": "Recurrent branch of lacrimal artery which communicated through superior orbital fissure with middle meningeal artery"
-},
-"61-7": {
-"8": "Modiolus: Upper pointer indicates scala vestibuli of middle turn; lower pointer indicates scala tympani of apical turn"
-},
-"63-4": {
-"16": "Filament from temporal branch of facial nerve which passed through parotid gland toward occipital region"
-},
-"99-3": {
-"23": "Flexor digitorum profundus muscle (fourth finger)"
-},
-"108-2": {
-"11": "Extensor indicis muscle (cut off)"
-},
-"115-3": {
-"10": "Serratus anterior muscle (middle part, cut across)"
-},
-"125-4": {
-"8": "Upper pointer: Left auricle • Lower pointer: Latex cast in left inferior pulmonary vein at entrance into left atrium",
-"16": "Left superior intercostal vein (note tributary accompanying left phrenic nerve)",
-"21": "Upper pointer: Anterior segmental bronchus • Lower pointer: Superior lingular branch left pulmonary artery"
-},
-"132-7": {
-"15": "Upper pointer: Esophagus (cut off) • Lower pointer: Margin of esophageal hiatus"
-},
-"137-2": {
-"14": "Superficial epigastric vein (cut end obscured by Scarpa's fascia)"
-},
-"142-5": {
-"10": "Muscular layer (longitudinal) (note dissected area between pointers)",
-"6": "Pylorus (circular fibers of pyloric sphincter exposed)"
-},
-"144-7": {
-"20": "Upper pointer: Caudate process • Lower pointer: Peritoneum cut at line of reflection onto vena cava",
-"d": [
-"boundary on the epiploic",
-"boundary of the epiploic"
-]
-},
-"58-3": {
-"11": "Ciliary muscle (meridional fibers)"
-},
-"57-3": {
-"d": [
-"The orbit has been sectioned in a frontal plane posterior to the eye. Fat, areolar connective tissue, nerves and blood vessels have been removed to demonstrate the fascia covering the extraordinary muscles and the eye. The fascia of the rectus muscles is thin posteriorly but becomes thick as the muscles approach the eye. It blends with the fascia of the bulb (Tenon's capsule) and, in addition, forms weblike folds (1) which extend between neighboring rectus muscles. The suspensory ligament of the eye has been described with the previous view.",
-""
-]
-},
-"58A-2": {
-"2": "External sheath of optic nerve",
-"3": "Common annular tendon",
-"4": "Superficial middle cerebral vein",
-"7": "Upper pointer: Optic tract • Lower pointer: Cerebral peduncle",
-"14": "Trochlea of superior oblique muscle",
-"19": "Third ventricle (opened from supraoptic recess at upper pointer to communication with cerebral aqueduct posteriorly)"
-},
-"58A-4": {
-"22": "Medial margin of the cerebellar tentorium and bifurcation of internal carotid artery into anterior and middle cerebral arteries (lower pointer)",
-"23": "Middle cranial fossa"
-},
-"58A-6": {
-"7": "Cerebellar tentorium (reflected)"
-},
-"58A-5": {
-"8": "Upper pointer: Anterior choroidal artery (cut across) • Lower pointer: Posterior communicating artery"
-},
-"58A-7": {
-"18": "Anterior choroidal artery"
-},
-"58A-3": {
-"1": "Cribriform plate (pointer indicates fascicles of olfactory nerve)"
-},
-"59-4": {
-"12": "Sulcus of crus of helix"
-},
-"59-6": {
-"18": "Auricular branch of posterior auricular artery"
-},
-"60-4": {
-"3": "Upper pointer: Anterior process of malleus (covered by anterior malleolar plica) • Lower pointer: Lateral process malleus (the superior recess, Prussak's space, is located just above this process and is closed laterally by a thin downward extension of squamous bone known as the scutum)",
-"20": "Upper pointer: Fossa of round window (fossula fenestrae cochleae) (separated from tympanic sinus above by promontory) • Lower pointer: Promontory (tympanic plexus visible beneath mucosa)"
-},
-"60-5": {
-"1": "Tensor tympani muscle (within its semicanal)",
-"15": "Prominence of lateral semicircular canal",
-"17": "Upper pointer: Fossa of oval window (fossula fenestrae vestibuli) • Lower pointer: Capitulum of stapes",
-"19": "Upper pointer: Promontory • Lower pointer: Fossa of round window (fossula fenestrae cochleae)"
-},
-"60-6": {
-"16": "Upper pointer: Subiculum of promontory • Lower pointer: Fossa of round window (fossula fenestrae cochleae)"
-},
-"63-5": {
-"8": "Levator anguli oris muscle"
-},
-"63-7": {
-"3": "Levator anguli oris muscle",
-"6": "Upper pointer: Zygomaticus muscle (cut off) • Lower pointer: Superior labial artery"
-},
-"64-1": {
-"3": "Levator anguli oris (cut off)"
-},
-"66-6": {
-"9": "Levator anguli oris muscle"
-},
-"66-7": {
-"13": "Levator anguli oris muscle"
-},
-"67-1": {
-"8": "Levator anguli oris muscle"
-},
-"71-3": {
-"26": "Levator anguli oris muscle (cut off)"
-},
-"63-6": {
-"17": "Ramus of mandible"
-},
-"63-2": {
-"3": "Inferior palpebral branch of infraorbital nerve"
-},
-"61-5": {
-"20": "Flaccid part of tympanic membrane"
-},
-"67-5": {
-"15": "Sternohyoid muscle (visible beneath cervical fascia)",
-"3": "Filament of cutaneous colli nerve"
-},
-"67-7": {
-"10": "Remnant of cervical fascia which covered sternocleidomastoid muscle and continued superiorly as the parotidomasseteric fascia"
-},
-"81-7": {
-"11": "Sternocleidomastoid muscle and cervical fascia"
-},
-"78-5": {
-"18": "Cervical fascia (sectioned)"
-},
-"59-3": {
-"11": "Cervical fascia covering sternocleidomastoid muscle"
-},
-"212-1": {
-"1": "Cervical fascia (external layer)"
-},
-"212-2": {
-"1": "Cervical fascia, external layer (nuchal fascia)"
-},
-"212-4": {
-"2": "Cervical fascia (deep lamina of external layer)"
-},
-"66-5": {
-"22": "Upper pointer: Cartilaginous part auditory tube • Lower pointer: Pharyngeal opening of auditory tube",
-"20": "Lateral plate of cartilaginous auditory tube"
-},
-"72-2": {
-"23": "Upper pointer: Anterior lip of pharyngeal opening of auditory tube • Lower pointer: Levator cushion (prominence overlying levator veli palatini muscle)",
-"24": "Upper pointer: Posterior lip of pharyngeal opening of auditory tube • Lower pointer: Salpingopharyngeal fold",
-"4": "Agger nasi (nasal ridge)",
-"8": "Limen nasi (rim of vestibule)",
-"22": "Pharyngeal opening of auditory tube"
-},
-"65-4": {
-"24": "External acoustic meatus"
-},
-"70-2": {
-"12": "Anterior and middle palatine nerves",
-"24": "Upper pointers: Dorsal lingual branches of lingual artery • Lower pointer: Lesser horn hyoid bone"
-},
-"68-7": {
-"19": "Upper pointer: Sphenomandibular ligament • Middle pointer: Inferior alveolar artery (course within mandibular canal obscured by inferior alveolar nerve) • Lower pointer: Inferior alveolar nerve"
-},
-"69-1": {
-"10": "Lower molar II (tilted anteriorly as result of extraction of first molar)",
-"7": "Upper molar I (protruding below normal position; see note above)"
-},
-"71-1": {
-"21": "Angular artery and vein"
-},
-"71-5": {
-"25": "Palatine mucosa"
-},
-"71-6": {
-"16": "Pharyngeal opening of auditory tube"
-},
-"72-1": {
-"6": "Mucosal membrane of nasal septum (attached surface)"
-},
-"72-3": {
-"21": "Mucosa of pharynx",
-"26": "Tensor veli palatini muscle",
-"27": "Levator veli palatini muscle",
-"29": "Superior pharyngeal constrictor muscle",
-"32": "Upper pointer: Glossopalatine muscle • Lower pointer: Site of palatine tonsil (resected)",
-"35": "Submandibular gland",
-"36": "Glossopharyngeal nerve (IX)",
-"37": "Hypoglossal nerve (XII)",
-"38": "Left pointer: Lingual nerve • Right pointer: Submandibular ganglion"
-},
-"72-5": {
-"1": "Orbicularis oculi muscle",
-"2": "Apex of nose",
-"3": "Levator labii superioris muscle (quadratus labii superioris)",
-"4": "Zygomaticus major muscle",
-"7": "Depressor anguli oris (triangularis) muscle",
-"8": "Depressor labii inferioris muscle (quadratus labii inferioris)",
-"14": "Sternocleidomastoid muscle (covered by cervical fascia)",
-"18": "Great auricular nerve (covered by fascia)",
-"21": "Cervical fascia covering posterior cervical triangle"
-},
-"72-6": {
-"1": "Cervical fascia (middle layer over infrahyoid muscles)",
-"11": "Cervical fascia (external layer, cut in a manner to show its continuity around the medial border of the sternocleidomastoid muscle with the deep lamina of this fascia, as well as its extension"
-},
-"72-7": {
-"2": "Cervical fascia (external layer)",
-"10": "Deltopectoral triangle",
-"13": "Cutaneous colli nerve (lower pointer indicates a long terminal branch, present bilaterally, which turned sharply and descended along the sternocleidomastoid muscle to the skin over the sternum)",
-"14": "Cervical fascia (middle layer over infrahyoid muscles in anterior cervical triangle)"
-},
-"73-1": {
-"3": "Marginal mandibular branch of facial nerve",
-"4": "Anastomosis of transverse cervical (cutaneous colli) nerve with facial nerve"
-},
-"73-3": {
-"7": "Deep lymphatic vessel (amber colored streaks within fascia)"
-},
-"75-1": {
-"5": "Anterior branch superior thyroid artery",
-"8": "Right bronchomediastinal trunk (lymphatic; duplicated)"
-},
-"75-4": {
-"9": "Right bronchomediastinal trunk (lymphatic; duplicated)"
-},
-"77-1": {
-"14": "Right bronchomediastinal trunk (lymphatic; duplicated)"
-},
-"76-5": {
-"20": "Transverse cervical artery"
-},
-"77-4": {
-"11": "Cricothyroid ligament"
-},
-"77-5": {
-"11": "Upper pointer: Area of attachment of deep fibers of cricothyroid muscle • Lower pointer: Thyroid articular surface of cricoid cartilage"
-},
-"77-7": {
-"24": "Thyroid articular surface of cricoid cartilage",
-"27": "Esophageal branches of recurrent laryngeal nerve"
-},
-"78-2": {
-"1": "Upper pointer: Rostrum of sphenoid • Lower pointer: Nasal part pharynx"
-},
-"79-2": {
-"9": "Longissimus capitis muscle"
-},
-"79-3": {
-"8": "Longissimus capitis muscle",
-"17": "Greater occipital nerve"
-},
-"79-4": {
-"9": "Longissimus capitis muscle"
-},
-"79-6": {
-"4": "Longissimus capitis muscle (cut across)"
-},
-"80-3": {
-"13": "Longissimus capitis muscle"
-},
-"208-5": {
-"14": "Sacral cornu (horn)"
-},
-"154-3": {
-"3": "Auricular surface"
-},
-"3-2": {
-"30": "Opening of cerebral aqueduct (aditus ad aqueductum cerebri)"
-},
-"131-7": {
-"21": "Anulus fibrosus of intervertebral disc Th. V-VI"
-},
-"80-5": {
-"21": "Atlantoaxial joint cavity",
-"22": "Atlantoaxial (atlantoepistrophic) joint capsule"
-},
-"218-2": {
-"21": "Lateral atlantoaxial joint cavity",
-"22": "Joint capsule (together 21 and 22 form lateral atlantoaxial joint)",
-"d": [
-"An apical ligament of the dens was well defined",
-"An apical ligament of the dens was not well defined"
-]
-},
-"81-4": {
-"6": "Longissimus capitis muscle (cut across)",
-"24": "Superior pharyngeal constrictor muscle"
-},
-"81-6": {
-"4": "Gray rami communicantes (to cervical nerve II-III, which have been cut away)"
-},
-"82-5": {
-"d": [
-"the stylomandibular ligament (11)",
-"the stylohyoid ligament (11)"
-]
-},
-"82-6": {
-"21": "Vestibule of larynx"
-},
-"83-2": {
-"13": "Vestibule of larynx"
-},
-"83-3": {
-"19": "Vestibule of larynx"
-},
-"83-4": {
-"3": "Vestibule of larynx",
-"10": "Rima glottidis (intermembranous part)",
-"17": "Rima glottidis (intercartilaginous part)"
-},
-"84-1": {
-"14": "Rima glottidis",
-"21": "Cricoarytenoid joint capsule"
-},
-"84-2": {
-"21": "Cricothyroid joint capsule"
-},
-"83-6": {
-"23": "Median cricothyroid ligament"
-},
-"83-7": {
-"33": "Median cricothyroid ligament",
-"36": "Tracheal mucosa"
-},
-"84-3": {
-"2": "Upper pointer: Lesser horn hyoid bone • Lower pointer: Joint capsule between lesser and greater horns",
-"18": "Anterior ceratocricoid ligament (of cricothyroid joint)"
-},
-"84-7": {
-"12": "Colliculus of arytenoid cartilage"
-},
-"55-1": {
-"23": "Palpebral fissure"
-},
-"86-3": {
-"8": "Anteromedial surface"
-},
-"86-5": {
-"6": "Tuberosity of radius",
-"10": "Tuberosity of ulna",
-"3": "Head of radius",
-"5": "Neck of radius",
-"4": "Articular circumference of radius",
-"11": "Body of ulna"
-},
-"86-7": {
-"u": "Right radius and ulna, anterior view of distal parts",
-"1": "Anterior margin of radius",
-"2": "Anterior surface of radius",
-"3": "Carpal articular surface of radius",
-"4": "Styloid process of radius",
-"5": "Anterior margin of ulna",
-"6": "Anterior surface of ulna",
-"7": "Articular circumference of ulna",
-"8": "Styloid process of ulna",
-"9": "Head of ulna"
-},
-"87-6": {
-"11": "Capitate bone (its number is printed as a second \"1\" at the bottom of the drawing)"
-},
-"88-4": {
-"3": "Epiphysis of capitulum of humerus"
-},
-"88-5": {
-"3": "Epiphysis of capitulum of humerus"
-},
-"88-7": {
-"8": "Dorsal carpal rete"
-},
-"91-3": {
-"7": "Lower trunk (5, 6 and 7 pertain to the supraclavicular part of brachial plexus)"
-},
-"92-3": {
-"3": "Conoid ligament (together 1, 2 and 3 make up the coracoclavicular ligament)"
-},
-"92-6": {
-"3": "Lateral brachial cutaneous nerve"
-},
-"97-4": {
-"4": "Lateral antebrachial cutaneous nerve"
-},
-"90-4": {
-"d": [
-"have cervical been resected",
-"have been resected"
-]
-},
-"93-5": {
-"7": "Branch of transverse cervical artery to trapezius (refer to 93-1)"
-},
-"93-7": {
-"5": "Lateral brachial cutaneous nerve (cut off)",
-"6": "Triceps brachii muscle (lateral head)",
-"8": "Infraspinatus muscle"
-},
-"93-6": {
-"13": "Supraspinatus muscle"
-},
-"94-3": {
-"16": "Coracobrachialis muscle and short head of biceps brachii muscle"
-},
-"95-3": {
-"2": "Acromioclavicular ligament (acromioclavicular joint)",
-"11": "Short head biceps brachii muscle",
-"u": "Right biceps muscle, anterior view"
-},
-"95-6": {
-"5": "Superior ulnar collateral artery"
-},
-"96-4": {
-"19": "Radial artery (anomalous high origin from brachial artery)"
-},
-"96-1": {
-"5": "Intercostobrachial nerve"
-},
-"124-5": {
-"1": "Branches of apical branch right pulmonary artery (cut off; refer to no. 3 in previous view)",
-"4": "Anterior branch right pulmonary artery (cut off; refer to no. 5 in previous view)"
-},
-"159-5": {
-"15": "Subcutaneous part (13-15 refer to the external anal sphincter)"
-},
-"97-1": {
-"u": "Superficial layer of flexor muscles, right forearm"
-},
-"97-2": {
-"u": "Relation of flexor muscles to radial border of right forearm"
-},
-"97-5": {
-"9": "Palmar branch of ulnar nerve"
-},
-"98-2": {
-"7": "Area of insertion of pronator teres muscle (upper pointer at the left edge; its number is missing on the original drawing)",
-"8": "Flexor digitorum superficialis muscle (radial head) (lower pointer at the left edge; its number is missing on the original drawing)"
-},
-"98-4": {
-"5": "Muscular branch ulnar artery"
-},
-"98-7": {
-"4": "Extensor carpi radialis brevis muscle (tendon of insertion)"
-},
-"99-4": {
-"10": "Nutrient artery of ulna"
-},
-"100-3": {
-"11": "Anterior interosseous artery",
-"14": "Medial intermuscular septum"
-},
-"135-1": {
-"20": "Cut edge of anterior layer of rectus sheath",
-"d": [
-"contribution of each of the formation",
-"contribution of each to the formation"
-]
-},
-"148-3": {
-"5": "Upper pointer: Celiac plexus • Lower pointer: Posterior pancreaticoduodenal artery",
-"17": "Suspensory muscle of duodenum",
-"d": [
-"The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated.The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2.",
-"The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated. The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2."
-]
-},
-"158-6": {
-"12": "Tendon of origin of gracilis muscle"
-},
-"163-2": {
-"1": "Ureter"
-},
-"185-4": {
-"19": "Anterior cutaneous branch of femoral nerve"
-},
-"216-7": {
-"4": "Posterior atlanto-occipital membrane"
-},
-"100-2": {
-"7": "Biceps brachii muscle (tendon of insertion)"
-},
-"100-6": {
-"11": "Capitulum of humerus"
-},
-"100-7": {
-"3": "Capitulum of humerus"
-},
-"101-2": {
-"7": "Dorsal digital nerve of radial nerve"
-},
-"101-4": {
-"9": "Palmar cutaneous branch of median nerve"
-},
-"102-2": {
-"11": "Muscular branch of median nerve (recurrent branch; source of nerve labeled at 5)"
-},
-"103-1": {
-"u": "Synovial sheath in carpal canal for tendon of flexor pollicis longus muscle (radial bursa)"
-},
-"103-6": {
-"6": "Distal phalanx (phalanx III; periosteum removed)"
-},
-"105-6": {
-"u": "Insertion of second lumbrical and second dorsal interosseous muscles on lateral side of middle finger"
-},
-"107-5": {
-"5": "Upper pointer: Origin of extensor carpi radialis brevis muscle • Lower pointer: Origin of common extensor digitorum muscle",
-"8": "Muscular branch radial artery"
-},
-"109-4": {
-"14": "Left pointer: Head of ulna • Right pointer: Extensor digiti minimi muscle (tendon)"
-},
-"110-2": {
-"3": "Carpometacarpal joint capsule"
-},
-"110-3": {
-"11": "Capsule of carpometacarpal joint of thumb"
-},
-"110-4": {
-"7": "Capsule of carpometacarpal joint of thumb (pointer on posterior oblique ligament)"
-},
-"110-5": {
-"19": "Radiate carpal ligament",
-"20": "Palmar radiocarpal ligament",
-"21": "Palmar ulnocarpal ligament"
-},
-"110-6": {
-"16": "Carpometacarpal joints"
-},
-"111-1": {
-"7": "Dorsal interosseous muscles II-IV"
-},
-"111-5": {
-"3": "Head (trochlea) of proximal phalanx (covered by articular cartilage)",
-"7": "Proximal phalanx"
-},
-"111-6": {
-"14": "Phalanx III (distal phalanx)"
-},
-"111-7": {
-"1": "Sulcus of matrix of nail",
-"14": "Epidermis (stratum corneum) (sulci and ridges of skin are visible on cut edge of epidermis)"
-},
-"112-3": {
-"1": "Palmaris longus muscle (insertion into palmar aponeurosis)"
-},
-"112-5": {
-"29": "Dorsal interosseous muscle I"
-},
-"112-7": {
-"22": "Metacarpal II (head)"
-},
-"112-4": {
-"20": "Phalanx I (proximal phalanx of thumb)"
-},
-"113-6": {
-"u": "Representative thoracic and lumbar vertebrae viewed from below"
-},
-"113-7": {
-"d": [
-"Artery Manubrium",
-"A. Manubrium"
-]
-},
-"136-5": {
-"12": "Artery of ductus deferens"
-},
-"165-6": {
-"5": "Artery of ductus deferens",
-"6": "Tail of epididymis (duct of epididymis dissected and teased apart)"
-},
-"159-6": {
-"18": "Artery of vestibular bulb"
-},
-"114-5": {
-"13": "Cervical fascia"
-},
-"116-1": {
-"26": "Right internal thoracic vein"
-},
-"116-3": {
-"23": "Anterior mediastinum"
-},
-"116-7": {
-"u": "Heart exposed within pericardial cavity",
-"7": "Right (inferior, acute) margin of heart",
-"14": "Notch at apex of heart"
-},
-"117-4": {
-"8": "Latex cast cut across at junction of inferior vena cava with sinus of venae cavae",
-"12": "Anterior semilunar cusp (cut across)",
-"14": "Right semilunar cusp (cut across) (12-14 make up the pulmonary valve)"
-},
-"118-4": {
-"4": "Sinus of venae cavae"
-},
-"121-2": {
-"2": "Sinus of venae cavae"
-},
-"118-7": {
-"9": "Fold of left vena cava (ligament of Marshall)"
-},
-"119-7": {
-"10": "Posterior interventricular branch of left coronary artery (anomalous; it usually arises from the right coronary artery)"
-},
-"121-4": {
-"14": "Left semilunar cusp",
-"15": "Anterior semilunar cusp (together 13, 14 and 15 make up the valve of the pulmonary trunk)"
-},
-"122-4": {
-"17": "Left ventricle (cavity)"
-},
-"123-1": {
-"5": "Cardiac impression (medial surface)"
-},
-"123-7": {
-"32": "Left atrium (pointer on posterior wall; atrium abnormally dilated in this specimen)"
-},
-"124-1": {
-"6": "Upper pointer: Anterior mediastinal lymph node • Lower pointer: Lymphatic vessels",
-"7": "Bronchus of right upper lobe",
-"10": "Bronchus of right middle lobe",
-"24": "Bronchus of left upper lobe"
-},
-"124-2": {
-"25": "Right atrium (distended, covered by pericardium and pleura)"
-},
-"124-4": {
-"5": "Upper pointer: Anterior branch right pulmonary artery • Lower pointer: Intersegmental vein"
-},
-"124-6": {
-"16": "Branch right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part of branch to middle and lower lobes)"
-},
-"125-1": {
-"3": "Right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part)",
-"7": "Anterior basal branch right pulmonary artery"
-},
-"124-7": {
-"1": "Area of fusion between upper and lower lobes"
-},
-"126-1": {
-"18": "Left inferior pulmonary vein"
-},
-"126-2": {
-"18": "Basal branch of no. 16"
-},
-"126-4": {
-"5": "Thoracic cardiac nerve"
-},
-"126-5": {
-"10": "Costal cartilage III (cut across)"
-},
-"126-7": {
-"1": "Transverse process of vertebra Th. II"
-},
-"126A-3": {
-"4": "Upper pointer: Superior lingular branch left pulmonary artery • Lower pointer: Superior lingular bronchus",
-"9": "Upper pointer: Interlobar part left pulmonary artery • Lower pointer: Superior branch of inferior lobe left pulmonary artery"
-},
-"126A-1": {
-"d": [
-" The abbreviation \"a.p.d.\" is used in the legend below to indicate the \"arteria pulmonalis dextra\".",
-""
-]
-},
-"126A-7": {
-"5": "Radiate ligament of head of rib (cut through)",
-"21": "Transverse costal facet (covered with articular cartilage)"
-},
-"127-4": {
-"2": "Inferior cervical cardiac nerve"
-},
-"128-5": {
-"4": "Anterior scalene muscle (cut off; note remnant of insertion of this muscle on first rib slightly lower in view)",
-"8": "Thoracic nerve I",
-"9": "Branches of intercostal nerve I"
-},
-"129-6": {
-"1": "Esophagus (pointer indicates part of esophagus deflected posteriorly by aortic arch, above pointer, and left main bronchus, below pointer)"
-},
-"129-7": {
-"2": "Right inferior pulmonary vein (cut off at entrance into left atrium)"
-},
-"130-2": {
-"u": "Left phrenic nerve, phrenic lymphatic plexus, esophageal hiatus and phrenicoesophageal membrane viewed from above"
-},
-"130-6": {
-"2": "Central tendon of diaphragm (three parts, central, right and left; each has a surface layer of muscle or aponeurotic fibers coursing at right angles to deeper tendinous fibers)",
-"24": "Upper pointer: Intercostal nerve XII (subcostal nerve) • Lower pointer: Subcostal artery"
-},
-"131-2": {
-"7": "Branches of thoracic nerves I, II and III (to serratus posterior superior muscle)"
-},
-"132-1": {
-"6": "Intervertebral foramen (opened; venous plexus partially resected)"
-},
-"132-6": {
-"14": "Muscularis mucosae of esophagus (note esophageal glands in this layer)"
-},
-"130-7": {
-"d": [
-"On the right side of the skin,",
-"On the right side the skin,"
-]
-},
-"133-1": {
-"d": [
-"layer of deep within",
-"layer deep within"
-]
-},
-"135-5": {
-"13": "Cremasteric fascia (cremaster muscle visible through fascia)"
-},
-"136-6": {
-"7": "Fascia covering obturator internus muscle",
-"5": "Upper pointer: Ductus deferens (accompanied by artery of ductus deferens and filaments from pelvic plexus of nerves) • Lower pointer: Medial umbilical ligament (obliterated umbilical artery)"
-},
-"136-7": {
-"10": "Inguinal ligament (white band in depths of dissected wall; it has been elevated)"
-},
-"165-7": {
-"9": "Lobules of epididymis (conical lobules)"
-},
-"138-2": {
-"13": "Femoral artery and vein (within vascular lacuna)",
-"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)"
-},
-"186-3": {
-"13": "Femoral artery and vein (within vascular lacuna)",
-"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)",
-"8": "Labrum of acetabulum",
-"3": "Iliopsoas muscle (2 and 3 are the contents of the muscular lacuna)",
-"d": [
-"in this discussion",
-"in this dissection"
-]
-},
-"138-3": {
-"3": "Ligamentum teres (of liver) (exposed on inner aspect of reflected peritoneum; note abundant extraperitoneal fat in adjacent area)",
-"16": "External oblique muscle",
-"17": "Internal oblique muscle"
-},
-"137-4": {
-"7": "Scarpa's fascia (cut across; fascia continues into labium majus)",
-"d": [
-"*(11)",
-"(11)"
-]
-},
-"138-6": {
-"4": "Fundus of gallbladder"
-},
-"137-7": {
-"u": "Inguinal canal (continued)."
-},
-"143-2": {
-"8": "Ileocecal junction"
-},
-"143-3": {
-"4": "Taenia mesocolica (4 to 6: taeniae coli)"
-},
-"142-2": {
-"d": [
-"gastric articles",
-"gastric arteries"
-]
-},
-"143-5": {
-"d": [
-"elevated to form its usual",
-"elevated from its usual"
-]
-},
-"145-7": {
-"d": [
-"The inferior mesenteric vein and artery (4,17)",
-"The superior mesenteric vein and artery (14,17)"
-]
-},
-"146-1": {
-"d": [
-"and superior parts of the duodenum",
-"and the superior part of the duodenum"
-]
-},
-"147-2": {
-"d": [
-"passed out in the duodenum",
-"passed out into the duodenum"
-],
-"12": "Sacrum"
-},
-"146-5": {
-"d": [
-"Glandular tissue of the head and part of the body of the pancreas has been removed. Openings have been cut in the bile ducts, gall bladder and main pancreatic duct. Blood vessels to the anterior and posterior aspects of the duodenum have been preserved. The biliary ducts are shown in earlier stages of dissection in views 145-3 and 146-4",
-"The dissection of the pancreas is continued in its body and tail. Glandular tissue has been removed to expose the pancreatic duct (6), the splenic artery and its branches (5, 12, 16) and the splenic vein (7, 14)."
-]
-},
-"145-6": {
-"u": "General view of organs in situ, stomach removed"
-},
-"147-3": {
-"u": "Dissection of duodenum; interior of descending part; duodenal papillae",
-"4": "Mucous membrane of duodenum (pointer on cut edge of a circular fold)"
-},
-"145-3": {
-"20": "Left pointer: Left branch of hepatic artery • Right pointer: Vestibule of omental bursa"
-},
-"145-1": {
-"6": "Perivascular fibrous capsule (surrounding branches of portal vein, hepatic artery and bile duct; upper pointer, superior lateral segmental branches of left lobe; lower pointer, inferior lateral segmental branches of left lobe"
-},
-"146-4": {
-"12": "Horizontal part of duodenum"
-},
-"147-4": {
-"9": "Longitudinal muscle layer of duodenum",
-"10": "Mucous membrane of duodenum (visible through opening cut in wall of duodenum)"
-},
-"147-5": {
-"3": "Duodenum (pointer on longitudinal muscle layer of duodenum)",
-"7": "Mucous membrane of duodenum"
-},
-"148-5": {
-"4": "Fatty capsule"
-},
-"149-6": {
-"9": "Ureteric branch of renal artery"
-},
-"161-2": {
-"5": "Ureteric opening"
-},
-"170-7": {
-"3": "Right pointer: Ureteric opening • Left pointer: Interureteric fold (dissected to show muscle fibers continuous with longitudinal muscle of ureter)",
-"4": "Right pointer: Fundus of bladder • Left pointer: Ureteric opening"
-},
-"147-6": {
-"d": [
-"The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric veins opens into the superior mesenteric instead of the more common arrangement which it drains into the splenic vein.",
-"The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric vein opens into the superior mesenteric instead of the more common arrangement in which it drains into the splenic vein."
-]
-},
-"149-1": {
-"d": [
-"The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) id demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter.",
-"The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) is demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter."
-],
-"u": "Fascial relations of left kidney, close-up anterior view"
-},
-"150-6": {
-"d": [
-"The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained. although its upper part has been resected to expose the lumbocostal arches of the diaphragm.",
-"The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained, although its upper part has been resected to expose the lumbocostal arches of the diaphragm."
-]
-},
-"151-1": {
-"24": "Major calyx (upper)",
-"26": "Major calyx (middle)",
-"28": "Major calyx (lower)"
-},
-"151-2": {
-"7": "Polar artery to right kidney (source of some inferior suprarenal arteries; see previous views)"
-},
-"151-4": {
-"14": "Right aorticorenal ganglion",
-"d": [
-"The inferior vena cava have been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection.",
-"The inferior vena cava has been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection."
-]
-},
-"152-2": {
-"13": "Pleura (visible in interval between edges of diaphragmatic muscle)"
-},
-"152-4": {
-"8": "Right crus of diaphragm (cut off and reflected laterally; note line of pleural reflection on medial surface of diaphragm)",
-"d": [
-"The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of intervertebral disk between the eleventh and twelfth thoracic vertebrae.",
-"The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of the intervertebral disk between the eleventh and twelfth thoracic vertebrae."
-]
-},
-"154-1": {
-"11": "Left pointer: Lateral sacral crest • Right pointer: Pelvic surface of sacrum"
-},
-"184-6": {
-"3": "Right kidney",
-"13": "Body of third lumbar vertebra (covered by anterior longitudinal ligament)"
-},
-"220-6": {
-"24": "Left pointer: Sympathetic trunk (cut off, also see 11) • Right pointer: Ramus communicans"
-},
-"69-2": {
-"26": "Upper molar I (below normal position; see note with previous view)"
-},
-"104-5": {
-"26": "Deep palmar branch ulnar artery (anomalous origin more distal than usual; see 22 above)"
-},
-"155-3": {
-"6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)"
-},
-"215-1": {
-"6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)"
-},
-"171-6": {
-"19": "Rectum (opened; note outer longitudinal and inner circular layers of smooth muscle visible in cut section of wall)"
-},
-"171-7": {
-"22": "External anal sphincter muscle (divided; see labels numbered 12, 16, 18)",
-"12": "External anal sphincter muscle (deep part)"
-},
-"151-6": {
-"d": [
-"The left psoas major has been detached from its spinal origins and turned laterally . Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed.",
-"The left psoas major has been detached from its spinal origins and turned laterally. Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed."
-]
-},
-"152-1": {
-"d": [
-"This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebral and the disk below it to join the sympathetic trunk.",
-"This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebra and the disk below it to join the sympathetic trunk."
-]
-},
-"152-5": {
-"d": [
-"The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys has also been excised. On the left side of psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view.",
-"The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys have also been excised. On the left side the psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view."
-]
-},
-"156-5": {
-"2": "Pubic symphysis (no cavity present in central area of symphysis)",
-"3": "Pubic tubercle (sectioned)"
-},
-"154-5": {
-"4": "Auricular surface"
-},
-"154-6": {
-"4": "Auricular surface"
-},
-"209-1": {
-"4": "Auricular surface"
-},
-"209-2": {
-"4": "Auricular surface"
-},
-"156-1": {
-"31": "Upper pointer: Sacral hiatus • Lower pointer: Superficial dorsal sacrococcygeal ligament"
-},
-"182-1": {
-"15": "Articular capsule (retracted; pointer on zona orbicularis)",
-"4": "Femoral vein"
-},
-"157-3": {
-"u": "Superficial perineal space"
-},
-"158-4": {
-"7": "Tendon of obturator internus muscle (cut off close to lesser sciatic foramen; gemelli muscles removed)",
-"8": "Obturator internus muscle (exposed in situ; area of origin from bone lies anterior to muscular branches of obturator vessels)"
-},
-"161-1": {
-"24": "Anterior wall of vagina (left pointer: inner surface; right pointer: cut edge)"
-},
-"160-1": {
-"d": [
-"umbilicovesical fascia behind the transversalis",
-"umbilicovesical fascia behind and the transversalis"
-]
-},
-"162-1": {
-"11": "Anterior lip of external os of uterus",
-"18": "Posterior wall of vagina (inner surface)"
-},
-"162-3": {
-"3": "Sacrum (upper pointer, auricular surface; lower pointer, lateral crest)"
-},
-"165-5": {
-"15": "Body of penis"
-},
-"166-5": {
-"d": [
-"may be be seen",
-"may be seen"
-]
-},
-"168-4": {
-"16": "Internal pudendal artery (pointer at branching of artery of bulb of penis)"
-},
-"168-7": {
-"15": "Corpus cavernosum of penis (left crus cut off)"
-},
-"169-4": {
-"15": "Corpus cavernosum of penis (left crus cut off)"
-},
-"169-6": {
-"9": "Corpus cavernosum of penis"
-},
-"170-3": {
-"9": "Corpus cavernosum of penis",
-"14": "Branch of superior rectal artery"
-},
-"169-3": {
-"+17": "Central tendon of perineum"
-},
-"169-2": {
-"d": [
-"fibers or origin",
-"fibers of origin"
-]
-},
-"173-2": {
-"3": "Body of vertebra L. IV (partly resected)",
-"9": "Upper pointer: Sacrum (body, resected) • Lower pointer: Remnant of intervertebral disc S. I-II",
-"29": "Dural filum terminale (coccygeal nerves fused with this at lower level)"
-},
-"221-6": {
-"3": "Body of vertebra L. IV (partly resected)",
-"u": "Sacral region."
-},
-"172-3": {
-"7": "Genitofemoral nerve (femoral branch)",
-"12": "Vesical arteries (note several vessels which pass to bladder, ureter, ductus deferens and prostate)"
-},
-"173-3": {
-"24": "Upper pointer: Coccygeal glomus • Lower pointer: Periosteum covering end piece of coccyx (fibers transversely banded)"
-},
-"174-1": {
-"18": "External anal sphincter muscle (subcutaneous part; note asymmetry of this muscle on the two sides)"
-},
-"173-4": {
-"d": [
-"superficial fossae (Colles",
-"superficial fascia (Colles"
-]
-},
-"175-1": {
-"17": "Gluteal surface of ilium"
-},
-"176-7": {
-"11": "Fibular articular surface of tibia"
-},
-"177-2": {
-"11": "Inferior articular surface"
-},
-"177-3": {
-"1": "Body of tibia (posterior surface)"
-},
-"177-4": {
-"1": "Middle phalanx of 2nd toe",
-"2": "Head of proximal phalanx of 5th toe",
-"3": "Body of proximal phalanx of 5th toe",
-"4": "Base of proximal phalanx of 5th toe",
-"14": "Distal phalanx of great toe",
-"15": "Proximal phalanx of great toe",
-"25": "Trochlea of talus (pointer on superior surface)"
-},
-"177-5": {
-"18": "Proximal phalanx of 5th toe"
-},
-"177-6": {
-"1": "Tuberosity of distal phalanx of great toe",
-"2": "Distal phalanx of great toe",
-"3": "Proximal phalanx of great toe",
-"5": "1st metatarsal bone"
-},
-"177-7": {
-"6": "Groove for peroneus longus tendon",
-"9": "Trochlea of talus (pointer indicates superior surface)",
-"10": "Medial malleolar surface of talus",
-"15": "1st metatarsal bone",
-"16": "Proximal phalanx of great toe"
-},
-"176-5": {
-"u": "Right patella, posterior aspect"
-},
-"178-4": {
-"10": "Intercondylar eminence (left pointer, lateral intercondylar tubercle; right pointer, medial intercondylar tubercle)"
-},
-"178-7": {
-"1": "Proximal phalanx of great toe",
-"4": "1st metatarsal bone",
-"13": "Upper pointer: Interphalangeal joint • Lower pointer: Metatarsophalangeal joint"
-},
-"179-1": {
-"10": "1st metatarsophalangeal articulation",
-"12": "1st metatarsal bone"
-},
-"181-1": {
-"15": "Dorsal ramus of sacral nerve II",
-"16": "Dorsal sacral foramen III"
-},
-"179-5": {
-"10": "Upper pointer: Anococcygeal nerve • Lower pointer: Coccyx (terminal part)"
-},
-"179-6": {
-"12": "Spinous process of vertebra L. V"
-},
-"179-7": {
-"13": "Spinous process of vertebra L. IV"
-},
-"181-6": {
-"3": "Left pointer: Femoral sheath • Right pointer: Femoral vein",
-"d": [
-"approximately 30",
-"approximately 30 degrees."
-]
-},
-"181-7": {
-"14": "Hip articular capsule"
-},
-"182-6": {
-"8": "Lesser saphenous vein"
-},
-"185-1": {
-"13": "Muscular branch of femoral nerve (to iliacus muscle)"
-},
-"184-3": {
-"u": "Nerve supply to semimembranosus muscle and short head of biceps femoris"
-},
-"188-4": {
-"8": "Adductor magnus muscle"
-},
-"186-1": {
-"8": "Upper pointer: Cribriform fascia • Lower pointer: Greater saphenous vein (approaching saphenous opening of fascia lata)"
-},
-"186-2": {
-"6": "Spermatic cord (external spermatic fascia removed; cremasteric fascia exposed)",
-"d": [
-"cribiform",
-"cribriform"
-]
-},
-"186-4": {
-"14": "Upper pointer: Femoral vein • Lower pointer: Femoral artery"
-},
-"188-2": {
-"7": "Left pointer: Superficial branch of medial femoral circumflex artery (divided) • Right pointer: Posterior branch of obturator nerve"
-},
-"187-7": {
-"d": [
-"short segment of it has been removed from the dissection except for a short segment of it that",
-"short segment of it that"
-]
-},
-"190-2": {
-"3": "Medial superior genicular arteries (duplicated)",
-"18": "Lateral superior genicular artery",
-"11": "Medial inferior genicular artery",
-"23": "Lateral inferior genicular artery"
-},
-"191-4": {
-"12": "Medial superior genicular artery"
-},
-"191-2": {
-"17": "Lateral meniscus"
-},
-"191-6": {
-"15": "Upper pointer: Fibular articular surface of tibia • Lower pointer: Articular surface of head of fibula"
-},
-"191-1": {
-"10": "Anterior ligament of head of fibula",
-"11": "Apex of fibula"
-},
-"191-7": {
-"8": "1st metatarsal bone"
-},
-"189-3": {
-"10": "Capsule of knee joint (pointer indicates position of tibial collateral ligament)"
-},
-"190-7": {
-"d": [
-"ligaments 97,18)",
-"ligaments (7, 18)"
-]
-},
-"201-5": {
-"u": "Deep branch of lateral plantar nerve; nerve supply to flexor digiti minimi brevis and fourth lumbrical muscles"
-}
+ "2-5": {
+  "9": "Optic nerve (II)",
+  "12": "Olfactory tract"
+ },
+ "2-7": {
+  "1": "Stratum zonale of thalamus",
+  "6": "Subthalamic nucleus (cut across)"
+ },
+ "12-3": {
+  "14": "Fornix (crus) (cut across)"
+ },
+ "12-7": {
+  "6": "Anterior commissure"
+ },
+ "22-4": {
+  "7": "Pyramid of medulla oblongata (cut across)"
+ },
+ "24-7": {
+  "8": "Facial nerve (VII)"
+ },
+ "24-5": {
+  "23": "Medullary substance of biventral lobule (dorsal paraflocculus)"
+ },
+ "24-6": {
+  "10": "Cervical part of spinal cord (cut across)"
+ },
+ "29-6": {
+  "11": "Vestibulocochlear nerve (VIII)"
+ },
+ "30-2": {
+  "20": "Vestibulocochlear nerve (VIII) vestibular part"
+ },
+ "218-3": {
+  "2": "Accessory nerve (XI)",
+  "22": "Lateral atlantoaxial joint capsule (opened)"
+ },
+ "55-5": {
+  "20": "Upper pointer: Oculomotor nerve (III) within subarachnoid space • Lower pointer: Oculomotor nerve (III) within cavernous sinus"
+ },
+ "27-6": {
+  "9": "Superior semilunar lobe (crus I ansiform lobule)",
+  "13": "Anterior medullary velum (turned medially to expose the brachium conjunctivum (superior cerebellar peduncle))"
+ },
+ "160-2": {
+  "2": "Crus of clitoris (note branches of deep artery of clitoris on cut section of crus)"
+ },
+ "32-7": {
+  "14": "Arch of cervical vertebra III (cut across)",
+  "18": "Pedicle of arch of cervical vertebra IV",
+  "19": "Anterior tubercle cervical vertebra IV",
+  "21": "Posterior tubercle cervical vertebra IV",
+  "24": "Pedicle of arch of cervical vertebra V",
+  "26": "Superior articular surface of cervical vertebra VI"
+ },
+ "30-6": {
+  "13": "Central lobule and ala of central lobule"
+ },
+ "75-6": {
+  "+31": "Spine of scapula"
+ },
+ "205-1": {
+  "+27": "(This number is not used on the drawing)"
+ },
+ "184-4": {
+  "d": [
+   "branch (18)",
+   "branch (8)"
+  ]
+ },
+ "40-3": {
+  "11": "Petrosal part (its number is printed as a single \"1\" on the drawing, between 10 and 12)"
+ },
+ "43-4": {
+  "only": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18
+  ]
+ },
+ "62-6": {
+  "head": [
+   1,
+   2,
+   3
+  ],
+  "d": [
+   "",
+   "A. Malleus. B. Incus. C. Stapes."
+  ]
+ },
+ "62-7": {
+  "head": [
+   1,
+   2,
+   3
+  ],
+  "d": [
+   "",
+   "A. Malleus. B. Incus. C. Stapes."
+  ]
+ },
+ "63-1": {
+  "head": [
+   1,
+   2,
+   3
+  ],
+  "d": [
+   "Artery Malleus",
+   "A. Malleus"
+  ]
+ },
+ "85-6": {
+  "head": [
+   1,
+   21,
+   32
+  ],
+  "pre": 1,
+  "16": "Humerus: anteromedial surface",
+  "38": "Ulna: head"
+ },
+ "85-7": {
+  "head": [
+   1,
+   12,
+   21
+  ],
+  "pre": 1,
+  "7": "Ulna: head",
+  "12": "Radius: head"
+ },
+ "87-1": {
+  "head": [
+   1,
+   6
+  ],
+  "pre": 1
+ },
+ "87-2": {
+  "head": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "16": "Second (distal) phalanx of thumb",
+  "17": "First (proximal) phalanx of thumb"
+ },
+ "175-5": {
+  "head": [
+   1,
+   14,
+   22
+  ],
+  "pre": 1
+ },
+ "175-6": {
+  "head": [
+   1,
+   17,
+   25
+  ],
+  "pre": 1
+ },
+ "41-4": {
+  "9": "Jugular process"
+ },
+ "41-3": {
+  "7": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
+ },
+ "41-5": {
+  "17": "Transverse sulcus (terminal part: groove for sigmoid sinus)"
+ },
+ "41-1": {
+  "15": "Semicanal of tensor tympani muscle"
+ },
+ "47-2": {
+  "15": "Bony substance (cementum)"
+ },
+ "87-3": {
+  "head": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "4": "Distal phalanx of thumb",
+  "5": "Proximal phalanx of thumb",
+  "d": [
+   "H. Index",
+   "II. Index"
+  ]
+ },
+ "48-1": {
+  "12": "Spinous process of vertebra prominens (cervical vertebra VII)"
+ },
+ "48-2": {
+  "9": "Vertebra prominens (cervical vertebra VII)",
+  "2": "Superior articular surface of epistropheus (axis)"
+ },
+ "47-3": {
+  "4": "Premolar I"
+ },
+ "46-6": {
+  "11": "Buccinator crest"
+ },
+ "80-7": {
+  "19": "Cervical nerve II"
+ },
+ "131-6": {
+  "15": "Spinous process vertebra Th. V"
+ },
+ "156-2": {
+  "3": "Femoral nerve"
+ },
+ "181-3": {
+  "13": "Sacral nerve I (emerging from anterior (pelvic) sacral foramen)"
+ },
+ "185-2": {
+  "4": "Body of vertebra L. V (cut in sagittal plane)"
+ },
+ "79-1": {
+  "13": "Spinalis thoracis muscle",
+  "12": "Longissimus thoracis muscle"
+ },
+ "218-7": {
+  "15": "Upper pointer: Inferior articular process vertebra Th. IX • Lower pointer: Superior articular process vertebra Th. X",
+  "6": "Intervertebral foramen (opened; venous plexus partially resected)"
+ },
+ "126A-6": {
+  "3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
+  "19": "Upper pointer: Quadratus lumborum muscle • Lower pointer: Psoas major muscle"
+ },
+ "220-5": {
+  "3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
+  "8": "Least splanchnic nerve",
+  "u": "Thoracic region: sympathetic trunk, rami communicantes and splanchnic nerves, left anterolateral view"
+ },
+ "48-6": {
+  "7": "Epistropheal arch (vertebral arch of axis)"
+ },
+ "49-1": {
+  "34": "Greater auricular nerve"
+ },
+ "49-4": {
+  "11": "Muscle orbicularis oris",
+  "21": "Zygomatic head of levator labii superioris muscle"
+ },
+ "50-6": {
+  "13": "Arachnoid mater (extending into optic canal)"
+ },
+ "54-1": {
+  "2": "Position of trochlea of superior oblique muscle",
+  "15": "Roof of optic canal (upper root of lesser wing of sphenoid bone)"
+ },
+ "54-2": {
+  "2": "Trochlea of superior oblique muscle"
+ },
+ "54-3": {
+  "21": "Trochlea of superior oblique muscle"
+ },
+ "54-4": {
+  "3": "Trochlea of superior oblique muscle",
+  "11": "Posterior ethmoidal artery"
+ },
+ "54-5": {
+  "1": "Trochlea of superior oblique muscle"
+ },
+ "56-7": {
+  "3": "Trochlea of superior oblique muscle"
+ },
+ "53-4": {
+  "2": "Superior oblique muscle (trochlea, covered by fascia)"
+ },
+ "53-7": {
+  "1": "Trochlea of superior oblique muscle (tendon removed)",
+  "8": "Superior tarsal branch of zygomatico-orbital artery (this vessel has only minute branches communicating with lacrimal artery (7))"
+ },
+ "53-3": {
+  "2": "Supratrochlear nerve and trochlea of superior oblique muscle (covered by fascia)"
+ },
+ "57-1": {
+  "3": "Upper pointer: Trochlea of superior oblique muscle (covered by fascia) • Lower pointer: Superior oblique muscle (in background)"
+ },
+ "54-7": {
+  "16": "Upper pointer: Position of macula lutea in interior of eyeball (marked by arrow) • Lower pointer: Insertion of inferior oblique muscle"
+ },
+ "72-4": {
+  "9": "Upper pointer: Infraorbital margin • Lower pointer: Nasolacrimal duct (opened)",
+  "12": "Upper pointer: Nasopalatine nerve and posterior septal nasal artery • Lower pointer: Cut edge of hard palate",
+  "13": "Upper pointer: Common nasal meatus • Lower pointer: Inferior nasal concha",
+  "15": "Cribriform plate of ethmoid bone",
+  "16": "Right optic nerve (II)",
+  "20": "Posterior superior lateral nasal branches of sphenopalatine ganglion",
+  "23": "Left pointer: Sphenopalatine ganglion • Right pointer: Nerve of pterygoid canal (Vidian nerve)",
+  "27": "Levator veli palatini muscle",
+  "28": "Tensor veli palatini muscle",
+  "29": "Greater palatine artery (bony pterygopalatine canal removed)"
+ },
+ "25-6": {
+  "14": "Tributary of petrosal vein (for continuation of this vein see reel 28-6)"
+ },
+ "35-2": {
+  "18": "Mastoid cells (extending into temporal bone (squamous part))"
+ },
+ "54-6": {
+  "11": "Optic nerve (II) (elevated)"
+ },
+ "106-6": {
+  "15": "Muscular branches of radial nerve (to extensor carpi ulnaris muscle)"
+ },
+ "120-6": {
+  "4": "Left semilunar cusp (together 2-4 make up the pulmonary valve)",
+  "20": "Upper pointer: Right semilunar cusp • Lower pointer: Posterior semilunar cusp (of aortic valve)",
+  "23": "Anterior cusp tricuspid valve"
+ },
+ "158-1": {
+  "19": "Sacrotuberous ligament (cut across)"
+ },
+ "169-1": {
+  "5": "Obturator internus muscle (fibers of origin of muscle lodged in cleft between obturator fascia (2) and periosteum (6))"
+ },
+ "164-2": {
+  "17": "Ampulla of uterine tube (indicated by two pointers, it tapers abruptly medially into the isthmus (15))"
+ },
+ "38-2": {
+  "24": "Nasal opening of nasolacrimal canal visible through window cut in inferior concha"
+ },
+ "55-6": {
+  "20": "Recurrent branch of lacrimal artery which communicated through superior orbital fissure with middle meningeal artery"
+ },
+ "61-7": {
+  "8": "Modiolus: Upper pointer indicates scala vestibuli of middle turn; lower pointer indicates scala tympani of apical turn",
+  "19": "Pars tensa of tympanic membrane"
+ },
+ "63-4": {
+  "16": "Filament from temporal branch of facial nerve which passed through parotid gland toward occipital region"
+ },
+ "99-3": {
+  "23": "Flexor digitorum profundus muscle (fourth finger)"
+ },
+ "108-2": {
+  "11": "Extensor indicis muscle (cut off)"
+ },
+ "115-3": {
+  "10": "Serratus anterior muscle (middle part, cut across)"
+ },
+ "125-4": {
+  "8": "Upper pointer: Left auricle • Lower pointer: Latex cast in left inferior pulmonary vein at entrance into left atrium",
+  "16": "Left superior intercostal vein (note tributary accompanying left phrenic nerve)",
+  "21": "Upper pointer: Anterior segmental bronchus • Lower pointer: Superior lingular branch left pulmonary artery"
+ },
+ "132-7": {
+  "15": "Upper pointer: Esophagus (cut off) • Lower pointer: Margin of esophageal hiatus"
+ },
+ "137-2": {
+  "14": "Superficial epigastric vein (cut end obscured by Scarpa's fascia)"
+ },
+ "142-5": {
+  "10": "Muscular layer (longitudinal) (note dissected area between pointers)",
+  "6": "Pylorus (circular fibers of pyloric sphincter exposed)"
+ },
+ "144-7": {
+  "20": "Upper pointer: Caudate process • Lower pointer: Peritoneum cut at line of reflection onto vena cava",
+  "d": [
+   "boundary on the epiploic",
+   "boundary of the epiploic"
+  ]
+ },
+ "58-3": {
+  "11": "Ciliary muscle (meridional fibers)"
+ },
+ "57-3": {
+  "d": [
+   "The orbit has been sectioned in a frontal plane posterior to the eye. Fat, areolar connective tissue, nerves and blood vessels have been removed to demonstrate the fascia covering the extraordinary muscles and the eye. The fascia of the rectus muscles is thin posteriorly but becomes thick as the muscles approach the eye. It blends with the fascia of the bulb (Tenon's capsule) and, in addition, forms weblike folds (1) which extend between neighboring rectus muscles. The suspensory ligament of the eye has been described with the previous view.",
+   ""
+  ]
+ },
+ "58A-2": {
+  "2": "External sheath of optic nerve",
+  "3": "Common annular tendon",
+  "4": "Superficial middle cerebral vein",
+  "7": "Upper pointer: Optic tract • Lower pointer: Cerebral peduncle",
+  "14": "Trochlea of superior oblique muscle",
+  "19": "Third ventricle (opened from supraoptic recess at upper pointer to communication with cerebral aqueduct posteriorly)"
+ },
+ "58A-4": {
+  "22": "Medial margin of the cerebellar tentorium and bifurcation of internal carotid artery into anterior and middle cerebral arteries (lower pointer)",
+  "23": "Middle cranial fossa",
+  "16": "Upper pointer: Lateral ventricular choroid plexus • Lower pointer: Choroidal branch to lateral ventricle"
+ },
+ "58A-6": {
+  "7": "Cerebellar tentorium (reflected)"
+ },
+ "58A-5": {
+  "8": "Upper pointer: Anterior choroidal artery (cut across) • Lower pointer: Posterior communicating artery",
+  "24": "Free part (pars libera) of column of fornix"
+ },
+ "58A-7": {
+  "18": "Anterior choroidal artery"
+ },
+ "58A-3": {
+  "1": "Cribriform plate (pointer indicates fascicles of olfactory nerve)"
+ },
+ "59-4": {
+  "12": "Sulcus of crus of helix"
+ },
+ "59-6": {
+  "18": "Auricular branch of posterior auricular artery"
+ },
+ "60-4": {
+  "3": "Upper pointer: Anterior process of malleus (covered by anterior malleolar plica) • Lower pointer: Lateral process malleus (the superior recess, Prussak's space, is located just above this process and is closed laterally by a thin downward extension of squamous bone known as the scutum)",
+  "20": "Upper pointer: Fossa of round window (fossula fenestrae cochleae) (separated from tympanic sinus above by promontory) • Lower pointer: Promontory (tympanic plexus visible beneath mucosa)"
+ },
+ "60-5": {
+  "1": "Tensor tympani muscle (within its semicanal)",
+  "15": "Prominence of lateral semicircular canal",
+  "17": "Upper pointer: Fossa of oval window (fossula fenestrae vestibuli) • Lower pointer: Capitulum of stapes",
+  "19": "Upper pointer: Promontory • Lower pointer: Fossa of round window (fossula fenestrae cochleae)"
+ },
+ "60-6": {
+  "16": "Upper pointer: Subiculum of promontory • Lower pointer: Fossa of round window (fossula fenestrae cochleae)"
+ },
+ "63-5": {
+  "8": "Levator anguli oris muscle"
+ },
+ "63-7": {
+  "3": "Levator anguli oris muscle",
+  "6": "Upper pointer: Zygomaticus muscle (cut off) • Lower pointer: Superior labial artery"
+ },
+ "64-1": {
+  "3": "Levator anguli oris (cut off)"
+ },
+ "66-6": {
+  "9": "Levator anguli oris muscle"
+ },
+ "66-7": {
+  "13": "Levator anguli oris muscle"
+ },
+ "67-1": {
+  "8": "Levator anguli oris muscle"
+ },
+ "71-3": {
+  "26": "Levator anguli oris muscle (cut off)"
+ },
+ "63-6": {
+  "17": "Ramus of mandible"
+ },
+ "63-2": {
+  "3": "Inferior palpebral branch of infraorbital nerve"
+ },
+ "61-5": {
+  "20": "Flaccid part of tympanic membrane"
+ },
+ "67-5": {
+  "15": "Sternohyoid muscle (visible beneath cervical fascia)",
+  "3": "Filament of cutaneous colli nerve"
+ },
+ "67-7": {
+  "10": "Remnant of cervical fascia which covered sternocleidomastoid muscle and continued superiorly as the parotidomasseteric fascia"
+ },
+ "81-7": {
+  "11": "Sternocleidomastoid muscle and cervical fascia"
+ },
+ "78-5": {
+  "18": "Cervical fascia (sectioned)"
+ },
+ "59-3": {
+  "11": "Cervical fascia covering sternocleidomastoid muscle"
+ },
+ "212-1": {
+  "1": "Cervical fascia (external layer)",
+  "d": [
+   "removed form the entire",
+   "removed from the entire"
+  ]
+ },
+ "212-2": {
+  "1": "Cervical fascia, external layer (nuchal fascia)"
+ },
+ "212-4": {
+  "2": "Cervical fascia (deep lamina of external layer)"
+ },
+ "66-5": {
+  "22": "Upper pointer: Cartilaginous part auditory tube • Lower pointer: Pharyngeal opening of auditory tube",
+  "20": "Lateral plate of cartilaginous auditory tube"
+ },
+ "72-2": {
+  "23": "Upper pointer: Anterior lip of pharyngeal opening of auditory tube • Lower pointer: Levator cushion (prominence overlying levator veli palatini muscle)",
+  "24": "Upper pointer: Posterior lip of pharyngeal opening of auditory tube • Lower pointer: Salpingopharyngeal fold",
+  "4": "Agger nasi (nasal ridge)",
+  "8": "Limen nasi (rim of vestibule)",
+  "22": "Pharyngeal opening of auditory tube"
+ },
+ "65-4": {
+  "24": "External acoustic meatus"
+ },
+ "70-2": {
+  "12": "Anterior and middle palatine nerves",
+  "24": "Upper pointers: Dorsal lingual branches of lingual artery • Lower pointer: Lesser horn hyoid bone"
+ },
+ "68-7": {
+  "19": "Upper pointer: Sphenomandibular ligament • Middle pointer: Inferior alveolar artery (course within mandibular canal obscured by inferior alveolar nerve) • Lower pointer: Inferior alveolar nerve"
+ },
+ "69-1": {
+  "10": "Lower molar II (tilted anteriorly as result of extraction of first molar)",
+  "7": "Upper molar I (protruding below normal position; see note above)"
+ },
+ "71-1": {
+  "21": "Angular artery and vein"
+ },
+ "71-5": {
+  "25": "Palatine mucosa"
+ },
+ "71-6": {
+  "16": "Pharyngeal opening of auditory tube"
+ },
+ "72-1": {
+  "6": "Mucosal membrane of nasal septum (attached surface)"
+ },
+ "72-3": {
+  "21": "Mucosa of pharynx",
+  "26": "Tensor veli palatini muscle",
+  "27": "Levator veli palatini muscle",
+  "29": "Superior pharyngeal constrictor muscle",
+  "32": "Upper pointer: Glossopalatine muscle • Lower pointer: Site of palatine tonsil (resected)",
+  "35": "Submandibular gland",
+  "36": "Glossopharyngeal nerve (IX)",
+  "37": "Hypoglossal nerve (XII)",
+  "38": "Left pointer: Lingual nerve • Right pointer: Submandibular ganglion"
+ },
+ "72-5": {
+  "1": "Orbicularis oculi muscle",
+  "2": "Apex of nose",
+  "3": "Levator labii superioris muscle (quadratus labii superioris)",
+  "4": "Zygomaticus major muscle",
+  "7": "Depressor anguli oris (triangularis) muscle",
+  "8": "Depressor labii inferioris muscle (quadratus labii inferioris)",
+  "14": "Sternocleidomastoid muscle (covered by cervical fascia)",
+  "18": "Great auricular nerve (covered by fascia)",
+  "21": "Cervical fascia covering posterior cervical triangle"
+ },
+ "72-6": {
+  "1": "Cervical fascia (middle layer over infrahyoid muscles)",
+  "11": "Cervical fascia (external layer, cut in a manner to show its continuity around the medial border of the sternocleidomastoid muscle with the deep lamina of this fascia, as well as its extension"
+ },
+ "72-7": {
+  "2": "Cervical fascia (external layer)",
+  "10": "Deltopectoral triangle",
+  "13": "Cutaneous colli nerve (lower pointer indicates a long terminal branch, present bilaterally, which turned sharply and descended along the sternocleidomastoid muscle to the skin over the sternum)",
+  "14": "Cervical fascia (middle layer over infrahyoid muscles in anterior cervical triangle)"
+ },
+ "73-1": {
+  "3": "Marginal mandibular branch of facial nerve",
+  "4": "Anastomosis of transverse cervical (cutaneous colli) nerve with facial nerve"
+ },
+ "73-3": {
+  "7": "Deep lymphatic vessel (amber colored streaks within fascia)"
+ },
+ "75-1": {
+  "5": "Anterior branch superior thyroid artery",
+  "8": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+ },
+ "75-4": {
+  "9": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+ },
+ "77-1": {
+  "14": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+ },
+ "76-5": {
+  "20": "Transverse cervical artery"
+ },
+ "77-4": {
+  "11": "Cricothyroid ligament"
+ },
+ "77-5": {
+  "11": "Upper pointer: Area of attachment of deep fibers of cricothyroid muscle • Lower pointer: Thyroid articular surface of cricoid cartilage"
+ },
+ "77-7": {
+  "24": "Thyroid articular surface of cricoid cartilage",
+  "27": "Esophageal branches of recurrent laryngeal nerve"
+ },
+ "78-2": {
+  "1": "Upper pointer: Rostrum of sphenoid • Lower pointer: Nasal part pharynx"
+ },
+ "79-2": {
+  "9": "Longissimus capitis muscle"
+ },
+ "79-3": {
+  "8": "Longissimus capitis muscle",
+  "17": "Greater occipital nerve"
+ },
+ "79-4": {
+  "9": "Longissimus capitis muscle"
+ },
+ "79-6": {
+  "4": "Longissimus capitis muscle (cut across)"
+ },
+ "80-3": {
+  "13": "Longissimus capitis muscle"
+ },
+ "208-5": {
+  "14": "Sacral cornu (horn)",
+  "9": "Position of pubic symphysis"
+ },
+ "154-3": {
+  "3": "Auricular surface"
+ },
+ "3-2": {
+  "30": "Opening of cerebral aqueduct (aditus ad aqueductum cerebri)"
+ },
+ "131-7": {
+  "21": "Anulus fibrosus of intervertebral disc Th. V-VI"
+ },
+ "80-5": {
+  "21": "Atlantoaxial joint cavity",
+  "22": "Atlantoaxial (atlantoepistrophic) joint capsule"
+ },
+ "218-2": {
+  "21": "Lateral atlantoaxial joint cavity",
+  "22": "Joint capsule (together 21 and 22 form lateral atlantoaxial joint)",
+  "d": [
+   "An apical ligament of the dens was well defined",
+   "An apical ligament of the dens was not well defined"
+  ]
+ },
+ "81-4": {
+  "6": "Longissimus capitis muscle (cut across)",
+  "24": "Superior pharyngeal constrictor muscle"
+ },
+ "81-6": {
+  "4": "Gray rami communicantes (to cervical nerve II-III, which have been cut away)"
+ },
+ "82-5": {
+  "d": [
+   "the stylomandibular ligament (11)",
+   "the stylohyoid ligament (11)"
+  ]
+ },
+ "82-6": {
+  "21": "Vestibule of larynx"
+ },
+ "83-2": {
+  "13": "Vestibule of larynx"
+ },
+ "83-3": {
+  "19": "Vestibule of larynx"
+ },
+ "83-4": {
+  "3": "Vestibule of larynx",
+  "10": "Rima glottidis (intermembranous part)",
+  "17": "Rima glottidis (intercartilaginous part)"
+ },
+ "84-1": {
+  "14": "Rima glottidis",
+  "21": "Cricoarytenoid joint capsule"
+ },
+ "84-2": {
+  "21": "Cricothyroid joint capsule"
+ },
+ "83-6": {
+  "23": "Median cricothyroid ligament"
+ },
+ "83-7": {
+  "33": "Median cricothyroid ligament",
+  "36": "Tracheal mucosa"
+ },
+ "84-3": {
+  "2": "Upper pointer: Lesser horn hyoid bone • Lower pointer: Joint capsule between lesser and greater horns",
+  "18": "Anterior ceratocricoid ligament (of cricothyroid joint)"
+ },
+ "84-7": {
+  "12": "Colliculus of arytenoid cartilage"
+ },
+ "55-1": {
+  "23": "Palpebral fissure"
+ },
+ "86-3": {
+  "8": "Anteromedial surface"
+ },
+ "86-5": {
+  "6": "Tuberosity of radius",
+  "10": "Tuberosity of ulna",
+  "3": "Head of radius",
+  "5": "Neck of radius",
+  "4": "Articular circumference of radius",
+  "11": "Body of ulna"
+ },
+ "86-7": {
+  "u": "Right radius and ulna, anterior view of distal parts",
+  "1": "Anterior margin of radius",
+  "2": "Anterior surface of radius",
+  "3": "Carpal articular surface of radius",
+  "4": "Styloid process of radius",
+  "5": "Anterior margin of ulna",
+  "6": "Anterior surface of ulna",
+  "7": "Articular circumference of ulna",
+  "8": "Styloid process of ulna",
+  "9": "Head of ulna"
+ },
+ "87-6": {
+  "11": "Capitate bone (its number is printed as a second \"1\" at the bottom of the drawing)"
+ },
+ "88-4": {
+  "3": "Epiphysis of capitulum of humerus"
+ },
+ "88-5": {
+  "3": "Epiphysis of capitulum of humerus"
+ },
+ "88-7": {
+  "8": "Dorsal carpal rete"
+ },
+ "91-3": {
+  "7": "Lower trunk (5, 6 and 7 pertain to the supraclavicular part of brachial plexus)"
+ },
+ "92-3": {
+  "3": "Conoid ligament (together 1, 2 and 3 make up the coracoclavicular ligament)"
+ },
+ "92-6": {
+  "3": "Lateral brachial cutaneous nerve"
+ },
+ "97-4": {
+  "4": "Lateral antebrachial cutaneous nerve"
+ },
+ "90-4": {
+  "d": [
+   "have cervical been resected",
+   "have been resected"
+  ]
+ },
+ "93-5": {
+  "7": "Branch of transverse cervical artery to trapezius (refer to 93-1)"
+ },
+ "93-7": {
+  "5": "Lateral brachial cutaneous nerve (cut off)",
+  "6": "Triceps brachii muscle (lateral head)",
+  "8": "Infraspinatus muscle"
+ },
+ "93-6": {
+  "13": "Supraspinatus muscle"
+ },
+ "94-3": {
+  "16": "Coracobrachialis muscle and short head of biceps brachii muscle"
+ },
+ "95-3": {
+  "2": "Acromioclavicular ligament (acromioclavicular joint)",
+  "11": "Short head biceps brachii muscle",
+  "u": "Right biceps muscle, anterior view"
+ },
+ "95-6": {
+  "5": "Superior ulnar collateral artery"
+ },
+ "96-4": {
+  "19": "Radial artery (anomalous high origin from brachial artery)"
+ },
+ "96-1": {
+  "5": "Intercostobrachial nerve"
+ },
+ "124-5": {
+  "1": "Branches of apical branch right pulmonary artery (cut off; refer to no. 3 in previous view)",
+  "4": "Anterior branch right pulmonary artery (cut off; refer to no. 5 in previous view)"
+ },
+ "159-5": {
+  "15": "Subcutaneous part (13-15 refer to the external anal sphincter)"
+ },
+ "97-1": {
+  "u": "Superficial layer of flexor muscles, right forearm"
+ },
+ "97-2": {
+  "u": "Relation of flexor muscles to radial border of right forearm"
+ },
+ "97-5": {
+  "9": "Palmar branch of ulnar nerve"
+ },
+ "98-2": {
+  "7": "Area of insertion of pronator teres muscle (upper pointer at the left edge; its number is missing on the original drawing)",
+  "8": "Flexor digitorum superficialis muscle (radial head) (lower pointer at the left edge; its number is missing on the original drawing)"
+ },
+ "98-4": {
+  "5": "Muscular branch ulnar artery"
+ },
+ "98-7": {
+  "4": "Extensor carpi radialis brevis muscle (tendon of insertion)"
+ },
+ "99-4": {
+  "10": "Nutrient artery of ulna"
+ },
+ "100-3": {
+  "11": "Anterior interosseous artery",
+  "14": "Medial intermuscular septum"
+ },
+ "135-1": {
+  "20": "Cut edge of anterior layer of rectus sheath",
+  "d": [
+   "contribution of each of the formation",
+   "contribution of each to the formation"
+  ],
+  "21": "Upper pointer: Aponeurosis of transversus abdominis muscle • Middle pointer: Aponeurosis of internal oblique muscle • Lower pointer: Aponeurosis of external oblique muscle"
+ },
+ "148-3": {
+  "5": "Upper pointer: Celiac plexus • Lower pointer: Posterior pancreaticoduodenal artery",
+  "17": "Suspensory muscle of duodenum",
+  "d": [
+   "The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated.The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2.",
+   "The branches of the celiac trunk have been cut off. The superior mesenteric artery has been severed and its stump has been elevated. The lower part of the suspensory muscle of the duodenum (17) is visible in the central area of the dissection. Bundles of smooth muscle are discernible in this band which is attached to the right crus of the diaphragm above the aortic hiatus. This attachment is shown in view 151-2."
+  ]
+ },
+ "158-6": {
+  "12": "Tendon of origin of gracilis muscle"
+ },
+ "163-2": {
+  "1": "Ureter"
+ },
+ "185-4": {
+  "19": "Anterior cutaneous branch of femoral nerve"
+ },
+ "216-7": {
+  "4": "Posterior atlanto-occipital membrane"
+ },
+ "100-2": {
+  "7": "Biceps brachii muscle (tendon of insertion)"
+ },
+ "100-6": {
+  "11": "Capitulum of humerus"
+ },
+ "100-7": {
+  "3": "Capitulum of humerus"
+ },
+ "101-2": {
+  "7": "Dorsal digital nerve of radial nerve"
+ },
+ "101-4": {
+  "9": "Palmar cutaneous branch of median nerve"
+ },
+ "102-2": {
+  "11": "Muscular branch of median nerve (recurrent branch; source of nerve labeled at 5)"
+ },
+ "103-1": {
+  "u": "Synovial sheath in carpal canal for tendon of flexor pollicis longus muscle (radial bursa)"
+ },
+ "103-6": {
+  "6": "Distal phalanx (phalanx III; periosteum removed)"
+ },
+ "105-6": {
+  "u": "Insertion of second lumbrical and second dorsal interosseous muscles on lateral side of middle finger"
+ },
+ "107-5": {
+  "5": "Upper pointer: Origin of extensor carpi radialis brevis muscle • Lower pointer: Origin of common extensor digitorum muscle",
+  "8": "Muscular branch radial artery"
+ },
+ "109-4": {
+  "14": "Left pointer: Head of ulna • Right pointer: Extensor digiti minimi muscle (tendon)"
+ },
+ "110-2": {
+  "3": "Carpometacarpal joint capsule"
+ },
+ "110-3": {
+  "11": "Capsule of carpometacarpal joint of thumb"
+ },
+ "110-4": {
+  "7": "Capsule of carpometacarpal joint of thumb (pointer on posterior oblique ligament)"
+ },
+ "110-5": {
+  "19": "Radiate carpal ligament",
+  "20": "Palmar radiocarpal ligament",
+  "21": "Palmar ulnocarpal ligament"
+ },
+ "110-6": {
+  "16": "Carpometacarpal joints"
+ },
+ "111-1": {
+  "7": "Dorsal interosseous muscles II-IV"
+ },
+ "111-5": {
+  "3": "Head (trochlea) of proximal phalanx (covered by articular cartilage)",
+  "7": "Proximal phalanx"
+ },
+ "111-6": {
+  "14": "Phalanx III (distal phalanx)"
+ },
+ "111-7": {
+  "1": "Sulcus of matrix of nail",
+  "14": "Epidermis (stratum corneum) (sulci and ridges of skin are visible on cut edge of epidermis)"
+ },
+ "112-3": {
+  "1": "Palmaris longus muscle (insertion into palmar aponeurosis)"
+ },
+ "112-5": {
+  "29": "Dorsal interosseous muscle I"
+ },
+ "112-7": {
+  "22": "Metacarpal II (head)"
+ },
+ "112-4": {
+  "20": "Phalanx I (proximal phalanx of thumb)"
+ },
+ "113-6": {
+  "u": "Representative thoracic and lumbar vertebrae viewed from below"
+ },
+ "113-7": {
+  "d": [
+   "Artery Manubrium",
+   "A. Manubrium"
+  ]
+ },
+ "136-5": {
+  "12": "Artery of ductus deferens"
+ },
+ "165-6": {
+  "5": "Artery of ductus deferens",
+  "6": "Tail of epididymis (duct of epididymis dissected and teased apart)"
+ },
+ "159-6": {
+  "18": "Artery of vestibular bulb"
+ },
+ "114-5": {
+  "13": "Cervical fascia"
+ },
+ "116-1": {
+  "26": "Right internal thoracic vein"
+ },
+ "116-3": {
+  "23": "Anterior mediastinum"
+ },
+ "116-7": {
+  "u": "Heart exposed within pericardial cavity",
+  "7": "Right (inferior, acute) margin of heart",
+  "14": "Notch at apex of heart"
+ },
+ "117-4": {
+  "8": "Latex cast cut across at junction of inferior vena cava with sinus of venae cavae",
+  "12": "Anterior semilunar cusp (cut across)",
+  "14": "Right semilunar cusp (cut across) (12-14 make up the pulmonary valve)"
+ },
+ "118-4": {
+  "4": "Sinus of venae cavae"
+ },
+ "121-2": {
+  "2": "Sinus of venae cavae"
+ },
+ "118-7": {
+  "9": "Fold of left vena cava (ligament of Marshall)"
+ },
+ "119-7": {
+  "10": "Posterior interventricular branch of left coronary artery (anomalous; it usually arises from the right coronary artery)"
+ },
+ "121-4": {
+  "14": "Left semilunar cusp",
+  "15": "Anterior semilunar cusp (together 13, 14 and 15 make up the valve of the pulmonary trunk)"
+ },
+ "122-4": {
+  "17": "Left ventricle (cavity)"
+ },
+ "123-1": {
+  "5": "Cardiac impression (medial surface)"
+ },
+ "123-7": {
+  "32": "Left atrium (pointer on posterior wall; atrium abnormally dilated in this specimen)",
+  "7": "Anterior branch of right pulmonary artery"
+ },
+ "124-1": {
+  "6": "Upper pointer: Anterior mediastinal lymph node • Lower pointer: Lymphatic vessels",
+  "7": "Bronchus of right upper lobe",
+  "10": "Bronchus of right middle lobe",
+  "24": "Bronchus of left upper lobe"
+ },
+ "124-2": {
+  "25": "Right atrium (distended, covered by pericardium and pleura)"
+ },
+ "124-4": {
+  "5": "Upper pointer: Anterior branch right pulmonary artery • Lower pointer: Intersegmental vein"
+ },
+ "124-6": {
+  "16": "Branch right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part of branch to middle and lower lobes)"
+ },
+ "125-1": {
+  "3": "Right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part)",
+  "7": "Anterior basal branch right pulmonary artery"
+ },
+ "124-7": {
+  "1": "Area of fusion between upper and lower lobes"
+ },
+ "126-1": {
+  "18": "Left inferior pulmonary vein"
+ },
+ "126-2": {
+  "18": "Basal branch of no. 16"
+ },
+ "126-4": {
+  "5": "Thoracic cardiac nerve"
+ },
+ "126-5": {
+  "10": "Costal cartilage III (cut across)"
+ },
+ "126-7": {
+  "1": "Transverse process of vertebra Th. II"
+ },
+ "126A-3": {
+  "4": "Upper pointer: Superior lingular branch left pulmonary artery • Lower pointer: Superior lingular bronchus",
+  "9": "Upper pointer: Interlobar part left pulmonary artery • Lower pointer: Superior branch of inferior lobe left pulmonary artery"
+ },
+ "126A-1": {
+  "d": [
+   " The abbreviation \"a.p.d.\" is used in the legend below to indicate the \"arteria pulmonalis dextra\".",
+   ""
+  ]
+ },
+ "126A-7": {
+  "5": "Radiate ligament of head of rib (cut through)",
+  "21": "Transverse costal facet (covered with articular cartilage)"
+ },
+ "127-4": {
+  "2": "Inferior cervical cardiac nerve"
+ },
+ "128-5": {
+  "4": "Anterior scalene muscle (cut off; note remnant of insertion of this muscle on first rib slightly lower in view)",
+  "8": "Thoracic nerve I",
+  "9": "Branches of intercostal nerve I"
+ },
+ "129-6": {
+  "1": "Esophagus (pointer indicates part of esophagus deflected posteriorly by aortic arch, above pointer, and left main bronchus, below pointer)"
+ },
+ "129-7": {
+  "2": "Right inferior pulmonary vein (cut off at entrance into left atrium)"
+ },
+ "130-2": {
+  "u": "Left phrenic nerve, phrenic lymphatic plexus, esophageal hiatus and phrenicoesophageal membrane viewed from above"
+ },
+ "130-6": {
+  "2": "Central tendon of diaphragm (three parts, central, right and left; each has a surface layer of muscle or aponeurotic fibers coursing at right angles to deeper tendinous fibers)",
+  "24": "Upper pointer: Intercostal nerve XII (subcostal nerve) • Lower pointer: Subcostal artery"
+ },
+ "131-2": {
+  "7": "Branches of thoracic nerves I, II and III (to serratus posterior superior muscle)"
+ },
+ "132-1": {
+  "6": "Intervertebral foramen (opened; venous plexus partially resected)"
+ },
+ "132-6": {
+  "14": "Muscularis mucosae of esophagus (note esophageal glands in this layer)"
+ },
+ "130-7": {
+  "d": [
+   "On the right side of the skin,",
+   "On the right side the skin,"
+  ]
+ },
+ "133-1": {
+  "d": [
+   "layer of deep within",
+   "layer deep within"
+  ]
+ },
+ "135-5": {
+  "13": "Cremasteric fascia (cremaster muscle visible through fascia)"
+ },
+ "136-6": {
+  "7": "Fascia covering obturator internus muscle",
+  "5": "Upper pointer: Ductus deferens (accompanied by artery of ductus deferens and filaments from pelvic plexus of nerves) • Lower pointer: Medial umbilical ligament (obliterated umbilical artery)"
+ },
+ "136-7": {
+  "10": "Inguinal ligament (white band in depths of dissected wall; it has been elevated)"
+ },
+ "165-7": {
+  "9": "Lobules of epididymis (conical lobules)"
+ },
+ "138-2": {
+  "13": "Femoral artery and vein (within vascular lacuna)",
+  "15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)"
+ },
+ "186-3": {
+  "13": "Femoral artery and vein (within vascular lacuna)",
+  "15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)",
+  "8": "Labrum of acetabulum",
+  "3": "Iliopsoas muscle (2 and 3 are the contents of the muscular lacuna)",
+  "d": [
+   "in this discussion",
+   "in this dissection"
+  ]
+ },
+ "138-3": {
+  "3": "Ligamentum teres (of liver) (exposed on inner aspect of reflected peritoneum; note abundant extraperitoneal fat in adjacent area)",
+  "16": "External oblique muscle",
+  "17": "Internal oblique muscle"
+ },
+ "137-4": {
+  "7": "Scarpa's fascia (cut across; fascia continues into labium majus)",
+  "d": [
+   "*(11)",
+   "(11)"
+  ]
+ },
+ "138-6": {
+  "4": "Fundus of gallbladder"
+ },
+ "137-7": {
+  "u": "Inguinal canal (continued)."
+ },
+ "143-2": {
+  "8": "Ileocecal junction"
+ },
+ "143-3": {
+  "4": "Taenia mesocolica (4 to 6: taeniae coli)"
+ },
+ "142-2": {
+  "d": [
+   "gastric articles",
+   "gastric arteries"
+  ]
+ },
+ "143-5": {
+  "d": [
+   "elevated to form its usual",
+   "elevated from its usual"
+  ]
+ },
+ "145-7": {
+  "d": [
+   "The inferior mesenteric vein and artery (4,17)",
+   "The superior mesenteric vein and artery (14,17)"
+  ]
+ },
+ "146-1": {
+  "d": [
+   "and superior parts of the duodenum",
+   "and the superior part of the duodenum"
+  ]
+ },
+ "147-2": {
+  "d": [
+   "passed out in the duodenum",
+   "passed out into the duodenum"
+  ],
+  "12": "Sacrum"
+ },
+ "146-5": {
+  "d": [
+   "Glandular tissue of the head and part of the body of the pancreas has been removed. Openings have been cut in the bile ducts, gall bladder and main pancreatic duct. Blood vessels to the anterior and posterior aspects of the duodenum have been preserved. The biliary ducts are shown in earlier stages of dissection in views 145-3 and 146-4",
+   "The dissection of the pancreas is continued in its body and tail. Glandular tissue has been removed to expose the pancreatic duct (6), the splenic artery and its branches (5, 12, 16) and the splenic vein (7, 14)."
+  ]
+ },
+ "145-6": {
+  "u": "General view of organs in situ, stomach removed"
+ },
+ "147-3": {
+  "u": "Dissection of duodenum; interior of descending part; duodenal papillae",
+  "4": "Mucous membrane of duodenum (pointer on cut edge of a circular fold)"
+ },
+ "145-3": {
+  "20": "Left pointer: Left branch of hepatic artery • Right pointer: Vestibule of omental bursa"
+ },
+ "145-1": {
+  "6": "Perivascular fibrous capsule (surrounding branches of portal vein, hepatic artery and bile duct; upper pointer, superior lateral segmental branches of left lobe; lower pointer, inferior lateral segmental branches of left lobe"
+ },
+ "146-4": {
+  "12": "Horizontal part of duodenum"
+ },
+ "147-4": {
+  "9": "Longitudinal muscle layer of duodenum",
+  "10": "Mucous membrane of duodenum (visible through opening cut in wall of duodenum)"
+ },
+ "147-5": {
+  "3": "Duodenum (pointer on longitudinal muscle layer of duodenum)",
+  "7": "Mucous membrane of duodenum"
+ },
+ "148-5": {
+  "4": "Fatty capsule"
+ },
+ "149-6": {
+  "9": "Ureteric branch of renal artery"
+ },
+ "161-2": {
+  "5": "Ureteric opening"
+ },
+ "170-7": {
+  "3": "Right pointer: Ureteric opening • Left pointer: Interureteric fold (dissected to show muscle fibers continuous with longitudinal muscle of ureter)",
+  "4": "Right pointer: Fundus of bladder • Left pointer: Ureteric opening"
+ },
+ "147-6": {
+  "d": [
+   "The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric veins opens into the superior mesenteric instead of the more common arrangement which it drains into the splenic vein.",
+   "The major tributaries to the portal vein have been brought into view by removing the pancreas. The distal parts of such branches as the left gastric, the superior mesenteric and inferior mesenteric veins have been shown in previous views in this sequence of dissections. The inferior mesenteric vein opens into the superior mesenteric instead of the more common arrangement in which it drains into the splenic vein."
+  ]
+ },
+ "149-1": {
+  "d": [
+   "The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) id demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter.",
+   "The anterior part of renal fascia (15) has been cut transversely and reflected away from the left kidney. The continuity of this layer with the posterior layer of renal fascia (20) is demonstrated near the deepest point of incision (19) where a triangular fascial junction can be discerned similar to that shown previously on the right side. The lateral continuation of the renal fascia into subperitoneal connective tissue is also evident (17). Below the kidney a fascial septum (24) which extended posteriorly from the renal fascia has been cut in order to reflect the latter."
+  ],
+  "u": "Fascial relations of left kidney, close-up anterior view"
+ },
+ "150-6": {
+  "d": [
+   "The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained. although its upper part has been resected to expose the lumbocostal arches of the diaphragm.",
+   "The right kidney and its adipose capsule have been removed. The posterior layer of renal fascia has been partially retained, although its upper part has been resected to expose the lumbocostal arches of the diaphragm."
+  ]
+ },
+ "151-1": {
+  "24": "Major calyx (upper)",
+  "26": "Major calyx (middle)",
+  "28": "Major calyx (lower)"
+ },
+ "151-2": {
+  "7": "Polar artery to right kidney (source of some inferior suprarenal arteries; see previous views)"
+ },
+ "151-4": {
+  "14": "Right aorticorenal ganglion",
+  "d": [
+   "The inferior vena cava have been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection.",
+   "The inferior vena cava has been divided just above its bifurcation into the common iliac veins, and its upper part has been removed from the dissection."
+  ]
+ },
+ "152-2": {
+  "13": "Pleura (visible in interval between edges of diaphragmatic muscle)"
+ },
+ "152-4": {
+  "8": "Right crus of diaphragm (cut off and reflected laterally; note line of pleural reflection on medial surface of diaphragm)",
+  "d": [
+   "The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of intervertebral disk between the eleventh and twelfth thoracic vertebrae.",
+   "The diaphragm has been split to reflect the crura away from the midline. The aorta (1,14) has been divided opposite the upper part of the body of the tenth thoracic vertebra and again opposite the upper margin of the third lumbar vertebral body. Removal of the intervening part of the vessel has exposed the lower part of the thoracic duct (3). In this specimen there is no distinct cisterna chyli. Instead, several separate lymphatic vessels (10) derived from intestinal and lumbar trunks ascend behind the aorta and combine into a single thoracic duct at the level of the intervertebral disk between the eleventh and twelfth thoracic vertebrae."
+  ]
+ },
+ "154-1": {
+  "11": "Left pointer: Lateral sacral crest • Right pointer: Pelvic surface of sacrum"
+ },
+ "184-6": {
+  "3": "Right kidney",
+  "13": "Body of third lumbar vertebra (covered by anterior longitudinal ligament)"
+ },
+ "220-6": {
+  "24": "Left pointer: Sympathetic trunk (cut off, also see 11) • Right pointer: Ramus communicans",
+  "u": "Thoracic region: costovertebral articulation of left tenth rib opened from in front",
+  "2": "Costotransverse ligament (attached posteriorly to transverse process of vertebra Th. X)",
+  "4": "Joint of head of rib (pointers indicate facets on adjacent vertebral bodies, the cleft between being occupied by the delicate intraarticular ligament)",
+  "12": "Joint of head of rib IX (intact)",
+  "8": "Hemiazygos vein (note small veins draining vertebral bodies at higher levels)"
+ },
+ "69-2": {
+  "26": "Upper molar I (below normal position; see note with previous view)"
+ },
+ "104-5": {
+  "26": "Deep palmar branch ulnar artery (anomalous origin more distal than usual; see 22 above)"
+ },
+ "155-3": {
+  "6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)"
+ },
+ "215-1": {
+  "6": "Dorsal sacral foramina (partially obscured by ligamentous bands; note vessels and nerves emerging between bands)",
+  "11": "Sacrospinous ligament (blended with coccygeus muscle)"
+ },
+ "171-6": {
+  "19": "Rectum (opened; note outer longitudinal and inner circular layers of smooth muscle visible in cut section of wall)"
+ },
+ "171-7": {
+  "22": "External anal sphincter muscle (divided; see labels numbered 12, 16, 18)",
+  "12": "External anal sphincter muscle (deep part)"
+ },
+ "151-6": {
+  "d": [
+   "The left psoas major has been detached from its spinal origins and turned laterally . Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed.",
+   "The left psoas major has been detached from its spinal origins and turned laterally. Nerves to the psoas, as well as the major parts of the lumbar plexus, have been exposed."
+  ]
+ },
+ "152-1": {
+  "d": [
+   "This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebral and the disk below it to join the sympathetic trunk.",
+   "This close-up view of the specimen shown in 151-7 is centered on the second and third lumbar vertebrae. Five distinct rami communicantes (11) pass forward across the body of the second lumbar vertebra and the disk below it to join the sympathetic trunk."
+  ]
+ },
+ "152-5": {
+  "d": [
+   "The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys has also been excised. On the left side of psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view.",
+   "The kidneys have been exposed from behind by the removal of spinal musculature and muscles of the abdominal wall. Fascia and fat related to the kidneys have also been excised. On the left side the psoas major and quadratus lumborum muscles have been cut away. On the right, the psoas major has been preserved with the result that the right ureter is obscured from view."
+  ]
+ },
+ "156-5": {
+  "2": "Pubic symphysis (no cavity present in central area of symphysis)",
+  "3": "Pubic tubercle (sectioned)"
+ },
+ "154-5": {
+  "4": "Auricular surface"
+ },
+ "154-6": {
+  "4": "Auricular surface"
+ },
+ "209-1": {
+  "4": "Auricular surface"
+ },
+ "209-2": {
+  "4": "Auricular surface"
+ },
+ "156-1": {
+  "31": "Upper pointer: Sacral hiatus • Lower pointer: Superficial dorsal sacrococcygeal ligament"
+ },
+ "182-1": {
+  "15": "Articular capsule (retracted; pointer on zona orbicularis)",
+  "4": "Femoral vein"
+ },
+ "157-3": {
+  "u": "Superficial perineal space"
+ },
+ "158-4": {
+  "7": "Tendon of obturator internus muscle (cut off close to lesser sciatic foramen; gemelli muscles removed)",
+  "8": "Obturator internus muscle (exposed in situ; area of origin from bone lies anterior to muscular branches of obturator vessels)"
+ },
+ "161-1": {
+  "24": "Anterior wall of vagina (left pointer: inner surface; right pointer: cut edge)"
+ },
+ "160-1": {
+  "d": [
+   "umbilicovesical fascia behind the transversalis",
+   "umbilicovesical fascia behind and the transversalis"
+  ]
+ },
+ "162-1": {
+  "11": "Anterior lip of external os of uterus",
+  "18": "Posterior wall of vagina (inner surface)"
+ },
+ "162-3": {
+  "3": "Sacrum (upper pointer, auricular surface; lower pointer, lateral crest)"
+ },
+ "165-5": {
+  "15": "Body of penis"
+ },
+ "166-5": {
+  "d": [
+   "may be be seen",
+   "may be seen"
+  ]
+ },
+ "168-4": {
+  "16": "Internal pudendal artery (pointer at branching of artery of bulb of penis)"
+ },
+ "168-7": {
+  "15": "Corpus cavernosum of penis (left crus cut off)"
+ },
+ "169-4": {
+  "15": "Corpus cavernosum of penis (left crus cut off)"
+ },
+ "169-6": {
+  "9": "Corpus cavernosum of penis"
+ },
+ "170-3": {
+  "9": "Corpus cavernosum of penis",
+  "14": "Branch of superior rectal artery"
+ },
+ "169-3": {
+  "+17": "Central tendon of perineum"
+ },
+ "169-2": {
+  "d": [
+   "fibers or origin",
+   "fibers of origin"
+  ]
+ },
+ "173-2": {
+  "3": "Body of vertebra L. IV (partly resected)",
+  "9": "Upper pointer: Sacrum (body, resected) • Lower pointer: Remnant of intervertebral disc S. I-II",
+  "29": "Dural filum terminale (coccygeal nerves fused with this at lower level)"
+ },
+ "221-6": {
+  "3": "Body of vertebra L. IV (partly resected)",
+  "u": "Sacral region: lumbosacral part of vertebral canal, opened and viewed from in front",
+  "d": [
+   "Lumbosacral part of vertebral canal,opened and viewed from in front",
+   ""
+  ]
+ },
+ "172-3": {
+  "7": "Genitofemoral nerve (femoral branch)",
+  "12": "Vesical arteries (note several vessels which pass to bladder, ureter, ductus deferens and prostate)"
+ },
+ "173-3": {
+  "24": "Upper pointer: Coccygeal glomus • Lower pointer: Periosteum covering end piece of coccyx (fibers transversely banded)"
+ },
+ "174-1": {
+  "18": "External anal sphincter muscle (subcutaneous part; note asymmetry of this muscle on the two sides)"
+ },
+ "173-4": {
+  "d": [
+   "superficial fossae (Colles",
+   "superficial fascia (Colles"
+  ]
+ },
+ "175-1": {
+  "17": "Gluteal surface of ilium"
+ },
+ "176-7": {
+  "11": "Fibular articular surface of tibia"
+ },
+ "177-2": {
+  "11": "Inferior articular surface"
+ },
+ "177-3": {
+  "1": "Body of tibia (posterior surface)"
+ },
+ "177-4": {
+  "1": "Middle phalanx of 2nd toe",
+  "2": "Head of proximal phalanx of 5th toe",
+  "3": "Body of proximal phalanx of 5th toe",
+  "4": "Base of proximal phalanx of 5th toe",
+  "14": "Distal phalanx of great toe",
+  "15": "Proximal phalanx of great toe",
+  "25": "Trochlea of talus (pointer on superior surface)"
+ },
+ "177-5": {
+  "18": "Proximal phalanx of 5th toe"
+ },
+ "177-6": {
+  "1": "Tuberosity of distal phalanx of great toe",
+  "2": "Distal phalanx of great toe",
+  "3": "Proximal phalanx of great toe",
+  "5": "1st metatarsal bone"
+ },
+ "177-7": {
+  "6": "Groove for peroneus longus tendon",
+  "9": "Trochlea of talus (pointer indicates superior surface)",
+  "10": "Medial malleolar surface of talus",
+  "15": "1st metatarsal bone",
+  "16": "Proximal phalanx of great toe"
+ },
+ "176-5": {
+  "u": "Right patella, posterior aspect"
+ },
+ "178-4": {
+  "10": "Intercondylar eminence (left pointer, lateral intercondylar tubercle; right pointer, medial intercondylar tubercle)"
+ },
+ "178-7": {
+  "1": "Proximal phalanx of great toe",
+  "4": "1st metatarsal bone",
+  "13": "Upper pointer: Interphalangeal joint • Lower pointer: Metatarsophalangeal joint"
+ },
+ "179-1": {
+  "10": "1st metatarsophalangeal articulation",
+  "12": "1st metatarsal bone"
+ },
+ "181-1": {
+  "15": "Dorsal ramus of sacral nerve II",
+  "16": "Dorsal sacral foramen III"
+ },
+ "179-5": {
+  "10": "Upper pointer: Anococcygeal nerve • Lower pointer: Coccyx (terminal part)"
+ },
+ "179-6": {
+  "12": "Spinous process of vertebra L. V"
+ },
+ "179-7": {
+  "13": "Spinous process of vertebra L. IV"
+ },
+ "181-6": {
+  "3": "Left pointer: Femoral sheath • Right pointer: Femoral vein",
+  "d": [
+   "approximately 30",
+   "approximately 30 degrees."
+  ]
+ },
+ "181-7": {
+  "14": "Hip articular capsule"
+ },
+ "182-6": {
+  "8": "Lesser saphenous vein"
+ },
+ "185-1": {
+  "13": "Muscular branch of femoral nerve (to iliacus muscle)"
+ },
+ "184-3": {
+  "u": "Nerve supply to semimembranosus muscle and short head of biceps femoris"
+ },
+ "188-4": {
+  "8": "Adductor magnus muscle"
+ },
+ "186-1": {
+  "8": "Upper pointer: Cribriform fascia • Lower pointer: Greater saphenous vein (approaching saphenous opening of fascia lata)"
+ },
+ "186-2": {
+  "6": "Spermatic cord (external spermatic fascia removed; cremasteric fascia exposed)",
+  "d": [
+   "cribiform",
+   "cribriform"
+  ]
+ },
+ "186-4": {
+  "14": "Upper pointer: Femoral vein • Lower pointer: Femoral artery"
+ },
+ "188-2": {
+  "7": "Left pointer: Superficial branch of medial femoral circumflex artery (divided) • Right pointer: Posterior branch of obturator nerve"
+ },
+ "187-7": {
+  "d": [
+   "short segment of it has been removed from the dissection except for a short segment of it that",
+   "short segment of it that"
+  ]
+ },
+ "190-2": {
+  "3": "Medial superior genicular arteries (duplicated)",
+  "18": "Lateral superior genicular artery",
+  "11": "Medial inferior genicular artery",
+  "23": "Lateral inferior genicular artery"
+ },
+ "191-4": {
+  "12": "Medial superior genicular artery"
+ },
+ "191-2": {
+  "17": "Lateral meniscus"
+ },
+ "191-6": {
+  "15": "Upper pointer: Fibular articular surface of tibia • Lower pointer: Articular surface of head of fibula"
+ },
+ "191-1": {
+  "10": "Anterior ligament of head of fibula",
+  "11": "Apex of fibula"
+ },
+ "191-7": {
+  "8": "1st metatarsal bone"
+ },
+ "189-3": {
+  "10": "Capsule of knee joint (pointer indicates position of tibial collateral ligament)"
+ },
+ "190-7": {
+  "d": [
+   "ligaments 97,18)",
+   "ligaments (7, 18)"
+  ]
+ },
+ "201-5": {
+  "u": "Deep branch of lateral plantar nerve; nerve supply to flexor digiti minimi brevis and fourth lumbrical muscles"
+ },
+ "192-1": {
+  "8": "1st metatarsal bone",
+  "d": [
+   "shown. the peroneus",
+   "shown. The peroneus"
+  ]
+ },
+ "192-3": {
+  "d": [
+   "This close-up photograph of",
+   "In this close-up photograph of"
+  ]
+ },
+ "192-7": {
+  "d": [
+   "oto the dorsum",
+   "onto the dorsum"
+  ]
+ },
+ "193-2": {
+  "d": [
+   "cut away .",
+   "cut away."
+  ]
+ },
+ "193-3": {
+  "6": "Superficial peroneal nerve (dorsal medial cutaneous nerve)",
+  "8": "Superficial peroneal nerve (dorsal intermediate cutaneous nerve)"
+ },
+ "194-1": {
+  "8": "Everted skin flap (with cutaneous artery)"
+ },
+ "194-2": {
+  "16": "Tibialis anterior muscle (tendon, covered by superior extensor retinaculum)"
+ },
+ "194-5": {
+  "u": "Muscles, blood vessels and nerves of lower leg and ankle, posterior view"
+ },
+ "195-1": {
+  "d": [
+   "from teh specimen",
+   "from the specimen"
+  ]
+ },
+ "195-2": {
+  "10": "Gastrocnemius muscle (medial head, cut off near origin)"
+ },
+ "195-3": {
+  "u": "Plantaris muscle, close-up view of muscle belly and nerve supply"
+ },
+ "196-2": {
+  "4": "Upper pointer: Posterior tibial recurrent artery • Lower pointer: Fibular circumflex branch of posterior tibial artery (in this instance it arises from first part of anterior tibial artery)",
+  "13": "Soleus muscle (origin from soleal line)"
+ },
+ "196-4": {
+  "2": "Muscular branch of tibial nerve (to tibialis posterior muscle; upper pointer indicates branch to tibiofibular joint and tibia accompanying nutrient artery (11))"
+ },
+ "196-5": {
+  "8": "Muscular and periosteal branch of posterior tibial artery"
+ },
+ "196-6": {
+  "5": "Dorsal venous arch of foot",
+  "6": "Dorsal metatarsal veins"
+ },
+ "197-1": {
+  "8": "Dorsal venous arch of foot"
+ },
+ "197-2": {
+  "8": "1st metatarsal bone"
+ },
+ "197-3": {
+  "13": "Lateral calcaneal branch of sural nerve",
+  "5": "Tendinous sheath of extensor digitorum longus muscle (inflated)"
+ },
+ "193-5": {
+  "8": "Tendinous sheath of extensor digitorum longus muscle"
+ },
+ "195-6": {
+  "d": [
+   "of the deep flexors is evident",
+   "of the deep flexors are evident"
+  ]
+ },
+ "197-6": {
+  "2": "Lesser saphenous vein"
+ },
+ "198-4": {
+  "11": "2nd metatarsal bone"
+ },
+ "198-5": {
+  "d": [
+   " Copyright holder",
+   ""
+  ]
+ },
+ "198-6": {
+  "9": "Proximal phalanx of great toe"
+ },
+ "199-1": {
+  "14": "Quadratus plantae muscle"
+ },
+ "199-2": {
+  "16": "1st metatarsal bone"
+ },
+ "199-3": {
+  "17": "Medial calcaneal branch of tibial nerve",
+  "20": "Proper plantar digital nerve (to medial side of great toe)"
+ },
+ "199-4": {
+  "9": "Calcaneal arterial network",
+  "d": [
+   "attachment of the calcaneus",
+   "attachment to the calcaneus"
+  ]
+ },
+ "199-5": {
+  "4": "Lateral malleolar branch of peroneal artery",
+  "13": "Communicating branch of peroneal artery",
+  "20": "1st metatarsal bone"
+ },
+ "199-6": {
+  "8": "Medial calcaneal branch of tibial nerve"
+ },
+ "199-7": {
+  "4": "Common plantar digital nerves from medial plantar nerve (far left pointer: proper plantar digital nerve to medial side of great toe)"
+ },
+ "200-4": {
+  "3": "Common plantar digital nerves from medial plantar nerve (far left pointer: proper plantar digital nerve to medial side of great toe)",
+  "1": "Cruciform part of fibrous sheath"
+ },
+ "200-1": {
+  "3": "Upper pointers: Common plantar digital nerves from medial plantar nerve • Lower pointer: Proper plantar digital nerve to medial side of great toe",
+  "6": "Medial calcaneal branch of tibial nerve"
+ },
+ "200-5": {
+  "1": "Fibrous sheath of 1st digit",
+  "2": "1st and 2nd lumbrical muscles"
+ },
+ "200-6": {
+  "5": "Left pointer: Proper plantar digital nerve to medial side of great toe • Right pointer: Common plantar digital nerve"
+ },
+ "201-4": {
+  "1": "1st metatarsal bone",
+  "5": "Branches of lateral plantar nerve to quadratus plantae muscle"
+ },
+ "201-7": {
+  "4": "1st metatarsal bone"
+ },
+ "202-1": {
+  "13": "1st metatarsal bone",
+  "7": "Sesamoid bones",
+  "21": "Branches of lateral plantar nerve to interosseous muscles"
+ },
+ "202-3": {
+  "6": "1st metatarsal bone",
+  "1": "Common plantar digital artery",
+  "18": "Deep branch of lateral plantar nerve"
+ },
+ "202-4": {
+  "12": "Branches of lateral plantar nerve to interosseous muscles"
+ },
+ "202-5": {
+  "2": "1st metatarsal bone",
+  "u": "Ligaments of plantar aspect of foot"
+ },
+ "202-7": {
+  "23": "1st metatarsal bone",
+  "d": [
+   "The tendons of the peroneus longus and tibialis posterior muscles have been cut off at their insertions (1, 3, 7) to permit the deeper-lying ligaments to be brought to view. The groove marking the course of the peroneus longus tendon across the plantar part of the foot can be readily traced in the specimen (13). Facets on the calcaneus and cuboid bone are visible along the path occupied by this tendon.",
+   ""
+  ]
+ },
+ "60-3": {
+  "5": "Pars tensa of tympanic membrane"
+ },
+ "215-4": {
+  "9": "Ramus of ischium (cut across)"
+ },
+ "221-7": {
+  "7": "Branch of lateral sacral artery",
+  "u": "Coccygeal region: coccygeal nerves, median sacral artery and glomus coccygeum",
+  "8": "Upper pointer: Sacral nerve V (visible through opening in tendon of coccygeus muscle) • Lower pointer: Branch of lateral sacral artery"
+ },
+ "104-7": {
+  "19": "Perforating branch (from recurrent carpal branch of deep palmar arch)"
+ },
+ "203-4": {
+  "18": "1st metatarsal bone"
+ },
+ "203-6": {
+  "3": "Upper pointer: Transverse tibiofibular ligament • Lower pointer: Lateral malleolar surface of trochlea of talus"
+ },
+ "204-1": {
+  "21": "Middle articular surface of calcaneus for talus (also see 19)"
+ },
+ "204-2": {
+  "9": "1st metatarsal bone"
+ },
+ "204-4": {
+  "1": "Head of 1st metatarsal bone (note articular cartilage covering lower part of head)",
+  "4": "Sesamoid bones",
+  "18": "2nd dorsal interosseous muscle",
+  "25": "Sesamoid bones"
+ },
+ "204-5": {
+  "12": "1st metatarsal bone",
+  "21": "Flexor digitorum longus and brevis muscles (to 4th toe)"
+ },
+ "204-6": {
+  "12": "1st metatarsal bone",
+  "5": "Interosseous muscles (see previous view for identification of individual dorsal and plantar interossei)"
+ },
+ "204-7": {
+  "1": "Upper pointer: Intermediate cuneiform bone • Lower pointer: 2nd metatarsal bone",
+  "4": "3rd metatarsal bone",
+  "7": "4th metatarsal bone",
+  "20": "1st metatarsal bone",
+  "27": "Flexor digitorum longus muscle (origins of lumbrical muscles visible medial to pointer; fibers of insertion of quadratus plantae faintly visible lateral to pointer)"
+ },
+ "205-2": {
+  "10": "Upper pointer: Plantar tendinous sheath of peroneus longus muscle • Lower pointer: Peroneus longus muscle (sesamoid bone present in tendon)"
+ },
+ "205-3": {
+  "13": "Plantar aponeurosis (lateral and intermediate portions)"
+ },
+ "205-5": {
+  "22": "Lateral calcaneal branch of posterior tibial artery"
+ },
+ "205-6": {
+  "32": "2nd metatarsophalangeal articulation"
+ },
+ "205-7": {
+  "28": "Base of proximal phalanx of 4th toe"
+ },
+ "206-2": {
+  "2": "Superior articular surface of axis"
+ },
+ "208-4": {
+  "13": "Arcuate line (part of terminal line which marks superior pelvic aperture)"
+ },
+ "210-6": {
+  "u": "Radiograph of lumbar part of vertebral column, right oblique view",
+  "d": [
+   "shadows of hte spinous",
+   "shadows of the spinous"
+  ]
+ },
+ "211-4": {
+  "u": "Arteries within vertebral canal of mid thoracic region, posterior view"
+ },
+ "211-6": {
+  "12": "Spinous process of vertebra L. I"
+ },
+ "212-3": {
+  "1": "Lateral cutaneous branch of intercostal nerve VII (posterior branch)",
+  "d": [
+   "The lower part of the specimen is shown in view 212-1 is shown",
+   "The lower part of the specimen shown in view 212-1 is shown"
+  ]
+ },
+ "212-6": {
+  "d": [
+   "muscles (10) remains",
+   "muscle (10) remains"
+  ]
+ },
+ "212-7": {
+  "7": "Branches of thoracic nerves I, II and III (to serratus posterior superior muscle)"
+ },
+ "213-3": {
+  "15": "Latissimus dorsi muscle",
+  "d": [
+   "photograph of the iliocostalis",
+   "photograph the iliocostalis"
+  ]
+ },
+ "213-4": {
+  "8": "Transversus abdominis muscle (aponeurosis of origin)"
+ },
+ "213-5": {
+  "d": [
+   "aponeurosis, form which the longissimus thoracic part arises",
+   "aponeurosis, from which the longissimus thoracis part arises"
+  ]
+ },
+ "214-2": {
+  "u": "Deep dissection of iliocostalis lumborum and longissimus thoracis muscles; multifidus muscle"
+ },
+ "214-5": {
+  "5": "Aponeurosis of transversus abdominis muscle"
+ },
+ "215-2": {
+  "16": "Obturator fascia (reflected to expose perineal vessels and nerves in pudendal canal)"
+ },
+ "215-5": {
+  "11": "Intervertebral joint capsule L. V - S. I"
+ },
+ "216-1": {
+  "9": "Right third occipital nerve",
+  "6": "Occipital lymph nodes"
+ },
+ "78-6": {
+  "9": "Right third occipital nerve"
+ },
+ "216-5": {
+  "18": "Inferior oblique capitis muscle"
+ },
+ "217-4": {
+  "u": "Arachnoid membrane in cervical region; cerebellomedullary cistern (cisterna magna)",
+  "19": "Spinal roots of accessory nerve (XI)"
+ },
+ "217-5": {
+  "19": "Spinal roots of accessory nerve (XI)"
+ },
+ "217-2": {
+  "1": "Cervical part of spinal cord",
+  "2": "Thoracic part of spinal cord",
+  "3": "Lumbar part of spinal cord (lower pointer on conus medullaris)",
+  "d": [
+   "which follow (219-5,219-6,219-7)and is",
+   "which follow (219-5, 219-6, 219-7) and is"
+  ]
+ },
+ "218-1": {
+  "d": [
+   "in relation to to the",
+   "in relation to the"
+  ]
+ },
+ "218-4": {
+  "8": "Levator scapulae muscle (cut across; a similar, more inferior origin is visible medial to the third cervical nerve (24))",
+  "25": "Intervertebral joint C. III-IV (between articular processes)"
+ },
+ "218-5": {
+  "1": "Superior ganglion of vagus nerve (X)",
+  "7": "Inferior ganglion of vagus nerve (X)",
+  "10": "Superior root of ansa cervicalis",
+  "6": "Posterior belly of digastric muscle"
+ },
+ "81-1": {
+  "7": "Nodose ganglion of vagus nerve (X)"
+ },
+ "219-2": {
+  "d": [
+   "upper thoracic vertebra have",
+   "upper thoracic vertebrae have"
+  ]
+ },
+ "219-3": {
+  "21": "Anulus fibrosus of intervertebral disc Th. V - VI"
+ },
+ "219-4": {
+  "21": "Lamina of sacrum (cut through)",
+  "11": "Dural filum terminale (paired coccygeal nerves fused with filum and not clearly visible in this specimen)"
+ },
+ "219-5": {
+  "d": [
+   "segmentally arranges veins",
+   "segmentally arranged veins"
+  ]
+ },
+ "219-7": {
+  "4": "Lateral intertransverse muscle",
+  "12": "Lumbar enlargement"
+ },
+ "220-1": {
+  "u": "Cervical region: sympathetic trunk, vagus nerve and prevertebral muscles",
+  "d": [
+   "head and neck .In this",
+   "head and neck. In this"
+  ],
+  "15": "Upper pointer: Inferior (nodose) ganglion of vagus nerve • Lower pointer: Hypoglossal nerve (XII)"
+ },
+ "220-2": {
+  "u": "Cervical region: longus colli muscle and anterior arch of atlas"
+ },
+ "220-3": {
+  "u": "Cervical region: vertebral artery and gray rami communicantes",
+  "d": [
+   "longus coli,",
+   "longus colli,"
+  ]
+ },
+ "220-4": {
+  "u": "Thoracic region: azygos veins, intercostal vessels and sympathetic trunks"
+ },
+ "220-7": {
+  "u": "Thoracic region: anterior longitudinal ligament and sympathetic trunks",
+  "d": [
+   "Anterior longitudinal ligament sympathetic trunks",
+   ""
+  ]
+ },
+ "221-1": {
+  "u": "Lumbar region: iliopsoas muscle and lower end of dural sac",
+  "8": "Lesser trochanter",
+  "1": "Medial arcuate ligament of diaphragm (medial lumbar arch)"
+ },
+ "221-2": {
+  "u": "Lumbar region: left quadratus lumborum muscle and its nerve supply",
+  "1": "Right kidney",
+  "2": "Right crus of diaphragm",
+  "8": "Body of vertebra L. IV (pointer on anterior longitudinal ligament)"
+ },
+ "221-3": {
+  "u": "Lumbar region: lumbar plexus, sympathetic trunk and vessels",
+  "14": "Left common iliac vein",
+  "29": "Iliolumbar vein",
+  "d": [
+   "hip bone,the",
+   "hip bone, the"
+  ]
+ },
+ "221-4": {
+  "u": "Lumbar region: left lateral view"
+ },
+ "221-5": {
+  "u": "Sacral region: pelvic surface of sacrum, sympathetic trunks and vessels",
+  "d": [
+   "blood vessels of the sacrum",
+   "blood vessels of the sacrum."
+  ],
+  "14": "Superior fascia of pelvic diaphragm"
+ }
 }
