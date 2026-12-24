@@ -23,7 +23,27 @@ TOPIC=[('muscle',r'\bmuscles?\b|\bm\.|tendon|aponeurosis',r'muscle'),
  ('vessel',r'arter(y|ies)|\bveins?\b|\ba\.|\bv\.|aorta|vena cava|venous sinus|\bsinus\b.*(sagittal|transverse|sigmoid|cavernous|straight)|(sagittal|transverse|sigmoid|cavernous|straight) sinus',r'arter|\bvein|vessel|vascul|\bheart\b'),
  ('nerve',r'\bnerves?\b|\bn\.|ganglion|plexus|\bramus\b|\brami\b|sympathetic trunk',r'\bnerve|plexus'),
  ('brain',r'gyrus|sulcus|cerebell|\bpons\b|medulla oblongata|thalam|ventricle|hemisphere|corpus callosum|collicul|peduncle|fornix|hippocamp|caudate|putamen|pallidus|capsule\b.*(internal|external)|(internal|external) capsule|\blobe\b|vermis|pyramid|oliv|chiasm|pineal|insula|operculum|cuneus|uncus',r'brain|cerebr|cerebell|\bpons|medulla|mesenceph|dienceph|telenceph|brain ?stem|ventricle')]
-def cl(x): return v1(rom(ty(x.replace('u]na','ulna') if False else html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>','',x))).strip().replace('u]na','ulna').replace('Fornix (ems)','Fornix (crus)').replace('bâckground','background').replace('éthmoid','ethmoid').replace('hàmulus','hamulus').replace('Piriformis aperture','Piriform aperture').replace('Piriform aperature','Piriform aperture').replace('Alas processes','Alar processes').replace('remaining teet are','remaining teeth are').replace('Crista gall &','Crista galli &').replace('Sphenoid.process','sphenoidal process of').replace('Tectal part of column','Covered part (pars tecta) of column').replace('tectal part of column','covered part (pars tecta) of column'))))
+def rl(s): return re.sub(r'\b(?=[IVXl]*l)(?=[IVXl]{2,5}\b)[IVXl]+\b',lambda w:w[0].replace('l','I'),s)   # Il, lV, Xl, llI -> II, IV, XI, III
+# Latin "medius" (middle) and "medialis" (medial) were mixed up when the source legends were translated
+MED=[(r'\bmedial( temporal gyr| frontal gyr| cerebral arter| cranial foss| nasal concha| lobe\b| lobar bronch| laryngeal gland)','middle'),(r'\bmiddle( (?:ante)?brachial cutaneous| palpebral| cord\b)','medial'),(r'\bmedial( aperture fourth)','median')]
+def med(s):
+    for rx,w in MED: s=re.sub(rx,lambda z:(w.capitalize() if z[0][0].isupper() else w)+z[1],s,flags=re.I)
+    return re.sub(r'([Ee]thmoidal (?:air )?cells?) \(medial\)',r'\1 (middle)',s)
+def cl(x): return med(rl(v1(rom(ty(x.replace('u]na','ulna') if False else html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>','',x))).strip().replace('u]na','ulna').replace('Fornix (ems)','Fornix (crus)').replace('bâckground','background').replace('éthmoid','ethmoid').replace('hàmulus','hamulus').replace('ha\u0300mulus','hamulus').replace('corne al','corneal').replace('M|ller','Müller').replace('orbicularis. oculi','orbicularis oculi').replace('digastric. muscle','digastric muscle').replace('Vagus. nerve','Vagus nerve').replace('ulnaris. muscle','ulnaris muscle').replace('dissected. area','dissected area').replace('Right. superior','Right superior').replace('pulmonary. artery','pulmonary artery').replace('plantae. muscle','plantae muscle').replace('Intercostal. nerve','Intercostal nerve').replace('Th. vertebra VI','vertebra Th. VI').replace('Piriformis aperture','Piriform aperture').replace('Piriform aperature','Piriform aperture').replace('Alas processes','Alar processes').replace('remaining teet are','remaining teeth are').replace('Crista gall &','Crista galli &').replace('Sphenoid.process','sphenoidal process of').replace('Tectal part of column','Covered part (pars tecta) of column').replace('tectal part of column','covered part (pars tecta) of column'))))))
+CYAN=('185-1','185-2','186-7','187-1','188-3','191-1','191-3')   # brightest areas lost the red channel in the scan and show as cyan
+def uncyan(i):   # red comes back from the green channel there, colour tone from the bright tissue around; green (the detail) is kept
+    import numpy as np
+    from scipy import ndimage as nd
+    a=np.asarray(i.convert('RGB')).astype(float); r,g,b=a[...,0],a[...,1],a[...,2]
+    core=(g>150)&(g-r>60); weak=(g>115)&(g-r>12)&(b-r>-20)
+    area=nd.binary_dilation(core,iterations=2)|(weak&nd.binary_dilation(core,iterations=14)); area=nd.binary_dilation(area)&(g>95)
+    g2=np.where(area&(nd.median_filter(g,5)-g>25),nd.median_filter(g,5),g)
+    ok=(~area)&(g>130); w=nd.gaussian_filter(ok.astype(float),6)+1e-6
+    for c in (0,2):
+        d=nd.gaussian_filter(np.where(ok,a[...,c]-g,0),6)/w; d=np.where(w>1e-3,d,12 if c==0 else -14)
+        a[...,c]=np.where(area,np.clip(g2+d,0,255),a[...,c])
+    a[...,1]=np.where(area,g2,g)
+    return Image.fromarray(a.astype('uint8'))
 def crop(i):                       # drop the scan line and the empty black border, keep a small margin
     i=i.crop((0,0,i.width,i.height-2)); a=np.asarray(i).max(2)>38; r=np.flatnonzero(a.mean(1)>.02); c=np.flatnonzero(a.mean(0)>.02)
     if len(r)<120 or len(c)<120: return i
@@ -38,6 +58,7 @@ for f in glob.glob('raw/*.html'):
     try:
         i=Image.open(L).convert('RGB'); d=Image.open(D).convert('L')
     except Exception as e: print('bad',b,e); continue
+    if b in CYAN: i=uncyan(i)
     if b in ROT: i=i.rotate(ROT[b])   # photo stored upside down relative to its own drawing at the source
     if not os.path.exists(O+f'img/{b}.webp'): crop(i).save(O+f'img/{b}.webp',quality=86,method=6)
     if not os.path.exists(O+f'img/{b}k.webp'):

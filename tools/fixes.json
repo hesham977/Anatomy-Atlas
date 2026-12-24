@@ -4,7 +4,8 @@
 "12": "Olfactory tract"
 },
 "2-7": {
-"1": "Stratum zonale of thalamus"
+"1": "Stratum zonale of thalamus",
+"6": "Subthalamic nucleus (cut across)"
 },
 "12-3": {
 "14": "Fornix (crus) (cut across)"
@@ -37,7 +38,8 @@
 "20": "Upper pointer: Oculomotor nerve (III) within subarachnoid space • Lower pointer: Oculomotor nerve (III) within cavernous sinus"
 },
 "27-6": {
-"9": "Superior semilunar lobe (crus I ansiform lobule)"
+"9": "Superior semilunar lobe (crus I ansiform lobule)",
+"13": "Anterior medullary velum (turned medially to expose the brachium conjunctivum (superior cerebellar peduncle))"
 },
 "160-2": {
 "2": "Crus of clitoris (note branches of deep artery of clitoris on cut section of crus)"
@@ -195,5 +197,167 @@
 "H. Index",
 "II. Index"
 ]
+},
+"48-1": {
+"12": "Spinous process of vertebra prominens (cervical vertebra VII)"
+},
+"48-2": {
+"9": "Vertebra prominens (cervical vertebra VII)",
+"2": "Superior articular surface of epistropheus (axis)"
+},
+"47-3": {
+"4": "Premolar I"
+},
+"46-6": {
+"11": "Buccinator crest"
+},
+"80-7": {
+"19": "Cervical nerve II"
+},
+"131-6": {
+"15": "Spinous process vertebra Th. V"
+},
+"156-2": {
+"3": "Femoral nerve"
+},
+"181-3": {
+"13": "Sacral nerve I (emerging from anterior (pelvic) sacral foramen)"
+},
+"185-2": {
+"4": "Body of vertebra L. V (cut in sagittal plane)"
+},
+"79-1": {
+"13": "Spinalis thoracis muscle"
+},
+"218-7": {
+"15": "Upper pointer: Inferior articular process vertebra Th. IX • Lower pointer: Superior articular process vertebra Th. X"
+},
+"126A-6": {
+"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX"
+},
+"220-5": {
+"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
+"8": "Least splanchnic nerve"
+},
+"48-6": {
+"7": "Epistropheal arch (vertebral arch of axis)"
+},
+"49-1": {
+"34": "Greater auricular nerve"
+},
+"49-4": {
+"11": "Muscle orbicularis oris",
+"21": "Zygomatic head of levator labii superioris muscle"
+},
+"50-6": {
+"13": "Arachnoid mater (extending into optic canal)"
+},
+"54-1": {
+"2": "Position of trochlea of superior oblique muscle",
+"15": "Roof of optic canal (upper root of lesser wing of sphenoid bone)"
+},
+"54-2": {
+"2": "Trochlea of superior oblique muscle"
+},
+"54-3": {
+"21": "Trochlea of superior oblique muscle"
+},
+"54-4": {
+"3": "Trochlea of superior oblique muscle",
+"11": "Posterior ethmoidal artery"
+},
+"54-5": {
+"1": "Trochlea of superior oblique muscle"
+},
+"56-7": {
+"3": "Trochlea of superior oblique muscle"
+},
+"53-4": {
+"2": "Superior oblique muscle (trochlea, covered by fascia)"
+},
+"53-7": {
+"1": "Trochlea of superior oblique muscle (tendon removed)",
+"8": "Superior tarsal branch of zygomatico-orbital artery (this vessel has only minute branches communicating with lacrimal artery (7))"
+},
+"53-3": {
+"2": "Supratrochlear nerve and trochlea of superior oblique muscle (covered by fascia)"
+},
+"57-1": {
+"3": "Upper pointer: Trochlea of superior oblique muscle (covered by fascia) • Lower pointer: Superior oblique muscle (in background)"
+},
+"54-7": {
+"16": "Upper pointer: Position of macula lutea in interior of eyeball (marked by arrow) • Lower pointer: Insertion of inferior oblique muscle"
+},
+"72-4": {
+"9": "Upper pointer: Infraorbital margin • Lower pointer: Nasolacrimal duct (opened)",
+"12": "Upper pointer: Nasopalatine nerve and posterior septal nasal artery • Lower pointer: Cut edge of hard palate",
+"13": "Upper pointer: Common nasal meatus • Lower pointer: Inferior nasal concha",
+"15": "Cribriform plate of ethmoid bone",
+"16": "Right optic nerve (II)",
+"20": "Posterior superior lateral nasal branches of sphenopalatine ganglion",
+"23": "Left pointer: Sphenopalatine ganglion • Right pointer: Nerve of pterygoid canal (Vidian nerve)",
+"27": "Levator veli palatini muscle",
+"28": "Tensor veli palatini muscle",
+"29": "Greater palatine artery (bony pterygopalatine canal removed)"
+},
+"25-6": {
+"14": "Tributary of petrosal vein (for continuation of this vein see reel 28-6)"
+},
+"35-2": {
+"18": "Mastoid cells (extending into temporal bone (squamous part))"
+},
+"54-6": {
+"11": "Optic nerve (II) (elevated)"
+},
+"106-6": {
+"15": "Muscular branches of radial nerve (to extensor carpi ulnaris muscle)"
+},
+"120-6": {
+"4": "Left semilunar cusp (together 2-4 make up the pulmonary valve)"
+},
+"158-1": {
+"19": "Sacrotuberous ligament (cut across)"
+},
+"169-1": {
+"5": "Obturator internus muscle (fibers of origin of muscle lodged in cleft between obturator fascia (2) and periosteum (6))"
+},
+"164-2": {
+"17": "Ampulla of uterine tube (indicated by two pointers, it tapers abruptly medially into the isthmus (15))"
+},
+"38-2": {
+"24": "Nasal opening of nasolacrimal canal visible through window cut in inferior concha"
+},
+"55-6": {
+"20": "Recurrent branch of lacrimal artery which communicated through superior orbital fissure with middle meningeal artery"
+},
+"61-7": {
+"8": "Modiolus: Upper pointer indicates scala vestibuli of middle turn; lower pointer indicates scala tympani of apical turn"
+},
+"63-4": {
+"16": "Filament from temporal branch of facial nerve which passed through parotid gland toward occipital region"
+},
+"99-3": {
+"23": "Flexor digitorum profundus muscle (fourth finger)"
+},
+"108-2": {
+"11": "Extensor indicis muscle (cut off)"
+},
+"115-3": {
+"10": "Serratus anterior muscle (middle part, cut across)"
+},
+"125-4": {
+"8": "Upper pointer: Left auricle • Lower pointer: Latex cast in left inferior pulmonary vein at entrance into left atrium"
+},
+"132-7": {
+"15": "Upper pointer: Esophagus (cut off) • Lower pointer: Margin of esophageal hiatus"
+},
+"137-2": {
+"14": "Superficial epigastric vein (cut end obscured by Scarpa's fascia)"
+},
+"142-5": {
+"10": "Muscular layer (longitudinal) (note dissected area between pointers)"
+},
+"144-7": {
+"20": "Upper pointer: Caudate process • Lower pointer: Peritoneum cut at line of reflection onto vena cava"
 }
 }
