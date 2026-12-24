@@ -242,3 +242,8 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - **Levator, not depressor, anguli oris (ui26):** 63-5 no. 8, 63-7 no. 3, 64-1 no. 3, 66-6 no. 9, 66-7 no. 13, 67-1 no. 8, 71-3 no. 26 (muscle of the canine fossa, below the infraorbital foramen). 63-7 no. 6 is the superior labial artery.
 - **Other names (ui26):** 58-3 no. 11 meridional fibres of the ciliary muscle; 60-4, 60-5, 60-6 semicanal of tensor tympani, fossae of the oval and round windows, prominence of the lateral semicircular canal; 58A-2 to 58A-7 names left in Latin or badly translated; 63-6 no. 17 ramus of mandible. The caption of 57-3 was a copy of 57-2 and was removed.
 - Status: numbers and pointers have been compared by eye with the photograph for all photos (1-1 to 221-7). For all photos the highest number on the drawing was compared with the number of names (text recognition, and by eye where it failed).
+
+## Brain sections, lobes, functional areas and ventricles
+- Label volume `data/brain_vol.bin.gz`: Allen Human Reference Atlas, 3D, 2020 (Allen Institute for Brain Science), CC BY 4.0, resampled to one byte per voxel.
+- Added by this atlas with position rules inside that volume (they are not separate structures in the source): the internal capsule and its limbs, external and extreme capsules, parts of the corpus callosum and fornix, septum pellucidum, interthalamic adhesion, forceps minor and major.
+- Functional areas with Brodmann numbers are approximate: they follow the gyri of the source, not cytoarchitectonic borders.

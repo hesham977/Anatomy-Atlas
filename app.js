@@ -5,7 +5,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui38';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui39';
+import * as sec from './brainsec.js?v=ui39';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -78,7 +79,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui38';
+const DATA_VER = '20261223ui39';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -301,6 +302,7 @@ function buildSystem(id, buf) {
       g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, p.no, p.vc * 3), 3, true));
       g.setIndex(new THREE.BufferAttribute(p.i2 ? new Uint16Array(buf, p.io, p.ic) : new Uint32Array(buf, p.io, p.ic), 1));
       if (p.co) g.setAttribute('cav', new THREE.BufferAttribute(new Uint8Array(buf, p.co, p.vc), 1, true));
+      if (p.fa) g.setAttribute('fa', new THREE.BufferAttribute(new Uint8Array(buf, p.fa, p.vc), 1));
     } else {
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, p.po, p.vc * 3), 3));
       g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(buf, p.no, p.vc * 3), 3, true));
@@ -346,23 +348,28 @@ function stateMat(m) {
     if (id === hoverId) return MAT.hover;
     if (focusMode && selected) return m.userData.ghost;
   }
-  return m.userData.base;
+  return (brainOn && !st0(m) && sec.material(m, partById.get(id))) || m.userData.base;
 }
+const st0 = (m) => sysState[m.userData.sys].opacity < 1;
+let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
+function brainOnly() { const v = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); return !quiz.active && v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); }
 function replacedNames() {
   const out = new Map();                                              // name -> the detailed layer that takes its place
   for (const s of SYSTEMS) if (s.replaces && sysState[s.id].visible) for (const n of s.replaces) out.set(n, s.id);
   return out;
 }
 function refreshAll() {
+  const was = brainOn; brainOn = brainOnly(); if (was !== brainOn) brainMode();
   const repl = replacedNames();
   for (const s of SYSTEMS) {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected);
+      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn && sec.hides(partById.get(id)));
       m.material = stateMat(m);
     }
   }
+  if (brainOn) sec.invalidate();
   updateLayerUI(); if (typeof splitK !== 'undefined' && splitK) applySplit(); markScene();
 }
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
@@ -390,10 +397,13 @@ function setOpacity(id, v) {
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 function visibleMeshes() { const o = []; for (const s of SYSTEMS) { if (quiz.active && quiz.pickSys && !quiz.pickSys.has(s.id)) continue; const st = sysState[s.id]; if (st.visible) for (const m of st.meshes) if (m.visible && m.material !== m.userData.ghost) o.push(m); } return o; }
+let secHit = null;
 function pick(cx, cy) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  if (brainOn && sec.active()) { const q = sec.pick(ray); secHit = q; sec.highlight(q ? q.label : 0); return q ? q.id : null; }
+  secHit = null;
   const hits = ray.intersectObjects(visibleMeshes(), false);
   for (const h of hits) { if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') return h.object.userData.id; }
   return null;
@@ -440,6 +450,8 @@ let cutAxis = 'off';
 const AX = { sag: [new THREE.Vector3(1, 0, 0), -0.34, 0.34], cor: [new THREE.Vector3(0, 0, 1), -0.16, 0.16], tra: [new THREE.Vector3(0, 1, 0), 0, 1.74] };
 function setBodyScale(k) { bodyScale = k; REGIONS = Object.fromEntries(Object.entries(REGIONS_M).map(([n, [t, d]]) => [n, [t.map(v => v * k), d * k]])); AX.tra[2] = 1.74 * k; }
 function applyCut() {
+  if (brainOn && cutAxis !== 'off' && sec.ready()) return brainCut();
+  sec.hide();
   const flip = $('#cutFlip').checked, v = +$('#cutPos').value / 1000;
   if (cutAxis === 'off') { plane.normal.set(1, 0, 0); plane.constant = 1e4; }
   else {
@@ -520,7 +532,7 @@ $('#shotBtn').onclick = () => {
   try {
     renderer.setPixelRatio(k); renderer.setSize(w, h, false); composer.setPixelRatio(k); composer.setSize(w, h);
     renderer.shadowMap.needsUpdate = true;
-    if (aoOn) drawAO(); else renderer.render(scene, camera);
+    if (aoOn && !sec.active()) drawAO(); else renderer.render(scene, camera);
     const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
     const g = c.getContext('2d'); g.fillStyle = white ? '#ffffff' : '#0f1722'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
     const sx = c.width / canvas.clientWidth; g.font = `600 ${13 * sx}px system-ui,sans-serif`; g.textBaseline = 'middle';
@@ -534,6 +546,7 @@ $('#shotBtn').onclick = () => {
       g.fillStyle = 'rgba(8,12,18,.9)'; g.fillRect(x + dx, y + dy - 11 * sx, tw, 22 * sx);
       g.fillStyle = '#fff'; g.fillText(t, x + dx + 7 * sx, y + dy);
     }
+    if (brainOn) sec.drawOn(g, sx, white);
     c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `anatomy-atlas-${c.width}x${c.height}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   } catch (e) { showError(e); }
   finally { renderer.setPixelRatio(pr0); renderer.setSize(w, h, false); composer.setPixelRatio(pr0); composer.setSize(w, h); markScene(); }
@@ -616,9 +629,81 @@ function updateScene() {
 }
 // Brain view: only the detailed brain, framed close, with the orbit centre on the brain so it turns around itself.
 function brainBox() { const b = new THREE.Box3(); for (const p of manifest.parts) if (p.s === 'brain_hra' || p.id.startsWith('Allen_')) b.union(partBox(p)); return b; }
-function frameBrain() { const b = brainBox(); if (!b.isEmpty()) frameBox(b, 1.7); }
-async function brainView() { await setLayers(manifest.systems.brain_hra ? ['brain_hra'] : ['nervous']); select(null); frameBrain(); }
-$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p) setLayers(PRESETS[p]); };
+function frameBrain() { if (!brainOn) { const b = brainBox(); if (!b.isEmpty()) frameBox(b, 1.7); return; } brainLook(sec.getMode() === 'sec' ? null : brainDir); }
+async function brainView() { await sec.load().catch(showError); await setLayers(manifest.systems.brain_hra ? ['brain_hra'] : ['nervous']); select(null); if (sec.getMode() !== 'gyri' || cutAxis !== 'off') brainSet('gyri'); else frameBrain(); }
+
+/* ---------------------------------------------------------------- brain study view: gyri, lobes, functional areas, ventricles, brain stem, sections */
+let brainDir = 'rl';
+const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]] };
+const BVIEWS = { gyri: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'll', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'll', 'ant', 'sup', 'post'], stem: ['ant', 'post', 'rl', 'll'] };
+sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => m.userData.sys === (sex === 'male' ? 'brain_hra' : 'nervous')), sex: () => sex,
+  busy: () => !brainOn || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
+function brainArea() {
+  const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
+  return { l: rtl ? sl : pad, r: w - (rtl ? pad : sl), t: $('#brainBar').getBoundingClientRect().bottom + 24, b: wide ? h - 26 : h - Math.max(150, h * 0.27) };
+}
+function brainExtent() {
+  const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
+  for (const c of brainCorners()) { c.project(camera); const x = (c.x * 0.5 + 0.5) * w, y = (-c.y * 0.5 + 0.5) * h; e.l = Math.min(e.l, x); e.r = Math.max(e.r, x); e.t = Math.min(e.t, y); e.b = Math.max(e.b, y); }
+  return e;
+}
+function brainCorners() {
+  if (sec.getMode() !== 'stem') return sec.corners();
+  const b = new THREE.Box3(), r = []; for (const m of sysState[sex === 'male' ? 'brain_hra' : 'nervous'].meshes) if (m.visible) b.union(partBox(partById.get(m.userData.id)));
+  if (b.isEmpty()) return sec.corners(); for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) r.push(new THREE.Vector3(x, y, z)); return r;
+}
+// look from a direction and fill the free area, with room for the names on both sides
+function brainLook(k) {
+  const dir = k ? new THREE.Vector3(...BDIR[k][1]).normalize() : sec.normal(cutAxis === 'off' ? 'tra' : cutAxis), P = brainCorners(), c = new THREE.Vector3(); P.forEach(p => c.add(p)); c.divideScalar(P.length);
+  if (k) brainDir = k;
+  const zx = dir.clone().negate(), right = new THREE.Vector3().crossVectors(zx, camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, zx);
+  let hw = 0, hh = 0; for (const p of P) { const d = p.clone().sub(c); hw = Math.max(hw, Math.abs(d.dot(right))); hh = Math.max(hh, Math.abs(d.dot(up))); }
+  if (k && sec.getMode() !== 'stem') { const f = k === 'sup' || k === 'inf' ? 1 : 0.9; hw *= f; hh *= f; }
+  const A = brainArea(), w = canvas.clientWidth, h = canvas.clientHeight, names = w > 760 ? Math.min(300, (A.r - A.l) * 0.25) : 4;
+  document.documentElement.style.setProperty('--bbT', Math.round(A.t) + 'px');
+  const ppm = Math.min((A.b - A.t - 14) / (2 * hh), Math.max(120, A.r - A.l - 2 * names) / (2 * hw)), tan = Math.tan(camera.fov * Math.PI / 360) / camera.zoom, dist = h / (2 * tan * ppm);
+  const v = camera.view, cx = w / 2 - (v?.offsetX || 0), cy = h / 2 - (v?.offsetY || 0);      // where the orbit centre falls on the screen
+  const t = c.clone().addScaledVector(right, -((A.l + A.r) / 2 - cx) / ppm).addScaledVector(up, ((A.t + A.b) / 2 - cy) / ppm);
+  flyTo(t, t.clone().addScaledVector(dir, dist));
+}
+function brainSet(m, a) {
+  const was = sec.getMode();
+  if (m === 'sec') { sec.setMode('sec', false); cutAxis = 'off'; brainAxis(a || 'tra'); return; }
+  if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); }
+  const v = BVIEWS[m]; if (was !== m && (!v.includes(brainDir) || m === 'func' || m === 'stem' || was === 'sec')) brainDir = v[0];
+  sec.setMode(m, brainDir === 'md'); refreshAll(); brainBar(); brainLook(brainDir);
+}
+function brainAxis(a) { $('#cutFlip').checked = true; const [lo, hi] = sec.RANGE[a]; $('#cutPos').value = (sec.START[a] - lo) / (hi - lo) * 1000; setCut(a); refreshAll(); brainBar(); brainLook(null); }
+const brainMm = () => { const [lo, hi] = sec.RANGE[cutAxis]; return lo + (hi - lo) * +$('#cutPos').value / 1000; };
+function brainCut() { sec.setPlane(plane, cutAxis, brainMm()); sec.show(cutAxis, brainMm()); for (const m of [...allMats, gtao.normalMaterial]) if (m.side !== THREE.DoubleSide) { m.side = THREE.DoubleSide; m.needsUpdate = true; } markScene(); }
+function brainSliceUI() {
+  $('#sliceCtl').hidden = false; $('#sliceAxis').hidden = true; $('#sliceBtn').classList.add('on'); const v = +$('#cutPos').value, mm = brainMm(); $('#slicePos').value = v;
+  const L = { tra: ['top', 'bottom'], cor: ['w_ant', 'w_post'], sag: ['d_left', 'd_right'] }[cutAxis]; $('#sTop').textContent = t(L[0]); $('#sBot').textContent = t(L[1]);
+  $('#sLabel').textContent = `${mm > 0.5 ? '+' : ''}${Math.round(mm)} mm`; $('#sLabel').style.top = (100 - v / 10) + '%';
+  for (const b of document.querySelectorAll('#bbViews [data-mm]')) b.classList.toggle('on', Math.abs(+b.dataset.mm - mm) < 2.6);
+}
+function brainMode() {                                 // entering or leaving the brain study view
+  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 1.5 : 8; controls.enableZoom = true;
+  if (brainOn) { sec.load().then(() => { brainBar(); sec.invalidate(); if (cutAxis !== 'off') brainSet('sec'); }).catch(showError); brainBar(); }
+  else { sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec') sec.setMode('gyri', false); }
+}
+function brainBar() {
+  const m = sec.getMode(), M = $('#bbModes'), V = $('#bbViews'); M.replaceChildren(); V.replaceChildren();
+  const mk = (box, text, on, f, d = {}) => { const b = document.createElement('button'); b.textContent = text; b.classList.toggle('on', on); Object.assign(b.dataset, d); b.onclick = f; box.appendChild(b); return b; };
+  for (const [k, n] of sec.MODES) mk(M, n, k === m, () => brainSet(k));
+  if (m === 'sec') {
+    for (const [a, n] of [['tra', 'Horizontal'], ['cor', 'Coronal'], ['sag', 'Sagittal']]) mk(V, n, a === cutAxis, () => brainAxis(a)).className += ' ax';
+    V.appendChild(document.createElement('i'));
+    for (const [mm, n] of sec.LEVELS[cutAxis] || []) mk(V, n, false, () => { const [lo, hi] = sec.RANGE[cutAxis]; $('#cutPos').value = (mm - lo) / (hi - lo) * 1000; applyCut(); sliceUI(); brainLook(null); }, { mm });
+  } else for (const k of BVIEWS[m]) mk(V, BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
+  V.appendChild(document.createElement('i'));
+  if (m === 'sec') mk(V, 'Colours', !sec.isNatural(), () => { sec.setNatural(!sec.isNatural()); refreshAll(); applyCut(); brainBar(); sliceUI(); }).className += ' tg';
+  mk(V, 'Names', sec.namesShown(), () => { sec.setNames(!sec.namesShown()); brainBar(); sliceUI(); }).className += ' tg';
+  $('#bbNote').textContent = { vent: 'CSF flow: lateral ventricles → interventricular foramina → 3rd ventricle → cerebral aqueduct → 4th ventricle → apertures → subarachnoid space', func: 'Brodmann areas (BA) follow the gyri; their true borders vary between people. Language areas are usually on the left.' }[m] || '';
+  if (cutAxis !== 'off') brainSliceUI();
+}
+
+$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p) { const far = brainOn; setLayers(PRESETS[p]).then(() => { if (far && !brainOn) $('#zReset').onclick(); }); } };
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
 $('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
 $('#cutAxis').onclick = (e) => { const a = e.target.dataset?.a; if (!a) return; if (a === 'off') { $('#cutFlip').checked = false; setCut('off'); } else enterSlice(a); };
@@ -688,7 +773,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (id) { tipEl.textContent = dn(partById.get(id).n); tipEl.style.left = (e.clientX + 14) + 'px'; tipEl.style.top = (e.clientY + 16) + 'px'; tipEl.hidden = false; canvas.style.cursor = 'pointer'; }
   else { tipEl.hidden = true; canvas.style.cursor = ''; }
 });
-canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; if (hoverId) { const o = hoverId; hoverId = null; refreshMesh(o); } });
+canvas.addEventListener('pointerleave', () => { tipEl.hidden = true; sec.highlight(0); if (hoverId) { const o = hoverId; hoverId = null; refreshMesh(o); } });
 
 /* ---------------------------------------------------------------- quiz */
 const TOPIC_SYS = { skeletal: ['skeletal'], muscular: ['muscular', 'muscular_z'], arterial: ['arterial'], venous: ['venous'], nervous: ['nervous'], organs: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'] };
@@ -797,7 +882,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui38').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui39').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -848,8 +933,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui38').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui38').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui39').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui39').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -873,10 +958,15 @@ function resize() {
   camera.zoom = w < h ? Math.max(0.6, 1 - Math.max(0, top - 124) / h) : Math.max(0.6, Math.min(1, (h - top - bot) / (h * 0.845)));
   const dy = -Math.round((top - bot) / 2 - h * 0.015);
   camera.setViewOffset(w, h, shift ? (document.documentElement.dir === 'rtl' ? shift : -shift) : 0, dy, w, h);
-  camera.updateProjectionMatrix(); markDirty();
+  camera.updateProjectionMatrix(); markDirty(); if (brainOn) { sec.invalidate(); clearTimeout(resize.t); resize.t = setTimeout(() => brainOn && !selected && frameBrain(), 250); }
 }
 addEventListener('resize', resize);
-controls.addEventListener('change', markDirty);
+const _bc = new THREE.Vector3();
+controls.addEventListener('change', () => {
+  markDirty(); if (!brainOn) return; sec.invalidate();
+  if (tween || !sec.ready()) return;                    // the brain can never be moved off the screen: the orbit centre stays close to it
+  _bc.copy(controls.target).sub(sec.centre()); const d = _bc.length(); if (d > 0.11) { _bc.multiplyScalar(0.11 / d - 1); controls.target.add(_bc); camera.position.add(_bc); }
+});
 function frame(now) {
   if (tween) {
     const k = Math.min(1, (now - tween.t0) / tween.ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -887,10 +977,11 @@ function frame(now) {
   if (dirty) {
     dirty = false; aoDone = false; idleAt = now + 180;
     if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; }
-    renderer.render(scene, camera); if (pins.size) updatePins();
-  } else if (aoOn && !aoDone && !tween && now > idleAt) {
+    renderer.render(scene, camera); if (pins.size) updatePins(); if (brainOn) sec.draw();
+  } else if (aoOn && !aoDone && !tween && now > idleAt && !sec.active()) {
     aoDone = true; renderer.shadowMap.needsUpdate = false; drawAO();
   }
+  sec.tick(now, brainOn && !tween);
   requestAnimationFrame(frame);
 }
 
@@ -1037,13 +1128,14 @@ $('#bPrev').onclick = () => stepStructure(-1); $('#bNext').onclick = () => stepS
 /* ---------------------------------------------------------------- zoom buttons and slice view */
 function dolly(k) { const d = camera.position.clone().sub(controls.target); flyTo(controls.target.clone(), controls.target.clone().add(d.multiplyScalar(k)), 300); }
 $('#zIn').onclick = () => dolly(0.75); $('#zOut').onclick = () => dolly(1.33);
-$('#zReset').onclick = () => { const t = new THREE.Vector3(0, 0.88 * bodyScale, 0); flyTo(t, new THREE.Vector3(0, 1.0 * bodyScale, 3.6 * bodyScale)); };
+$('#zReset').onclick = () => { if (brainOn) return frameBrain(); const t = new THREE.Vector3(0, 0.88 * bodyScale, 0); flyTo(t, new THREE.Vector3(0, 1.0 * bodyScale, 3.6 * bodyScale)); };
 function setCut(a) {
   cutAxis = a; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === a);
   for (const b of $('#sliceAxis').children) b.classList.toggle('on', b.dataset.a === a);
   $('#cutPos').disabled = a === 'off'; applyCut(); sliceUI();
 }
 function sliceUI() {
+  if (brainOn && cutAxis !== 'off') return brainSliceUI();
   const on = cutAxis !== 'off'; $('#sliceCtl').hidden = !on; $('#sliceAxis').hidden = !on; $('#sliceBtn').classList.toggle('on', on);
   if (!on) return;
   const v = +$('#cutPos').value; $('#slicePos').value = v;
@@ -1060,7 +1152,7 @@ function sliceCamera(a) {
   flyTo(tg, tg.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
 }
 function enterSlice(a) { $('#cutPos').value = a === 'tra' ? 640 : 500; $('#cutFlip').checked = a === 'tra'; setCut(a); sliceCamera(a); }
-$('#sliceBtn').onclick = () => { if (cutAxis === 'off') enterSlice('tra'); else { $('#cutFlip').checked = false; setCut('off'); $('#zReset').onclick(); } };
+$('#sliceBtn').onclick = () => { if (brainOn) return brainSet(cutAxis === 'off' ? 'sec' : 'gyri'); if (cutAxis === 'off') enterSlice('tra'); else { $('#cutFlip').checked = false; setCut('off'); $('#zReset').onclick(); } };
 $('#sliceAxis').onclick = (e) => { const a = e.target.dataset?.a; if (a) enterSlice(a); };
 $('#slicePos').oninput = (e) => { $('#cutPos').value = e.target.value; applyCut(); sliceUI(); };
 const stepSlice = (d) => { $('#cutPos').value = Math.max(0, Math.min(1000, +$('#cutPos').value + d)); applyCut(); sliceUI(); };
