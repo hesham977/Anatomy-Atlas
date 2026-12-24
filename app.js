@@ -5,9 +5,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui42';
-import * as sec from './brainsec.js?v=ui42';
-import * as xsec from './cordsec.js?v=ui42';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui43';
+import * as sec from './brainsec.js?v=ui43';
+import * as xsec from './cordsec.js?v=ui43';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -87,7 +87,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui42';
+const DATA_VER = '20261223ui43';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -920,7 +920,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui42').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui43').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -971,8 +971,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui42').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui42').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui43').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui43').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

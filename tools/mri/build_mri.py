@@ -61,7 +61,7 @@ L=[('MR_du','Dural sac and sacral nerve roots','#d9a93c',[(0,172,9),(0,120,5),(-
 for s,id,sn in((1,'R','Left'),(-1,'L','Right')):
     o=lambda P:[(s*x-(3 if s<0 else 0),y,z) for x,y,z in P]
     L+=[('MR_rl_'+id,sn+' lumbar nerve roots (L3–L5)','#f7e07a',o(P),2) for P in([(8,155,9),(20,140,13)],[(8,120,5),(20,109,12)],[(8,92,2),(22,78,8)])]
-    L+=[('MR_fn_'+id,sn+' femoral nerve (from the lumbar plexus)',Y,o([(24,132,15),(28,112,22),(33,85,34),(42,45,54),(52,5,80),(60,-30,93),(64 if s>0 else 76,-58,95)]),5),('MR_lf_'+id,sn+' lateral femoral cutaneous nerve','#e8b84a',o([(36,112,20),(50,98,21),(64,84,28)]),2)]
+    L+=[('MR_fn_'+id,sn+' femoral nerve (from the lumbar plexus)',Y,o([(24,132,15),(28,112,22),(33,85,34),(42,45,54),(52,5,80),(60,-30,93),(64 if s>0 else 76,-58,95)]),5),('MR_lf_'+id,sn+' lateral cutaneous nerve of the thigh','#e8b84a',o([(36,112,20),(50,98,21),(64,84,28)]),2)]
     L+=[('MR_ls_'+id,sn+' lumbosacral trunk','#d6c04a',o([(27,92,14),(33,62,10),(42,25,6),(50,0,1)]),4),('MR_sp_'+id,sn+' sacral plexus (S1–S3)','#c8a23a',o([(8,76,-14),(15,60,-20),(26,48,-14),(42,36,-7),(54,27,-5)]),3),('MR_sp_'+id,sn+' sacral plexus (S1–S3)','#c8a23a',o([(10,45,-45),(18,28,-38),(32,12,-18),(48,-5,-4)]),4),('MR_sg_'+id,sn+' superior gluteal nerve','#f5e49a',o([(62,25,-5),(98,22,-5)]),3)]
     L+=[('MR_sn_'+id,sn+' sciatic nerve','#ffd23a',o([(56,-12,-2),(72,-28,-5),(82,-45,-9),(89,-85,-16),(88,-165,-14)]),6)]
     L+=[('MR_dr_'+id,sn+' posterior rami of sacral nerves','#bfae5a',o(P),2) for P in([(16,62,-36),(32,73,-31)],[(16,49,-46),(33,57,-44)],[(12,29,-56),(30,31,-55)],[(9,9,-55),(16,8,-52)])]
@@ -73,6 +73,8 @@ def write():
         o=len(buf); buf.extend(a.tobytes()); return o
     for id,n,v,f,nr,col in OUT:
         v=(v+OFF)/1000; lo,hi=v.min(0),v.max(0); p=dict(id=id,n=n,c='',s='pelvis_mri',vc=len(v),ic=int(f.size)); p['po']=put(np.round((v-lo)/(hi-lo)*65535).astype(np.uint16)); p['no']=put(np.round(nr*127).astype(np.int8)); p['io']=put(f.astype(np.uint16)); p['b']=[round(float(x),4) for x in(*lo,*hi)]; p['q']=1; p['qb']=[round(float(x),6) for x in(*lo,*hi)]; p['i2']=1
-        p['src']='MRI of a 25-year-old woman: audreybyrd, Oklahoma State University 2022, "Bony Pelvis, Supply, Organs from MRI" (CC BY 4.0), simplified and divided into parts'; p['col']=col; p['ds']='reproductive'; E.append(p)
+        p['src']='MRI of a 25-year-old woman: audreybyrd, Oklahoma State University 2022, "Bony Pelvis, Supply, Organs from MRI" (CC BY 4.0), simplified and divided into parts'; p['col']=col; p['ds']='reproductive'
+        if id.startswith('MR_lf'): p['a']='lateral femoral cutaneous nerve'
+        E.append(p)
     assert len({p['id'] for p in E})==len(E); M=json.load(open(A+'data-female/manifest.json')); M['parts']=[p for p in M['parts'] if p['s']!='pelvis_mri']+E; z=gzip.compress(bytes(buf),9,mtime=0); fn='data-female/pelvis_mri.bin.gz'; open(A+fn,'wb').write(z); M['systems']['pelvis_mri']=dict(file=fn,raw=len(buf),gz=len(z),count=len(E)); json.dump(M,open(A+'data-female/manifest.json','w'),ensure_ascii=False,separators=(',',':')); print(len(E),sum(p['vc'] for p in E),len(z)/1e6)
 write(); pickle.dump([(i,n,v,f,c) for i,n,v,f,nr,c in OUT],open('/home/claude/mri/p.pkl','wb'))
