@@ -125,3 +125,6 @@ T+=[(r'mandibular incis(?:ure|ura)','mandibular notch','Head'),(r'(?:sublingual|
 TYPO.update({'saggital':'sagittal'})
 T+=[(r'occipital major nerve','greater occipital nerve'),(r'head of levator labii superioris|angular head|infraorbital head','today three separate muscles: angular head = levator labii superioris alaeque nasi, infraorbital head = levator labii superioris, zygomatic head = zygomaticus minor','Head')]
 T+=[(r'\b(?:superior |inferior )?lacrimal ducts?\b','lacrimal canaliculus (superior / inferior)','Head'),(r'\bpalpebra\b','eyelid','Head'),(r'supercilium','eyebrow','Head')]
+TYPO.update({'diary':'ciliary','musclar':'muscular','bums':'burns','lacrirnal':'lacrimal','tranverse':'transverse','posteror':'posterior','comu':'cornu','musculocutaneus':'musculocutaneous','lacrimalis':'lacrimal','opthalmic':'ophthalmic'})
+T+=[(r'cervical fascia,? \(?external layer\)?|external layer\)? of (?:deep )?cervical fascia','investing (superficial) layer of deep cervical fascia'),(r'cervical fascia \(middle layer\)?|middle layer of cervical fascia','pretracheal layer of deep cervical fascia (muscular part, around the infrahyoid muscles)'),(r'transverse colli vein','transverse cervical vein'),(r'caninus muscle','levator anguli oris muscle')]
+TYPO.update({'ther':'the','ofl':'off'})
