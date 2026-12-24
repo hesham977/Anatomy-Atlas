@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui53';
+import { t } from './i18n.js?v=ui54';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -10,7 +10,7 @@ export const active = () => !!cur;
 export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
 const S2 = { B: ['skeletal', 'skeletal_h'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h','arterial_z'], V: ['venous', 'venous_h','venous_z'], N: ['nerves_z'], J: ['joints_z'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z'], T: ['attach_z'],
-  H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'] };
+  H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'], P: ['repro_s', 'prostate_hra'] };
 const BONE = ['#7db7ea', '#8ed49b', '#f3c553', '#ee8d7c', '#b99fe6', '#5fcfc6', '#f4a55f', '#e085a8', '#a9cb5f', '#7297e0', '#d9b38c', '#76c7a0'];
 const FLESH = ['#dd5349', '#ee9a3d', '#4aa3e2', '#58bb77', '#a877d8', '#e6bf3a', '#df6fa4', '#3cb7ae', '#a98060', '#7f8fe8', '#b9cf4c', '#c24a63', '#5fb0c4', '#d98a6a'];
 const flesh = (i) => { const P = [...map.values()].some(v => v.y === 'A' && v.k > 1) ? FLESH.filter(c => !/dd5349|c24a63/.test(c)) : FLESH; return P[i % P.length]; };   // no red muscles beside red arteries
@@ -52,7 +52,7 @@ async function menu(m) {
 function step(d) { const L = MOD.get(cur.m).lectures; let { l, i } = cur; i += d; if (i < 0) { l--; if (l < 0) return menu(); i = L[l].topics.length - 1; } else if (i >= L[l].topics.length) { l++; i = 0; if (l >= L.length) return menu(); } go(cur.m, l, i); }
 
 /* ---------------------------------------------------------------- one topic */
-function rx(tok) { if (tok[0] === '@') tok = tok.slice(1); return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
+function rx(tok) { if (tok[0] === '%') return new RegExp('^(?:' + tok.slice(1) + ')'); if (tok[0] === '@') tok = tok.slice(1); return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
 function resolve(q) {
   map = new Map(); side = q.side || 'r'; const P = C.manifest().parts, bones = new Set();
   const by = {}; for (const p of P) (by[p.s] ||= []).push(p);
@@ -61,12 +61,12 @@ function resolve(q) {
     for (const raw of g.x) {
       i++; const [tok, col] = raw.split('#');
       const r = rx(tok), sd = g.side || side, knee = g.y === 'J' && C.sex() === 'female';   // the female knee has its own menisci and ligaments among the bones
-      for (const s of knee ? [...S2.J, 'skeletal'] : S2[g.y]) for (const p of by[s] || []) { const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(tok[0] === '@' ? p.n : nm) || (g.no && g.no.some(n => rx(n).test(n[0] === '@' ? p.n : nm)))) continue;
-        const o = map.get(p.id); if (o && o.k >= g.k) continue; map.set(p.id, { k: g.k, y: g.y, key: g.y + i, tok, c: col ? '#' + col : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? '#5fb3d9' : /anterior cruciate/i.test(p.n) ? '#9fd8d0' : /posterior cruciate/i.test(p.n) ? '#a6d69a' : '#d8cfa4') : null, i }); if (g.y === 'B' && g.k > 1) bones.add(p.id); }
+      for (const s of knee ? [...S2.J, 'skeletal'] : S2[g.y]) for (const p of by[s] || []) { const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(tok[0] === '%' ? p.id : tok[0] === '@' ? p.n : nm) || (g.no && g.no.some(n => rx(n).test(n[0] === '%' ? p.id : n[0] === '@' ? p.n : nm)))) continue;
+        const o = map.get(p.id); if (o && o.k >= g.k) continue; map.set(p.id, { k: g.k, y: g.y, key: g.y + i, tok, c: col ? '#' + col : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? '#5fb3d9' : /anterior cruciate/i.test(p.n) ? '#9fd8d0' : /posterior cruciate/i.test(p.n) ? '#a6d69a' : '#d8cfa4') : null, i }); if ((g.y === 'B' && g.k > 1) || g.y === 'P') bones.add(p.id); }
     }
   }
-  box = new C.THREE.Box3(); const fb = q.fit ? q.fit.map(x => [rx(x), x[0] === '@']) : null; let any = false;
-  for (const [id, v] of map) { const p = C.part(id); if (v.y === 'S') continue; if (fb ? fb.some(([r, raw]) => r.test(raw ? p.n : v.y === 'B' ? boneName(p.n) : bare(p.n))) && v.k > 0 : v.k === 3) { box.union(C.partBox(p)); any = true; } }
+  box = new C.THREE.Box3(); const fb = q.fit ? q.fit.map(x => [rx(x), x[0]]) : null; let any = false;
+  for (const [id, v] of map) { const p = C.part(id); if (v.y === 'S') continue; if (fb ? fb.some(([r, raw]) => r.test(raw === '%' ? p.id : raw === '@' ? p.n : v.y === 'B' ? boneName(p.n) : bare(p.n))) && v.k > 0 : v.k === 3) { box.union(C.partBox(p)); any = true; } }
   if (!any) for (const [id, v] of map) if (v.k > 1) box.union(C.partBox(C.part(id)));
   if (q.crop) { const s = box.getSize(new C.THREE.Vector3()), [a, b] = q.crop, y = box.min.y; box.min.y = y + s.y * a; box.max.y = y + s.y * b; }
   const bc = box.getCenter(new C.THREE.Vector3()); NEAR.value = new C.THREE.Vector4(bc.x, bc.y, bc.z, box.getSize(new C.THREE.Vector3()).length() / 2);
