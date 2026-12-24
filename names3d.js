@@ -20,7 +20,7 @@ const ORG = /^(digestive|respiratory|urinary|reproductive|endocrine|lymphatic|ca
 export function baseName(n) {
   let t = n; const side = /\bleft\b/i.test(n) ? 'l' : /\bright\b/i.test(n) ? 'r' : '';
   if (side && !KEEP.test(n)) t = cap(n.replace(PAIR, '').replace(/\s+/g, ' ').trim());
-  t = t.replace(/^Trunk of (the )?/i, '').replace(/^Heart (left|right)/, (a, b) => cap(b)).replace(/ \((adrenal gland|vertebra prominens|flexor accessorius|superior intercostal artery)\)/, '').replace(/ muscle$/, (a) => /intercostal|papillary/i.test(t) ? a : '').replace(/^(Proximal|Middle|Distal) part of (ileum|jejunum)$/, (a, b, c) => cap(c)).replace(/^Terminal ileum$/, 'Terminal ileum').replace(/ of forebrain$/, '');
+  t = t.replace(/^Trunk of (the )?/i, '').replace(/^Heart (left|right)/, (a, b) => cap(b)).replace(/ \((adrenal gland|vertebra prominens|flexor accessorius|superior intercostal artery)\)/, '').replace(/ muscle$/, (a) => /intercostal|papillary/i.test(t) ? a : '').replace(/^(Proximal|Middle|Distal) part of (ileum|jejunum)$/, (a, b, c) => cap(c)).replace(/ of forebrain$/, '');
   t = t.replace(/^(Left|Right) cardiac atrium$/, '$1 atrium').replace(/^Trachea cartilage$/, 'Tracheal cartilages').replace(/ \(compact bone\)$/, '').replace(/^Lateral hemisphere of cerebellum$/, 'Cerebellar hemisphere').replace(/^Hepatovenous segment.*/, 'Hepatic veins of the liver segments');
   t = t.replace(/ \([a-z]\)$/, '').replace(/ permanent /, ' ');
   return [cap(t), side && t !== n && !KEEP.test(n) ? side : ''];
