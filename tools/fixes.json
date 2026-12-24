@@ -319,7 +319,9 @@
 "15": "Muscular branches of radial nerve (to extensor carpi ulnaris muscle)"
 },
 "120-6": {
-"4": "Left semilunar cusp (together 2-4 make up the pulmonary valve)"
+"4": "Left semilunar cusp (together 2-4 make up the pulmonary valve)",
+"20": "Upper pointer: Right semilunar cusp • Lower pointer: Posterior semilunar cusp (of aortic valve)",
+"23": "Anterior cusp tricuspid valve"
 },
 "158-1": {
 "19": "Sacrotuberous ligament (cut across)"
@@ -352,7 +354,9 @@
 "10": "Serratus anterior muscle (middle part, cut across)"
 },
 "125-4": {
-"8": "Upper pointer: Left auricle • Lower pointer: Latex cast in left inferior pulmonary vein at entrance into left atrium"
+"8": "Upper pointer: Left auricle • Lower pointer: Latex cast in left inferior pulmonary vein at entrance into left atrium",
+"16": "Left superior intercostal vein (note tributary accompanying left phrenic nerve)",
+"21": "Upper pointer: Anterior segmental bronchus • Lower pointer: Superior lingular branch left pulmonary artery"
 },
 "132-7": {
 "15": "Upper pointer: Esophagus (cut off) • Lower pointer: Margin of esophageal hiatus"
@@ -824,5 +828,210 @@
 },
 "105-6": {
 "u": "Insertion of second lumbrical and second dorsal interosseous muscles on lateral side of middle finger"
+},
+"107-5": {
+"5": "Upper pointer: Origin of extensor carpi radialis brevis muscle • Lower pointer: Origin of common extensor digitorum muscle",
+"8": "Muscular branch radial artery"
+},
+"109-4": {
+"14": "Left pointer: Head of ulna • Right pointer: Extensor digiti minimi muscle (tendon)"
+},
+"110-2": {
+"3": "Carpometacarpal joint capsule"
+},
+"110-3": {
+"11": "Capsule of carpometacarpal joint of thumb"
+},
+"110-4": {
+"7": "Capsule of carpometacarpal joint of thumb (pointer on posterior oblique ligament)"
+},
+"110-5": {
+"19": "Radiate carpal ligament",
+"20": "Palmar radiocarpal ligament",
+"21": "Palmar ulnocarpal ligament"
+},
+"110-6": {
+"16": "Carpometacarpal joints"
+},
+"111-1": {
+"7": "Dorsal interosseous muscles II-IV"
+},
+"111-5": {
+"3": "Head (trochlea) of proximal phalanx (covered by articular cartilage)",
+"7": "Proximal phalanx"
+},
+"111-6": {
+"14": "Phalanx III (distal phalanx)"
+},
+"111-7": {
+"1": "Sulcus of matrix of nail",
+"14": "Epidermis (stratum corneum) (sulci and ridges of skin are visible on cut edge of epidermis)"
+},
+"112-3": {
+"1": "Palmaris longus muscle (insertion into palmar aponeurosis)"
+},
+"112-5": {
+"29": "Dorsal interosseous muscle I"
+},
+"112-7": {
+"22": "Metacarpal II (head)"
+},
+"112-4": {
+"20": "Phalanx I (proximal phalanx of thumb)"
+},
+"113-6": {
+"u": "Representative thoracic and lumbar vertebrae viewed from below"
+},
+"113-7": {
+"d": [
+"artery Manubrium",
+"A. Manubrium"
+]
+},
+"136-5": {
+"12": "Artery of ductus deferens"
+},
+"165-6": {
+"5": "Artery of ductus deferens"
+},
+"159-6": {
+"18": "Artery of vestibular bulb"
+},
+"114-5": {
+"13": "Cervical fascia"
+},
+"116-1": {
+"26": "Right internal thoracic vein"
+},
+"116-3": {
+"23": "Anterior mediastinum"
+},
+"116-7": {
+"u": "Heart exposed within pericardial cavity",
+"7": "Right (inferior, acute) margin of heart",
+"14": "Notch at apex of heart"
+},
+"117-4": {
+"8": "Latex cast cut across at junction of inferior vena cava with sinus of venae cavae",
+"12": "Anterior semilunar cusp (cut across)",
+"14": "Right semilunar cusp (cut across) (12-14 make up the pulmonary valve)"
+},
+"118-4": {
+"4": "Sinus of venae cavae"
+},
+"121-2": {
+"2": "Sinus of venae cavae"
+},
+"118-7": {
+"9": "Fold of left vena cava (ligament of Marshall)"
+},
+"119-7": {
+"10": "Posterior interventricular branch of left coronary artery (anomalous; it usually arises from the right coronary artery)"
+},
+"121-4": {
+"14": "Left semilunar cusp",
+"15": "Anterior semilunar cusp (together 13, 14 and 15 make up the valve of the pulmonary trunk)"
+},
+"122-4": {
+"17": "Left ventricle (cavity)"
+},
+"123-1": {
+"5": "Cardiac impression (medial surface)"
+},
+"123-7": {
+"32": "Left atrium (pointer on posterior wall; atrium abnormally dilated in this specimen)"
+},
+"124-1": {
+"6": "Upper pointer: Anterior mediastinal lymph node • Lower pointer: Lymphatic vessels",
+"7": "Bronchus of right upper lobe",
+"10": "Bronchus of right middle lobe",
+"24": "Bronchus of left upper lobe"
+},
+"124-2": {
+"25": "Right atrium (distended, covered by pericardium and pleura)"
+},
+"124-4": {
+"5": "Upper pointer: Anterior branch right pulmonary artery • Lower pointer: Intersegmental vein"
+},
+"124-6": {
+"16": "Branch right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part of branch to middle and lower lobes)"
+},
+"125-1": {
+"3": "Right pulmonary artery (upper pointer, branch to upper lobe; lower pointer, interlobar part)",
+"7": "Anterior basal branch right pulmonary artery"
+},
+"124-7": {
+"1": "Area of fusion between upper and lower lobes"
+},
+"126-1": {
+"18": "Left inferior pulmonary vein"
+},
+"126-2": {
+"18": "Basal branch of no. 16"
+},
+"126-4": {
+"5": "Thoracic cardiac nerve"
+},
+"126-5": {
+"10": "Costal cartilage III (cut across)"
+},
+"126-7": {
+"1": "Transverse process of vertebra Th. II"
+},
+"126A-3": {
+"4": "Upper pointer: Superior lingular branch left pulmonary artery • Lower pointer: Superior lingular bronchus",
+"9": "Upper pointer: Interlobar part left pulmonary artery • Lower pointer: Superior branch of inferior lobe left pulmonary artery"
+},
+"126A-1": {
+"d": [
+" The abbreviation \"a.p.d.\" is used in the legend below to indicate the \"arteria pulmonalis dextra\".",
+""
+]
+},
+"126A-7": {
+"5": "Radiate ligament of head of rib (cut through)",
+"21": "Transverse costal facet (covered with articular cartilage)"
+},
+"127-4": {
+"2": "Inferior cervical cardiac nerve"
+},
+"128-5": {
+"4": "Anterior scalene muscle (cut off; note remnant of insertion of this muscle on first rib slightly lower in view)",
+"8": "Thoracic nerve I",
+"9": "Branches of intercostal nerve I"
+},
+"129-6": {
+"1": "Esophagus (pointer indicates part of esophagus deflected posteriorly by aortic arch, above pointer, and left main bronchus, below pointer)"
+},
+"129-7": {
+"2": "Right inferior pulmonary vein (cut off at entrance into left atrium)"
+},
+"130-2": {
+"u": "Left phrenic nerve, phrenic lymphatic plexus, esophageal hiatus and phrenicoesophageal membrane viewed from above"
+},
+"130-6": {
+"2": "Central tendon of diaphragm (three parts, central, right and left; each has a surface layer of muscle or aponeurotic fibers coursing at right angles to deeper tendinous fibers)",
+"24": "Upper pointer: Intercostal nerve XII (subcostal nerve) • Lower pointer: Subcostal artery"
+},
+"131-2": {
+"7": "Branches of thoracic nerves I, II and III (to serratus posterior superior muscle)"
+},
+"132-1": {
+"6": "Intervertebral foramen (opened; venous plexus partially resected)"
+},
+"132-6": {
+"14": "Muscularis mucosae of esophagus (note esophageal glands in this layer)"
+},
+"130-7": {
+"d": [
+"On the right side of the skin,",
+"On the right side the skin,"
+]
+},
+"133-1": {
+"d": [
+"layer of deep within",
+"layer deep within"
+]
 }
 }

@@ -1,7 +1,7 @@
 /* Sign-in, registration and public visit counters (Firebase Auth + Firestore, free Spark plan).
    Loaded after the atlas so it never delays the 3D model. */
-import { firebaseConfig } from './firebase-config.js?v=ui28';
-import { t } from './i18n.js?v=ui28';
+import { firebaseConfig } from './firebase-config.js?v=ui29';
+import { t } from './i18n.js?v=ui29';
 const V = '11.0.2', CDN = `https://www.gstatic.com/firebasejs/${V}`;
 const $ = (s) => document.querySelector(s);
 let A, F, auth, db;
