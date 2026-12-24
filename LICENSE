@@ -47,6 +47,7 @@ Keeps the licence of its owner. Nothing in this file limits the rights those lic
 - Human Reference Atlas 3D Reference Object Library (HuBMAP) - CC BY 4.0
 - Allen Human Reference Atlas 3D, 2020 (brain regions, section outlines and label volume) - CC BY 4.0
 - Z-Anatomy muscles (data/muscular_z.bin.gz, data-female/muscular_z.bin.gz), adapted, and translated names - CC BY-SA 4.0
+- Z-Anatomy nerves, joints, lymph nodes, fasciae, attachments, vessels (data*/nerves_z, joints_z, nodes_z, fascia_z, attach_z, organs_z, endocrine_z, arterial_z, venous_z, data-les/marks-*.json), adapted - CC BY-SA 4.0
 - Dissection photographs (data-gal/): Bassett Collection, Lane Medical Library, Stanford University - CC BY-SA 4.0
 - BodyParts3D 3.0 (six organs, entries with "src":"BodyParts3D 3.0") - CC BY-SA 2.1 Japan
 - three.js (vendor/) - MIT, see vendor/LICENSE-three.txt

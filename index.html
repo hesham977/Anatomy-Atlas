@@ -8,7 +8,7 @@
 <title>3D Anatomy Atlas</title>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui51">
+<link rel="stylesheet" href="style.css?v=ui52">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -46,6 +46,7 @@
   </nav>
   <div class="top3d six" role="tablist">
     <button id="tabExplore" class="b3d on" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
+    <button id="lesOpen" class="b3d emr"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1.300 5.500-1 8 .7 2.500-1.700 5-2 8-.7V18c-3-1.200-5.500-1-8 .7-2.500-1.700-5-1.900-8-.7zM12 6.200v12.500"/></svg><span data-i18n="lectures">Lectures</span></button>
     <button id="tabGal" class="b3d gar" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">1468</i></button>
     <button id="tabRad" class="b3d sap" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4.500"/><path d="M12 7.500v9"/></svg><span data-i18n="rad">Imaging</span><i>CT · MRI · X-ray</i></button>
     <button id="tabQuiz" class="b3d ame" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
@@ -70,6 +71,10 @@
   <button id="cmpBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span data-i18n="compare">Compare</span></button>
 </div>
 
+<div id="lesBar" hidden><button id="lesPick" class="pk"></button><button id="lesPrev" class="ar" aria-label="Previous">‹</button><select id="lesTopic" aria-label="Topic"></select><button id="lesNext" class="ar" aria-label="Next">›</button><div id="lesDirs"></div><button id="lesNames" data-i18n="names_b">Names</button><button id="lesFacts">Notes</button><button id="lesX" class="x" aria-label="Close">×</button></div>
+<aside id="lesCard" hidden></aside>
+<div id="lesMenu" hidden></div>
+
 <div id="brainBar" hidden><div id="bbModes"></div><div id="bbViews"></div><small id="bbNote"></small></div>
 
 <section id="cmp" hidden>
@@ -90,6 +95,7 @@
       <button data-p="inside" data-i18n="p_inside">Inside the body</button>
       <button data-p="skeleton" data-i18n="p_skeleton">Skeleton</button>
       <button data-p="muscles" data-i18n="p_muscles">Muscles</button>
+      <button data-p="joints" data-i18n="p_joints">Joints and ligaments</button>
       <button data-p="vessels" data-i18n="p_vessels">Heart and vessels</button>
       <button data-p="nerves" data-i18n="p_nerves">Nervous system</button>
       <button data-p="brain" data-i18n="p_brain">Brain (detailed)</button>
@@ -97,6 +103,7 @@
       <button data-p="dig" data-i18n="p_dig">Digestive</button>
       <button data-p="uro" data-i18n="p_uro">Urogenital</button>
       <button data-p="repro" data-i18n="p_repro">Reproductive (detailed)</button>
+      <button data-p="lymph" data-i18n="p_lymph">Lymph nodes</button>
       <button data-p="endo" data-i18n="p_endo">Endocrine</button>
       <button data-p="all" data-i18n="p_all">Everything</button>
     </div>
@@ -353,8 +360,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui51"></script>
-<script type="module" src="account.js?v=ui51"></script>
+<script type="module" src="app.js?v=ui52"></script>
+<script type="module" src="account.js?v=ui52"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

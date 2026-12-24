@@ -13,7 +13,7 @@ export function clear() { items = []; draw(); }
 
 /* ---------------------------------------------------------------- wording */
 // the side is part of the name where the right and the left structure are not mirror images of each other
-const KEEP = /ventric|atri(um|al|a)\b|coronary|cardiac|marginal (vein|artery|branch)|gastric|gastro-?epip|colic|hepat|portal|cusp|leaflet|valve|liver|\blungs?\b|bronch|pulmonary|segmental|lingular|lobar|basal (seg|art|vein)|thym|brachiocephalic|papillary|circumflex branch|interventricular|biliary/i;
+const KEEP = /ventric|atri(um|al|a)\b|coronary|cardiac|marginal (vein|artery|branch)|\bgastric|\bgastro-?epip|colic|hepat|portal|cusp|leaflet|valve|liver|\blungs?\b|bronch|pulmonary|segmental|lingular|lobar|basal (seg|art|vein)|thym|brachiocephalic|papillary|circumflex branch|interventricular|biliary/i;
 const PAIR = /\b(left|right)\b\s*|\s*\((left|right) (half|part)\)|\s*\((left|right)\)/gi;
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const ORG = /^(digestive|respiratory|urinary|reproductive|endocrine|lymphatic|cardiac)$/;
@@ -23,6 +23,7 @@ export function baseName(n) {
   t = t.replace(/^Trunk of (the )?/i, '').replace(/^Heart (left|right)/, (a, b) => cap(b)).replace(/ \((adrenal gland|vertebra prominens|flexor accessorius|superior intercostal artery)\)/, '').replace(/ muscle$/, (a) => /intercostal|papillary/i.test(t) ? a : '').replace(/^(Proximal|Middle|Distal) part of (ileum|jejunum)$/, (a, b, c) => cap(c)).replace(/ of forebrain$/, '');
   t = t.replace(/^(Left|Right) cardiac atrium$/, '$1 atrium').replace(/^Trachea cartilage$/, 'Tracheal cartilages').replace(/ \(compact bone\)$/, '').replace(/^Lateral hemisphere of cerebellum$/, 'Cerebellar hemisphere').replace(/^Hepatovenous segment.*/, 'Hepatic veins of the liver segments');
   t = t.replace(/ \([a-z]\)$/, '').replace(/ permanent /, ' ');
+  t = t.replace(/ (trunk|cord) of brachial plexus$/, ' $1');
   return [cap(t), side && t !== n && !KEEP.test(n) ? side : ''];
 }
 // on the whole body small neighbours share one name, as on a wall chart
@@ -35,6 +36,7 @@ const FAR = [
 ];
 const FINE = /branch|tributary|segmental|segment |digital|perforating|metacarpal (artery|vein)|metatarsal (artery|vein)|recurrent|communicating| part of |ciliary/i;   // drawn on the whole body, but too fine to name there
 const MAJOR = /^(arch of aorta|ascending aorta|descending (thoracic )?aorta|abdominal aorta|pulmonary trunk|brachiocephalic trunk|(left|right) (brachiocephalic vein|pulmonary artery)|common carotid|internal carotid|subclavian|axillary|brachial|radial artery|ulnar artery|common iliac|external iliac|internal iliac|femoral|deep femoral|popliteal|anterior tibial (artery|vein)|posterior tibial (artery|vein)|fibular|renal|celiac trunk|superior mesenteric|dorsalis pedis|superior vena cava|inferior vena cava|internal jugular|cephalic|basilic|median cubital|great saphenous|small saphenous|hepatic portal|splenic|wall of)/i;
+const NERVE = /^(sciatic|femoral|tibial|common fibular|deep fibular|superficial fibular|median|ulnar|radial|musculocutaneous|axillary|vagus|intercostal|phrenic|obturator|saphenous|sural|superior gluteal|pudendal|long thoracic|lateral femoral cutaneous|medial plantar) nerve|^sympathetic trunk|^intercostal nerves/i;
 const CORD = [[/cauda equina/, 'Cauda equina'], [/ganglion/, 'Dorsal root ganglia'], [/^(dorsal|ventral) root/i, (n) => /^d/i.test(n) ? 'Dorsal roots' : 'Ventral roots'], [/spinal nerve$/, 'Spinal nerves'], [/segment/, 'Spinal cord']];
 function nameOf(p, far, mid) {
   if (C.lang() !== 'en') { const d = C.dn(p.n); if (d !== p.n) { const m = / \([^()]*\)$/.exec(d), keep = KEEP.test(p.n) || !/\b(left|right)\b/i.test(p.n); return [keep || !m ? d : d.slice(0, m.index), keep ? '' : /\bleft\b/i.test(p.n) ? 'l' : 'r']; } }
@@ -43,7 +45,7 @@ function nameOf(p, far, mid) {
   if (mid && p.s === 'cord') for (const [re, r] of CORD) if (re.test(t)) return [typeof r === 'string' ? r : r(t), s];
   if (mid && !far && /^skeletal/.test(p.s)) for (const [re, r] of FAR.slice(6, 12)) if (re.test(t)) return [r, s];   // hand and foot: one name for each row of bones until they are enlarged
   if (far) {
-    if (/^(arterial|venous|nervous|cord)$/.test(p.s) && FINE.test(t) && !/spinal cord/.test(t)) return null;
+    if (/^(arterial|venous|nerv|cord|nodes)/.test(p.s) && FINE.test(t) && !/spinal cord/.test(t)) return null;
     for (const [re, r] of FAR) if (re.test(t)) return [typeof r === 'string' ? r : r(t), s || (r === 'Costal cartilages' || r === 'Ribs' ? s : '')];
   }
   return [t, s];
@@ -68,13 +70,13 @@ function widest(grp, W, H, nG) {   // centre of the widest visible place of ever
 function measure() {
   const { THREE, renderer, scene, camera, canvas, controls } = C, cw = canvas.clientWidth, ch = canvas.clientHeight, w = Math.min(1600, Math.max(700, Math.round(cw * 1.3))), h = Math.round(w * ch / cw);
   if (!rt || rt.width !== w || rt.height !== h) { rt?.dispose(); rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }); }
-  if (!mat) mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, clipping: true, clippingPlanes: C.clip, side: THREE.DoubleSide, uniforms: { id: { value: 0 }, pass: { value: 0 } },
-    vertexShader: `#include <common>\n#include <clipping_planes_pars_vertex>\nout vec3 vP;\nvoid main(){ vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition;\n#if NUM_CLIPPING_PLANES > 0\n vClipPosition = -mvPosition.xyz;\n#endif\n vP = (modelMatrix * vec4(position, 1.0)).xyz; }`,
+  if (!mat) mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, clipping: true, clippingPlanes: C.clip, side: THREE.DoubleSide, uniforms: { id: { value: 0 }, pass: { value: 0 }, fat: { value: 0 }, bias: { value: 0 } },
+    vertexShader: `#include <common>\n#include <clipping_planes_pars_vertex>\nout vec3 vP; uniform float fat; uniform float bias;\nvoid main(){ vec3 q = position + normal * fat; vec4 mvPosition = modelViewMatrix * vec4(q, 1.0); gl_Position = projectionMatrix * mvPosition; if (bias > 0.0) { vec4 qb = projectionMatrix * vec4(mvPosition.xy, mvPosition.z + bias, 1.0); gl_Position.z = qb.z / qb.w * gl_Position.w; }\n#if NUM_CLIPPING_PLANES > 0\n vClipPosition = -mvPosition.xyz;\n#endif\n vP = (modelMatrix * vec4(q, 1.0)).xyz; }`,
     fragmentShader: `#include <common>\n#include <clipping_planes_pars_fragment>\nuniform float id; uniform float pass; in vec3 vP; layout(location=0) out vec4 o0;\nvoid main(){ vec4 diffuseColor = vec4(1.0);\n#include <clipping_planes_fragment>\n o0 = pass < 0.5 ? vec4(id, 0.0, 0.0, 1.0) : vec4(vP, 1.0); }` });
   const all = C.meshes(), ms = all.filter(m => !m.material.transparent), set = new Set(ms), old = [], hid = [], list = [null];
   if (!ms.length) { items = []; draw(); return; }
   scene.traverse(o => { if ((o.isMesh || o.isLine || o.isPoints) && o.visible && !set.has(o)) { hid.push(o); o.visible = false; } });
-  ms.forEach((m, i) => { old.push([m.material, m.onBeforeRender]); m.material = mat; m.onBeforeRender = () => { mat.uniforms.id.value = i + 1; mat.uniformsNeedUpdate = true; }; list.push(m); });
+  ms.forEach((m, i) => { old.push([m.material, m.onBeforeRender]); const f = (m.material.userData.fat || 0) * C.fat(), bz = m.material.userData.bias || 0; m.material = mat; m.onBeforeRender = () => { mat.uniforms.id.value = i + 1; mat.uniforms.fat.value = f; mat.uniforms.bias.value = bz; mat.uniformsNeedUpdate = true; }; list.push(m); });
   const bg = scene.background, sh = renderer.shadowMap.enabled, nu = renderer.shadowMap.needsUpdate, cc = new THREE.Color(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc);
   const A = new Float32Array(w * h * 4), P = new Float32Array(w * h * 4);
   try {
@@ -83,19 +85,24 @@ function measure() {
   } finally {
     renderer.setRenderTarget(null); renderer.setClearColor(cc, ca); scene.background = bg; renderer.shadowMap.enabled = sh; renderer.shadowMap.needsUpdate = nu; ms.forEach((m, i) => { [m.material, m.onBeforeRender] = old[i]; }); hid.forEach(o => { o.visible = true; });
   }
-  const dist = camera.position.distanceTo(controls.target), tall = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / camera.zoom, far = tall > 1.45 * C.scale(), mid = tall > 0.55 * C.scale(), G = [null], key = new Map(), of = new Uint16Array(list.length);
+  const dist = camera.position.distanceTo(controls.target), tall = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / camera.zoom, les = C.lesson?.(), far = !les && tall > 1.45 * C.scale(), mid = !les && tall > 0.55 * C.scale(), G = [null], key = new Map(), of = new Uint16Array(list.length);
   const organs = ms.some(m => !/^(skeletal|connective|integ)/.test(m.userData.sys));
-  list.forEach((m, i) => { if (!m) return; const p = C.partById.get(m.userData.id); if (zone && !zone(p)) return; const e = nameOf(p, far, mid); if (!e) return; const k = e[0] + '|' + e[1];
-    if (!key.has(k)) { key.set(k, G.length); G.push({ text: e[0], side: e[1], col: '#' + (m.userData.base.color || new THREE.Color('#ccc')).getHexString(), lead: organs && (ORG.test(p.s) || (far && MAJOR.test(e[0]) && /^(arterial|venous)$/.test(p.s))) ? 1 : 0, thin: /^(arterial|venous|nervous|cord)$/.test(p.s), sel: p.id === C.selected() }); } of[i] = key.get(k); });
-  const pg = new Uint16Array(w * h); let l = w, r = 0, tt = h, bb = 0;
-  for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; pg[i] = of[id]; const x = i % w, y = h - 1 - (i / w | 0); if (x < l) l = x; if (x > r) r = x; if (y < tt) tt = y; if (y > bb) bb = y; }
+  list.forEach((m, i) => { if (!m) return; const p = C.partById.get(m.userData.id); if ((zone && !zone(p)) || C.unnamed?.(p.id)) return; const e = nameOf(p, far, mid); if (!e) return; const k = e[0] + '|' + e[1];
+    if (!key.has(k)) { key.set(k, G.length); G.push({ text: e[0], side: e[1], col: '#' + (les ? old[i - 1][0] : m.userData.base).color.getHexString(), lead: organs && (ORG.test(p.s) || (far && ((MAJOR.test(e[0]) && /^(arterial|venous)/.test(p.s)) || p.s === 'nodes_z' || (p.s === 'nerves_z' && NERVE.test(e[0]))))) ? 1 : 0, thin: /^(arterial|venous|nerv|cord|nodes)/.test(p.s), sel: p.id === C.selected() }); } of[i] = key.get(k); });
+  const ar = C.area(), pg = new Uint16Array(w * h); let l = w, r = 0, tt = h, bb = 0;
+  for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; const x = i % w, y = h - 1 - (i / w | 0); if (les && (y * cw / w < ar.tl - 12 || x * cw / w < ar.l)) continue; pg[i] = of[id]; if (x < l) l = x; if (x > r) r = x; if (y < tt) tt = y; if (y > bb) bb = y; }
   const kx = cw / w; ext = { l: l * kx, r: r * kx, t: tt * kx, b: bb * kx };
   if (far) { const v = new THREE.Vector3(); for (const m of all) if (m.material.transparent && /^skeletal/.test(m.userData.sys)) { const b = C.partById.get(m.userData.id).b; for (const x of [b[0], b[3]]) { v.set(x, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2).project(camera); const X = (v.x * 0.5 + 0.5) * cw; ext.l = Math.min(ext.l, X); ext.r = Math.max(ext.r, X); } } }
   const by = new Map();
   widest(pg, w, h, G.length).forEach(([q, x, y, n], i) => { const e = G[i]; if (!i || q < (e.thin ? 0.5 : 1) || n < (e.thin ? 12 : 22)) return; const j = (y * w + x) * 4, at = { p: new THREE.Vector3(P[j], P[j + 1], P[j + 2]), n };
     if (!by.has(e.text)) by.set(e.text, { text: e.text, col: e.col, n: 0, lead: e.lead, thin: e.thin, sel: e.sel, at: [] }); const o = by.get(e.text); o.n += n; o.sel ||= e.sel; o.at.push(at); });
   if (zone && by.size < 6) { zone = null; return measure(); }   // the reader has moved to another part of the body
-  items = [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1); }
+  // named points of the bones: shown when nothing stands in front of them
+  const mk = [], vv = new THREE.Vector3(); for (const m of C.marks?.() || []) { vv.copy(m.p).project(camera); if (vv.z > 1) continue; const x = Math.round((vv.x * 0.5 + 0.5) * w), y = Math.round((vv.y * 0.5 + 0.5) * h); if (x < 3 || y < 3 || x > w - 4 || y > h - 4) continue; if (m.n && vv.copy(camera.position).sub(m.p).normalize().dot(m.n) < -0.3) continue;
+    let ok = false; for (let a = -2; a < 3 && !ok; a++) for (let b = -2; b < 3; b++) { const j = ((y + b) * w + x + a) * 4; if (A[j + 3] > 0.5 && Math.hypot(P[j] - m.p.x, P[j + 1] - m.p.y, P[j + 2] - m.p.z) < 0.009) { ok = true; break; } } if (!ok) continue;
+    mk.push({ text: m.t, col: '#' + (old[list.findIndex(q => q && q.userData.id === m.b) - 1]?.[0].color.getHexString() || 'f0cd8f'), n: 1, lead: 0, thin: 0, sel: 0, mark: 1, at: [{ p: m.p, n: 1 }] }); }
+  items = [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1) * (les ? 1e4 : 1); }
+  if (mk.length) { mk.forEach(o => { o.rank = -1e4; }); items.push(...mk); }
   draw(); C.markDirty();
 }
 
@@ -123,7 +130,7 @@ export function draw() {
     if (y.at(-1) > box.b) { y[y.length - 1] = box.b; for (let i = y.length - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - RH + 0.3); }
     const gap = phone ? 10 : 26, X0 = s > 0 ? ext.r + gap : ext.l - gap, cr = (i, j) => { const f = (q, yy, x) => q.y + (yy - q.y) * (x - q.x) / (X0 - q.x || 1), xs = s > 0 ? Math.max(L[i].x, L[j].x) : Math.min(L[i].x, L[j].x); return (f(L[i], y[i], xs) - f(L[j], y[j], xs)) * (y[i] - y[j]) < 0; };
     for (let it = 0; it < 40; it++) { let c = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < Math.min(L.length, i + 9); j++) if (cr(i, j)) { [L[i], L[j]] = [L[j], L[i]]; c = true; } if (!c) break; }
-    const room = Math.max(phone ? 96 : 190, (s > 0 ? box.r - ext.r : ext.l - box.l) - gap), fit = (t) => Math.max(fs * 0.76, Math.min(fs, (room - 18) / (t.length * 0.56))), cut = (t) => { const n = Math.floor((room - 14) / (fit(t) * 0.54)); return t.length > n ? t.slice(0, n - 1) + '…' : t; }, T = L.map(q => cut(q.e.text)), W = Math.max(...T.map(t => t.length * fit(t))) * 0.56 + 18;
+    const room = Math.max(phone ? 96 : C.lesson?.() ? 236 : 190, (s > 0 ? box.r - ext.r : ext.l - box.l) - gap), fit = (t) => Math.max(fs * 0.76, Math.min(fs, (room - 18) / (t.length * 0.56))), cut = (t) => { const n = Math.floor((room - 14) / (fit(t) * 0.54)); return t.length > n ? t.slice(0, n - 1) + '…' : t; }, T = L.map(q => cut(q.e.text)), W = Math.max(...T.map(t => t.length * fit(t))) * 0.56 + 18;
     const X = s > 0 ? Math.min(ext.r + gap, box.r - W) : Math.max(ext.l - gap, box.l + W);
     L.forEach((q, i) => lay.push({ t: T[i], f: fit(q.e.text), c: q.e.col, x: q.x, y: q.y, X, Y: y[i], s }));
   }

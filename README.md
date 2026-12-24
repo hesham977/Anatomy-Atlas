@@ -28,5 +28,5 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 See `ATTRIBUTION.md` for data licence and credits (CC BY 4.0 attribution must stay visible).
 
 **Licence**: free to use on the website. The program code is MIT. The questions, clinical cases, diagrams and other original scientific content are all rights reserved and need written permission for any other use (see `LICENSE`).
-The anatomy data keeps the licences of its sources (CC BY 4.0 for BodyParts3D 4.0 and the Human Reference Atlas; CC BY-SA 2.1 JP for the six BodyParts3D 3.0 organs; CC BY-SA 4.0 for the added Z-Anatomy muscles); see `ATTRIBUTION.md`, and keep those credits when you reuse it.
+The anatomy data keeps the licences of its sources (CC BY 4.0 for BodyParts3D 4.0 and the Human Reference Atlas; CC BY-SA 2.1 JP for the six BodyParts3D 3.0 organs; CC BY-SA 4.0 for the added Z-Anatomy muscles, nerves, joints, lymph nodes and fasciae); see `ATTRIBUTION.md`, and keep those credits when you reuse it.
 

@@ -30,6 +30,16 @@ no shape is invented (manifest field `sm` = levels applied). Data are stored com
 structure's own box (steps of about 0.01 mm), 8-bit normals.
 Part names are the FMA/BodyParts3D English names, corrected as listed under "Scientific review"; the "Also called" line shows former names and alternatives (e.g. Fibularis = Peroneus).
 
+## Peripheral nerves, joints and ligaments, lymph nodes, fasciae, bursae, tendon sheaths, muscle attachments, named points of the bones, some vessels (Z-Anatomy)
+- Files: `data/` and `data-female/` `nerves_z`, `joints_z`, `nodes_z`, `fascia_z`, `attach_z`, `organs_z`, `endocrine_z`, `arterial_z`, `venous_z` (`.bin.gz`; `organs_z` male only) and `data-les/marks-*.json`.
+- Source: **Z-Anatomy - The libre 3D atlas of anatomy**, https://github.com/Z-Anatomy, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: "Z-Anatomy (CC BY-SA 4.0), adapted". These files stay under CC BY-SA 4.0.
+- Changes made for this atlas: fitted to the bones of the male and the female model, smoothed or simplified, names corrected against standard textbooks, muscle attachments laid on the bone surface (red origin, blue insertion), retinacula raised over their tendons.
+- Drawn for this atlas from the standard anatomical course: phrenic nerve, inferior gluteal nerve, lumbosacral trunk, flexor retinaculum of the wrist. Redrawn course on the BodyParts3D body: anterior and posterior tibial vessels, dorsalis pedis artery, fibular artery; popliteal vessels moved to their textbook order.
+- `data-female/arterial_h.bin.gz`, `data-female/venous_h.bin.gz`: vessels of BodyParts3D (CC BY 4.0) adapted from the male model.
+
+## Lectures (`lessons.js`, `data-les/`)
+- Texts, tables and picture settings written for this atlas by Prof. Hesham N. Mustafa's project and checked against standard textbooks; no text or picture of any textbook or course slide is reproduced.
+
 ## Muscles missing from BodyParts3D (Z-Anatomy)
 76 parts per body (`data/muscular_z.bin.gz`, `data-female/muscular_z.bin.gz`, entries with `"s":"muscular_z"`): latissimus dorsi, rectus abdominis, pyramidalis, internal oblique,
 transversus abdominis, quadratus lumborum, the muscles of mastication, the muscles of facial expression, occipitofrontalis with the epicranial aponeurosis, multifidus, dorsal interossei of the foot and extensor digitorum brevis.
