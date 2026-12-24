@@ -165,6 +165,7 @@ const D = {
   zoom_in: ['Zoom in', 'Zoom avant', 'Acercar', 'Aproximar', 'Vergrößern', 'تكبير', '放大', '拡大', '확대', 'ज़ूम इन'],
   zoom_out: ['Zoom out', 'Zoom arrière', 'Alejar', 'Afastar', 'Verkleinern', 'تصغير', '缩小', '縮小', '축소', 'ज़ूम आउट'],
   reset_view: ['Reset view', 'Réinitialiser la vue', 'Restablecer vista', 'Redefinir vista', 'Ansicht zurücksetzen', 'إعادة العرض', '重置视图', '表示をリセット', '보기 초기화', 'दृश्य रीसेट'],
+  big_view: ['Large picture', 'Grande image', 'Imagen grande', 'Imagem grande', 'Großes Bild', 'تكبير الصورة', '大图', '大きく表示', '크게 보기', 'बड़ा चित्र'],
   v_side: ['Side', 'Profil', 'Perfil', 'Perfil', 'Seite', 'جانبي', '侧面', '側面', '측면', 'पार्श्व'],
   split: ['Split', 'Éclater', 'Separar', 'Separar', 'Explodieren', 'تفكيك', '分离', '分解', '분리', 'अलग करें'],
   dims: ['Size (width × depth × height)', 'Taille (largeur × profondeur × hauteur)', 'Tamaño (ancho × profundidad × alto)', 'Tamanho (largura × profundidade × altura)', 'Größe (Breite × Tiefe × Höhe)', 'الأبعاد (العرض × العمق × الارتفاع)', '尺寸（宽 × 深 × 高）', '大きさ（幅 × 奥行 × 高さ）', '크기(너비 × 깊이 × 높이)', 'आकार (चौड़ाई × गहराई × ऊँचाई)'],
