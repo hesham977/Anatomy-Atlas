@@ -583,8 +583,8 @@ body.panelClosed #galScroll,body.panelClosed #galOne{inset-inline-start:0}
 #brainBar{position:fixed;z-index:13;top:calc(var(--top) + 6px);left:calc(var(--side) + 30px);right:16px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 [dir=rtl] #brainBar{left:16px;right:calc(var(--side) + 30px)} body.panelClosed #brainBar{left:16px;right:16px}
 #brainBar[hidden]{display:none}
-#bbModes,#bbViews{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);direction:ltr}
-#brainBar button{border:none;background:none;color:var(--txt);font:600 13px/1 inherit;font-family:inherit;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#bbModes,#bbViews{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;border-radius:999px;background:var(--bg1);border:1px solid var(--line2);box-shadow:var(--shadow);direction:ltr}
+#brainBar button{border:none;background:none;color:var(--txt);font:600 13px/1 inherit;font-family:inherit;padding:8px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 #brainBar button:hover{background:var(--line2)}
 #bbModes button.on{background:linear-gradient(180deg,#f0cd8f,var(--gold));color:#1b1408}
 #bbViews{padding:3px;border-radius:18px} #bbViews button{font-size:12px;padding:6px 10px;color:var(--mut)} #bbViews button.on{color:var(--txt);background:var(--line2)} #bbViews button.ax{color:var(--txt)} #bbViews button.ax.on{background:var(--gold);color:#1b1408} #bbViews button.tg.on{color:var(--gold)}
@@ -602,3 +602,12 @@ body.rad #secLabels,body.gal #secLabels,body.rad #brainBar,body.gal #brainBar{di
 body.brainView #sLabel{right:calc(100% + 1px);padding:3px 6px;font-size:11px;border-radius:8px}
 #secLabels circle.n{fill:#1b1408;stroke:#f0cd8f;stroke-width:1.2} #secLabels text.nn{font-size:8.5px;fill:#fff;stroke:none;font-weight:700}
 @media (max-width:760px){ #bbModes,#bbViews{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:none;border-radius:999px} body.brainView #sliceCtl{bottom:auto;top:var(--bbT);right:4px;padding:6px 3px} body.brainView #sliceCtl .rail{height:17vh} body.brainView #sliceCtl small{display:none} }
+#cordSec{--csbg:var(--bg1);position:fixed;z-index:14;top:calc(var(--bbT,150px) + 4px);left:calc(var(--side) + 30px);right:16px;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px;border-radius:18px;background:var(--bg1);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--txt)}
+#cordSec[hidden]{display:none} [dir=rtl] #cordSec{left:16px;right:calc(var(--side) + 30px)} body.panelClosed #cordSec{left:16px;right:16px} body.rad #cordSec,body.gal #cordSec{display:none}
+#cordSec .ct{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center} #cordSec .ct b{margin-inline-end:10px}
+#cordSec button{border:1px solid var(--line2);background:none;color:var(--txt);font:600 13px/1 inherit;font-family:inherit;padding:8px 13px;border-radius:999px;cursor:pointer} #cordSec button.on{background:linear-gradient(180deg,#f0cd8f,var(--gold));color:#1b1408} #cordSec button.x{font-size:17px;padding:5px 11px}
+#cordSec .cf2{flex:1;min-height:0;width:100%;display:flex;justify-content:center} #cordSec svg{width:100%;height:100%}
+#cordSec svg rect{stroke:none} #cordSec svg text{stroke:none!important;fill:var(--txt);font-weight:600;font-family:inherit} #cordSec svg .o{stroke:rgba(0,0,0,.45);stroke-width:calc(var(--w)*3);fill:none} #cordSec svg .l{stroke:#fff;stroke-width:var(--w);fill:none} :root[data-theme=light] #cordSec svg .l{stroke:#222} :root[data-theme=light] #cordSec svg .o{stroke:rgba(255,255,255,.7)}
+#cordSec small{color:var(--mut);text-align:center}
+@media (max-width:760px){ #cordSec{left:6px!important;right:6px!important;bottom:6px;padding:8px;overflow:auto;top:calc(var(--bbT,150px) - 10px)} #cordSec .ct b{display:none} #cordSec button{font-size:12px;padding:7px 9px} #cordSec .cf2{flex:none;height:46vw} #cordSec ol{margin:0;padding:0 0 0 22px;width:100%;box-sizing:border-box;columns:2;column-gap:22px;font-size:11px;line-height:1.35} }
+body[data-tab]:not([data-tab=explore]):not([data-tab=""]) #cordSec{display:none}

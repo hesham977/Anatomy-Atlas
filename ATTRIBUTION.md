@@ -247,3 +247,9 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - Label volume `data/brain_vol.bin.gz`: Allen Human Reference Atlas, 3D, 2020 (Allen Institute for Brain Science), CC BY 4.0, resampled to one byte per voxel.
 - Added by this atlas with position rules inside that volume (they are not separate structures in the source): the internal capsule and its limbs, external and extreme capsules, parts of the corpus callosum and fornix, septum pellucidum, interthalamic adhesion, forceps minor and major.
 - Functional areas with Brodmann numbers are approximate: they follow the gyri of the source, not cytoarchitectonic borders.
+
+## Spinal cord, nerve roots, cranial nerves, nuclei and tracts (ui40)
+- `data/cord.bin.gz`, `data-female/cord.bin.gz` (ids `CORD_`): drawn for this atlas by `tools/build_cord.py` (with `track.py`, `spine.py`, `canal.py`). No picture or mesh of another atlas or book was copied.
+- **Cord and roots:** the axis of the vertebral canal, the intervertebral foramina and the anterior sacral foramina were measured on each model's own vertebrae; the 31 pairs of roots leave through them. Male segments use the vertebral levels of the Human Reference Atlas female cord (Visible Human Female, CC BY 4.0), which is kept for the female body. Calibre of roots and filum is schematic. The female donor has an extra lumbar-type vertebra; the pair below it is named S1.
+- **Cranial nerves, nuclei and tracts:** schematic shapes placed inside the Allen Human Reference Atlas 3D 2020 brain (CC BY 4.0); every nucleus was checked to lie in its part of the brain stem and every cisternal nerve course to lie outside the brain tissue of the label volume.
+- **Cross-sections of the cord** (`cordsec.js`): original schematic drawings.
