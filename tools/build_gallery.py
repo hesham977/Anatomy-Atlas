@@ -28,6 +28,9 @@ def rl(s): return re.sub(r'\b(?=[IVXl]*l)(?=[IVXl]{2,5}\b)[IVXl]+\b',lambda w:w[
 MED=[(r'\bmedial( temporal gyr| frontal gyr| cerebral arter| cranial foss| nasal concha| lobe\b| lobar bronch| laryngeal gland)','middle'),(r'\bmiddle( (?:ante)?brachial cutaneous| palpebral| cord\b)','medial'),(r'\bmedial( aperture fourth)','median')]
 def med(s):
     for rx,w in MED: s=re.sub(rx,lambda z:(w.capitalize() if z[0][0].isupper() else w)+z[1],s,flags=re.I)
+    c=lambda w:(lambda z:w.capitalize() if z[0][0].isupper() else w)
+    for rx,w in ((r'\bmedial(?= supraclavicular)','middle'),(r'\bmiddle(?= (?:hyothyroid|cricothyroid) lig)','median'),(r'\bcutaneus\b','cutaneous'),(r'\bof of\b','of'),
+                 (r'\bminor(?= occipital nerve)','lesser'),(r'\bclavicula\b','clavicle'),(r'\bbronchiomediastinal','bronchomediastinal'),(r'\bpenis artery','artery of penis'),(r'\bjoint capsule (?:of coccyx|coxae)','capsule of hip joint'),(r'\bmiddle(?= sacral)','median'),(r'\bmajor(?= occipital nerve)','greater'),(r'\blateral rectus capitis muscle','rectus capitis lateralis muscle'),(r'\banterior rectus capitis(?= muscle)','rectus capitis anterior'),(r'\btransversa colli','transverse colli'),(r'\belevator muscle of rib','levator costarum muscle'),(r'(?<=[a-z])\((?=[a-z]{3})',' ('),(r' +\)',')')): s=re.sub(rx,c(w),s,flags=re.I)
     return re.sub(r'([Ee]thmoidal (?:air )?cells?) \(medial\)',r'\1 (middle)',s)
 # Latin "colli" (of the neck) was translated as "superficial" in the source legends (fascia colli, vasa transversa colli, n. cutaneus colli, r. colli n. facialis)
 def neck(s):

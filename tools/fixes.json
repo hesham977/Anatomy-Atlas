@@ -46,10 +46,10 @@
 },
 "32-7": {
 "14": "Arch of cervical vertebra III (cut across)",
-"18": "Root arch of cervical vertebra IV",
+"18": "Pedicle of arch of cervical vertebra IV",
 "19": "Anterior tubercle cervical vertebra IV",
 "21": "Posterior tubercle cervical vertebra IV",
-"24": "Root arch of cervical vertebra V",
+"24": "Pedicle of arch of cervical vertebra V",
 "26": "Superior articular surface of cervical vertebra VI"
 },
 "30-6": {
@@ -227,13 +227,15 @@
 "4": "Body of vertebra L. V (cut in sagittal plane)"
 },
 "79-1": {
-"13": "Spinalis thoracis muscle"
+"13": "Spinalis thoracis muscle",
+"12": "Longissimus thoracis muscle"
 },
 "218-7": {
 "15": "Upper pointer: Inferior articular process vertebra Th. IX • Lower pointer: Superior articular process vertebra Th. X"
 },
 "126A-6": {
-"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX"
+"3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
+"19": "Upper pointer: Quadratus lumborum muscle • Lower pointer: Psoas major muscle"
 },
 "220-5": {
 "3": "Upper pointer: Body of vertebra Th. VIII (pointer on anterior longitudinal ligament) • Lower pointer: Intervertebral disc Th. VIII-IX",
@@ -444,7 +446,8 @@
 "20": "Flaccid part of tympanic membrane"
 },
 "67-5": {
-"15": "Sternohyoid muscle (visible beneath cervical fascia)"
+"15": "Sternohyoid muscle (visible beneath cervical fascia)",
+"3": "Filament of cutaneous colli nerve"
 },
 "67-7": {
 "10": "Remnant of cervical fascia which covered sternocleidomastoid muscle and continued superiorly as the parotidomasseteric fascia"
@@ -466,5 +469,134 @@
 },
 "212-4": {
 "2": "Cervical fascia (deep lamina of external layer)"
+},
+"66-5": {
+"22": "Upper pointer: Cartilaginous part auditory tube • Lower pointer: Pharyngeal opening of auditory tube",
+"20": "Lateral plate of cartilaginous auditory tube"
+},
+"72-2": {
+"23": "Upper pointer: Anterior lip of pharyngeal opening of auditory tube • Lower pointer: Levator cushion (prominence overlying levator veli palatini muscle)",
+"24": "Upper pointer: Posterior lip of pharyngeal opening of auditory tube • Lower pointer: Salpingopharyngeal fold",
+"4": "Agger nasi (nasal ridge)",
+"8": "Limen nasi (rim of vestibule)",
+"22": "Pharyngeal opening of auditory tube"
+},
+"65-4": {
+"24": "External acoustic meatus"
+},
+"70-2": {
+"12": "Anterior and middle palatine nerves",
+"24": "Upper pointers: Dorsal lingual branches of lingual artery • Lower pointer: Lesser horn hyoid bone"
+},
+"68-7": {
+"19": "Upper pointer: Sphenomandibular ligament • Middle pointer: Inferior alveolar artery (course within mandibular canal obscured by inferior alveolar nerve) • Lower pointer: Inferior alveolar nerve"
+},
+"69-1": {
+"10": "Lower molar II (tilted anteriorly as result of extraction of first molar)"
+},
+"71-1": {
+"21": "Angular artery and vein"
+},
+"71-5": {
+"25": "Palatine mucosa"
+},
+"71-6": {
+"16": "Pharyngeal opening of auditory tube"
+},
+"72-1": {
+"6": "Mucosal membrane of nasal septum (attached surface)"
+},
+"72-3": {
+"21": "Mucosa of pharynx",
+"26": "Tensor veli palatini muscle",
+"27": "Levator veli palatini muscle",
+"29": "Superior pharyngeal constrictor muscle",
+"32": "Upper pointer: Glossopalatine muscle • Lower pointer: Site of palatine tonsil (resected)",
+"35": "Submandibular gland",
+"36": "Glossopharyngeal nerve (IX)",
+"37": "Hypoglossal nerve (XII)",
+"38": "Left pointer: Lingual nerve • Right pointer: Submandibular ganglion"
+},
+"72-5": {
+"1": "Orbicularis oculi muscle",
+"2": "Apex of nose",
+"3": "Levator labii superioris muscle (quadratus labii superioris)",
+"4": "Zygomaticus major muscle",
+"7": "Depressor anguli oris (triangularis) muscle",
+"8": "Depressor labii inferioris muscle (quadratus labii inferioris)",
+"14": "Sternocleidomastoid muscle (covered by cervical fascia)",
+"18": "Great auricular nerve (covered by fascia)",
+"21": "Cervical fascia covering posterior cervical triangle"
+},
+"72-6": {
+"1": "Cervical fascia (middle layer over infrahyoid muscles)",
+"11": "Cervical fascia (external layer, cut in a manner to show its continuity around the medial border of the sternocleidomastoid muscle with the deep lamina of this fascia, as well as its extension"
+},
+"72-7": {
+"2": "Cervical fascia (external layer)",
+"10": "Deltopectoral triangle",
+"13": "Cutaneous colli nerve (lower pointer indicates a long terminal branch, present bilaterally, which turned sharply and descended along the sternocleidomastoid muscle to the skin over the sternum)",
+"14": "Cervical fascia (middle layer over infrahyoid muscles in anterior cervical triangle)"
+},
+"73-1": {
+"3": "Marginal mandibular branch of facial nerve",
+"4": "Anastomosis of transverse cervical (cutaneous colli) nerve with facial nerve"
+},
+"73-3": {
+"7": "Deep lymphatic vessel (amber colored streaks within fascia)"
+},
+"75-1": {
+"5": "Anterior branch superior thyroid artery",
+"8": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+},
+"75-4": {
+"9": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+},
+"77-1": {
+"14": "Right bronchomediastinal trunk (lymphatic; duplicated)"
+},
+"76-5": {
+"20": "Transverse cervical artery"
+},
+"77-4": {
+"11": "Cricothyroid ligament"
+},
+"77-5": {
+"11": "Upper pointer: Area of attachment of deep fibers of cricothyroid muscle • Lower pointer: Thyroid articular surface of cricoid cartilage"
+},
+"77-7": {
+"24": "Thyroid articular surface of cricoid cartilage",
+"27": "Esophageal branches of recurrent laryngeal nerve"
+},
+"78-2": {
+"1": "Upper pointer: Rostrum of sphenoid • Lower pointer: Nasal part pharynx"
+},
+"79-2": {
+"9": "Longissimus capitis muscle"
+},
+"79-3": {
+"8": "Longissimus capitis muscle",
+"17": "Greater occipital nerve"
+},
+"79-4": {
+"9": "Longissimus capitis muscle"
+},
+"79-6": {
+"4": "Longissimus capitis muscle (cut across)"
+},
+"80-3": {
+"13": "Longissimus capitis muscle"
+},
+"208-5": {
+"14": "Sacral cornu (horn)"
+},
+"154-3": {
+"3": "Auricular surface"
+},
+"3-2": {
+"30": "Opening of cerebral aqueduct (aditus ad aqueductum cerebri)"
+},
+"131-7": {
+"21": "Anulus fibrosus of intervertebral disc Th. V-VI"
 }
 }
