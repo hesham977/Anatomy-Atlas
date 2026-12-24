@@ -215,7 +215,10 @@ function sectionItems() {
 /* ---------------------------------------------------------------- whole brain: gyri, lobes, functional areas, ventricles, brain stem
    The names come from a small off-screen picture in which every pixel knows its part, its functional area and its place, so only what is visible is named. */
 let mode = 'gyri', medial = false, kind = 'brain';
-export const MODES = [['gyri', 'Gyri & sulci'], ['lobes', 'Lobes'], ['func', 'Functional areas'], ['vent', 'Ventricles'], ['stem', 'Brain stem'], ['nerves', 'Cranial nerves'], ['nuc', 'CN nuclei'], ['cord', 'Spinal cord'], ['motor', 'Motor tract'], ['sens', 'Sensory tracts'], ['sec', 'Sections']];
+export const GROUPS = [['Cerebrum', [['gyri', 'Gyri & sulci'], ['lobes', 'Lobes'], ['func', 'Functional areas'], ['wm', 'White matter fibres']]], ['Deep brain', [['bg', 'Basal nuclei'], ['thal', 'Thalamus'], ['hypo', 'Hypothalamus & pituitary'], ['limb', 'Limbic system'], ['vent', 'Ventricles']]],
+  ['Brain stem', [['stem', 'Parts'], ['nerves', 'Cranial nerves'], ['nuc', 'CN nuclei'], ['ret', 'Reticular formation']]], ['Cerebellum', [['cbl', 'Lobes, nuclei & peduncles'], ['cbt', 'Connections']]], ['Spinal cord', [['cord', 'Cord & roots']]],
+  ['Pathways', [['motor', 'Corticospinal'], ['desc', 'Other descending'], ['sens', 'Ascending'], ['vis', 'Visual'], ['aud', 'Auditory'], ['olf', 'Olfactory']]], ['Vessels & meninges', [['art', 'Arteries'], ['dura', 'Dura & sinuses']]], ['Sections', [['sec', 'Sections']]]];
+export const MODES = GROUPS.flatMap(g => g[1]);
 export const getMode = () => mode;
 /* the same study view for the reproductive system: sections and dissections of the 'repro_s' layer */
 const R_ = {
@@ -262,18 +265,98 @@ const table = () => mode === 'lobes' ? LOBE : mode === 'vent' ? VENT : mode === 
 const CORTEX = /gyr|lobule|cuneus|pole|opercul|planum|fusiform|erebellum|vermis|insula/i;
 /* spinal cord, cranial nerves, nuclei and tracts: the 'cord' layer (and the cord segments of the female body) */
 const isCord = (p) => p.s === 'cord' || /^VH_F_.*spinal/i.test(p.id), isBone = (p) => p.s === 'skeletal' && /vertebra|^sacrum|^coccyx|^atlas|^axis/i.test(p.n) && !/disc/i.test(p.n);
+/* ---------------------------------------------------------------- arteries, meninges, fibres, special senses, cerebellum ...: the 'neuro' layer (tools/build_neuro.py)
+   Every mode: list of pictures [key, button, parts of the 'neuro' layer, parts of the 'cord' layer, look of the brain, box to fill the screen with]. */
+const GL = (o = 0.06, c = '#d9c4bb') => (n) => /capsule|White matter|ventricle|aqueduct|canal/.test(n) ? null : [c, CORTEX.test(n) ? o * 0.8 : o];
+const only = (rx, rest) => (n) => rx.test(n) ? [null, 1] : rest ? rest(n) : null;
+const SOL = (n) => /capsule|White matter/.test(n) ? null : ['#dcc6b4', 1];
+const STEMG = (o) => (n) => STEM.some(e => e[2].test(n)) && !/halam|geniculate|Pineal|Habenul|region|ventricle/.test(n) ? ['#e2cbb8', o] : null;
+const TH = /\bthalamus$|^Midline nuclear|^Pulvinar|^Ventral |^Mediodorsal|^Anterior nuclear|^Lateral (dorsal|posterior)|geniculate|^Centromedian|^Parafascicular/;
+const CORTEXV = /^NV_(a_(a|m|p)_|a_(a1|m1|p1|sca|pica|aica)_)/;
+// thalamic nuclei: limbic and association violet-green, motor relays orange-red, sensory relays blue, vision and hearing yellow
+const TC = (n) => [[/^Anterior nuclear/, '#e0607a'], [/^Mediodorsal/, '#8d62cf'], [/^Ventral anterior/, '#f2b04e'], [/^Ventral lateral/, '#e8823c'], [/^Ventral posterior lateral/, '#3f7fe6'], [/^Ventral posterior medial/, '#6fc3f0'], [/^Pulvinar/, '#58b08a'], [/^Lateral posterior/, '#9ed08a'], [/^Lateral dorsal/, '#cfe39a'], [/lateral geniculate/, '#f2d34a'], [/^Medial geniculate/, '#c98a2e'], [/^Centromedian/, '#d98fb8'], [/^Parafascicular/, '#b06a94'], [/^Midline|reuniens/, '#a9a0b8']].find(e => e[0].test(n))?.[1] || '#cbb8d8';
+const NM = {
+  art: [['cow', 'Circle of Willis', /^NV_a_(ica|oph|pcom|a1|acom|bas|m1|vert|p1|sca|aica|pica|lab|pon|acha)/, /^CORD_chiasm/, STEMG(0.16), /^NV_a_(pcom|acom|bas|m1|p1|sca|aica)/], ['cort', 'Cortical branches', CORTEXV, null, SOL, 'brain'], ['terr', 'Territories', CORTEXV, null, (n) => SOL(n) && ['terr', 1], 'brain'], ['deep', 'Deep branches', /^NV_a_(ica|acha|a1|acom|m1|heub|len|p1|p_c|bas|pcom)/, null, only(/audate|utamen|globus|\bthalamus$|accumb/, GL(0.05)), 'deep'], ['bs', 'Brain stem', /^NV_a_(bas|vert|pica|aica|lab|pon|sca|p1|asa|psa)/, null, (n) => STEM.some(e => e[2].test(n)) && !/halam|region/.test(n) || /erebell|ermis/.test(n) ? ['#dcc6b4', 1] : null, 'bs'], ['cord', 'Cord', /^NV_a_(asa|psa|rad|adam|vert|bas)/, /^CORD_seg|^VH_F_/, STEMG(0.3), /^NV_a_(asa|psa)/]],
+  dura: [['fold', 'Dural folds', /^NV_d_/, null, GL(0.05), 'brain'], ['sin', 'Venous sinuses', /^NV_v_(?!scv|mcv|tro|lab|icv|bas)|^NV_v_gra/, null, GL(0.07), 'brain'], ['all', 'Folds + sinuses', /^NV_(d_|v_(?!scv|mcv|tro|lab|icv|bas))/, null, GL(0.05), 'brain'], ['vein', 'Cerebral veins', /^NV_v_(scv|mcv|tro|lab|sss|conf|occ|tra|sig)/, null, SOL, 'brain'], ['dv', 'Deep veins', /^NV_v_(icv|bas|gal|str|iss|conf|sss)/, null, only(/\bthalamus$|audate/, GL(0.05)), 'brain']],
+  wm: [['ass', 'Association', /^NV_w_(slf|arc|unc|cin|ilf|fof|per|uf)/, null, GL(0.06), 'brain'], ['com', 'Commissural', /^NV_w_(fmin|fmaj|ros|tr|tap|ac|ac2|pc|hc|fc)/, null, GL(0.06), 'brain'], ['pro', 'Projection', /^NV_w_cr/, /^CORD_cst/, only(/audate|utamen|globus|\bthalamus$/, GL(0.05)), 'brain'], ['cc', 'Corpus callosum', /^NV_w_(fmin|fmaj|ros|tr|tap)/, null, only(/^Corpus callosum/, GL(0.04)), 'brain']],
+  bg: [['all', 'All', null, null, only(/audate|utamen|globus|laustrum|mygdal|\bthalamus$|^Subthalamic|^Substantia nigra|accumbens/, GL(0.03)), 'deep'], ['str', 'Corpus striatum', null, null, only(/audate|utamen|globus|accumbens/, GL(0.03)), 'deep'], ['ic', 'With internal capsule', null, null, (n) => /audate|utamen|globus|\bthalamus$/.test(n) ? [null, 1] : /internal capsule/.test(n) ? ['#fff1cf', 1] : GL(0.05)(n), 'deep']],
+  thal: [['nuc', 'Nuclei', null, null, (n) => TH.test(n) ? [TC(n), 1] : null, 'thal'], ['con', 'With third ventricle & pineal', null, null, (n) => TH.test(n) ? [TC(n), 1] : /^Pineal|^Habenul|hypothal/i.test(n) ? [null, 1] : /^Third|aqueduct/.test(n) ? ['#5a9fe0', 1] : null, 'thal']],
+  hypo: [['nuc', 'Nuclei', /^NV_h_(?!sht|sha|por|post|ant)/, /^CORD_chiasm/, (n) => /^(Midbrain|Cerebral ped|Superior coll|Pineal|Anterior comm)/.test(n) ? ['#dcc6b4', 0.25] : GL(0.035)(n), 'hypo'], ['neu', 'Neural route', /^NV_h_(so|pv|sht|post|ant|inf)/, /^CORD_chiasm/, GL(0.03), 'hypo'], ['por', 'Portal route', /^NV_h_(post|ant|inf|sha|por|arc)|^NV_a_ica/, /^CORD_chiasm/, GL(0.03), 'hypo']],
+  limb: [['all', 'Structures', /^NV_l_(st|fx|mb|mtt|sm|vaf)/, null, only(/ippocamp(us|al area)$|mygdal|^(Anterior|Posterior|Isthmus of) cingulate|arahippocampal|^Anterior nuclear|^Septal|ubcallosal|mbiens/, GL(0.05)), 'brain'], ['pap', 'Papez circuit', /^NV_l_(fx|mb|mtt|atr)|^NV_w_cin/, null, only(/ippocampus$|^Anterior nuclear/, GL(0.05)), 'brain']],
+  ret: [['all', 'Columns & nuclei', /^NV_r_(?!ara)/, null, STEMG(0.13), 'bs'], ['ara', 'Activating system', /^NV_r_/, null, (n) => /\bthalamus$/.test(n) ? [null, 0.35] : GL(0.05)(n), 'brain']],
+  cbl: [['lobe', 'Lobes', null, null, (n) => /erebell(?!ar ped)|ermis/.test(n) && !/nuclei|peduncle/.test(n) ? ['lobe', 1] : null, 'cb'], ['zone', 'Vermis & zones', null, null, (n) => /ermis$|ermis of|^Lateral hemisphere of/.test(n) ? [{ C: '#e0574c', P: '#f2b04e', L: '#5b93d6' }[n[0]], 1] : null, 'cb'], ['nuc', 'Deep nuclei', /^NV_c_(den|emb|glo|fas)/, null, (n) => /erebell(?!ar ped)|ermis/.test(n) && !/nuclei|peduncle/.test(n) ? ['#d9b9a4', 0.12] : STEMG(0.12)(n), 'cbn'], ['ped', 'Peduncles', null, null, (n) => /cerebellar peduncle/.test(n) ? [/^Sup/.test(n) ? '#e0574c' : /^Mid/.test(n) ? '#4f8fe0' : '#62b56a', 1] : /erebell(?!ar ped)|ermis/.test(n) && !/nuclei/.test(n) ? ['#d9b9a4', 0.10] : STEM.some(e => e[2].test(n)) && !/halam|geniculate|Pineal|Habenul|region|ventricle|tract/.test(n) ? ['#dcc6b4', 1] : null, 'cbn']],
+  cbt: [['aff', 'Afferent', /^NV_c_(cpc|oli|psc|asc|ccb|ves)/, null, GL(0.05), 'brain'], ['eff', 'Efferent', /^NV_c_(dtt|ger|den|emb|glo|fas|fab)/, null, only(/^Red nucleus|^Ventral lateral/, GL(0.05)), 'brain'], ['sp', 'Spinocerebellar', /^NV_c_(psc|asc|ccb)/, /^CORD_ghost/, STEMG(0.1), 'bs']],
+  desc: [['bs', 'Brain stem', /^NV_t_(rub|tec|ves|prs|mrs|mlf)/, /^CORD_ghost/, only(/^Red nucleus|^Superior coll/, STEMG(0.09)), 'bs'], ['lat', 'Lateral group', /^NV_t_rub/, /^CORD_(ghost|lcst|dec|cst_(leg|arm|trunk))/, only(/^Red nucleus/, STEMG(0.09)), 'bs'], ['med', 'Medial group', /^NV_t_(tec|ves|prs|mrs)/, /^CORD_(ghost|acst)/, only(/^Superior coll/, STEMG(0.09)), 'bs'], ['all', 'Whole length', /^NV_t_(rub|tec|ves|prs|mrs)/, /^CORD_ghost/, only(/^Red nucleus|^Superior coll/, STEMG(0.09)), /^NV_t_(ves|rub)/]],
+  vis: [['all', 'Whole pathway', /^NV_s_(eye|ret|unc|crs|lg|orp|orl|orm)/, null, (n) => /^(Cuneus|Lingual|Occipital pole)/.test(n) ? ['#e8c86a', 0.35] : GL(0.05)(n), 'brain'], ['rad', 'Optic radiation', /^NV_s_(unc|crs|lg|orp|orl|orm)/, null, (n) => /^(Cuneus|Lingual|Occipital pole)/.test(n) ? ['#e8c86a', 0.35] : /ventricle/.test(n) ? ['#7fb8e6', 0.3] : GL(0.05)(n), 'brain'], ['lr', 'Light reflex', /^NV_s_(eye|unc|crs|pt|ptn|ptc|cg|cn3|scn|sc|lg)/, /^CORD_n_ew/, STEMG(0.1), /^NV_s_(eye|sc|lg)/]],
+  aud: [['all', 'Whole pathway', /^NV_s_(coc|spg|cnc|cnu|sol|tz|ips|ll|ic|bic|mg|acr)/, null, (n) => /^Transverse temporal/.test(n) ? ['#e35fa0', 1] : GL(0.05)(n), 'brain'], ['bs', 'Brain stem part', /^NV_s_(coc|spg|cnc|cnu|sol|tz|ips|ll|ic|bic|mg)/, null, STEMG(0.1), 'bs']],
+  olf: [['all', 'Pathway', /^NV_s_(onv|ob|los|mos|pir|ent)|^NV_w_ac2/, null, only(/^Amygdaloid/, GL(0.06)), 'olf']],
+};
+const NMK = Object.keys(NM);
+export const NEURO = new Set(NMK);
+const isN = (p) => p.s === 'neuro';
+const nsub = () => NM[mode] && (NM[mode].find(e => e[0] === zoomK) || NM[mode][0]);
+export const nModeOf = (p) => { for (const m of NMK) for (const e of NM[m]) if (e[2]?.test(p.id) && !/^(cow|sin|all)$/.test(e[0]) || (e[2]?.test(p.id) && e === NM[m][0])) return [m, e[0]]; for (const m of NMK) for (const e of NM[m]) if (e[2]?.test(p.id)) return [m, e[0]]; return p.id.startsWith('NV_t_ttl') || p.id.startsWith('NV_t_s') ? ['sens', 'brain'] : ['desc', 'bs']; };
+// lobes of the cerebellum and arterial territories, by position in brain millimetres (approximate borders)
+const TCOL = { ACA: '#e8705f', MCA: '#6fa6ec', PCA: '#5cc084', SCA: '#a3cc5a', AICA: '#c98a4a', PICA: '#f0c274', BA: '#d9b26a', VA: '#e8cf9a', AN: '#e07a6c', PO: '#6aa3d8', FN: '#f2c84a' };
+const TNAME = { ACA: 'Territory of anterior cerebral artery', MCA: 'Territory of middle cerebral artery', PCA: 'Territory of posterior cerebral artery', SCA: 'Territory of superior cerebellar artery', AICA: 'Territory of anterior inferior cerebellar artery', PICA: 'Territory of posterior inferior cerebellar artery', BA: 'Pontine branches of basilar artery', VA: 'Vertebral, anterior spinal artery and PICA', AN: 'Anterior lobe', PO: 'Posterior (middle) lobe', FN: 'Flocculonodular lobe' };
+const TK = Object.keys(TCOL);
+function terr(n, x, y, z) {
+  x = Math.abs(x);
+  if (/erebell|ermis/.test(n)) return y > -60 && z < -30 - (y + 60) * 0.12 && x > 13 ? 'AICA' : z > -33 - Math.max(0, x - 10) * 0.12 ? 'SCA' : 'PICA';
+  if (/pons|Pontine|Middle cerebellar/i.test(n)) return 'BA'; if (/medulla|olive|Inferior cerebellar ped|Pyramid/i.test(n)) return 'VA';
+  if (/idbrain|olliculus|peduncle|retectal|nigra|ed nucleus|Pineal|geniculate|halamus|ippocamp|arahippocampal|erirhinal|usiform|uneus$|^Cuneus|ingual|ccipital|^Inferior temporal|^Isthmus/.test(n) && !/^Precuneus/.test(n)) return 'PCA';
+  if (/^Precuneus|ingulate|rectus|ubcallosal|^Superior frontal|^Medial orbital|aracentral|^Rostral|^Corpus/.test(n)) return 'ACA';
+  if (/^(Precentral|Postcentral|Superior parietal|Middle frontal)/.test(n)) return x < 25 && z > 55 ? 'ACA' : 'MCA'; if (/^Frontal pole|rontomarginal/.test(n)) return x < 22 ? 'ACA' : 'MCA';
+  return 'MCA';
+}
+const lobeC = (n, x, y, z) => { x = Math.abs(x); if ((x > 13 && y > -49 && z < -40) || (x < 7 && y > -55 && z < -34)) return 'FN'; return y > -73 + 0.62 * x && z > -31 ? 'AN' : 'PO'; };
+function byPlace(m, p, k) {                          // colours per corner of the mesh
+  const key = 'col_' + k, G = m.geometry; if (!m.userData[key]) {
+    const P = G.attributes.position, c = new Float32Array(P.count * 3), id = new Uint8Array(P.count), v = _p(), q = new C.THREE.Color(), M = mat(p.id.endsWith('_L') ? 'L' : 'R').f, n = core(p); m.updateMatrixWorld();
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld).applyMatrix4(M); const t = (k === 'terr' ? terr : lobeC)(n, v.x, v.y, v.z); q.set(TCOL[t]); c.set([q.r, q.g, q.b], i * 3); id[i] = 32 + TK.indexOf(t); }
+    m.userData[key] = [new C.THREE.BufferAttribute(c, 3), new C.THREE.BufferAttribute(id, 1)];
+  }
+  if (G.attributes.color !== m.userData[key][0]) { m.userData.fa0 ||= G.attributes.fa || null; m.userData.colFor = key; G.setAttribute('color', m.userData[key][0]); G.setAttribute('fa', m.userData[key][1]); }
+}
+function restoreFa(m) { if (m.userData.colFor) { m.geometry.deleteAttribute('color'); if (m.userData.fa0) m.geometry.setAttribute('fa', m.userData.fa0); else m.geometry.deleteAttribute('fa'); m.userData.colFor = null; } }
+function neuroMaterial(m, p) {
+  if (isN(p)) return /^NV_d_/.test(p.id) ? glassMat(p.col, zoomK === 'all' ? 0.3 : 0.62, true) : /^NV_s_eye/.test(p.id) ? glassMat(p.col, 0.22) : null;
+  if (isCord(p)) return kindC(p) === 'gh' ? glassMat('#e9d9c6', 0.14) : kindC(p) === 'seg' ? get('segN', '#e2cbb8', {}, m) : null;
+  const n = core(p), s = nsub()[4](n); if (!s) return null;
+  if (s[0] === 'terr' || s[0] === 'lobe') { byPlace(m, p, s[0]); return get('terr', '#ffffff', { vertexColors: true }, m); }
+  if (s[1] < 1) return glassMat(s[0] || p.col, s[1]); return s[0] ? get('n' + s[0], s[0], {}, m) : null;
+}
+function neuroHides(p) {
+  const e = nsub(); if (isN(p)) return !e[2]?.test(p.id) || (medial && p.id.endsWith('_R')) || (medial && e[0] === 'cort' && /^NV_a_m/.test(p.id)); if (isCord(p)) return !e[3]?.test(p.id);
+  return !isBrain(p) || !e[4](core(p)) || (medial && p.id.endsWith('_R'));
+}
+const NBOX = { deep: [[-46, -52, -26], [46, 34, 32]], thal: [[-27, -36, -14], [27, 2, 20]], hypo: [[-15, -18, -36], [15, 9, 0]], cb: [[-58, -106, -64], [58, -22, 2]], cbn: [[-46, -96, -70], [46, -12, -4]], olf: [[-34, -24, -48], [34, 52, 0]], bs: [[-24, -52, -72], [24, -2, 8]] };
+export function neuroBox(boxOf) {                    // corners to fill the screen with
+  const e = nsub()[5]; if (e === 'brain') return null; const b = new C.THREE.Box3();
+  if (NBOX[e]) for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) b.expandByPoint(toBody(NBOX[e][x][0], NBOX[e][y][1], NBOX[e][z][2])); else for (const p of C.partById.values()) if (isN(p) && e.test(p.id)) b.union(boxOf(p));
+  return b;
+}
+const NNAME = [[/^NV_s_unc/, 'Uncrossed fibres (temporal half of retina)'], [/^NV_s_crs/, 'Crossed fibres (nasal half of retina)'], [/^NV_s_orp/, 'Optic radiation: upper fibres'], [/^NV_s_orl/, "Optic radiation: Meyer's loop"], [/^NV_s_orm/, 'Optic radiation: macular fibres'], [/^NV_s_acr/, 'Acoustic radiation'], [/^NV_s_tz/, 'Trapezoid body (crossing cochlear fibres)'], [/^NV_s_cn3/, 'Oculomotor nerve: parasympathetic fibres'], [/^NV_s_pt_/, 'Fibres to the pretectal nucleus'], [/^NV_s_ptc/, 'Fibres to both Edinger-Westphal nuclei'], [/^NV_s_pir/, 'Primary olfactory cortex (uncus)'],
+  [/^NV_c_dtt/, 'Dentatothalamic pathway'], [/^NV_c_ger/, 'Globose-emboliform-rubral pathway'], [/^NV_c_cpc/, 'Corticopontocerebellar pathway'], [/^NV_c_oli/, 'Olivocerebellar (climbing) fibres'], [/^NV_c_psc/, 'Posterior spinocerebellar tract'], [/^NV_c_asc/, 'Anterior spinocerebellar tract'], [/^NV_c_ccb/, 'Cuneocerebellar tract'], [/^NV_c_ves/, 'Vestibulocerebellar fibres'], [/^NV_c_fab/, 'Fastigial efferents'],
+  [/^NV_t_rub/, 'Rubrospinal tract'], [/^NV_t_tec/, 'Tectospinal tract'], [/^NV_t_ves/, 'Vestibulospinal tract (lateral)'], [/^NV_t_prs/, 'Pontine (medial) reticulospinal tract'], [/^NV_t_mrs/, 'Medullary (lateral) reticulospinal tract'], [/^NV_t_ttl/, 'Trigeminal lemniscus'], [/^NV_w_tr/, 'Fibres of the trunk (body)'], [/^NV_w_fmin/, 'Forceps minor (genu)'], [/^NV_w_fmaj/, 'Forceps major (splenium)'], [/^NV_w_ros/, 'Fibres of the rostrum'], [/^NV_w_tap/, 'Tapetum'], [/^NV_w_cr/, 'Corona radiata'], [/^NV_w_ac2/, 'Anterior commissure: anterior bundle'], [/^NV_w_ac/, 'Anterior commissure'],
+  [/^NV_l_fx/, 'Fornix (fimbria, crus, body, column)'], [/^NV_l_atr/, 'Thalamocingulate fibres'], [/^NV_l_sm/, 'Stria medullaris thalami & habenula'], [/^NV_r_ara/, 'Ascending reticular activating system'], [/^NV_r_mdl/, 'Medial column (large neurons)'], [/^NV_r_lat/, 'Lateral column (small neurons)'], [/^NV_r_med/, 'Median column (raphe nuclei)'], [/^NV_a_p_c/, 'Thalamoperforating & posterior choroidal arteries'], [/^NV_a_a_fr/, 'ACA: orbital & frontopolar branches'], [/^NV_a_a_ip/, 'ACA: internal parietal branches'], [/^NV_a_adam/, 'Artery of Adamkiewicz (great radicular)'], [/^NV_a_rad/, 'Radicular arteries'], [/^NV_a_a1_/, 'Anterior cerebral artery'], [/^NV_a_m1/, 'Middle cerebral artery (M1)'], [/^NV_a_m2/, 'Middle cerebral artery, insular part (M2)'], [/^NV_a_p_cal/, 'PCA: calcarine branch'], [/^NV_a_p_po/, 'PCA: parieto-occipital branch'], [/^NV_a_p_t/, 'PCA: temporal branches'], [/^NV_h_sht/, 'Hypothalamohypophysial tract'], [/^NV_h_tm/, 'Tuberomammillary & lateral tuberal nuclei'], [/^NV_t_mlf/, 'Medial longitudinal fasciculus (MLF)'], [/^NV_t_ste/, 'Spinotectal & spinoreticular fibres']];
+const neuroLabel = (p) => { const e = NNAME.find(e => e[0].test(p.id)); return [e ? e[1] : core(p).replace('middle cerebral artery', 'MCA').replace(/^Middle cerebral artery: (.)/, (a, b) => 'MCA: ' + b).replace(/ \((right|left) half\)/, ''), p.col]; };
+const NMARK = {
+  'vis:all': [['Optic chiasm', 0, 5.6, -19.5], ['Optic nerve', -20, 34, -31], ['Optic tract', -13, -8, -16], ['Visual cortex (calcarine sulcus)', -6, -90, 3]], 'vis:lr': [['Optic chiasm', 0, 5.6, -19.5], ['Iris: sphincter pupillae', -31, 71, -37]], 'aud:all': [['Auditory cortex (transverse temporal gyrus, BA 41, 42)', -47, -20, 10]], 'olf:all': [['Anterior perforated substance', -15, 5, -17]],
+  'wm:pro': [['Internal capsule', -20, -8, 8], ['Crus cerebri', -13, -16, -15]], 'dura:fold': [['Tentorial notch', -21, -26, -16]], 'limb:pap': [['Cingulate gyrus', -8, 8, 36], ['Entorhinal cortex', -24, -12, -25]], 'cbt:eff': [['Motor cortex', 34, -18, 60], ['Superior cerebellar peduncle', -5, -40, -21], ['Decussation of superior cerebellar peduncles', 0, -29, -13.4]], 'cbt:aff': [['Pontine nuclei', -6, -19, -31], ['Middle cerebellar peduncle', 22, -37, -38], ['Inferior cerebellar peduncle', -11.4, -44, -46]],
+};
 const KIND = [['seg', /^CORD_seg|^VH_F_/], ['gh', /^CORD_ghost/], ['root', /^CORD_(dr|vr|dg|sn)_/], ['fil', /^CORD_filum/], ['cn', /^CORD_(cn|g5|chiasm|infund|pituit)/], ['nuc', /^CORD_(n_|fn7)/], ['motor', /^CORD_(cst|lcst|acst|dec)/], ['sens', /^CORD_/]];
 const kindC = (p) => (p._k ||= KIND.find(e => e[1].test(p.id))[0]);
 const SHOWS = { nerves: ['cn'], nuc: ['nuc', 'cn'], cord: ['seg', 'root', 'fil'], motor: ['motor', 'gh'], sens: ['sens', 'gh'] };
 export const CORDMODES = new Set(Object.keys(SHOWS));
-export const cordMode = () => CORDMODES.has(mode) || REPRO.has(mode);
+export const cordMode = () => CORDMODES.has(mode) || REPRO.has(mode) || !!NM[mode];
 // parts that lie inside the brain or cord: shown only in the study view
-export const inner = (p) => p.s === 'cord' && (/^(nuc|motor|sens|gh)$/.test(kindC(p)) || /^CORD_(cn2|chiasm|infund|pituit)/.test(p.id));
+export const inner = (p) => p.s === 'neuro' || p.s === 'cord' && (/^(nuc|motor|sens|gh)$/.test(kindC(p)) || /^CORD_(cn2|chiasm|infund|pituit)/.test(p.id));
 export const modeOf = (p) => ({ nuc: 'nuc', motor: 'motor', sens: 'sens', cn: 'nerves' })[kindC(p)] || 'cord';
 let bones = false, zoomK = 'all';
 export const getBones = () => bones; export const setBones = (b) => { bones = b; };
-export const getZoom = () => zoomK; export const setZoom = (z) => { zoomK = z; items = []; draw(); invalidate(); };
-export const ZOOMS = { cord: [['all', 'Whole cord'], ['cerv', 'Cervical'], ['thor', 'Thoracic'], ['lum', 'Lumbosacral enlargement'], ['cauda', 'Cauda equina']], motor: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Brain stem & decussation'], ['cerv', 'Cervical cord']], sens: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Brain stem & lemnisci'], ['cerv', 'Cervical cord']], nerves: [], nuc: [] };
+export const getZoom = () => NM[mode] ? nsub()[0] : zoomK; export const setZoom = (z) => { zoomK = z; items = []; draw(); invalidate(); };
+export const ZOOMS = { ...Object.fromEntries(NMK.map(k => [k, NM[k].length > 1 ? NM[k].map(e => [e[0], e[1]]) : []])), cord: [['all', 'Whole cord'], ['cerv', 'Cervical'], ['thor', 'Thoracic'], ['lum', 'Lumbosacral enlargement'], ['cauda', 'Cauda equina']], motor: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Brain stem & decussation'], ['cerv', 'Cervical cord']], sens: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Lemnisci'], ['cerv', 'Cervical cord']], nerves: [], nuc: [] };
 const ZR = { cerv: ['C1', 'T1'], thor: ['T2', 'T12'], lum: ['T12', 'S5'], cauda: ['S1', 'zz'] };
 const segName = (p) => p.id.startsWith('CORD_seg_') ? p.id.slice(9) : (/^[CTLS]\d/.exec(p.n)?.[0] || (() => { const w = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eigh?th', 'ninth', 'tenth', 'eleventh', 'twelfth'].findIndex(q => new RegExp('^' + q, 'i').test(p.n)); return (/thoracic/i.test(p.n) ? 'T' : /lumbar/i.test(p.n) ? 'L' : 'S') + (w + 1); })());
 // box of the region to look at: { min, max } in body space
@@ -304,8 +387,10 @@ const MARK = {
   sens: [['Postcentral gyrus (sensory cortex)', -44, -25, 52], ['Internal capsule, posterior limb', -23, -22, 15], ['Thalamus: VPL and VPM nuclei', -17, -21, 3], ['Gracile and cuneate nuclei', -2.6, -47.6, -64]],
 };
 const mix = new Map();
-const glassMat = (c, o) => { const k = c + o; if (!mix.has(k)) { const m = C.mkMat(c, { transparent: true, opacity: o, depthWrite: false }); m.userData.sg = 1; mix.set(k, m); } return mix.get(k); };
+const glassMat = (c, o, lab) => { const k = c + o + !!lab; if (!mix.has(k)) { const m = C.mkMat(c, { transparent: true, opacity: o, depthWrite: false, ...(lab ? { side: C.THREE.DoubleSide } : {}) }); m.userData.sg = lab ? 0 : 1; mix.set(k, m); } return mix.get(k); };
 function cordMaterial(m, p) {
+  if (isN(p) && !NM[mode]) return null;
+  if (NM[mode]) return neuroMaterial(m, p);
   if (REPRO.has(mode)) return null;
   if (isBone(p)) return glassMat('#e6d9bd', 0.13);
   if (isCord(p)) { const k = kindC(p); if (k === 'gh') return glassMat('#e9d9c6', 0.17); if (k === 'seg') { const s = segName(p); return get('seg' + s[0] + (s === 'Co'), s === 'Co' ? REG.S[1] : REG[s[0]][1], {}, m); } if (mode === 'nuc' && k === 'cn') return glassMat(p.col, 0.3); return null; }
@@ -320,6 +405,8 @@ function cordMaterial(m, p) {
 // parts that do not belong to the current picture
 export function hides(p) {
   if (REPRO.has(mode)) return !/^(repro|pelvis_mri)/.test(p.s) || !rShow(p);
+  if (NM[mode]) return neuroHides(p);
+  if (isN(p)) return !(mode === 'sens' && (zoomK === 'bs' || /ttl/.test(p.id)) && /^NV_t_(ttl|ste)/.test(p.id));
   if (isBone(p)) return !(bones && cordMode());
   if (isCord(p)) return !cordMode() || !SHOWS[mode].includes(kindC(p));
   if (cordMode()) { if (!isBrain(p)) return true; const n = core(p); if (mode === 'motor' || mode === 'sens') return /capsule|White matter|ventricle|aqueduct|canal/.test(n); return !(STEM.some(e => e[2].test(n)) || (mode === 'nerves' && /^Olfactory (bulb|tract)/.test(n))) || (mode === 'nuc' && /halam|geniculate|Pineal|Habenul|region|Optic|ventricle/.test(n)); }
@@ -331,6 +418,7 @@ export function hides(p) {
 }
 const look = new Map();
 export function material(m, p) {                       // the material of the current mode, or null for the part's own
+  if (m.userData.colFor && !(NM[mode] && /^(terr|lobe)$/.test(nsub()[4](core(p))?.[0]))) restoreFa(m);
   if (cordMode()) return cordMaterial(m, p); if (mode === 'gyri' || !isBrain(p)) return null; const n = core(p), T = table();
   if (mode === 'sec') { if (!natural || !D) return null; const l = D.names.indexOf(n), q = l > 0 ? D.nat[l] : [205, 150, 128]; return get('nat' + q.join(), `rgb(${q.join(',')})`, {}, m); }
   if (mode === 'vent' && !VENT.some(e => e[2].test(n))) return glassMat('#d9c4bb', 0.06);
@@ -351,7 +439,12 @@ export function tick(now, on) {
   if (!on || !namesOn) { if (items.length) { items = []; draw(); } return; }
   if (surfDue && now > surfDue) { surfDue = 0; surfaceItems(); }
 }
-const SULCI = [['Central sulcus', /^Precentral|rostral \(anterior\) part/, /^Postcentral|caudal \(posterior\) part/], ['Lateral sulcus', /^Superior temporal|^Planum/, /percul|^Precentral|^Postcentral|^Supramarginal|^Triangular|orbital/], ['Parieto-occipital sulcus', /^Precuneus|^Superior parietal/, /^Cuneus|^Superior occipital/], ['Calcarine sulcus', /^Cuneus/, /^Lingual/], ['Superior temporal sulcus', /^Superior temporal/, /^Middle temporal/],
+const nBrainLabel = (n, p) => {
+  const s = nsub()?.[4](n); if (!s || (s[0] && !/^(cbl|bg|thal|aud|art)$/.test(mode)) || (mode === 'art' && !/pons|Medulla|Pyramid|olive/.test(n))) return null; if (mode === 'art') return null;
+  if (mode === 'cbl') return zoomK === 'zone' ? [short(n) + (/^Cerebellar v/.test(n) ? ' (trunk, balance)' : /^Paraver/.test(n) ? ' (distal limbs)' : ' (planning of movement)'), s[0]] : zoomK === 'ped' ? /cerebellar peduncle/.test(n) ? [n.replace(/ \(.*/, '') + (/^Sup/.test(n) ? ' (to midbrain)' : /^Mid/.test(n) ? ' (to pons)' : ' (to medulla)'), s[0]] : null : null;
+  if (/^Third|aqueduct/.test(n)) return [n, '#5a9fe0']; const d = mode === 'thal' ? null : DEEP.find(e => e[0].test(n)); return [d ? d[1] : n.replace(/ of thalamus$/, '').replace(/^Dorsal lateral geniculate nucleus/, 'Lateral geniculate body').replace(/^Medial geniculate nuclei/, 'Medial geniculate body').replace(/^Ventral posterior lateral nucleus/, 'Ventral posterolateral nucleus (VPL)').replace(/^Ventral posterior medial nucleus/, 'Ventral posteromedial nucleus (VPM)').replace(/^Ventral anterior nucleus/, 'Ventral anterior nucleus (VA)').replace(/^Ventral lateral nucleus/, 'Ventral lateral nucleus (VL)').replace(/^Mediodorsal nucleus/, 'Mediodorsal (dorsomedial) nucleus').replace(/^Centromedian nucleus/, 'Centromedian nucleus (intralaminar)').replace(/^Parafascicular nucleus/, 'Parafascicular nucleus (intralaminar)'), mode === 'thal' ? TC(n) : p.col];
+};
+const SULCI = [['Olfactory sulcus', /rectus/, /^Medial orbital/], ['Occipitotemporal sulcus', /usiform/, /^Inferior (temporal|occipital)/], ['Rhinal sulcus', /^Anterior parahippocampal|mbiens/, /erirhinal/], ['Inferior temporal sulcus', /^Middle temporal/, /^Inferior temporal/], ['Callosal sulcus', /^Corpus callosum/, /ingulate/], ['Subparietal sulcus', /^Precuneus/, /^Posterior cingulate/], ['Central sulcus', /^Precentral|rostral \(anterior\) part/, /^Postcentral|caudal \(posterior\) part/], ['Lateral sulcus', /^Superior temporal|^Planum/, /percul|^Precentral|^Postcentral|^Supramarginal|^Triangular|orbital/], ['Parieto-occipital sulcus', /^Precuneus|^Superior parietal/, /^Cuneus|^Superior occipital/], ['Calcarine sulcus', /^Cuneus/, /^Lingual/], ['Superior temporal sulcus', /^Superior temporal/, /^Middle temporal/],
   ['Superior frontal sulcus', /^Superior frontal/, /^Middle frontal/], ['Inferior frontal sulcus', /^Middle frontal/, /^(Triangular|Opercular)/], ['Precentral sulcus', /^Precentral/, /^(Middle|Superior) frontal/], ['Postcentral sulcus', /^Postcentral/, /^(Superior parietal|Supramarginal)/], ['Intraparietal sulcus', /^Superior parietal/, /^(Supramarginal|Angular)/], ['Cingulate sulcus', /^Anterior cingulate|^Posterior cingulate/, /^Paracingulate|^Superior frontal|^Paracentral|^Precuneus/], ['Collateral sulcus', /arahippocampal|^Lingual/, /usiform/]];
 const LOBESUL = new Set(['Central sulcus', 'Lateral sulcus', 'Parieto-occipital sulcus', 'Calcarine sulcus']);
 function surfaceItems() {
@@ -362,7 +455,7 @@ function surfaceItems() {
       vertexShader: `#include <common>\n#include <clipping_planes_pars_vertex>\nin float fa; out vec3 vP; flat out float vF;\nvoid main(){ vec3 transformed = position; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition; vClipPosition = -mvPosition.xyz; vP = position; vF = fa; }`.replace('vClipPosition = -mvPosition.xyz;', '\n#if NUM_CLIPPING_PLANES > 0\n vClipPosition = -mvPosition.xyz;\n#endif\n'),
       fragmentShader: `#include <common>\n#include <clipping_planes_pars_fragment>\nuniform float id; uniform float pass; in vec3 vP; flat in float vF; layout(location=0) out vec4 o0;\nvoid main(){ vec4 diffuseColor = vec4(1.0);\n#include <clipping_planes_fragment>\n o0 = pass < 0.5 ? vec4(id, vF, 0.0, 1.0) : vec4(vP, 1.0); }` });
   }
-  const ms = C.meshes().filter(m => !m.material.transparent), old = [], hid = [], list = [null];
+  const ms = C.meshes().filter(m => !m.material.transparent || /^NV_d_/.test(m.userData.id)), old = [], hid = [], list = [null];
   scene.traverse(o => { if ((o.isMesh || o.isLine || o.isPoints) && o.visible && !ms.includes(o)) { hid.push(o); o.visible = false; } });
   ms.forEach((m, i) => { old.push([m.material, m.onBeforeRender]); if (!m.geometry.attributes.fa) m.geometry.setAttribute('fa', new THREE.BufferAttribute(new Uint8Array(m.geometry.attributes.position.count), 1)); m.userData.noFa ??= false; m.material = idMat; m.onBeforeRender = () => { idMat.uniforms.id.value = i + 1; idMat.uniformsNeedUpdate = true; }; list.push(m); });
   const bg = scene.background, sh = renderer.shadowMap.enabled, nu = renderer.shadowMap.needsUpdate, cc = new THREE.Color(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc);
@@ -375,6 +468,7 @@ function surfaceItems() {
     const p = C.partById.get(list[i].userData.id), n = nm[i], right = p.id.endsWith('_L'); let t, c, s = right ? 'r' : 'l';
     if (REPRO.has(mode)) { if (p.id === 'RM_fat') return 0; const e = rLabel(p), k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: true }); } return key.get(k); }
     if (/White matter/.test(n) || isBone(p)) return 0;
+    if (NM[mode] || isN(p)) { const e = isN(p) ? (mode === 'art' && zoomK === 'terr' ? null : neuroLabel(p)) : isCord(p) ? (kindC(p) === 'seg' ? ['Spinal cord', '#e2cbb8'] : cordLabel(p)) : fa >= 32 ? [TNAME[TK[fa - 32]], TCOL[TK[fa - 32]]] : nBrainLabel(n, p); if (!e) return 0; const k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: isN(p) || fa >= 32 }); } return key.get(k); }
     if (cordMode()) { const e = isCord(p) ? cordLabel(p) : mode === 'nerves' ? STEM.find(e => e[2].test(n) && !/ventricle|^Hypothalamus$/.test(e[0])) || (/lfactory/.test(n) ? [n, '#f4e6b0'] : null) : mode === 'cord' ? ['Brain stem and diencephalon', '#dcc3ae'] : null; if (!e) return 0; const k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: isCord(p) }); } return key.get(k); }
     if (mode === 'func' && fa) { t = D.fa[fa]; c = FCOL[fa]; if (/^Broca/.test(t)) t = right ? 'Area opposite Broca (BA 44, 45), right side' : "Broca's area (BA 44, 45)"; if (/^Wernicke/.test(t)) t = right ? 'Area opposite Wernicke (posterior BA 22), right side' : "Wernicke's area (posterior BA 22)"; }
     else if (T) { const e = T.find(e => e[2].test(n)); if (!e) return 0; t = e[0]; c = e[1]; }
@@ -383,10 +477,10 @@ function surfaceItems() {
   };
   const memo = new Map();
   for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; pid[i] = id; const fa = Math.round(A[i * 4 + 1]), k = id * 64 + fa; let g = memo.get(k); if (g === undefined) memo.set(k, g = grp(id, fa)); pg[i] = g; }
-  const best = widest(pg, w, h, G.length), seen = new Map(), at = (i) => _p().set(P[i * 4], P[i * 4 + 1], P[i * 4 + 2]), small = mode === 'vent' || mode === 'stem', fine = cordMode();
-  best.forEach(([r, x, y, n], i) => { if (!i || r < (fine ? 0.4 : small ? 1.6 : mode === 'func' ? 2.8 : 5) || n < (fine ? 4 : small ? 14 : mode === 'func' ? 60 : 130)) return; const e = G[i], was = seen.get(e.text); if (was && was.area >= n) return; seen.set(e.text, { text: e.text, col: e.col, area: n, rank: e.lead ? -1e6 - n : -n, p: at(y * w + x), s: 0 }); });
+  const best = widest(pg, w, h, G.length), seen = new Map(), at = (i) => _p().set(P[i * 4], P[i * 4 + 1], P[i * 4 + 2]), small = mode === 'vent' || mode === 'stem', fine = cordMode() && mode !== 'thal', slab = mode === 'thal';
+  best.forEach(([r, x, y, n], i) => { if (!i || r < (fine ? 0.4 : small || slab ? 1.6 : mode === 'func' ? 2.8 : 5) || n < (fine ? 4 : small ? 14 : slab ? 30 : mode === 'func' ? 60 : 130)) return; const e = G[i], was = seen.get(e.text); if (was && was.area >= n) return; seen.set(e.text, { text: e.text, col: e.col, area: n, rank: e.lead ? -1e6 - n : -n, p: at(y * w + x), s: 0 }); });
   if (mode === 'gyri' || mode === 'lobes' || mode === 'func') for (const [t, a, b] of SULCI) {   // a sulcus is named where the two gyri that border it meet
-    if (mode !== 'gyri' && !LOBESUL.has(t)) continue; if (/Cingulate|Calcarine|Collateral/.test(t) && !medial && !/Collateral/.test(t)) continue; if (mode === 'func' && t !== 'Central sulcus' && t !== 'Lateral sulcus') continue;
+    if (mode !== 'gyri' && !LOBESUL.has(t)) continue; if (/Cingulate|Calcarine|Callosal|Subparietal/.test(t) && !medial) continue; if (mode === 'func' && t !== 'Central sulcus' && t !== 'Lateral sulcus') continue;
     const ia = nm.map(n => !!n && a.test(n)), ib = nm.map(n => !!n && b.test(n)), hit = [];
     for (let y = 1; y < h - 2; y++) for (let x = 1; x < w - 2; x++) { const i = y * w + x, p = pid[i]; if (!p) continue; for (const j of [i + 1, i + w, i + 2, i + 2 * w]) { const q = pid[j]; if (q && q !== p && (ia[p] && ib[q] || ib[p] && ia[q]) && at(i).distanceTo(at(j)) < 0.012) { hit.push(i); break; } } }
     if (hit.length < 14) continue; let mx = 0, my = 0; for (const i of hit) { mx += i % w; my += Math.floor(i / w); } mx /= hit.length; my /= hit.length;
@@ -395,6 +489,7 @@ function surfaceItems() {
   items = [...seen.values()];
   if (mode === 'vent') for (const [t, q] of [['Interventricular foramen (of Monro)', D.pt.ivf], ['Lateral recess and aperture (of Luschka)', D.pt.lat], ['Median aperture (of Magendie), site', D.pt.med]]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -8000, p: toBody(sideShown() * Math.abs(q[0]), q[1], q[2]), s: 0 });
   for (const [t, ...q] of RMARK[C.sex()]?.[mode] || []) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: _p().set(q[0] / 1000, q[1] / 1000, q[2] / 1000), s: 0 });
+  if (NM[mode]) for (const [t, ...q] of NMARK[mode + ':' + nsub()[0]] || []) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: toBody(...q), s: 0 });
   if (MARK[mode] && (zoomK === 'all' || zoomK === 'brain' || zoomK === 'bs')) for (const [t, ...q] of MARK[mode]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: toBody(...q), s: 0 });
   if (mode === 'cord') { const c = D.cord[C.sex()], at = (s) => { for (const p of C.partById.values()) if (isCord(p) && kindC(p) === 'seg' && segName(p) === s) return _p().set((p.b[0] + p.b[3]) / 2, (p.b[1] + p.b[4]) / 2, (p.b[2] + p.b[5]) / 2); };
     if (zoomK === 'all') items.push({ text: 'Cervical enlargement (C5–T1)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('C6'), s: 0 }, { text: 'Lumbosacral enlargement (L1–S3)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('L3'), s: 0 });
@@ -403,7 +498,7 @@ function surfaceItems() {
   draw(); C.markDirty();
 }
 const sideShown = () => (C.camera.position.x - C.controls.target.x > 0.02 ? 1 : -1);
-export function setMode(m, med = medial) { if (m !== mode) zoomK = m === 'motor' || m === 'sens' ? 'brain' : 'all'; mode = m; medial = med; items = []; draw(); invalidate(); }
+export function setMode(m, med = medial) { if (m !== mode) zoomK = NM[m] ? NM[m][0][0] : m === 'motor' || m === 'sens' ? 'brain' : 'all'; mode = m; medial = med; items = []; draw(); invalidate(); }
 
 /* ---------------------------------------------------------------- drawing: names in two columns beside the brain, straight leader lines */
 let lay = [];

@@ -5,9 +5,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui45';
-import * as sec from './brainsec.js?v=ui45';
-import * as xsec from './cordsec.js?v=ui45';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui46';
+import * as sec from './brainsec.js?v=ui46';
+import * as xsec from './cordsec.js?v=ui46';
+import * as figs from './neurofig.js?v=ui46';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -39,6 +40,8 @@ const SYSTEMS = [
   { id: 'repro_s',       label: 'Reproductive: sections & dissections', color: '#d98fae' },
   // Pelvis of a living woman from MRI (audreybyrd, Oklahoma State University 2022, CC BY 4.0): its own mode in the female study view.
   { id: 'pelvis_mri',    label: 'Real pelvis from MRI', color: '#d98fae', femaleOnly: true },
+  // Arteries, meninges, fibre bundles, special senses, cerebellum: drawn for this atlas (tools/build_neuro.py); part of the brain study view only.
+  { id: 'neuro',         label: 'Neuroanatomy pathways', color: '#e8c46a' },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
   { id: 'sensory',       label: 'Eyes & ears',          color: '#b4ccd3' },
@@ -87,7 +90,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261223ui45';
+const DATA_VER = '20261223ui46';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -360,11 +363,11 @@ function stateMat(m) {
 }
 const st0 = (m) => sysState[m.userData.sys].opacity < 1;
 let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
-const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s', 'pelvis_mri'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord'];
+const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s', 'pelvis_mri'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord', 'neuro'];
 function brainOnly() {
   const all = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); if (quiz.active) return false;
   if (all.includes('repro_s') && all.every(s => /^(repro|pelvis_mri)/.test(s))) { sec.setKind('repro'); return true; }
-  const v = all.filter(s => s !== 'cord' && !(s === 'skeletal' && sec.getBones())), b = v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); if (b) sec.setKind('brain'); return b;
+  const v = all.filter(s => s !== 'cord' && s !== 'neuro' && !(s === 'skeletal' && sec.getBones())), b = v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); if (b) sec.setKind('brain'); return b;
 }
 function replacedNames() {
   const out = new Map();                                              // name -> the detailed layer that takes its place
@@ -378,7 +381,7 @@ function refreshAll() {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || s.id === 'pelvis_mri' || (s.id === 'cord' && sec.inner(partById.get(id))));
+      m.visible = st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro' || (s.id === 'cord' && sec.inner(partById.get(id))));
       m.material = stateMat(m);
     }
   }
@@ -576,7 +579,7 @@ const LAYER_GROUPS = [
 function layerRows() {
   const rows = [], done = new Set();
   for (const s of SYSTEMS) {
-    if (done.has(s.id) || !manifest.systems[s.id] || s.id === 'repro_s' || s.id === 'pelvis_mri') continue;   // the last two belong to the study view
+    if (done.has(s.id) || !manifest.systems[s.id] || s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro') continue;   // the last ones belong to the study view
     const g = LAYER_GROUPS.find(g => g.ids.includes(s.id));
     const ids = (g ? g.ids : [s.id]).filter(i => manifest.systems[i]);
     ids.forEach(i => done.add(i));
@@ -649,11 +652,21 @@ async function brainView() {
 
 /* ---------------------------------------------------------------- brain study view: gyri, lobes, functional areas, ventricles, brain stem, sections */
 let brainDir = 'rl';
-const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]], ob: ['Oblique', [0.75, 0.25, 0.8]], ob2: ['Oblique', [0.55, -0.8, 0.45]] };
+const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]], ob: ['Oblique', [0.75, 0.25, 0.8]], ob3: ['Oblique', [-0.75, 0.45, 0.6]], ob2: ['Oblique', [0.55, -0.8, 0.45]] };
 // one side view is enough where both sides look alike
-const BVIEWS = { gyri: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'ant', 'sup'], stem: ['ant', 'post', 'rl'], nerves: ['ant', 'inf', 'rl', 'post'], nuc: ['post', 'rl'], cord: ['post', 'ant', 'rl'], motor: ['ant', 'rl'], sens: ['post', 'rl'], r_org: ['ant', 'rl', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'post'], r_cs: ['ant'], r_pen: ['ob', 'll', 'inf'], r_ps: ['ant'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'], r_mri: ['ant', 'post', 'rl', 'sup', 'inf'] };
+const BVIEWS = { gyri: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'ant', 'sup'], stem: ['ant', 'post', 'rl'], nerves: ['ant', 'inf', 'rl', 'post'], nuc: ['post', 'rl'], cord: ['post', 'ant', 'rl'], motor: ['ant', 'rl'], sens: ['post', 'rl'], art: ['inf', 'rl', 'md', 'ant', 'post', 'sup'], dura: ['rl', 'ob3', 'sup', 'post', 'inf'], wm: ['rl', 'sup', 'ant'], bg: ['rl', 'ant', 'sup'], thal: ['rl', 'sup', 'ant'], hypo: ['rl', 'ant'], limb: ['rl', 'ob3', 'sup'], ret: ['post', 'rl'], cbl: ['post', 'sup', 'inf', 'ant', 'rl'], cbt: ['post', 'rl'], desc: ['ant', 'rl'], vis: ['sup', 'rl', 'inf'], aud: ['post', 'rl', 'sup'], olf: ['inf', 'rl'],
+  r_org: ['ant', 'rl', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'post'], r_cs: ['ant'], r_pen: ['ob', 'll', 'inf'], r_ps: ['ant'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'], r_mri: ['ant', 'post', 'rl', 'sup', 'inf'] };
 sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
-  busy: () => !brainOn || xsec.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
+  busy: () => !brainOn || xsec.isOpen() || figs.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
+// the list of lecture topics opens pictures, photographs, questions and the other atlases
+figs.init({ go: async (k, v) => {
+  if (k === 'm') { const [m, z] = v.split(':'); brainSet(m, null, z); }
+  else if (k === 'x') { brainSet('cord'); setTimeout(() => xsec.open(), 60); }
+  else if (k === 'g') { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const q = $('#galQ'); q.value = v.replace(/\+/g, ' '); q.dispatchEvent(new Event('input')); }
+  else if (k === 'q') { await openQuiz('mcq'); await qbLoad(); for (const b of $('#qbSets').children) b.classList.toggle('on', b.dataset.s === 'neuro'); }
+  else if (k === 'c') openQuiz('case');
+  else window.open(`https://hesham977.github.io/Virtual-${k === 'e' ? 'Embryology' : 'Histology'}-Atlas/`, '_blank', 'noopener');
+} });
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
   return { l: rtl ? sl : pad, r: w - (rtl ? pad : sl), t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - 34 : h - Math.max(150, h * 0.27) };
@@ -666,6 +679,7 @@ function brainExtent() {
 function brainCorners(all) {                          // all: with the far ends of ligaments and vessels, for the columns of names
   const md = sec.getMode(), z = sec.getZoom(); if (!sec.cordMode() && md !== 'stem') return sec.corners();
   let b = new THREE.Box3(); const r = [];
+  if (sec.NEURO.has(md)) { b = sec.neuroBox(partBox); if (!b) return sec.corners(); } else
   if (sec.ZOOMS[md]?.length) { if (z === 'brain') return sec.corners(); b = sec.regionBox(partBox); if (z === 'all' && md !== 'cord') for (const c of sec.corners()) b.expandByPoint(c); }
   else for (const m of studySys().flatMap(i => sysState[i]?.meshes || [])) if (m.visible && !(all ? /^RM_dd|^RD_(cf|dd|sl_|rl_)/ : /^RM_(fat|dd|sl|rl|pt)|^RD_(cf|dd|sl_|us_|rl_)|^RO_(mm|sl|ur|ii|rl|uv|ul|bl)/).test(m.userData.id) && !(/^(CORD_cn11|CORD_n_11)/.test(m.userData.id) || (!/^[rl]l$/.test(brainDir) && /^(HB_|Allen_)olf/.test(m.userData.id)))) b.union(partBox(partById.get(m.userData.id)));
   if (b.isEmpty()) return sec.corners(); for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) r.push(new THREE.Vector3(x, y, z)); return r;
@@ -684,16 +698,20 @@ function brainLook(k) {
   const t = c.clone().addScaledVector(right, -((A.l + A.r) / 2 - cx) / ppm).addScaledVector(up, ((A.t + A.b) / 2 - cy) / ppm);
   flyTo(t, t.clone().addScaledVector(dir, dist));
 }
-function brainSet(m, a) {
+function brainSet(m, a, z) {
   if (m === 'r_mri' && !sysState.pelvis_mri.visible) { ensureSystem('pelvis_mri').then(() => { if (!sysState.pelvis_mri.loaded || !brainOn) return; sysState.pelvis_mri.visible = true; brainSet(m, a); }).catch(showError); return; }
-  if (sec.getKind() === 'brain' && sec.CORDMODES.has(m) && !sysState.cord.visible) { ensureSystem('cord').then(() => { if (!sysState.cord.loaded) return; sysState.cord.visible = true; brainSet(m, a); }).catch(showError); return; }
+  if (sec.getKind() === 'brain' && (sec.CORDMODES.has(m) || sec.NEURO.has(m)) && !sysState.cord.visible) { ensureSystem('cord').then(() => { if (!sysState.cord.loaded) return; sysState.cord.visible = true; brainSet(m, a, z); }).catch(showError); return; }
+  if (sec.getKind() === 'brain' && (sec.NEURO.has(m) || m === 'sens') && !sysState.neuro.visible) { ensureSystem('neuro').then(() => { if (!sysState.neuro.loaded || !brainOn) return; sysState.neuro.visible = true; brainSet(m, a, z); }).catch(showError); return; }
   if (sec.getBones() && m !== 'cord') { sec.setBones(false); sysState.skeletal.visible = false; }
   const was = sec.getMode();
   if (m === 'sec') { sec.setMode('sec', false); cutAxis = 'off'; brainAxis(a || 'tra'); return; }
   if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); }
-  const v = BVIEWS[m]; if (was !== m && (!v.includes(brainDir) || m === 'func' || m === 'stem' || sec.CORDMODES.has(m) || sec.CORDMODES.has(was) || /^r_/.test(m) || was === 'sec')) brainDir = v[0];
-  sec.setMode(m, brainDir === 'md'); refreshAll(); brainBar(); brainLook(brainDir);
+  const v = BVIEWS[m]; if (was !== m && (!v.includes(brainDir) || m === 'func' || m === 'stem' || sec.CORDMODES.has(m) || sec.CORDMODES.has(was) || sec.NEURO.has(m) || sec.NEURO.has(was) || /^r_/.test(m) || was === 'sec')) brainDir = v[0];
+  sec.setMode(m, brainDir === 'md'); if (z) { sec.setZoom(z); subView(m, z); } refreshAll(); brainBar(); brainLook(brainDir);
 }
+// some pictures are best seen from their own side
+const SUBV = { 'art:cow': 'inf', 'art:cort': 'rl', 'art:terr': 'rl', 'art:deep': 'ant', 'art:bs': 'ant', 'art:cord': 'ant', 'cbl:nuc': 'post', 'cbl:lobe': 'post', 'cbl:zone': 'post', 'cbl:ped': 'post', 'cbt:sp': 'post', 'cbt:aff': 'post', 'cbt:eff': 'post', 'wm:com': 'sup', 'wm:cc': 'sup', 'wm:ass': 'rl', 'wm:pro': 'ant', 'vis:all': 'sup', 'vis:rad': 'rl', 'vis:lr': 'sup' };
+function subView(m, z) { const k = SUBV[`${m}:${z}`]; if (k) { brainDir = k; sec.setMode(m, k === 'md'); } }
 function brainAxis(a) { $('#cutFlip').checked = true; const [lo, hi] = sec.RANGE[a]; $('#cutPos').value = (sec.START[a] - lo) / (hi - lo) * 1000; setCut(a); refreshAll(); brainBar(); brainLook(null); }
 const brainMm = () => { const [lo, hi] = sec.RANGE[cutAxis]; return lo + (hi - lo) * +$('#cutPos').value / 1000; };
 function brainCut() { sec.setPlane(plane, cutAxis, brainMm()); sec.show(cutAxis, brainMm()); for (const m of [...allMats, gtao.normalMaterial]) if (m.side !== THREE.DoubleSide) { m.side = THREE.DoubleSide; m.needsUpdate = true; } markScene(); }
@@ -704,22 +722,33 @@ function brainSliceUI() {
   for (const b of document.querySelectorAll('#bbViews [data-mm]')) b.classList.toggle('on', Math.abs(+b.dataset.mm - mm) < 2.6);
 }
 function brainMode() {                                 // entering or leaving the brain study view
-  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; controls.minDistance = brainOn && sec.getKind() === 'repro' ? 0.04 : 0.12; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
+  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; controls.minDistance = brainOn ? 0.04 : 0.12; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
   if (brainOn && sec.getKind() === 'repro') { brainBar(); sec.invalidate(); }
   else if (brainOn) { sec.load().then(() => { brainBar(); sec.invalidate(); if (cutAxis !== 'off') brainSet('sec'); }).catch(showError); brainBar(); }
-  else { xsec.close(); sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec' || sec.getKind() === 'repro') sec.setKind('brain'), sec.setMode('gyri', false); }
+  else { xsec.close(); figs.close(); sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec' || sec.getKind() === 'repro') sec.setKind('brain'), sec.setMode('gyri', false); }
 }
+const lastOf = {};
+// useful sides of a picture that has its own set
+const VSUB = { 'art:cow': ['inf', 'ant', 'rl'], 'art:cort': ['rl', 'md', 'inf', 'sup'], 'art:terr': ['rl', 'md', 'inf', 'sup'], 'art:deep': ['ant', 'rl'], 'art:bs': ['ant', 'post', 'rl'], 'art:cord': ['ant', 'post'], 'cbl:nuc': ['post', 'sup'], 'cbl:ped': ['post', 'rl', 'ant'], 'dura:vein': ['rl', 'sup'], 'dura:dv': ['rl', 'sup'] };
+const viewsOf = (m) => VSUB[`${m}:${sec.getZoom()}`] || BVIEWS[m];
 function brainBar() {
-  xsec.close();
+  xsec.close(); figs.close();
   const m = sec.getMode(), M = $('#bbModes'), V = $('#bbViews'); M.replaceChildren(); V.replaceChildren();
   const mk = (box, text, on, f, d = {}) => { const b = document.createElement('button'); b.textContent = text; b.classList.toggle('on', on); Object.assign(b.dataset, d); b.onclick = f; box.appendChild(b); return b; };
-  for (const [k, n] of sec.modes()) mk(M, n, k === m, () => brainSet(k));
+  if (sec.getKind() === 'repro') for (const [k, n] of sec.modes()) mk(M, n, k === m, () => brainSet(k));
+  else {                                                // one row of groups; the pictures of the open group stand first in the second row
+    const g = sec.GROUPS.find(g => g[1].some(e => e[0] === m));
+    for (const q of sec.GROUPS) mk(M, q[0], q === g, () => brainSet(lastOf[q[0]] || q[1][0][0])); lastOf[g[0]] = m;
+    mk(M, 'Diagrams', false, () => figs.open()).className += ' dg'; mk(M, 'Lecture topics', false, () => figs.topics()).className += ' dg';
+    if (g[1].length > 1) { for (const [k, n] of g[1]) mk(V, n, k === m, () => brainSet(k)).className += ' md'; V.appendChild(document.createElement('i')); }
+  }
   if (m === 'sec') {
     for (const [a, n] of [['tra', 'Horizontal'], ['cor', 'Coronal'], ['sag', 'Sagittal']]) mk(V, n, a === cutAxis, () => brainAxis(a)).className += ' ax';
     V.appendChild(document.createElement('i'));
     for (const [mm, n] of sec.LEVELS[cutAxis] || []) mk(V, n, false, () => { const [lo, hi] = sec.RANGE[cutAxis]; $('#cutPos').value = (mm - lo) / (hi - lo) * 1000; applyCut(); sliceUI(); brainLook(null); }, { mm });
-  } else if (BVIEWS[m].length > 1) for (const k of BVIEWS[m]) mk(V, m === 'r_tes' && k === 'rl' ? 'Opened from the side' : m === 'r_per' || m === 'r_vul' ? (k === 'inf' ? 'From below' : 'Oblique') : /^[rl]l$/.test(k) && m !== 'func' ? 'Side' : BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
-  if (sec.ZOOMS[m]?.length) { V.appendChild(document.createElement('i')); for (const [k, n] of sec.ZOOMS[m]) mk(V, n, k === sec.getZoom(), () => { sec.setZoom(k); brainBar(); brainLook(brainDir); }); }
+  }
+  if (sec.ZOOMS[m]?.length) { for (const [k, n] of sec.ZOOMS[m]) mk(V, n, k === sec.getZoom(), () => { sec.setZoom(k); subView(m, k); if (sec.NEURO.has(m) || m === 'sens') refreshAll(); brainBar(); brainLook(brainDir); }).className += ' sb'; V.appendChild(document.createElement('i')); }
+  if (m !== 'sec' && viewsOf(m).length > 1) for (const k of viewsOf(m)) mk(V, m === 'r_tes' && k === 'rl' ? 'Opened from the side' : m === 'r_per' || m === 'r_vul' ? (k === 'inf' ? 'From below' : 'Oblique') : /^[rl]l$/.test(k) && m !== 'func' ? 'Side' : BDIR[k][0], k === brainDir, () => { brainDir = k; sec.setMode(m, k === 'md'); refreshAll(); brainBar(); brainLook(k); });
   if (V.childElementCount) V.appendChild(document.createElement('i'));
   if (m === 'r_mri') for (const [k, n] of [['bones', 'Bones'], ['art', 'Arteries'], ['ner', 'Nerves']]) mk(V, n, sec.mriGet(k), () => { sec.mriSet(k, !sec.mriGet(k)); refreshAll(); brainBar(); brainLook(brainDir); }).className += ' tg';
   if (m === 'r_med') mk(V, 'Fat', sec.getFat(), () => { sec.setFat(!sec.getFat()); refreshAll(); brainBar(); }).className += ' tg';
@@ -734,7 +763,8 @@ function brainBar() {
     r_cord: 'The coverings are cut at different levels on the left side and complete on the right side.', r_pen: 'The coverings are removed step by step from the root towards the glans.', r_ps: 'Section through the body of the penis. Dorsal side up.', r_cs: 'Section through the spermatic cord.', r_ure: 'Bladder, prostate and proximal urethra opened from in front.',
     r_mri: 'Living 25-year-old woman, high-resolution MRI. Model: audreybyrd, Oklahoma State University (CC BY 4.0). Switch the bones off to see the organs.',
     r_ute: 'Opened from behind: the posterior half of the uterus and vagina is removed; the left tube and ovary are opened. The vagina is drawn in line with the uterus.', r_ova: 'All stages are shown together for teaching; in life they follow one another. Small follicles are enlarged.', r_vul: 'Labia are drawn slightly apart to show the vestibule.', r_per: 'Superficial perineal pouch: erectile tissue, muscles and glands.',
-    motor: 'Motor cortex → corona radiata → internal capsule → cerebral peduncle → basilar pons → pyramid → decussation (about 85–90 %) → lateral corticospinal tract', sens: 'Blue / green: touch, vibration and position sense, crossing in the medulla. Violet: pain and temperature, crossing in the cord.' }[m] || '';
+    motor: 'Motor cortex → corona radiata → internal capsule → cerebral peduncle → basilar pons → pyramid → decussation (about 85–90 %) → lateral corticospinal tract', sens: 'Blue / green: touch, vibration and position sense, crossing in the medulla. Violet: pain and temperature, crossing in the cord.',
+    ...figs.NOTES }[sec.NEURO.has(m) ? `${m}:${sec.getZoom()}` : m] || '';
   if (cutAxis !== 'off') brainSliceUI();
   if (innerWidth <= 760) for (const x of [M, V]) { const b = x.querySelector('.on'); if (b) x.scrollLeft = b.offsetLeft - x.offsetLeft - (x.clientWidth - b.offsetWidth) / 2; }
 }
@@ -776,6 +806,7 @@ async function chooseResult(p) {
   resEl.hidden = true; qEl.value = dn(p.n); qEl.blur();
   if (window.innerWidth < 760) $('#side').classList.add('closed');
   if (p.s === 'pelvis_mri' || p.s === 'repro_s' || (p.s === 'reproductive' && brainOn && sec.getKind() === 'repro')) { await reproView(sec.rModeOf(p)); select(p.id); return; }
+  if (p.s === 'neuro') { const [m, z] = sec.nModeOf(p); if (!brainOn || sec.getKind() !== 'brain') await brainView(); await ensureSystem('neuro'); brainSet(m, null, z); select(p.id); return; }
   if (p.s === 'cord' && (sec.inner(p) || brainOn)) { if (!brainOn) await brainView(); brainSet(sec.modeOf(p)); select(p.id); return; }   // nuclei and tracts lie inside: shown in the study view
   await ensureSystem(p.s).catch(showError);
   sysState[p.s].visible = true; hidden.delete(p.id);
@@ -921,7 +952,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui45').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui46').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -972,8 +1003,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui45').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui45').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui46').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui46').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1004,7 +1035,7 @@ const _bc = new THREE.Vector3();
 controls.addEventListener('change', () => {
   markDirty(); if (!brainOn) return; sec.invalidate();
   if (tween || !sec.ready()) return;                    // the brain can never be moved off the screen: the orbit centre stays close to it
-  if (sec.cordMode()) { const b = new THREE.Box3().setFromPoints(brainCorners()).expandByScalar(0.05); b.clampPoint(controls.target, _bc).sub(controls.target); if (_bc.lengthSq() > 1e-9) { controls.target.add(_bc); camera.position.add(_bc); } return; }
+  if (sec.cordMode()) { const b = new THREE.Box3().setFromPoints(brainCorners()).expandByScalar(0.08); b.clampPoint(controls.target, _bc).sub(controls.target); if (_bc.lengthSq() > 1e-9) { controls.target.add(_bc); camera.position.add(_bc); } return; }
   _bc.copy(controls.target).sub(sec.centre()); const d = _bc.length(); if (d > 0.11) { _bc.multiplyScalar(0.11 / d - 1); controls.target.add(_bc); camera.position.add(_bc); }
 });
 function frame(now) {

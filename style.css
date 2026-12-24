@@ -403,7 +403,7 @@ body.panelClosed #radView>#radTip{margin-left:0}
 
 /* header: never wrap labels; with the Imaging tab the bar needs more room, so compact it earlier */
 .brand{flex:none} .bt b,.bt span,a.pill.offl span,#top .seg button,#signBtn{white-space:nowrap}
-@media (max-width:1480px){ a.pill.offl span{display:none} a.pill.offl{width:42px;padding:0;justify-content:center} .search{flex-basis:320px} }
+@media (max-width:1680px){ a.pill.offl span{display:none} a.pill.offl{width:42px;padding:0;justify-content:center} .search{flex-basis:320px} }
 @media (max-width:1280px){ .search{flex-basis:240px} }
 #top>button,#top>a.pill,#top>.acct,#top>.lang,#top>nav,#top>.seg,#themeBtn,#menuBtn{flex:none}
 @media (max-width:1320px) and (min-width:1201px){ .search{flex-basis:200px} .search kbd{display:none} #top{gap:7px} }
@@ -629,3 +629,23 @@ body.bigView #top,body.bigView #side,body.bigView #sceneBar,body.bigView #studyB
 #zBig svg{transition:transform .2s} body.bigView #zBig{color:var(--gold);border-color:var(--gold)}
 @media (min-width:761px){ body.brainView #sliceCtl{bottom:62px;padding:7px 5px} body.brainView #sliceCtl button{width:32px;height:32px} }
 #sLabel{direction:ltr} [dir=rtl] body.brainView #sLabel{right:auto;left:calc(100% + 1px)}
+/* neuroanatomy diagrams and lecture topics */
+#nfig{position:fixed;z-index:14;top:calc(var(--top) + 6px);left:calc(var(--side) + 30px);right:16px;bottom:12px;display:flex;flex-direction:column;gap:6px;padding:8px 14px;border-radius:18px;background:var(--bg1);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#nfig[hidden]{display:none} [dir=rtl] #nfig{left:16px;right:calc(var(--side) + 30px)} body.panelClosed #nfig,body.bigView #nfig{left:12px!important;right:12px!important} body.bigView #nfig{top:8px} body.rad #nfig,body.gal #nfig,body[data-tab]:not([data-tab=explore]):not([data-tab=""]) #nfig{display:none}
+#nfig .ct{display:flex;gap:6px;align-items:center;justify-content:center;flex:none} #nfig .ct b{color:var(--gold);margin-inline:auto 0} #nfig .ct .x{margin-inline-start:auto}
+#nfig button{border:1px solid var(--line2);background:none;color:var(--txt);font:600 12.5px/1 inherit;font-family:inherit;padding:7px 11px;border-radius:999px;cursor:pointer} #nfig button:hover{background:var(--line2)} #nfig button.on{background:linear-gradient(180deg,#f0cd8f,var(--gold));color:#1b1408} #nfig button.x{font-size:18px;padding:3px 11px 5px}
+#nfig select{flex:0 1 460px;min-width:0;background:var(--bg2,var(--bg1));color:var(--txt);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font:600 13px/1.2 inherit;font-family:inherit} #nfig option,#nfig optgroup{background:#1d1a18;color:#eee}
+:root[data-theme=light] #nfig option,:root[data-theme=light] #nfig optgroup{background:#fff;color:#222}
+#nfig .cf2{flex:1;min-height:0;overflow:hidden} #nfig svg{display:block;width:100%;height:100%} #nfig svg text{font-family:inherit;stroke:none}
+#nfig .nmz path{fill:none} #nfig .nmz .o{stroke:rgba(0,0,0,.5);stroke-width:3} #nfig .nmz .l{stroke:#fff;stroke-width:1.1} #nfig .nmz circle{fill:#fff;stroke:#000;stroke-width:.9} #nfig .nmz text{fill:var(--txt)}
+:root[data-theme=light] #nfig .nmz .l{stroke:#222} :root[data-theme=light] #nfig .nmz .o{stroke:rgba(255,255,255,.75)}
+#nfig .hide .nm{filter:blur(5px);cursor:pointer} #nfig .hide .nm.show{filter:none}
+#nfig>small{flex:none;color:var(--mut);text-align:center;font-size:11.8px;line-height:1.35} #nfig>small:empty{display:none}
+#nfig .tb{overflow:auto} #nfig table{border-collapse:collapse;margin:0 auto;max-width:1150px;width:100%;font-size:13px;line-height:1.35} #nfig thead th{position:sticky;top:0;background:var(--bg1);color:var(--gold);text-align:start} #nfig td,#nfig th{border-bottom:1px solid var(--line2);padding:6px 9px;vertical-align:top;text-align:start} #nfig tbody th{color:var(--txt);font-weight:700}
+#nfig .tp{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;align-content:start;padding:2px} #nfig section{border:1px solid var(--line2);border-radius:14px;padding:9px 11px} #nfig h3{margin:0 0 5px;font-size:13.5px;line-height:1.3;display:flex;gap:8px;align-items:center} #nfig h3 i{flex:none;font-style:normal;background:linear-gradient(180deg,#f0cd8f,var(--gold));color:#1b1408;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+#nfig section p{margin:0 0 4px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center} #nfig section p b{font-weight:600;color:var(--mut);margin-inline-end:3px} #nfig section button{font-size:11.5px;padding:4px 8px;font-weight:600} #nfig .km{border-color:#b98d3e} #nfig .kd,#nfig .kx{border-color:#4f86d0} #nfig .kg{border-color:#4f9a5a} #nfig .kq,#nfig .kc,#nfig .ke,#nfig .kh{border-color:#8f6ac8}
+body.xsecOn #secLabels{visibility:hidden}
+@media (max-width:760px){ #nfig{left:6px!important;right:6px!important;bottom:6px;padding:8px;top:calc(var(--top) + 4px)} #nfig .cf2{overflow:auto} #nfig svg{height:auto} #nfig ol{margin:8px 0 0;padding-inline-start:26px;font-size:12.5px;line-height:1.5} #nfig .ct{flex-wrap:nowrap} #nfig button{padding:6px 9px} #nfig .tp{grid-template-columns:1fr} #nfig table{font-size:11.5px} #nfig td,#nfig th{padding:5px 5px} }
+#bbModes button.dg{color:#9cc4f5} :root[data-theme=light] #bbModes button.dg{color:#2a62ae} #bbViews button.md{font-weight:700}
+/* the list of search results stays above the second row of buttons and is wide enough for long names */
+.search{z-index:6} @media (min-width:900px){#results{min-width:440px}} #results small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}

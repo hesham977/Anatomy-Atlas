@@ -262,3 +262,9 @@ The author's legends are shown with these corrections (single labels in `tools/f
 ## Real female pelvis from MRI (ui42)
 - `data-female/pelvis_mri.bin.gz` (ids `MR_`): "Bony Pelvis, Supply, Organs from MRI" by audreybyrd, Sketchfab, 2022, https://sketchfab.com/3d-models/bony-pelvis-supply-organs-from-mri-8c12064abe744fc7b13fe9aded2d4b02, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: high-resolution MRI of a 25-year-old woman, Oklahoma State University Biomedical Imaging Laboratory and OSU Center for Health Sciences Neuroanatomy Laboratory.
 - Changes made here (`tools/mri/build_mri.py`): meshes simplified and lightly smoothed; left and right sides separated; the single meshes of the arteries, of the nerves and of the uterus, tubes and vagina divided into named parts by position. The names of the arterial and nerve parts are ours, not the author's.
+
+## Neuroanatomy pictures and diagrams (ui46)
+- `data/neuro.bin.gz`, `data-female/neuro.bin.gz` (ids `NV_`): arteries, veins and sinuses, pathways, nuclei and association fibres drawn for this atlas by `tools/build_neuro.py` and placed in the brain of the Allen Human Reference Atlas, 3D 2020 (CC BY 4.0). Courses and calibres are schematic.
+- `neuroshape.js`: outlines cut from the same Allen reference brain by `tools/build_shapes.py`.
+- `neurofig.js`: diagrams, tables and lecture topic list written and drawn for this atlas. No picture or text of a book, lecture or website was copied.
+- `data-qbank/neuro.json`: 42 further questions written for this atlas (`tools/add_neuro_questions.py`).
