@@ -1,0 +1,138 @@
+/* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
+   The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
+   and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
+let C, svg, on = true, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
+export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); }
+export const shown = () => on;
+export const area = () => C.area();
+export function set(v) { on = v; items = []; draw(); invalidate(); }
+export function invalidate() { due = performance.now() + 240; }
+let zone = null;                                          // a limb view: its own structures come first
+export function focus(f) { zone = f; invalidate(); }
+export function clear() { items = []; draw(); }
+
+/* ---------------------------------------------------------------- wording */
+// the side is part of the name where the right and the left structure are not mirror images of each other
+const KEEP = /ventric|atri(um|al|a)\b|coronary|cardiac|marginal (vein|artery|branch)|gastric|gastro-?epip|colic|hepat|portal|cusp|leaflet|valve|liver|\blungs?\b|bronch|pulmonary|segmental|lingular|lobar|basal (seg|art|vein)|thym|brachiocephalic|papillary|circumflex branch|interventricular|biliary/i;
+const PAIR = /\b(left|right)\b\s*|\s*\((left|right) (half|part)\)|\s*\((left|right)\)/gi;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const ORG = /^(digestive|respiratory|urinary|reproductive|endocrine|lymphatic|cardiac)$/;
+export function baseName(n) {
+  let t = n; const side = /\bleft\b/i.test(n) ? 'l' : /\bright\b/i.test(n) ? 'r' : '';
+  if (side && !KEEP.test(n)) t = cap(n.replace(PAIR, '').replace(/\s+/g, ' ').trim());
+  t = t.replace(/^Trunk of (the )?/i, '').replace(/^Heart (left|right)/, (a, b) => cap(b)).replace(/ \((adrenal gland|vertebra prominens|flexor accessorius|superior intercostal artery)\)/, '').replace(/ muscle$/, (a) => /intercostal|papillary/i.test(t) ? a : '').replace(/^(Proximal|Middle|Distal) part of (ileum|jejunum)$/, (a, b, c) => cap(c)).replace(/^Terminal ileum$/, 'Terminal ileum').replace(/ of forebrain$/, '');
+  t = t.replace(/^(Left|Right) cardiac atrium$/, '$1 atrium').replace(/^Trachea cartilage$/, 'Tracheal cartilages').replace(/ \(compact bone\)$/, '').replace(/^Lateral hemisphere of cerebellum$/, 'Cerebellar hemisphere').replace(/^Hepatovenous segment.*/, 'Hepatic veins of the liver segments');
+  t = t.replace(/ \([a-z]\)$/, '').replace(/ permanent /, ' ');
+  return [cap(t), side && t !== n && !KEEP.test(n) ? side : ''];
+}
+// on the whole body small neighbours share one name, as on a wall chart
+const FAR = [
+  [/costal cartilage$/, 'Costal cartilages'], [/\brib$/, 'Ribs'], [/intervertebral disc/i, 'Intervertebral discs'], [/cervical vertebra|^(atlas|axis)$/i, 'Cervical vertebrae'], [/thoracic vertebra/i, 'Thoracic vertebrae'], [/lumbar(-type)? vertebra/i, 'Lumbar vertebrae'],
+  [/phalanx.*(finger|thumb)$/, 'Phalanges of the hand'], [/phalanx.*toe$/, 'Phalanges of the foot'], [/metacarpal bone/, 'Metacarpal bones'], [/metatarsal bone/, 'Metatarsal bones'], [/^(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate)/i, 'Carpal bones'], [/^(calcaneus|talus|cuboid|navicular|.*cuneiform bone)/i, 'Tarsal bones'],
+  [/tooth$/, 'Teeth'], [/^(manubrium|body of sternum|xiphoid)/i, 'Sternum'], [/biliary tree/, 'Bile ducts'], [/^taenia/i, 'Taeniae coli'], [/segmental bronch|lingular bronch|bronchial tree/, 'Segmental bronchi'],
+  [/segment of spinal cord|segment of \w+ spinal cord/i, 'Spinal cord'], [/^liver segment/i, 'Liver'], [/lobe of (left|right) lung|bronchopulmonary segment/, (n) => /left|lingular/i.test(n) ? 'Left lung' : 'Right lung'],
+  [/^(superficial|deep|long|short|medial|lateral|superior|inferior|oblique|transverse|humeral|ulnar|anterior|posterior|frontal|occipital|orbital|palpebral|abdominal|clavicular|sternocostal|acromial|spinal|ascending|descending|transverse)( intermediate)? (part|head|belly) of (?!small|middle cerebral|lung|liver)/i, (n) => cap(n.replace(/^.*? (part|head|belly) of /, ''))],
+];
+const FINE = /branch|tributary|segmental|segment |digital|perforating|metacarpal (artery|vein)|metatarsal (artery|vein)|recurrent|communicating| part of |ciliary/i;   // drawn on the whole body, but too fine to name there
+const MAJOR = /^(arch of aorta|ascending aorta|descending (thoracic )?aorta|abdominal aorta|pulmonary trunk|brachiocephalic trunk|(left|right) (brachiocephalic vein|pulmonary artery)|common carotid|internal carotid|subclavian|axillary|brachial|radial artery|ulnar artery|common iliac|external iliac|internal iliac|femoral|deep femoral|popliteal|anterior tibial (artery|vein)|posterior tibial (artery|vein)|fibular|renal|celiac trunk|superior mesenteric|dorsalis pedis|superior vena cava|inferior vena cava|internal jugular|cephalic|basilic|median cubital|great saphenous|small saphenous|hepatic portal|splenic|wall of)/i;
+const CORD = [[/cauda equina/, 'Cauda equina'], [/ganglion/, 'Dorsal root ganglia'], [/^(dorsal|ventral) root/i, (n) => /^d/i.test(n) ? 'Dorsal roots' : 'Ventral roots'], [/spinal nerve$/, 'Spinal nerves'], [/segment/, 'Spinal cord']];
+function nameOf(p, far, mid) {
+  if (C.lang() !== 'en') { const d = C.dn(p.n); if (d !== p.n) { const m = / \([^()]*\)$/.exec(d), keep = KEEP.test(p.n) || !/\b(left|right)\b/i.test(p.n); return [keep || !m ? d : d.slice(0, m.index), keep ? '' : /\bleft\b/i.test(p.n) ? 'l' : 'r']; } }
+  const [t, s] = baseName(p.n);
+  if (mid && /spinal cord segment$|segment of .*spinal cord/i.test(t)) return ['Spinal cord', s];
+  if (mid && p.s === 'cord') for (const [re, r] of CORD) if (re.test(t)) return [typeof r === 'string' ? r : r(t), s];
+  if (mid && !far && /^skeletal/.test(p.s)) for (const [re, r] of FAR.slice(6, 12)) if (re.test(t)) return [r, s];   // hand and foot: one name for each row of bones until they are enlarged
+  if (far) {
+    if (/^(arterial|venous|nervous|cord)$/.test(p.s) && FINE.test(t) && !/spinal cord/.test(t)) return null;
+    for (const [re, r] of FAR) if (re.test(t)) return [typeof r === 'string' ? r : r(t), s || (r === 'Costal cartilages' || r === 'Ribs' ? s : '')];
+  }
+  return [t, s];
+}
+
+/* ---------------------------------------------------------------- what is on the screen */
+export function tick(now, idle) {
+  const b = C.busy() || !on;
+  if (b) { if (!wasBusy || items.length) { items = []; draw(); } wasBusy = true; return; }
+  if (wasBusy) { wasBusy = false; invalidate(); }
+  if (due && now > due && idle) { due = 0; measure(); }
+}
+function widest(grp, W, H, nG) {   // centre of the widest visible place of every group (chamfer distance)
+  const d = new Float32Array(W * H), best = Array.from({ length: nG }, () => [0, 0, 0, 0]);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, c = grp[i]; if (!c) continue; if (!x || !y || x === W - 1) { d[i] = 0.5; continue; }
+    d[i] = Math.min((grp[i - 1] === c ? d[i - 1] : -0.5) + 1, (grp[i - W] === c ? d[i - W] : -0.5) + 1, (grp[i - W - 1] === c ? d[i - W - 1] : -0.9) + 1.41, (grp[i - W + 1] === c ? d[i - W + 1] : -0.9) + 1.41); }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x, c = grp[i]; if (!c) continue; let e = d[i];
+    if (!x || y === H - 1 || x === W - 1) e = 0.5; else e = Math.min(e, (grp[i + 1] === c ? d[i + 1] : -0.5) + 1, (grp[i + W] === c ? d[i + W] : -0.5) + 1, (grp[i + W + 1] === c ? d[i + W + 1] : -0.9) + 1.41, (grp[i + W - 1] === c ? d[i + W - 1] : -0.9) + 1.41);
+    d[i] = e; const b = best[c]; b[3]++; if (e > b[0]) { b[0] = e; b[1] = x; b[2] = y; } }
+  return best;
+}
+function measure() {
+  const { THREE, renderer, scene, camera, canvas, controls } = C, cw = canvas.clientWidth, ch = canvas.clientHeight, w = Math.min(1600, Math.max(700, Math.round(cw * 1.3))), h = Math.round(w * ch / cw);
+  if (!rt || rt.width !== w || rt.height !== h) { rt?.dispose(); rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }); }
+  if (!mat) mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, clipping: true, clippingPlanes: C.clip, side: THREE.DoubleSide, uniforms: { id: { value: 0 }, pass: { value: 0 } },
+    vertexShader: `#include <common>\n#include <clipping_planes_pars_vertex>\nout vec3 vP;\nvoid main(){ vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition;\n#if NUM_CLIPPING_PLANES > 0\n vClipPosition = -mvPosition.xyz;\n#endif\n vP = (modelMatrix * vec4(position, 1.0)).xyz; }`,
+    fragmentShader: `#include <common>\n#include <clipping_planes_pars_fragment>\nuniform float id; uniform float pass; in vec3 vP; layout(location=0) out vec4 o0;\nvoid main(){ vec4 diffuseColor = vec4(1.0);\n#include <clipping_planes_fragment>\n o0 = pass < 0.5 ? vec4(id, 0.0, 0.0, 1.0) : vec4(vP, 1.0); }` });
+  const all = C.meshes(), ms = all.filter(m => !m.material.transparent), set = new Set(ms), old = [], hid = [], list = [null];
+  if (!ms.length) { items = []; draw(); return; }
+  scene.traverse(o => { if ((o.isMesh || o.isLine || o.isPoints) && o.visible && !set.has(o)) { hid.push(o); o.visible = false; } });
+  ms.forEach((m, i) => { old.push([m.material, m.onBeforeRender]); m.material = mat; m.onBeforeRender = () => { mat.uniforms.id.value = i + 1; mat.uniformsNeedUpdate = true; }; list.push(m); });
+  const bg = scene.background, sh = renderer.shadowMap.enabled, nu = renderer.shadowMap.needsUpdate, cc = new THREE.Color(), ca = renderer.getClearAlpha(); renderer.getClearColor(cc);
+  const A = new Float32Array(w * h * 4), P = new Float32Array(w * h * 4);
+  try {
+    scene.background = null; renderer.shadowMap.needsUpdate = false; renderer.setClearColor(0, 0); renderer.setRenderTarget(rt);
+    for (const [k, buf] of [[0, A], [1, P]]) { mat.uniforms.pass.value = k; renderer.clear(); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, w, h, buf); }
+  } finally {
+    renderer.setRenderTarget(null); renderer.setClearColor(cc, ca); scene.background = bg; renderer.shadowMap.enabled = sh; renderer.shadowMap.needsUpdate = nu; ms.forEach((m, i) => { [m.material, m.onBeforeRender] = old[i]; }); hid.forEach(o => { o.visible = true; });
+  }
+  const dist = camera.position.distanceTo(controls.target), tall = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / camera.zoom, far = tall > 1.45 * C.scale(), mid = tall > 0.55 * C.scale(), G = [null], key = new Map(), of = new Uint16Array(list.length);
+  const organs = ms.some(m => !/^(skeletal|connective|integ)/.test(m.userData.sys));
+  list.forEach((m, i) => { if (!m) return; const p = C.partById.get(m.userData.id); if (zone && !zone(p)) return; const e = nameOf(p, far, mid); if (!e) return; const k = e[0] + '|' + e[1];
+    if (!key.has(k)) { key.set(k, G.length); G.push({ text: e[0], side: e[1], col: '#' + (m.userData.base.color || new THREE.Color('#ccc')).getHexString(), lead: organs && (ORG.test(p.s) || (far && MAJOR.test(e[0]) && /^(arterial|venous)$/.test(p.s))) ? 1 : 0, thin: /^(arterial|venous|nervous|cord)$/.test(p.s), sel: p.id === C.selected() }); } of[i] = key.get(k); });
+  const pg = new Uint16Array(w * h); let l = w, r = 0, tt = h, bb = 0;
+  for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; pg[i] = of[id]; const x = i % w, y = h - 1 - (i / w | 0); if (x < l) l = x; if (x > r) r = x; if (y < tt) tt = y; if (y > bb) bb = y; }
+  const kx = cw / w; ext = { l: l * kx, r: r * kx, t: tt * kx, b: bb * kx };
+  if (far) { const v = new THREE.Vector3(); for (const m of all) if (m.material.transparent && /^skeletal/.test(m.userData.sys)) { const b = C.partById.get(m.userData.id).b; for (const x of [b[0], b[3]]) { v.set(x, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2).project(camera); const X = (v.x * 0.5 + 0.5) * cw; ext.l = Math.min(ext.l, X); ext.r = Math.max(ext.r, X); } } }
+  const by = new Map();
+  widest(pg, w, h, G.length).forEach(([q, x, y, n], i) => { const e = G[i]; if (!i || q < (e.thin ? 0.5 : 1) || n < (e.thin ? 12 : 22)) return; const j = (y * w + x) * 4, at = { p: new THREE.Vector3(P[j], P[j + 1], P[j + 2]), n };
+    if (!by.has(e.text)) by.set(e.text, { text: e.text, col: e.col, n: 0, lead: e.lead, thin: e.thin, sel: e.sel, at: [] }); const o = by.get(e.text); o.n += n; o.sel ||= e.sel; o.at.push(at); });
+  if (zone && by.size < 6) { zone = null; return measure(); }   // the reader has moved to another part of the body
+  items = [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1); }
+  draw(); C.markDirty();
+}
+
+/* ---------------------------------------------------------------- drawing: the same style as in the brain views */
+export function draw() {
+  if (!svg) return; lay = [];
+  if (!items.length || !on || C.busy()) { if (svg.childNodes.length) svg.replaceChildren(); return; }
+  const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), phone = w <= 760, v = new C.THREE.Vector3(), fs0 = phone ? 9.5 : w < 1100 ? 11.5 : 13;
+  const cx = Math.max(box.l + 60, Math.min(box.r - 60, (ext.l + ext.r) / 2)), scr = (p) => { v.copy(p).project(C.camera); return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, z: v.z }; };
+  let P = items.map(e => ({ e, a: e.at.map(a => scr(a.p)).filter(q => q.z < 1 && q.x > box.l && q.x < box.r && q.y > Math.min(box.tl, box.tr) - 14 && q.y < box.b + 14) })).filter(q => q.a.length);
+  const min = phone ? 14 : 18.5, capS = { 1: Math.max(3, Math.floor((box.b - box.tr) / min) + 1), '-1': Math.max(3, Math.floor((box.b - box.tl) / min) + 1) };
+  const one = !phone && box.r - box.l < 640 ? (Math.max(0, ext.l - box.l) >= Math.max(0, box.r - ext.r) ? -1 : 1) : 0; if (one) { capS[-one] = 0; capS[one] = Math.min(12, capS[one]); }
+  P.sort((a, b) => a.e.rank - b.e.rank); P = P.slice(0, capS[1] + capS['-1']);
+  const cols = { 1: [], '-1': [] }, flex = [];
+  for (const q of P) { if (one) { cols[one].push({ e: q.e, x: q.a[0].x, y: q.a[0].y }); continue; } const R = q.a.filter(s => s.x >= cx), L = q.a.filter(s => s.x < cx); if (R.length && L.length) flex.push([q, L[0], R[0]]); else { const s = R.length ? 1 : -1; cols[s].push({ e: q.e, x: q.a[0].x, y: q.a[0].y }); } }
+  flex.sort((a, b) => a[1].y - b[1].y); let turn = 1;
+  for (const [q, L, R] of flex) { const d = cols[1].length - cols['-1'].length, s = d > 1 ? -1 : d < -1 ? 1 : turn; turn = -s; const z = s > 0 ? R : L; cols[s].push({ e: q.e, x: z.x, y: z.y }); }
+  // midline structures move to the shorter column
+  for (let n = 0; n < 40 && !one; n++) { const a = cols[1].length > cols['-1'].length ? 1 : -1, B = cols[a], S = cols[-a]; if (B.length - S.length < 2 || S.length >= capS[-a]) break; let j = 0; B.forEach((q, i) => { if (Math.abs(q.x - cx) < Math.abs(B[j].x - cx)) j = i; }); if (Math.abs(B[j].x - cx) > (ext.r - ext.l) * 0.28 && B.length <= capS[a]) break; S.push(B.splice(j, 1)[0]); }
+  for (const s of [1, -1]) {
+    let L = cols[s]; const top = s > 0 ? box.tr : box.tl; if (L.length > capS[s]) L = L.sort((a, b) => a.e.rank - b.e.rank).slice(0, capS[s]); L.sort((a, b) => a.y - b.y); if (!L.length) continue;
+    const RH = Math.min(phone ? 17 : 23, Math.max(min, (box.b - top) / Math.max(1, L.length - 1))), fs = Math.min(fs0, RH * 0.63);
+    const y = L.map(q => q.y); for (let it = 0; it < 80; it++) { for (let i = 1; i < y.length; i++) { const o = RH - (y[i] - y[i - 1]); if (o > 0) { y[i - 1] -= o / 2; y[i] += o / 2; } } if (y[0] < top) y[0] = top; if (y.at(-1) > box.b) y[y.length - 1] = box.b; }
+    if (y[0] < top) y[0] = top; for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + RH - 0.3);
+    if (y.at(-1) > box.b) { y[y.length - 1] = box.b; for (let i = y.length - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - RH + 0.3); }
+    const gap = phone ? 10 : 26, X0 = s > 0 ? ext.r + gap : ext.l - gap, cr = (i, j) => { const f = (q, yy, x) => q.y + (yy - q.y) * (x - q.x) / (X0 - q.x || 1), xs = s > 0 ? Math.max(L[i].x, L[j].x) : Math.min(L[i].x, L[j].x); return (f(L[i], y[i], xs) - f(L[j], y[j], xs)) * (y[i] - y[j]) < 0; };
+    for (let it = 0; it < 40; it++) { let c = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < Math.min(L.length, i + 9); j++) if (cr(i, j)) { [L[i], L[j]] = [L[j], L[i]]; c = true; } if (!c) break; }
+    const room = Math.max(phone ? 96 : 190, (s > 0 ? box.r - ext.r : ext.l - box.l) - gap), fit = (t) => Math.max(fs * 0.76, Math.min(fs, (room - 18) / (t.length * 0.56))), cut = (t) => { const n = Math.floor((room - 14) / (fit(t) * 0.54)); return t.length > n ? t.slice(0, n - 1) + '…' : t; }, T = L.map(q => cut(q.e.text)), W = Math.max(...T.map(t => t.length * fit(t))) * 0.56 + 18;
+    const X = s > 0 ? Math.min(ext.r + gap, box.r - W) : Math.max(ext.l - gap, box.l + W);
+    L.forEach((q, i) => lay.push({ t: T[i], f: fit(q.e.text), c: q.e.col, x: q.x, y: q.y, X, Y: y[i], s }));
+  }
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.innerHTML = lay.map(l => { const p = `d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"`; return `<path class="o" ${p}/><path class="l" ${p}/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/>`; }).join('')
+    + lay.map(l => `<rect x="${(l.s > 0 ? l.X + 1 : l.X - 9).toFixed(1)}" y="${(l.Y - 5).toFixed(1)}" width="8" height="10" rx="2.5" fill="${l.c}"/><text x="${(l.X + l.s * 14).toFixed(1)}" y="${(l.Y + l.f * 0.35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('');
+}
+export function drawOn(g, k, white) {                  // the same names on the saved image
+  g.save(); g.textBaseline = 'middle'; g.direction = 'ltr';
+  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; g.beginPath(); g.arc(l.x * k, l.y * k, 2.6 * k, 0, 7); g.fill(); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(l.t, (l.X + l.s * 14) * k, l.Y * k); }
+  g.restore();
+}

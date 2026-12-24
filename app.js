@@ -5,10 +5,11 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui47';
-import * as sec from './brainsec.js?v=ui47';
-import * as xsec from './cordsec.js?v=ui47';
-import * as figs from './neurofig.js?v=ui47';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui48';
+import * as sec from './brainsec.js?v=ui48';
+import * as xsec from './cordsec.js?v=ui48';
+import * as figs from './neurofig.js?v=ui48';
+import * as names3 from './names3d.js?v=ui48';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -90,7 +91,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261224ui47';
+const DATA_VER = '20261224ui48';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -219,6 +220,7 @@ const COLOR_OVERRIDE = { BP3D30_FMA7197: '#9b4b36', BP3D30_FMA7333: '#e2a8a3', B
 
 /* Female body: one colour per organ (the source files give only one colour per system), so neighbouring structures can be told apart. */
 const COLOR_RULES = [
+  [/vertebra/i, '#d8bb86'],
   [/mamma|adipose|breast/i, '#e7c36a'],
   [/impression|surface of liver|bare area|porta hepatis/i, '#b0624a'],
   [/liver|hepatic(?! duct| artery| vein)/i, '#8d4132'],
@@ -385,7 +387,7 @@ function refreshAll() {
       m.material = stateMat(m);
     }
   }
-  if (brainOn) sec.invalidate();
+  if (brainOn) sec.invalidate(); else names3.invalidate();
   updateLayerUI(); if (typeof splitK !== 'undefined' && splitK) applySplit(); markScene();
 }
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
@@ -421,8 +423,9 @@ function pick(cx, cy) {
   if (brainOn && sec.active()) { const q = sec.pick(ray); secHit = q; sec.highlight(q ? q.label : 0); return q ? q.id : null; }
   secHit = null;
   const hits = ray.intersectObjects(visibleMeshes(), false);
-  for (const h of hits) { if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') return h.object.userData.id; }
-  return null;
+  let faint = null;                                                    // a faint layer does not get in the way of what lies behind it
+  for (const h of hits) if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') { if (h.object.material.transparent && h.object.material.opacity < 0.3) { faint ??= h.object.userData.id; continue; } return h.object.userData.id; }
+  return faint;
 }
 
 /* ---------------------------------------------------------------- camera helpers */
@@ -451,12 +454,18 @@ const REGIONS_M = {
 };
 let REGIONS = REGIONS_M, bodyScale = 1;
 function goRegion(k) {
-  const [t, d] = REGIONS[k]; const tv = new THREE.Vector3(...t);
+  const [t, d0] = REGIONS[k], d = d0 * (innerWidth > 760 ? { whole: 1, rarm: 0.75, larm: 0.75, rleg: 0.7, lleg: 0.7 }[k] || 0.78 : 1), q = bodyScale; const tv = new THREE.Vector3(...t);
   const dir = camera.position.clone().sub(controls.target).normalize();
+  const mx = (p) => (p.b[0] + p.b[3]) / 2, my = (p) => (p.b[1] + p.b[4]) / 2;
+  const zone = { rarm: (p) => mx(p) < -0.16 * q && my(p) > 0.6 * q, larm: (p) => mx(p) > 0.16 * q && my(p) > 0.6 * q, rleg: (p) => mx(p) < -0.02 * q && my(p) < 0.92 * q && mx(p) > -0.2 * q, lleg: (p) => mx(p) > 0.02 * q && my(p) < 0.92 * q && mx(p) < 0.2 * q }[k] || null;
+  names3.focus(zone); sysFocus = null;
+  if (zone) { const b = new THREE.Box3(); for (const p of manifest.parts) if (/^skeletal/.test(p.s) && zone(p)) b.union(partBox(p)); if (!b.isEmpty()) return fitBox(b, dir); }   // the whole limb fills the picture
   flyTo(tv, tv.clone().add(dir.multiplyScalar(d)));
 }
+// where the camera is going (a second button may be pressed while it is still on its way)
+const aim = () => tween ? [tween.b.clone(), tween.pb.distanceTo(tween.b)] : [controls.target.clone(), camera.position.distanceTo(controls.target)];
 function goDir(k) {
-  const t = controls.target.clone(), d = camera.position.distanceTo(controls.target);
+  const [t, d] = aim();
   const v = { front: [0, 0.05, 1], back: [0, 0.05, -1], right: [-1, 0.05, 0], left: [1, 0.05, 0], top: [0, 1, 0.001], q34: [-0.75, 0.1, 0.75], side: [-1, 0.05, 0] }[k];
   flyTo(t, t.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
 }
@@ -476,6 +485,7 @@ function applyCut() {
     plane.constant = flip ? pos : -pos;            // keeps points with n·x >= pos  (or <= when flipped)
   }
   const side = cutAxis === 'off' ? THREE.FrontSide : THREE.DoubleSide;
+  names3.invalidate();
   for (const m of [...allMats, gtao.normalMaterial]) { if (m.side !== side) { m.side = side; m.needsUpdate = true; } }
   markScene();
 }
@@ -499,7 +509,7 @@ function select(id, { zoom = false } = {}) {
       $('#infoDim').innerHTML = `${escapeHtml(t('dims'))}: <b>${cm(z.x)} × ${cm(z.z)} × ${cm(z.y)} cm</b>`; }
     $('#infoMeta').textContent = [side, refLabel(p.c), p.src ? `${t('source')}: ${p.src}` : ''].filter(Boolean).join('  \u00b7  ');
     $('#bFocus').classList.toggle('on', focusMode); $('#bIso').classList.toggle('on', isoMode);
-    if (zoom) frameBox(partBox(p));
+    if (zoom) frameBox(partBox(p), innerWidth > 760 && !brainOn ? 3.4 : 2.3);
   }
   if (prev && prev !== id) refreshMesh(prev);
   refreshAll();
@@ -562,7 +572,7 @@ $('#shotBtn').onclick = () => {
       g.fillStyle = 'rgba(8,12,18,.9)'; g.fillRect(x + dx, y + dy - 11 * sx, tw, 22 * sx);
       g.fillStyle = '#fff'; g.fillText(t, x + dx + 7 * sx, y + dy);
     }
-    if (brainOn) sec.drawOn(g, sx, white);
+    if (brainOn) sec.drawOn(g, sx, white); else names3.drawOn(g, sx, white);
     c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `anatomy-atlas-${c.width}x${c.height}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   } catch (e) { showError(e); }
   finally { renderer.setPixelRatio(pr0); renderer.setSize(w, h, false); composer.setPixelRatio(pr0); composer.setSize(w, h); markScene(); }
@@ -667,6 +677,17 @@ figs.init({ go: async (k, v) => {
   else if (k === 'c') openQuiz('case');
   else window.open(`https://hesham977.github.io/Virtual-${k === 'e' ? 'Embryology' : 'Histology'}-Atlas/`, '_blank', 'noopener');
 } });
+// names on all the other 3D pictures: free area beside the picture, below the bar on the right and above the study bar
+names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip: clipPlanes, partById, meshes: visibleMeshes, dn, lang, scale: () => bodyScale, selected: () => selected,
+  busy: () => brainOn || quiz.active || !manifest || document.body.classList.contains('rad') || document.body.classList.contains('gal') || !$('#quizPanel').hidden,
+  area: () => {
+    const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
+    const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), cp = R('#cmp'), sl = R('#sliceCtl'), T = (big ? 0 : $('#top').offsetHeight) + 18, sa = R('#sliceAxis'), T2 = sb || sa ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
+    let l = rtl ? 10 : pad, r = w - (rtl ? pad : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h); if (wide) for (const q of [inf, cp, sl, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    return { l, r, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120) };
+  } });
+$('#nameBtn').onclick = () => { names3.set(!names3.shown()); $('#nameBtn').classList.toggle('on', names3.shown()); };
+controls.addEventListener('change', () => names3.invalidate());
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
   return { l: rtl ? sl : pad, r: w - (rtl ? pad : sl), t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - 34 : h - Math.max(150, h * 0.27) };
@@ -769,7 +790,26 @@ function brainBar() {
   if (innerWidth <= 760) for (const x of [M, V]) { const b = x.querySelector('.on'); if (b) x.scrollLeft = b.offsetLeft - x.offsetLeft - (x.clientWidth - b.offsetWidth) / 2; }
 }
 
-$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p === 'brain') brainView(); else if (p === 'repro') reproView(); else if (p) { const far = brainOn; setLayers(PRESETS[p]).then(() => { if (far && !brainOn) $('#zReset').onclick(); }); } };
+// in the pictures of the inner systems the skeleton is a faint background, so the organs, vessels and nerves inside it can be seen and named
+const FAINT = new Set(['vessels', 'nerves', 'resp', 'dig', 'uro', 'endo']);
+function boneLook(p) { const v = FAINT.has(p) ? 0.16 : 1; for (const i of ['skeletal', 'skeletal_h']) if (sysState[i].opacity !== v) setOpacity(i, v); for (const e of document.querySelectorAll('#layers li[data-ids~="skeletal"] .op input')) e.value = v * 100; }
+$('#presets').onclick = (e) => { const p = e.target.dataset?.p; if (p) { boneLook(p); names3.focus(null); } if (p === 'brain') brainView(); else if (p === 'repro') reproView(); else if (p) { const far = brainOn || sysFocus; setLayers(PRESETS[p]).then(() => { if (brainOn) return; sysFocus = FOCUS[p] ? p : null; if (sysFocus) sysLook(); else if (far) $('#zReset').onclick(); }); } };
+// the organs of one system fill the picture; the names stand on both sides
+const FOCUS = { nerves: ['nervous', 'cord'], resp: ['respiratory'], dig: ['digestive'], uro: ['urinary', 'reproductive'], endo: ['endocrine'] };
+let sysFocus = null;
+function sysLook() {
+  const b = new THREE.Box3(); for (const p of manifest.parts) if (FOCUS[sysFocus].includes(p.s) && meshOf.get(p.id)?.visible) b.union(partBox(p)); if (b.isEmpty()) return;
+  fitBox(b, new THREE.Vector3(0, 0, 1));
+}
+// look at a box from a direction so that it fills the free area between the two columns of names
+function fitBox(b, dir) {
+  const c = b.getCenter(new THREE.Vector3()), A = names3.area(), w = canvas.clientWidth, h = canvas.clientHeight, names = w > 760 ? 230 : 96, top = Math.max(A.tl, A.tr), v = camera.view;
+  const zx = dir.clone().normalize().negate(), right = new THREE.Vector3().crossVectors(zx, Math.abs(zx.y) > 0.99 ? new THREE.Vector3(0, 0, -1) : camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, zx), q = new THREE.Vector3();
+  let hw = 0, hh = 0, hd = 0; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { q.set(x, y, z).sub(c); hw = Math.max(hw, Math.abs(q.dot(right))); hh = Math.max(hh, Math.abs(q.dot(up))); hd = Math.max(hd, Math.abs(q.dot(zx))); }
+  const ppm = Math.min((A.b - top - 10) / (2 * hh), Math.max(110, A.r - A.l - 2 * names) / (2 * hw)), dist = h / (2 * Math.tan(camera.fov * Math.PI / 360) / camera.zoom * ppm) + hd;
+  const t = c.addScaledVector(right, -((A.l + A.r) / 2 - (w / 2 - (v?.offsetX || 0))) / ppm).addScaledVector(up, ((top + A.b) / 2 - (h / 2 - (v?.offsetY || 0))) / ppm);
+  flyTo(t, t.clone().addScaledVector(zx, -dist));
+}
 $('#regions').onclick = (e) => { const r = e.target.dataset?.r; if (r) goRegion(r); };
 $('#dirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) goDir(d); };
 $('#cutAxis').onclick = (e) => { const a = e.target.dataset?.a; if (!a) return; if (a === 'off') { $('#cutFlip').checked = false; setCut('off'); } else enterSlice(a); };
@@ -880,7 +920,7 @@ async function startQuiz(from) {
   quiz.context = !quiz.pickSys.has('skeletal');          // faint skeleton for orientation, not clickable
   if (quiz.context) show.add('skeletal');
   await setLayers([...show]);
-  if (quiz.context) setOpacity('skeletal', 0.16);
+  setOpacity('skeletal', quiz.context ? 0.16 : 1);
   $('#quizBar').hidden = false; tipEl.hidden = true;
   $('#side').classList.add('closed'); resize();
   goRegion('whole');
@@ -952,7 +992,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null;                                      // question bank (qbank.js), loaded on first use
-const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui47').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
+const qbLoad = () => qbMod ? Promise.resolve(qbMod) : import('./qbank.js?v=ui48').then(async (m) => { qbMod = m; await m.qbInit({ showByName }); return m; });
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1003,8 +1043,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui47').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui47').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui48').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui48').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1028,7 +1068,7 @@ function resize() {
   camera.zoom = w < h ? Math.max(0.6, 1 - Math.max(0, top - 124) / h) : Math.max(0.6, Math.min(1, (h - top - bot) / (h * 0.845)));
   const dy = -Math.round((top - bot) / 2 - h * 0.015);
   camera.setViewOffset(w, h, shift ? (document.documentElement.dir === 'rtl' ? shift : -shift) : 0, dy, w, h);
-  camera.updateProjectionMatrix(); markDirty(); if (brainOn) { sec.invalidate(); clearTimeout(resize.t); resize.t = setTimeout(() => brainOn && !selected && frameBrain(), 250); }
+  camera.updateProjectionMatrix(); markDirty(); if (manifest) names3.invalidate(); if (brainOn) { sec.invalidate(); clearTimeout(resize.t); resize.t = setTimeout(() => brainOn && !selected && frameBrain(), 250); }
 }
 addEventListener('resize', resize);
 const _bc = new THREE.Vector3();
@@ -1048,11 +1088,11 @@ function frame(now) {
   if (dirty) {
     dirty = false; aoDone = false; idleAt = now + 180;
     if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; }
-    renderer.render(scene, camera); if (pins.size) updatePins(); if (brainOn) sec.draw();
+    renderer.render(scene, camera); if (pins.size) updatePins(); if (brainOn) sec.draw(); else names3.draw();
   } else if (aoOn && !aoDone && !tween && now > idleAt && !sec.active()) {
     aoDone = true; renderer.shadowMap.needsUpdate = false; drawAO();
   }
-  sec.tick(now, brainOn && !tween);
+  sec.tick(now, brainOn && !tween); names3.tick(now, !tween && !loadingCount);
   requestAnimationFrame(frame);
 }
 
@@ -1074,7 +1114,7 @@ function disposeBody() {
 async function loadBody(next) {
   const my = ++epoch;
   if (quiz.active) { await leaveQuiz(); setTab('explore'); }
-  select(null); disposeBody();
+  select(null); disposeBody(); sysFocus = null;
   sex = next; const B = BODIES[sex];
   setLoading(true, t('loading'));
   try {
@@ -1089,6 +1129,7 @@ async function loadBody(next) {
     const H = Math.max(...manifest.parts.map(p => p.b[4]));
     setBodyScale(sex === 'male' ? 1 : H / H_MALE);
     PRESETS = Object.fromEntries(Object.entries(PRESETS_FULL).map(([k, v]) => [k, v.filter(i => manifest.systems[i])]));
+    { const none = !manifest.systems.endocrine; $('#presets [data-p=endo]').hidden = none; if (none) delete PRESETS.endo; }
     buildLayerUI();
     setSub();
     $('#bodyNote').hidden = true;
@@ -1184,7 +1225,7 @@ function applySplit() {
   }
   markScene();
 }
-$('#splitK').oninput = (e) => { splitK = +e.target.value / 100 * 0.9; $('#splitOut').textContent = e.target.value + '%'; applySplit(); };
+$('#splitK').oninput = (e) => { splitK = +e.target.value / 100 * 0.9; $('#splitOut').textContent = e.target.value + '%'; applySplit(); names3.invalidate(); };
 // Step through the structures of the selected one's system, ordered from head to foot.
 function stepStructure(dir) {
   if (!selected) return; const p0 = partById.get(selected);
@@ -1203,7 +1244,7 @@ function bigView(on) { document.body.classList.toggle('bigView', on); document.d
 $('#zBig').onclick = () => bigView(!document.body.classList.contains('bigView'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('bigView')) bigView(false); });
 $('#zIn').onclick = () => dolly(0.75); $('#zOut').onclick = () => dolly(1.33);
-$('#zReset').onclick = () => { if (brainOn) return frameBrain(); const t = new THREE.Vector3(0, 0.88 * bodyScale, 0); flyTo(t, new THREE.Vector3(0, 1.0 * bodyScale, 3.6 * bodyScale)); };
+$('#zReset').onclick = () => { if (brainOn) return frameBrain(); names3.focus(null); if (sysFocus && !quiz.active) return sysLook(); const t = new THREE.Vector3(0, 0.88 * bodyScale, 0); flyTo(t, new THREE.Vector3(0, 1.0 * bodyScale, 3.6 * bodyScale)); };
 function setCut(a) {
   cutAxis = a; for (const b of $('#cutAxis').children) b.classList.toggle('on', b.dataset.a === a);
   for (const b of $('#sliceAxis').children) b.classList.toggle('on', b.dataset.a === a);
@@ -1222,7 +1263,7 @@ function sliceUI() {
 }
 // Transverse: keep the part below the cut and look at the cut face from above and in front, as in a CT read from the feet.
 function sliceCamera(a) {
-  const tg = controls.target.clone(), d = camera.position.distanceTo(controls.target);
+  const [tg, d] = aim();
   const v = { tra: [0, 0.75, 1], cor: [0, 0.15, 1], sag: [1, 0.15, 0.25] }[a];
   flyTo(tg, tg.clone().add(new THREE.Vector3(...v).normalize().multiplyScalar(d)));
 }
@@ -1277,7 +1318,7 @@ function changeLang(id) {
   if (selected) select(selected);
   if (cmp.a) $('#cmpA').value = dn(cmp.a.n); if (cmp.b) $('#cmpB').value = dn(cmp.b.n); compareNow();
   if (quiz.active && !quiz.answered) nextQuestion();
-  sliceUI();
+  sliceUI(); names3.invalidate();
   if (radMod) radMod.radLang();
   if (galMod) galMod.galLang();
   if (qbMod) qbMod.qbLang();

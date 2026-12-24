@@ -158,6 +158,7 @@ const D = {
   closest: ['Closest distance', 'Distance minimale', 'Distancia mínima', 'Distância mínima', 'Kleinster Abstand', 'أقرب مسافة', '最近距离', '最短距離', '최단 거리', 'न्यूनतम दूरी'],
   touching: ['in contact', 'en contact', 'en contacto', 'em contato', 'in Kontakt', 'متلامسان', '相互接触', '接触', '맞닿음', 'संपर्क में'],
   largest: ['Largest dimension', 'Plus grande dimension', 'Dimensión mayor', 'Maior dimensão', 'Größte Ausdehnung', 'أكبر بُعد', '最大尺寸', '最大径', '최대 길이', 'सबसे बड़ा माप'],
+  names_b: ['Names', 'Noms', 'Nombres', 'Nomes', 'Namen', 'الأسماء', '名称', '名称', '이름', 'नाम'],
   slice_view: ['Slice view', 'Vue en coupe', 'Vista en corte', 'Vista em corte', 'Schnittansicht', 'عرض المقاطع', '切面视图', '断面表示', '단면 보기', 'काट दृश्य'],
   from_floor: ['{a} cm from the floor', '{a} cm du sol', '{a} cm del suelo', '{a} cm do chão', '{a} cm über dem Boden', '{a} سم من الأرض', '距地面 {a} cm', '床から {a} cm', '바닥에서 {a} cm', 'ज़मीन से {a} सेमी'],
   from_mid: ['{a} cm {b}', '{a} cm {b}', '{a} cm {b}', '{a} cm {b}', '{a} cm {b}', '{a} سم {b}', '{b} {a} cm', '{b} {a} cm', '{b} {a} cm', '{a} सेमी {b}'],

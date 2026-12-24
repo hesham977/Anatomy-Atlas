@@ -649,3 +649,12 @@ body.xsecOn #secLabels{visibility:hidden}
 #bbModes button.dg{color:#9cc4f5} :root[data-theme=light] #bbModes button.dg{color:#2a62ae} #bbViews button.md{font-weight:700}
 /* the list of search results stays above the second row of buttons and is wide enough for long names */
 .search{z-index:6} @media (min-width:900px){#results{min-width:440px}} #results small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+
+/* names with leader lines on the 3D pictures of the body systems (same look as in the brain views) */
+#sysLabels{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none;overflow:visible;direction:ltr}
+#sysLabels path{fill:none} #sysLabels .o{stroke:rgba(0,0,0,.55);stroke-width:3} #sysLabels .l{stroke:#fff;stroke-width:1.15}
+#sysLabels circle{fill:#fff;stroke:#000;stroke-width:.9}
+#sysLabels text{fill:var(--txt);font-weight:600;font-family:inherit;paint-order:stroke;stroke:var(--bg1);stroke-width:3px;stroke-linejoin:round}
+:root[data-theme=light] #sysLabels .l{stroke:#222} :root[data-theme=light] #sysLabels .o{stroke:rgba(255,255,255,.75)}
+body.rad #sysLabels,body.gal #sysLabels,body.brainView #sysLabels{display:none!important}
+@media (min-width:761px){ body:has(#sliceCtl:not([hidden])):not(.brainView) #sceneBar{right:112px} [dir=rtl] body:has(#sliceCtl:not([hidden])):not(.brainView) #sceneBar{right:auto;left:112px} }
