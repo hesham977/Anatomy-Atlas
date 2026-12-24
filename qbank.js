@@ -1,6 +1,7 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { t, dn } from './i18n.js?v=ui48';
+import { json } from './net.js?v=ui51';
+import { t, dn } from './i18n.js?v=ui51';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-qbank/', VER = 'q3';
@@ -9,7 +10,7 @@ const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], ca
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // question files are small: always revalidate, so new sets show up at once
-const get = async (f) => { const r = await fetch(`${DIR}${f}?v=${VER}`, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); };
+const get = async (f) => { return json(`${DIR}${f}?v=${VER}`); };
 
 /* panel: the sets to draw from */
 export async function qbInit(appApi) {

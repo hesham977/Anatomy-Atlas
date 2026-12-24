@@ -658,3 +658,6 @@ body.xsecOn #secLabels{visibility:hidden}
 :root[data-theme=light] #sysLabels .l{stroke:#222} :root[data-theme=light] #sysLabels .o{stroke:rgba(255,255,255,.75)}
 body.rad #sysLabels,body.gal #sysLabels,body.brainView #sysLabels{display:none!important}
 @media (min-width:761px){ body:has(#sliceCtl:not([hidden])):not(.brainView) #sceneBar{right:112px} [dir=rtl] body:has(#sliceCtl:not([hidden])):not(.brainView) #sceneBar{right:auto;left:112px} }
+/* lost connection: a small bar with a button; the picture stays usable */
+#netMsg{position:fixed;z-index:55;left:50%;bottom:92px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px);padding:10px 12px 10px 18px;border-radius:16px;background:#2a1d12;border:1px solid #c98f45;color:#ffe9c9;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#netTry{border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;background:#e7c98f;color:#1b1408;cursor:pointer;white-space:nowrap}

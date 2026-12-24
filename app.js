@@ -5,11 +5,12 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui48';
-import * as sec from './brainsec.js?v=ui48';
-import * as xsec from './cordsec.js?v=ui48';
-import * as figs from './neurofig.js?v=ui48';
-import * as names3 from './names3d.js?v=ui48';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui51';
+import * as sec from './brainsec.js?v=ui51';
+import * as xsec from './cordsec.js?v=ui51';
+import * as figs from './neurofig.js?v=ui51';
+import * as net from './net.js?v=ui51';
+import * as names3 from './names3d.js?v=ui51';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -91,7 +92,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261224ui48';
+const DATA_VER = '20261224ui51';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -253,17 +254,24 @@ function colorFor(p, base) {
 
 /* ---------------------------------------------------------------- loading */
 async function inflate(buf) {
-  const u8 = new Uint8Array(buf);
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   if (u8[0] === 0x1f && u8[1] === 0x8b) {
     if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unpack the model files (needs DecompressionStream). Please use a current Chrome, Edge, Firefox or Safari.');
     const ds = new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')));
     return await ds.arrayBuffer();
   }
-  return buf;   // server already decompressed it
+  return u8.byteOffset || u8.byteLength !== u8.buffer.byteLength ? u8.slice().buffer : u8.buffer;   // server already decompressed it
 }
 const loadingEl = $('#loading'), loadText = $('#loadText');
 let loadingCount = 0;
-function setLoading(on, text) { loadingCount += on ? 1 : -1; if (text) loadText.textContent = text; loadingEl.classList.toggle('off', loadingCount <= 0); }
+const dl = { all: 0, got: 0 };                                       // bytes asked for and received, for the progress line
+function setLoading(on, text) { loadingCount += on ? 1 : -1; if (loadingCount <= 0) dl.all = dl.got = 0; if (text && !dl.all) loadText.textContent = text; loadingEl.classList.toggle('off', loadingCount <= 0); }
+function progress(n) { dl.got += n; if (dl.all) loadText.textContent = `${t('loading')} ${(Math.max(0, Math.min(dl.got, dl.all)) / 1e6).toFixed(0)} / ${(dl.all / 1e6).toFixed(0)} MB`; }
+// a lost connection: say so, keep what is already on the screen, and offer another try (also done by itself when the connection returns)
+let again = null;
+function netMsg(f) { again = f; $('#netText').textContent = t('net_err'); $('#netTry').textContent = t('net_try'); $('#netMsg').hidden = false; }
+function netRetry() { const f = again; again = null; $('#netMsg').hidden = true; if (f) f(); }
+$('#netTry').onclick = netRetry; addEventListener('online', () => again && netRetry());
 
 async function ensureSystem(id) {
   const st = sysState[id], my = epoch;
@@ -273,22 +281,19 @@ async function ensureSystem(id) {
   if (!info) return;
   const cell = document.querySelector(`#layers li[data-ids~="${id}"] .busy`);
   st.loading = (async () => {
-    setLoading(true, t('loading_x', sysLabel(id), (info.gz / 1e6).toFixed(1)));
+    setLoading(true, t('loading_x', sysLabel(id), (info.gz / 1e6).toFixed(1))); dl.all += info.gz; progress(0);
     if (cell) cell.textContent = 'loading…';
     try {
       // large systems are stored as several pieces (GitHub web upload limit); join them back
       const urls = info.parts ? Array.from({ length: info.parts }, (_, i) => `${info.file}.${i}`) : [info.file];
-      const chunks = await Promise.all(urls.map(async (u) => {
-        const r = await fetch(`${u}?v=${DATA_VER}`);
-        if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
-        return new Uint8Array(await r.arrayBuffer());
-      }));
-      let all = chunks[0];
-      if (chunks.length > 1) {
-        all = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+      const read = async (fresh) => {
+        const chunks = await Promise.all(urls.map(u => net.bytes(`${u}?v=${info.h || DATA_VER}`, { keep: true, fresh, onBytes: my === epoch ? progress : null })));
+        if (chunks.length < 2) return inflate(chunks[0]);
+        const all = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
         let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
-      }
-      const buf = await inflate(all.buffer);
+        return inflate(all);
+      };
+      const buf = await read(false).catch((e) => { if (e.net || e.gone) throw e; return read(true); });   // a damaged copy is fetched again
       if (my !== epoch) return;                 // the body was switched while this file was downloading
       buildSystem(id, buf);
       st.loaded = true;
@@ -393,16 +398,26 @@ function refreshAll() {
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
 
 async function setSystemVisible(id, on) {
-  if (on) await ensureSystem(id).catch(showError);
+  if (on) await ensureSystem(id).catch(e => net.isNet(e) ? netMsg(() => setSystemVisible(id, true)) : showError(e));
   sysState[id].visible = on && sysState[id].loaded;
   refreshAll();
   if (id === 'brain_hra' && sysState[id].visible) frameBrain();
 }
+let layerRun = 0;
 async function setLayers(ids) {
-  const want = new Set(ids);
-  await Promise.all(ids.map(i => ensureSystem(i).catch(showError)));
-  for (const s of SYSTEMS) sysState[s.id].visible = want.has(s.id) && sysState[s.id].loaded;
+  const run = ++layerRun, my = epoch, want = new Set(ids), now = () => run === layerRun && my === epoch, bad = [];
+  const first = ids.filter(i => /^(skeletal|integ)/.test(i)), rest = ids.filter(i => !first.includes(i)); first.sort((a, b) => /^integ/.test(a) - /^integ/.test(b));
+  const get = (i) => ensureSystem(i).catch(e => { if (net.isNet(e)) bad.push(i); else showError(e); });
+  let open = !first.length && null;                                    // null: a picture that needs all its parts at once
+  const show = (i) => { if (open === null || !now()) return;            // bones and skin first; every other system appears as soon as it has arrived
+    if (!open) { if (!first.includes(i) || !sysState[i].loaded) return; open = true; for (const s of SYSTEMS) sysState[s.id].visible = want.has(s.id) && sysState[s.id].loaded; }
+    else sysState[i].visible = sysState[i].loaded;
+    refreshAll(); };
+  const q = [...first, ...rest].map(i => get(i).then(() => show(i)));
+  await Promise.all(q); if (!now()) return;
+  for (const s of SYSTEMS) if (!open || !want.has(s.id)) sysState[s.id].visible = want.has(s.id) && sysState[s.id].loaded;
   refreshAll();
+  if (bad.length) netMsg(() => setLayers(ids));
 }
 function setOpacity(id, v) {
   const st = sysState[id]; st.opacity = v;
@@ -666,7 +681,7 @@ const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12,
 // one side view is enough where both sides look alike
 const BVIEWS = { gyri: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'ant', 'sup'], stem: ['ant', 'post', 'rl'], nerves: ['ant', 'inf', 'rl', 'post'], nuc: ['post', 'rl'], cord: ['post', 'ant', 'rl'], motor: ['ant', 'rl'], sens: ['post', 'rl'], art: ['inf', 'rl', 'md', 'ant', 'post', 'sup'], dura: ['rl', 'ob3', 'sup', 'post', 'inf'], wm: ['rl', 'sup', 'ant'], bg: ['rl', 'ant', 'sup'], thal: ['rl', 'sup', 'ant'], hypo: ['rl', 'ant'], limb: ['rl', 'ob3', 'sup'], ret: ['post', 'rl'], cbl: ['post', 'sup', 'inf', 'ant', 'rl'], cbt: ['post', 'rl'], desc: ['ant', 'rl'], vis: ['sup', 'rl', 'inf'], aud: ['post', 'rl', 'sup'], olf: ['inf', 'rl'],
   r_org: ['ant', 'rl', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'post'], r_cs: ['ant'], r_pen: ['ob', 'll', 'inf'], r_ps: ['ant'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'], r_mri: ['ant', 'post', 'rl', 'sup', 'inf'] };
-sec.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
+sec.init({ net, THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
   busy: () => !brainOn || xsec.isOpen() || figs.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
 // the list of lecture topics opens pictures, photographs, questions and the other atlases
 figs.init({ go: async (k, v) => {
@@ -992,7 +1007,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui48').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui51').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1043,8 +1058,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui48').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui48').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui51').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui51').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1092,11 +1107,11 @@ function frame(now) {
   } else if (aoOn && !aoDone && !tween && now > idleAt && !sec.active()) {
     aoDone = true; renderer.shadowMap.needsUpdate = false; drawAO();
   }
-  sec.tick(now, brainOn && !tween); names3.tick(now, !tween && !loadingCount);
+  sec.tick(now, brainOn && !tween); names3.tick(now, !tween);
   requestAnimationFrame(frame);
 }
 
-function showError(e) { console.error(e); const f = $('#fatal'); f.hidden = false; f.innerHTML = '<div><h2>Something went wrong</h2><p></p><button onclick="location.reload()">Reload</button></div>'; f.querySelector('p').textContent = e.message || String(e); setTimeout(() => { f.hidden = true; }, 7000); }
+function showError(e) { console.error(e); if (net.isNet(e)) return netMsg(() => location.reload()); const f = $('#fatal'); f.hidden = false; f.innerHTML = '<div><h2>Something went wrong</h2><p></p><button onclick="location.reload()">Reload</button></div>'; f.querySelector('p').textContent = e.message || String(e); setTimeout(() => { f.hidden = true; }, 7000); }
 
 /* ---------------------------------------------------------------- body switch (male / female) */
 const H_MALE = 1.75;                                   // approximate standing height of the male model, in metres
@@ -1118,8 +1133,7 @@ async function loadBody(next) {
   sex = next; const B = BODIES[sex];
   setLoading(true, t('loading'));
   try {
-    const r = await fetch(`${B.dir}manifest.json?v=${DATA_VER}`); if (!r.ok) throw new Error(`Cannot load ${B.dir}manifest.json (HTTP ${r.status})`);
-    const mf = await r.json(); if (my !== epoch) return;
+    const mf = await net.json(`${B.dir}manifest.json?v=${DATA_VER}`); if (my !== epoch) return;
     manifest = mf;
     for (const p of manifest.parts) {
       partById.set(p.id, p); const k = nkey(p.n); if (!nameGroups.has(k)) nameGroups.set(k, []); nameGroups.get(k).push(p.id);
@@ -1143,7 +1157,8 @@ async function loadBody(next) {
     markDirty();
   } finally { setLoading(false); }
 }
-$('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== sex) loadBody(b).catch(showError); };
+$('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== sex) openBody(b); };
+const openBody = (b) => loadBody(b).catch(e => net.isNet(e) ? netMsg(() => openBody(b)) : showError(e));
 
 /* ---------------------------------------------------------------- compare two structures (measured on the model) */
 var cmp = { a: null, b: null }, cmpIds = { a: new Set(), b: new Set() };
@@ -1343,7 +1358,7 @@ new ResizeObserver(() => { document.documentElement.style.setProperty('--top', $
     resize();
     requestAnimationFrame(frame);
     await loadNames(`data/names.json?v=${DATA_VER}`); applyStatic();
-    await loadBody('male');
+    await loadBody('male').catch(e => { if (!net.isNet(e)) throw e; netMsg(() => openBody('male')); });
     window.__atlas = { quizClick, groupIds, nextQuestion, composer, gtao, get aoDone() { return aoDone; }, THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
     document.body.dataset.ready = '1';
     if (innerWidth < 760) $('#side').classList.add('closed');

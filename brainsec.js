@@ -24,9 +24,8 @@ export const ready = () => kind === 'repro' || !!vol;
 export async function load() {
   if (vol) return; if (loading) return loading;
   loading = (async () => {
-    const d = await (await fetch(`data/brain_vol.json?v=${C.ver}`)).json();
-    const r = await fetch(`${d.file}?v=${C.ver}`); if (!r.ok) throw new Error(`${d.file}: HTTP ${r.status}`);
-    vol = new Uint8Array(await C.inflate(await r.arrayBuffer())); D = d;
+    const d = await C.net.json(`data/brain_vol.json?v=${C.ver}`);
+    vol = new Uint8Array(await C.inflate(await C.net.bytes(`${d.file}?v=${C.ver}`))); D = d;
     const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
     D.rgb = D.col.map(hex); D.kind = D.names.map(kindOf); D.nat = D.names.map((n, i) => hex(NAT.find(e => e[0].test(n))?.[1] || (D.kind[i] === 1 ? '#c98f78' : '#d2a084')));
   })();
