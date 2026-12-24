@@ -142,13 +142,30 @@ _BR=re.compile(r"\b([Bb]ranch(?:es)?) (?!(?:%s)\b)((?:[A-Za-z]+ ){1,4}?(?:nerves
 _SP={'Branch posterior left pulmonary artery':'Posterior branch of left pulmonary artery','lower lobe right pulmonary':'lower lobe of right pulmonary','orbital part inferior frontal gyri':'orbital part of inferior frontal gyrus','superior belly omohyoid':'superior belly of omohyoid','Branch colli facial nerve':'Cervical branch of facial nerve','Branch cutaneous colli nerve':'Branch of transverse cervical nerve','Branch frontal superficial temporal':'Frontal branch of superficial temporal','Branch supratrochlear nerve right':'Branch of right supratrochlear nerve','anglion cervical nerve':'anglion of cervical nerve','anglion thoracic nerve':'anglion of thoracic nerve'}
 _BN=re.compile(r"\b(body|ramus|pecten|part|process(?:es)?|surface|spine|tubercle|crest|wing|arch|tuberosity|foramen|fossa|line) (?=(?:pubic bone|sacrum|ilium|ischium|axis|atlas|sphenoid|temporal bone|occipital bone|palatine bone|zygomatic bone|frontal bone|ethmoid|maxilla|mandible|incus|malleus|vertebra|clavicle|hyoid bone|nasalis muscle)\b)",re.I)
 def ofs(s):
+    s=re.sub(r'\b([Dd]ecussation|[Rr]ostrum) (?=(?:brachium conjunctivum|corpus callosum))',r'\1 of ',s)
+    s=re.sub(r'(?<=[a-z)])\.$','',s); s=re.sub(r'\b([Hh])ypothalamic nucleus\b',lambda z:('S' if z[1]=='H' else 's')+'ubthalamic nucleus',s)   # Latin "nucleus hypothalamicus" = subthalamic nucleus (body of Luys)
+    s=re.sub(r'\bRadiation (?:of )?corpus callosum','Radiations of corpus callosum',s); s=re.sub(r'\b(column|lamina|body|crus) (?=(?:fornix|corpus callosum)\b)',r'\1 of ',s); s=re.sub(r'\b([Nn]ucleus) (?=(?!of )(?:[a-z]+ )?(?:hypoglossal|facial|abducens|trochlear|oculomotor|vagus|trigeminal|vestibular|cochlear|glossopharyngeal) nerve)',r'\1 of ',s)
+    s=re.sub(r'\bpart (?=(?:corona radiata|internal capsule|radiations|lateral ventricle|cingulate sulcus|quadrangular lobule|auditory tube|pharynx|pectoralis major|diaphragm|esophagus|medial surface|roots of facial|(?:right|left) pulmonary artery)\b)','part of ',s)
+    s=re.sub(r'\b([Rr]adiations|[Gg]enu|[Tt]runk) (?=corpus callosum\b)',r'\1 of ',s); s=re.sub(r'\blobe (?=(?:right|left) pulmonary artery)','lobe of ',s)
+    s=re.sub(r'\bsurface (?=(?:(?:frontal|lower|upper) lobe|costal tubercle|(?:thoracic|lumbar) vertebrae? [IVX]+)\b)','surface of ',s); s=re.sub(r'\b([Aa])rticular surface superior (cervical|thoracic) vertebrae? ',lambda z:('Superior' if z[1]=='A' else 'superior')+' articular surface of '+z[2]+' vertebra ',s)
+    s=s.replace('crus lumbar part','crus of lumbar part').replace('surface of thoracic vertebrae II','surface of thoracic vertebra II')
+    s=re.sub(r'\bBulbus (?:of )?posterior horn','Bulb of posterior horn',s); s=re.sub(r'\(see text(?: above)?\)|\(described above\)','(see description)',s)
+    s=re.sub(r'\b(plexus|aperture|[Tt]aenia|recess|horn) (?=(?:lateral|third|fourth) ventricle)',r'\1 of ',s); s=re.sub(r'\b([Rr]oots?) (?=(?:hypoglossal|glossopharyngeal|abducens) nerve)',r'\1 of ',s); s=re.sub(r'\bplate (?=(?:palatine|ethmoid) bone)','plate of ',s)
+    s=re.sub(r'\b(Mastoid|Condyloid) emissary(?! v)',r'\1 emissary vein',s)
+    s=re.sub(r'(?<=[a-z,(] )(Middle|Superficial|Vestibulocochlear|Limbic|Fornix|Lamina|Culmen|Fascia|Suture|Basilar|Sphenozygomatic|Nasolacrimal|Frontal|Tensor|Orbital|Alveolar|Lacrimal|Superior|Inferior|Petrosquamous|Lesser|Incus|Levator|Laterally)\b',lambda z:z[1].lower(),s)
     s=re.sub(r'\b(cervical|thoracic|lumbar|sacral) part spinal cord',r'\1 part of spinal cord',s,flags=re.I).replace('nterspinales cervices','nterspinales cervicis')
     s=_BN.sub(lambda z:z[1]+' of ',s)
     s=re.sub(r'\b(roots?|filaments?|ganglion) (?=(?:thoracic|cervical|lumbar|sacral|coccygeal) nerves?\b)',r'\1 of ',s,flags=re.I); s=re.sub(r'\b(joint|ligament|capsule) (?=head of (?:rib|fibula|femur)\b)',r'\1 of ',s,flags=re.I); s=s.replace('superficial crest rib visible','crest of neck of rib visible').replace('Superficial crest rib','Crest of neck of rib')
     for x,y in _SP.items(): s=s.replace(x,y)
     return _BR.sub(lambda z:z[0] if re.search(r'\b(of|and|with|to|which|pointer|for|from|between|into|as)\b',z[2]) else z[1]+' of '+z[2][0].lower()+z[2][1:],s)
-for x in I: x['l']=[ofs(l) for l in x['l']]; x['u']=x['u'].rstrip(' .')
+for x in I: x['l']=[ofs(l) for l in x['l']]; x['d']=x['d'].replace('attachement','attachment'); x['u']=x['u'].rstrip(' .')
 for x in I:   # the title was cut at the hyphen of "one-year-old"
     if x['t']=='Arteries of vertebral column of one': x['t']='Arteries of vertebral column of one-year-old infant'; x['u']=x['u'].replace('Year-old infant - ','')
+for x in I:   # term notes: same wording as the final labels ("of" may have been added); a note whose term is no longer on the page is dropped
+    w=re.sub(r'\s+',' ',' '.join([x['t'],x['u'],x['d'],*x['l']])); N=[]
+    for q in x['n']:
+        m=re.search(r'(?: of)? '.join(re.escape(z) for z in q[0].split()).replace("'",".?"),w,re.I)
+        if m: N.append([m[0],q[1]])
+    x['n']=N
 I.sort(key=lambda x:key(x['b'])); json.dump(I,open(O+'index.json','w'),ensure_ascii=False,separators=(',',':'))
 print(collections.Counter(s for x in I for s in x['s']),sum(1 for x in I if x['n']),'with notes',sum(1 for x in I if not x['s']),'no topic');print(len(I),'untagged',sum(not x['r'] for x in I),'nolabels',sum(not x['l'] for x in I),'labels',sum(len(x['l']) for x in I),collections.Counter(r for x in I for r in x['r']))

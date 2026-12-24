@@ -1,7 +1,8 @@
 {
  "2-5": {
   "9": "Optic nerve (II)",
-  "12": "Olfactory tract"
+  "12": "Olfactory tract",
+  "24": "\"Substantia innominata\" and uncus of hippocampal gyrus"
  },
  "2-7": {
   "1": "Stratum zonale of thalamus",
@@ -395,7 +396,8 @@
   "4": "Superficial middle cerebral vein",
   "7": "Upper pointer: Optic tract • Lower pointer: Cerebral peduncle",
   "14": "Trochlea of superior oblique muscle",
-  "19": "Third ventricle (opened from supraoptic recess at upper pointer to communication with cerebral aqueduct posteriorly)"
+  "19": "Third ventricle (opened from supraoptic recess at upper pointer to communication with cerebral aqueduct posteriorly)",
+  "13": "Splenium of corpus callosum"
  },
  "58A-4": {
   "22": "Medial margin of the cerebellar tentorium and bifurcation of internal carotid artery into anterior and middle cerebral arteries (lower pointer)",
@@ -403,11 +405,13 @@
   "16": "Upper pointer: Lateral ventricular choroid plexus • Lower pointer: Choroidal branch to lateral ventricle"
  },
  "58A-6": {
-  "7": "Cerebellar tentorium (reflected)"
+  "7": "Cerebellar tentorium (reflected)",
+  "23": "Inferior quadrigeminal brachium (cut across)"
  },
  "58A-5": {
   "8": "Upper pointer: Anterior choroidal artery (cut across) • Lower pointer: Posterior communicating artery",
-  "24": "Free part (pars libera) of column of fornix"
+  "24": "Free part (pars libera) of column of fornix",
+  "32": "Splenium of corpus callosum"
  },
  "58A-7": {
   "18": "Anterior choroidal artery"
@@ -1980,5 +1984,182 @@
  },
  "109-7": {
   "6": "Head of ulna"
+ },
+ "1-2": {
+  "13": "External plate of parietal bone",
+  "15": "Internal plate of parietal bone"
+ },
+ "1-3": {
+  "2": "External surface of dura mater"
+ },
+ "1-5": {
+  "15": "Occipital vein (note posterior vertebral plexus more medial and deeper in the dissection)"
+ },
+ "1-6": {
+  "6": "External plate of parietal bone",
+  "8": "Internal plate of parietal bone"
+ },
+ "1-7": {
+  "11": "Occipital vein",
+  "15": "Greater occipital nerve"
+ },
+ "2-6": {
+  "2": "Terminal vein"
+ },
+ "3-1": {
+  "26": "Cerebral aqueduct"
+ },
+ "3-3": {
+  "23": "Inferior quadrigeminal brachium (cut across)"
+ },
+ "3-6": {
+  "4": "Branches of posterior cerebral artery to brain stem (lateral central branches)",
+  "37": "Root of cervical nerve II"
+ },
+ "3-7": {
+  "27": "Dorsal nucleus of cochlear nerve"
+ },
+ "4-1": {
+  "d": [
+   "cerebral veins life along",
+   "cerebral veins lie along"
+  ]
+ },
+ "5-1": {
+  "4": "Limen insulae"
+ },
+ "5-4": {
+  "5": "Roof of inferior horn of lateral ventricle"
+ },
+ "6-2": {
+  "8": "Central sulcus and artery of central sulcus"
+ },
+ "6-4": {
+  "13": "Longitudinal fissure (cerebral)"
+ },
+ "7-1": {
+  "8": "Choroid plexus of lateral ventricle (attached to taenia of fornix)",
+  "9": "Choroid plexus of inferior horn of lateral ventricle"
+ },
+ "7-2": {
+  "6": "Fornix (body) (choroid plexus attaches to taenia of fornix along lateral margin of fornix)"
+ },
+ "9-6": {
+  "8": "Choroidal fissure (cleft between taenia chorioidea and taenia of fornix)"
+ },
+ "8-1": {
+  "18": "Body of left fornix (inferior surface)"
+ },
+ "9-1": {
+  "2": "Superior cerebral vein in superior frontal sulcus",
+  "10": "Sulcus circularis (this sulcus surrounds the insula in the depths of the lateral fissure)"
+ },
+ "9-3": {
+  "7": "Internal capsule emerging to join corona radiata"
+ },
+ "9-4": {
+  "19": "Cavum of septum pellucidum"
+ },
+ "2-4": {
+  "15": "Stria terminalis (note that this passes over the terminal vein)"
+ },
+ "10-5": {
+  "13": "Position of stria terminalis and terminal vein (coursing parallel to caudate nucleus)",
+  "u": "Relations of the fornix, septum pellucidum and lateral ventricles"
+ },
+ "10-4": {
+  "d": [
+   "hippocampal commisure",
+   "hippocampal commissure"
+  ]
+ },
+ "11-3": {
+  "9": "Medullary substance of middle temporal gyrus"
+ },
+ "11-5": {
+  "10": "Ependymal covering of head of caudate nucleus"
+ },
+ "7-5": {
+  "d": [
+   "resection fo the remaining",
+   "resection of the remaining"
+  ]
+ },
+ "15-3": {
+  "9": "Limen insulae (cut across lateral to anterior perforated substance)"
+ },
+ "15-4": {
+  "7": "Inner aspect of parolfactory area"
+ },
+ "15-7": {
+  "1": "Subfrontal part of cingulate sulcus",
+  "22": "Basilar artery and left superior cerebellar artery (cut off)"
+ },
+ "16-3": {
+  "3": "Column of fornix (divided)"
+ },
+ "16-4": {
+  "26": "Longitudinal fasciculus (pyramidal) of pons"
+ },
+ "16-5": {
+  "30": "Longitudinal fasciculus (pyramidal) of pons"
+ },
+ "17-3": {
+  "11": "Longitudinal fasciculus (pyramidal) of pons"
+ },
+ "23-2": {
+  "9": "Longitudinal fasciculus (pyramidal) of pons",
+  "3": "Habenula and fasciculus retroflexus",
+  "5": "Thalamic fasciculus (H1 field of Forel)"
+ },
+ "27-3": {
+  "26": "Longitudinal fasciculus (pyramidal) of pons"
+ },
+ "16-6": {
+  "17": "Subthalamic nucleus"
+ },
+ "17-5": {
+  "13": "Area of ventral posterior lateral nucleus of thalamus and fibers projecting from it"
+ },
+ "18-5": {
+  "19": "Uncus (hippocampal gyrus)"
+ },
+ "19-1": {
+  "16": "Body of fornix"
+ },
+ "19-3": {
+  "25": "Inferior temporal sulcus",
+  "d": [
+   "inferior longitudinal fasciculus (22)",
+   "inferior longitudinal fasciculus (21)"
+  ]
+ },
+ "19-6": {
+  "12": "Occipital part of radiations of corpus callosum"
+ },
+ "20-3": {
+  "11": "Choroid plexus of lateral ventricle (line of attachment)"
+ },
+ "21-4": {
+  "11": "Pyramid of medulla oblongata"
+ },
+ "21-5": {
+  "24": "Pyramid of medulla oblongata"
+ },
+ "22-1": {
+  "4": "Tela chorioidea of third ventricle",
+  "11": "Fornix (crus) (cut across)"
+ },
+ "22-5": {
+  "3": "Upper pointer: Commissure of superior colliculi • Lower pointer: Central gray matter"
+ },
+ "22-7": {
+  "12": "Fasciculus retroflexus"
+ },
+ "23-1": {
+  "2": "Fasciculus retroflexus"
+ },
+ "7-7": {
+  "4": "Subcallosal gyrus (peduncle of corpus callosum)"
  }
 }
