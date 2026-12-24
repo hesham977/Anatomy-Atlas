@@ -812,7 +812,7 @@
 "1": "Ureter"
 },
 "185-4": {
-"19": "Cutaneous branch of anterior femoral nerve"
+"19": "Anterior cutaneous branch of femoral nerve"
 },
 "216-7": {
 "4": "Posterior atlanto-occipital membrane"
@@ -1069,7 +1069,13 @@
 },
 "186-3": {
 "13": "Femoral artery and vein (within vascular lacuna)",
-"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)"
+"15": "Femoral canal (cut across at its apex; canal widens medially within femoral sheath as it approaches level of inguinal ligament)",
+"8": "Labrum of acetabulum",
+"3": "Iliopsoas muscle (2 and 3 are the contents of the muscular lacuna)",
+"d": [
+"in this discussion",
+"in this dissection"
+]
 },
 "138-3": {
 "3": "Ligamentum teres (of liver) (exposed on inner aspect of reflected peritoneum; note abundant extraperitoneal fat in adjacent area)",
@@ -1239,7 +1245,8 @@
 "19": "Rectum (opened; note outer longitudinal and inner circular layers of smooth muscle visible in cut section of wall)"
 },
 "171-7": {
-"22": "External anal sphincter muscle (divided; see labels numbered 12, 16, 18)"
+"22": "External anal sphincter muscle (divided; see labels numbered 12, 16, 18)",
+"12": "External anal sphincter muscle (deep part)"
 },
 "151-6": {
 "d": [
@@ -1279,7 +1286,8 @@
 "31": "Upper pointer: Sacral hiatus • Lower pointer: Superficial dorsal sacrococcygeal ligament"
 },
 "182-1": {
-"15": "Articular capsule (retracted; pointer on zona orbicularis)"
+"15": "Articular capsule (retracted; pointer on zona orbicularis)",
+"4": "Femoral vein"
 },
 "157-3": {
 "u": "Superficial perineal space"
@@ -1303,5 +1311,207 @@
 },
 "162-3": {
 "3": "Sacrum (upper pointer, auricular surface; lower pointer, lateral crest)"
+},
+"165-5": {
+"15": "Body of penis"
+},
+"166-5": {
+"d": [
+"may be be seen",
+"may be seen"
+]
+},
+"168-4": {
+"16": "Internal pudendal artery (pointer at branching of artery of bulb of penis)"
+},
+"168-7": {
+"15": "Corpus cavernosum of penis (left crus cut off)"
+},
+"169-4": {
+"15": "Corpus cavernosum of penis (left crus cut off)"
+},
+"169-6": {
+"9": "Corpus cavernosum of penis"
+},
+"170-3": {
+"9": "Corpus cavernosum of penis",
+"14": "Branch of superior rectal artery"
+},
+"169-3": {
+"+17": "Central tendon of perineum"
+},
+"169-2": {
+"d": [
+"fibers or origin",
+"fibers of origin"
+]
+},
+"173-2": {
+"3": "Body of vertebra L. IV (partly resected)",
+"9": "Upper pointer: Sacrum (body, resected) • Lower pointer: Remnant of intervertebral disc S. I-II",
+"29": "Dural filum terminale (coccygeal nerves fused with this at lower level)"
+},
+"221-6": {
+"3": "Body of vertebra L. IV (partly resected)",
+"u": "Sacral region."
+},
+"172-3": {
+"7": "Genitofemoral nerve (femoral branch)",
+"12": "Vesical arteries (note several vessels which pass to bladder, ureter, ductus deferens and prostate)"
+},
+"173-3": {
+"24": "Upper pointer: Coccygeal glomus • Lower pointer: Periosteum covering end piece of coccyx (fibers transversely banded)"
+},
+"174-1": {
+"18": "External anal sphincter muscle (subcutaneous part; note asymmetry of this muscle on the two sides)"
+},
+"173-4": {
+"d": [
+"superficial fossae (Colles",
+"superficial fascia (Colles"
+]
+},
+"175-1": {
+"17": "Gluteal surface of ilium"
+},
+"176-7": {
+"11": "Fibular articular surface of tibia"
+},
+"177-2": {
+"11": "Inferior articular surface"
+},
+"177-3": {
+"1": "Body of tibia (posterior surface)"
+},
+"177-4": {
+"1": "Middle phalanx of 2nd toe",
+"2": "Head of proximal phalanx of 5th toe",
+"3": "Body of proximal phalanx of 5th toe",
+"4": "Base of proximal phalanx of 5th toe",
+"14": "Distal phalanx of great toe",
+"15": "Proximal phalanx of great toe",
+"25": "Trochlea of talus (pointer on superior surface)"
+},
+"177-5": {
+"18": "Proximal phalanx of 5th toe"
+},
+"177-6": {
+"1": "Tuberosity of distal phalanx of great toe",
+"2": "Distal phalanx of great toe",
+"3": "Proximal phalanx of great toe",
+"5": "1st metatarsal bone"
+},
+"177-7": {
+"6": "Groove for peroneus longus tendon",
+"9": "Trochlea of talus (pointer indicates superior surface)",
+"10": "Medial malleolar surface of talus",
+"15": "1st metatarsal bone",
+"16": "Proximal phalanx of great toe"
+},
+"176-5": {
+"u": "Right patella, posterior aspect"
+},
+"178-4": {
+"10": "Intercondylar eminence (left pointer, lateral intercondylar tubercle; right pointer, medial intercondylar tubercle)"
+},
+"178-7": {
+"1": "Proximal phalanx of great toe",
+"4": "1st metatarsal bone",
+"13": "Upper pointer: Interphalangeal joint • Lower pointer: Metatarsophalangeal joint"
+},
+"179-1": {
+"10": "1st metatarsophalangeal articulation",
+"12": "1st metatarsal bone"
+},
+"181-1": {
+"15": "Dorsal ramus of sacral nerve II",
+"16": "Dorsal sacral foramen III"
+},
+"179-5": {
+"10": "Upper pointer: Anococcygeal nerve • Lower pointer: Coccyx (terminal part)"
+},
+"179-6": {
+"12": "Spinous process of vertebra L. V"
+},
+"179-7": {
+"13": "Spinous process of vertebra L. IV"
+},
+"181-6": {
+"3": "Left pointer: Femoral sheath • Right pointer: Femoral vein",
+"d": [
+"approximately 30",
+"approximately 30 degrees."
+]
+},
+"181-7": {
+"14": "Hip articular capsule"
+},
+"182-6": {
+"8": "Lesser saphenous vein"
+},
+"185-1": {
+"13": "Muscular branch of femoral nerve (to iliacus muscle)"
+},
+"184-3": {
+"u": "Nerve supply to semimembranosus muscle and short head of biceps femoris"
+},
+"188-4": {
+"8": "Adductor magnus muscle"
+},
+"186-1": {
+"8": "Upper pointer: Cribriform fascia • Lower pointer: Greater saphenous vein (approaching saphenous opening of fascia lata)"
+},
+"186-2": {
+"6": "Spermatic cord (external spermatic fascia removed; cremasteric fascia exposed)",
+"d": [
+"cribiform",
+"cribriform"
+]
+},
+"186-4": {
+"14": "Upper pointer: Femoral vein • Lower pointer: Femoral artery"
+},
+"188-2": {
+"7": "Left pointer: Superficial branch of medial femoral circumflex artery (divided) • Right pointer: Posterior branch of obturator nerve"
+},
+"187-7": {
+"d": [
+"short segment of it has been removed from the dissection except for a short segment of it that",
+"short segment of it that"
+]
+},
+"190-2": {
+"3": "Medial superior genicular arteries (duplicated)",
+"18": "Lateral superior genicular artery",
+"11": "Medial inferior genicular artery",
+"23": "Lateral inferior genicular artery"
+},
+"191-4": {
+"12": "Medial superior genicular artery"
+},
+"191-2": {
+"17": "Lateral meniscus"
+},
+"191-6": {
+"15": "Upper pointer: Fibular articular surface of tibia • Lower pointer: Articular surface of head of fibula"
+},
+"191-1": {
+"10": "Anterior ligament of head of fibula",
+"11": "Apex of fibula"
+},
+"191-7": {
+"8": "1st metatarsal bone"
+},
+"189-3": {
+"10": "Capsule of knee joint (pointer indicates position of tibial collateral ligament)"
+},
+"190-7": {
+"d": [
+"ligaments 97,18)",
+"ligaments (7, 18)"
+]
+},
+"201-5": {
+"u": "Deep branch of lateral plantar nerve; nerve supply to flexor digiti minimi brevis and fourth lumbrical muscles"
 }
 }
