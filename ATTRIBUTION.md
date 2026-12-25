@@ -28,6 +28,7 @@ epididymides, prostate...) were refined with PN-triangle subdivision (one level,
 keeps its exact position and the new vertices lie on the curved surface given by the source normals, so silhouettes are smooth but
 no shape is invented (manifest field `sm` = levels applied). Data are stored compactly: positions quantised to 16 bits within each
 structure's own box (steps of about 0.01 mm), 8-bit normals.
+Latin, French, Spanish and Portuguese names (`data/names.json`): Z-Anatomy (CC BY-SA 4.0) and TA98/TA2, corrected with `tools/fix_translations.py`.
 Part names are the FMA/BodyParts3D English names, corrected as listed under "Scientific review"; the "Also called" line shows former names and alternatives (e.g. Fibularis = Peroneus).
 
 ## Peripheral nerves, joints and ligaments, lymph nodes, fasciae, bursae, tendon sheaths, muscle attachments, named points of the bones, some vessels (Z-Anatomy)
@@ -35,6 +36,8 @@ Part names are the FMA/BodyParts3D English names, corrected as listed under "Sci
 - Source: **Z-Anatomy - The libre 3D atlas of anatomy**, https://github.com/Z-Anatomy, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit: "Z-Anatomy (CC BY-SA 4.0), adapted". These files stay under CC BY-SA 4.0.
 - Changes made for this atlas: fitted to the bones of the male and the female model, smoothed or simplified, names corrected against standard textbooks, muscle attachments laid on the bone surface (red origin, blue insertion), retinacula raised over their tendons.
 - Drawn for this atlas from the standard anatomical course: phrenic nerve, inferior gluteal nerve, lumbosacral trunk, flexor retinaculum of the wrist, T1 root of the brachial plexus (from below the neck of the first rib, in front of it, to the inferior trunk; part of the Roots of brachial plexus models). Redrawn course on the BodyParts3D body: anterior and posterior tibial vessels, dorsalis pedis artery, fibular artery; popliteal vessels moved to their textbook order.
+- Added in ui62, drawn for this atlas from the standard anatomical course: cervical plexus (loops of C1-C4), lesser occipital, great auricular, transverse cervical and supraclavicular nerves, ansa cervicalis; roots of the lumbar and sacral plexuses (L1-S4) with the lumbosacral trunk; C7 root of the long thoracic nerve; origins of the medial pectoral, axillary and medial antebrachial cutaneous nerves from their cords; links of the intercostal nerves with the thoracic spinal nerves; origin of the anterior interosseous nerve from the median nerve; saphenous nerve in the leg with its infrapatellar branch; great saphenous vein of the female model. Vessels and nerves that ran through bone were moved beside it (knee, clavicle, sternum, ribs, sacrum, foot and others).
+- Female model, ui62: skull, face, hands, feet, right humerus and the soft tissues around them (adapted from the male model) were fitted again to the brain, eyes, teeth, first cervical vertebra and skin of the female reference body.
 - `data-female/arterial_h.bin.gz`, `data-female/venous_h.bin.gz`: vessels of BodyParts3D (CC BY 4.0) adapted from the male model.
 
 ## Lectures (`lessons.js`, `data-les/`)

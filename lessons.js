@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui61';
+import { t } from './i18n.js?v=ui62';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -20,7 +20,8 @@ const sideOf = (n) => /\bleft\b/i.test(n) ? 'l' : /\bright\b/i.test(n) ? 'r' : '
 // the bones of the female model carry other names: read them like those of the male model
 const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const FBAD = /\((sup|inf|frontal|trabecular bone)\)|enthesis|perichondrial|nucleus pulposus|articular cartilage|^(patellar surface|intercondylar fossa)|ligament|menisci/;
-function boneName(n) { let b = bare(n); if (C.sex() !== 'female') return b; if (FBAD.test(b)) return ''; b = b.replace(/^(ilium|ischium|pubis) \(compact bone\)$/, 'hip bone ($1)').replace(/^(cervical|thoracic|lumbar) vertebra c?(\d+)$/, (m, a, k) => `${ORD[k]} ${a} vertebra`).replace(/ \(c[12]\)$/, ''); if (/^intervertebral dis[ck] between the extra/.test(b)) b = 'intervertebral disc of fifth lumbar vertebra (extra)'; if (/^extra lumbar-type vertebra/.test(b)) b = 'fifth lumbar vertebra (extra)'; return b === 'sternum' ? 'body of sternum and xiphoid process' : b; }
+const FKNEE = /^((medial|lateral) condyle|intercondylar fossa|patellar surface|articular cartilage of distal epiphysis) of (left |right )?femur/i;   // the lower end of the female femur is modelled in pieces
+function boneName(n) { let b = bare(n); if (C.sex() !== 'female') return b; if (FKNEE.test(b)) return 'femur'; if (FBAD.test(b)) return ''; b = b.replace(/^(ilium|ischium|pubis) \(compact bone\)$/, 'hip bone ($1)').replace(/^(cervical|thoracic|lumbar) vertebra c?(\d+)$/, (m, a, k) => `${ORD[k]} ${a} vertebra`).replace(/ \(c[12]\)$/, ''); if (/^intervertebral dis[ck] between the extra/.test(b)) b = 'intervertebral disc of fifth lumbar vertebra (extra)'; if (/^extra lumbar-type vertebra/.test(b)) b = 'fifth lumbar vertebra (extra)'; return b === 'sternum' ? 'body of sternum and xiphoid process' : b; }
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
