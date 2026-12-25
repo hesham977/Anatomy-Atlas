@@ -5,13 +5,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui68';
-import * as sec from './brainsec.js?v=ui68';
-import * as xsec from './cordsec.js?v=ui68';
-import * as figs from './neurofig.js?v=ui68';
-import * as net from './net.js?v=ui68';
-import * as names3 from './names3d.js?v=ui68';
-import * as les from './lessons.js?v=ui68';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui69';
+import * as sec from './brainsec.js?v=ui69';
+import * as xsec from './cordsec.js?v=ui69';
+import * as figs from './neurofig.js?v=ui69';
+import * as net from './net.js?v=ui69';
+import * as names3 from './names3d.js?v=ui69';
+import * as les from './lessons.js?v=ui69';
+import { unpack } from './meshz.js?v=ui69';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -107,7 +108,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui68';
+const DATA_VER = '20261225ui69';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -145,7 +146,7 @@ function drawAO() {
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.88, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
-controls.minDistance = 0.04; controls.maxDistance = 8; controls.zoomToCursor = true; controls.screenSpacePanning = true;
+controls.minDistance = 0.04; controls.maxDistance = 8; controls.zoomToCursor = false; controls.screenSpacePanning = true;
 controls.update();
 
 const body = new THREE.Group(); scene.add(body);
@@ -364,7 +365,7 @@ async function ensureSystem(id) {
       };
       const buf = await read(false).catch((e) => { if (e.net || e.gone) throw e; return read(true); });   // a damaged copy is fetched again
       if (my !== epoch) return;                 // the body was switched while this file was downloading
-      buildSystem(id, buf);
+      if (info.z) { const r = unpack(buf, manifest.parts.filter(p => p.s === id), info.raw); buildSystem(id, r.buf, r.fibs); } else buildSystem(id, buf);
       st.loaded = true;
     } finally {
       setLoading(false);
@@ -375,7 +376,7 @@ async function ensureSystem(id) {
   return st.loading;
 }
 
-function buildSystem(id, buf) {
+function buildSystem(id, buf, fibs) {
   const st = sysState[id], base = SYS[id].color;
   for (const p of manifest.parts) {
     if (p.s !== id) continue;
@@ -419,7 +420,7 @@ function buildSystem(id, buf) {
     body.add(m);
     st.meshes.push(m); st.mats.push(mat); meshOf.set(p.id, m);
   }
-  if (/^muscular/.test(id)) addFibres(id);
+  if (fibs) { for (const [i, [f, w]] of fibs) { const g = meshOf.get(i).geometry; g.setAttribute('fib', new THREE.BufferAttribute(f, 3)); g.setAttribute('ten', new THREE.BufferAttribute(w, 1, true)); } } else if (/^muscular/.test(id)) addFibres(id);
   refreshAll();
 }
 // the skin steps aside as the camera comes closer, so zooming in leads to the organs
@@ -569,6 +570,39 @@ function frameBox(box, k = 2.3) {
   const d = Math.max(0.25, Math.max(s.x, s.y, s.z) * k);
   const dir = camera.position.clone().sub(controls.target).normalize();
   flyTo(c, c.clone().add(dir.multiplyScalar(d)));
+}
+// Zooming in: the chosen structure (or the only organ that is switched on) comes to the middle of the screen and stays there;
+// in a full picture the point under the mouse stays under the mouse.
+const ownZoom = () => !brainOn && !les.active() && !!manifest;
+// (the long descending aorta belongs to the heart files; the heart itself is the middle)
+function shownBox(core) { const b = new THREE.Box3(); for (const s of SYSTEMS) if (s.id !== 'integumentary' && sysState[s.id].visible) for (const m of sysState[s.id].meshes) if (m.visible && m.material !== m.userData.ghost && !(core ? /descending_aorta|aortic_arch|brachiocephalic|pulmonary_a/ : /descending_aorta/).test(m.userData.id)) b.union(partBox(partById.get(m.userData.id))); return b; }
+const small = (b) => !b.isEmpty() && b.getSize(_zv).length() < 0.62 * bodyScale;
+const _zv = new THREE.Vector3();
+function zoomGoal(cx, cy) {
+  const [t, d] = aim(), take = (b) => { const r = b.getSize(new THREE.Vector3()).length() / 2; return d > 1.6 * r || b.distanceToPoint(t) > 0.15 * r ? { p: b.getCenter(new THREE.Vector3()), mid: true } : null; };
+  const m = selected && meshOf.get(selected), r = canvas.getBoundingClientRect();
+  if (m?.visible && sysState[m.userData.sys].visible && m.userData.sys !== 'integumentary') { const b = partBox(partById.get(selected)), q = b.getCenter(new THREE.Vector3()).project(camera); if (Math.abs(q.x) < 1.05 && Math.abs(q.y) < 1.05) { const g = take(b); if (g) return g; } }
+  const all = shownBox(true); if (small(all)) { const g = take(all); if (g) return g; }
+  if (cx === undefined) return null;
+  ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const h = ray.intersectObjects(visibleMeshes().filter(o => o.userData.sys !== 'integumentary' || !skinGone && SKIN.value > 0.5), false).find(x => cutAxis === 'off' || plane.distanceToPoint(x.point) >= 0); if (!h) return null;
+  const zx = camera.getWorldDirection(new THREE.Vector3()), k = zx.dot(_zv.copy(t).sub(ray.ray.origin)) / zx.dot(ray.ray.direction), deep = Math.max(k, h.distance);   // not nearer than now, so that the way to the inner organs stays open
+  return { p: ray.ray.at(deep, new THREE.Vector3()), mid: false };
+}
+let zg = null, zx0 = 0, zy0 = 0, zt = 0;
+function pullTo(cx, cy, s) {                                            // s: the zoom step that is about to happen (less than 1 = nearer)
+  if (s >= 1 || !ownZoom()) return; const now = performance.now(); if (now - zt > 450 || Math.hypot(cx - zx0, cy - zy0) > 14) { zg = zoomGoal(cx, cy); zx0 = cx; zy0 = cy; } zt = now;
+  if (!zg) return; const v = zg.p.clone().sub(controls.target).multiplyScalar(1 - (zg.mid ? s ** 4 : s)); controls.target.add(v); camera.position.add(v);
+}
+canvas.addEventListener('wheel', (e) => { if (tween) { controls.target.copy(tween.b); camera.position.copy(tween.pb); tween = null; } if (e.deltaY < 0) pullTo(e.clientX, e.clientY, Math.pow(0.95, controls.zoomSpeed * Math.abs(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1) * (e.ctrlKey ? 10 : 1) * 0.01))); }, { capture: true, passive: true });
+let pinch = null;
+canvas.addEventListener('touchstart', (e) => { pinch = e.touches.length === 2 ? { x: (e.touches[0].clientX + e.touches[1].clientX) / 2, y: (e.touches[0].clientY + e.touches[1].clientY) / 2, d: camera.position.distanceTo(controls.target) } : null; zt = 0; }, { passive: true });
+for (const n of ['touchend', 'touchcancel']) canvas.addEventListener(n, () => { pinch = null; }, { passive: true });
+controls.addEventListener('change', () => { if (!pinch || tween) return; const d = camera.position.distanceTo(controls.target), s = d / pinch.d; pinch.d = d; if (s < 1) { zt = zt && performance.now(); pullTo(pinch.x, pinch.y, s); } });
+// only a small organ is switched on: it fills the picture
+function frameSmall() {
+  if (!ownZoom() || quiz.active) return; const b = shownBox(); if (!small(b)) return; const [t, d] = aim(), r = b.getSize(new THREE.Vector3()).length() / 2;
+  if (d > 6 * r || b.distanceToPoint(t) > 0.3 * r) fitBox(b, camera.position.clone().sub(controls.target));
 }
 const partBox = (p) => new THREE.Box3(new THREE.Vector3(p.b[0], p.b[1], p.b[2]), new THREE.Vector3(p.b[3], p.b[4], p.b[5]));
 const groupBox = (p) => { const b = new THREE.Box3(); for (const i of groupIds(p.n)) b.union(partBox(partById.get(i))); return b; };
@@ -742,7 +776,7 @@ function buildLayerUI() {
       <div class="op"><span>${t('opacity')}</span><input type="range" min="5" max="100" value="${Math.round(r.opacity * 100)}"></div>`;
     li.querySelector('.nm').innerHTML = `${escapeHtml(r.label)}<small>${r.count}</small><span class="busy"></span>`;
     const cb = li.querySelector('.sw'); cb.setAttribute('aria-label', r.label);
-    cb.onchange = () => { const on = cb.checked; return Promise.all(r.ids.map(i => setSystemVisible(i, on))); };
+    cb.onchange = () => { const on = cb.checked; return Promise.all(r.ids.map(i => setSystemVisible(i, on))).then(frameSmall); };
     li.querySelector('.nm').onclick = () => { cb.checked = !cb.checked; cb.onchange(); };
     li.querySelector('.more').onclick = () => li.classList.toggle('open');
     li.querySelector('.op input').oninput = (e) => r.ids.forEach(i => setOpacity(i, +e.target.value / 100));
@@ -822,8 +856,8 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
 let lesBack = null;
 les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, names: (v) => { names3.set(v); $('#nameBtn').classList.toggle('on', v); }, namesOn: () => names3.shown(),
   clear: () => names3.set(names3.shown()),
-  enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
-  leave: () => { names3.set(names3.shown()); controls.minDistance = 0.04; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
+  enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; controls.zoomToCursor = true; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
+  leave: () => { names3.set(names3.shown()); controls.minDistance = 0.04; controls.zoomToCursor = false; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
   link: (k, v) => lesLink(k, v) });
 async function lesLink(k, v) {
   if (k === 'gal') { les.close(); setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const q = $('#galQ'); q.value = ''; q.dispatchEvent(new Event('input')); [...$('#galR').children].find(b => b.textContent.startsWith(v))?.click(); }
@@ -893,7 +927,7 @@ function brainSliceUI() {
   for (const b of document.querySelectorAll('#bbViews [data-mm]')) b.classList.toggle('on', Math.abs(+b.dataset.mm - mm) < 2.6);
 }
 function brainMode() {                                 // entering or leaving the brain study view
-  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; controls.minDistance = brainOn ? 0.04 : 0.12; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
+  document.body.classList.toggle('brainView', brainOn); $('#brainBar').hidden = !brainOn; controls.maxDistance = brainOn ? 4 : 8; controls.minDistance = 0.04; controls.zoomToCursor = brainOn; if (!brainOn && sec.getBones()) sec.setBones(false); controls.enableZoom = true;
   if (brainOn && sec.getKind() === 'repro') { brainBar(); sec.invalidate(); }
   else if (brainOn) { sec.load().then(() => { brainBar(); sec.invalidate(); if (cutAxis !== 'off') brainSet('sec'); }).catch(showError); brainBar(); }
   else { xsec.close(); figs.close(); sec.hide(); sec.draw(); if (cutAxis !== 'off') { cutAxis = 'off'; $('#cutFlip').checked = false; plane.normal.set(1, 0, 0); plane.constant = 1e4; $('#sliceCtl').hidden = true; $('#sliceBtn').classList.remove('on'); } if (sec.getMode() === 'sec' || sec.getKind() === 'repro') sec.setKind('brain'), sec.setMode('gyri', false); }
@@ -1142,7 +1176,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui68').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui69').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1193,8 +1227,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui68').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui68').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui69').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui69').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1389,7 +1423,10 @@ function stepStructure(dir) {
 $('#bPrev').onclick = () => stepStructure(-1); $('#bNext').onclick = () => stepStructure(1);
 
 /* ---------------------------------------------------------------- zoom buttons and slice view */
-function dolly(k) { const d = camera.position.clone().sub(controls.target); flyTo(controls.target.clone(), controls.target.clone().add(d.multiplyScalar(k)), 300); }
+function dolly(k) {
+  const [t, r] = aim(), d = (tween ? tween.pb.clone().sub(tween.b) : camera.position.clone().sub(controls.target)).normalize(); if (k < 1 && ownZoom()) { const f = zoomGoal(); if (f) t.lerp(f.p, 1 - (f.mid ? k ** 4 : k)); }
+  flyTo(t, t.clone().add(d.multiplyScalar(Math.max(controls.minDistance, Math.min(controls.maxDistance, r * k)))), 300);
+}
 // large picture: the header and the side panel step aside until the button (or Esc) brings them back
 function bigView(on, native = true) {
   document.body.classList.toggle('bigView', on); buildPad(); $('#pad').hidden = !on; document.documentElement.style.setProperty('--top', $('#top').offsetHeight + 'px'); resize();
