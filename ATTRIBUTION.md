@@ -6,7 +6,7 @@ and the adapted female bone, cartilage and muscle models (`data-female/skeletal_
 It does not cover the underlying anatomical data, which remain the property of their owners under the licences below
 (BodyParts3D 4.0 and the Human Reference Atlas: CC BY 4.0; the six BodyParts3D 3.0 lung and liver meshes: CC BY-SA 2.1 Japan, see below).
 Geometry packaged from other open-source work keeps its own licence as stated in this file.
-The atlas is free and open source for students and teachers: the program code is released under the MIT licence; the original scientific content (questions, cases, diagrams, texts) is all rights reserved (see `LICENSE`); the data keep the licences listed below.
+The atlas is free and open source for students and teachers: the program code is released under the GNU AGPL 3.0; the original scientific content (questions, cases, diagrams, texts) is all rights reserved (see `LICENSE`); the data keep the licences listed below.
 
 ## Anatomy data
 **BodyParts3D**, © The Database Center for Life Science, licensed under
