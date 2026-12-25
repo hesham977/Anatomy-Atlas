@@ -558,12 +558,12 @@ body.panelClosed #galScroll,body.panelClosed #galOne{inset-inline-start:0}
 #galMore{display:block;margin:20px auto}
 #galOne{z-index:2;background:var(--bg1)} #galOne h2{margin:12px 0 2px;font-size:21px;line-height:1.25;text-align:left} #galOne .gt{margin:0 0 12px;color:var(--gold);font-size:14px;text-align:left}
 .gbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .gbar span{color:var(--mut);font-size:13px;margin-inline-end:auto;font-variant-numeric:tabular-nums} [dir=rtl] .gbar .icon svg{transform:scaleX(-1)}
-.gpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1320px} .gpair img{width:100%;height:min(58vh,520px);object-fit:contain;border-radius:12px;cursor:zoom-in;background:#000} .gpair #goK{background:#fff}
+.gpair{display:grid;grid-template-columns:1fr 1.75fr;gap:12px;max-width:1500px} .gpair img{width:100%;height:min(58vh,520px);object-fit:contain;border-radius:12px;cursor:zoom-in;background:#000} .gpair{align-items:center} .gpair #goP{height:min(66vh,620px)} .gpair #goK{background:#fff;border-radius:12px;cursor:zoom-in;overflow:auto hidden;direction:ltr} #goK svg{display:block;width:100%;height:min(66vh,620px)}
 #goD{max-width:900px;line-height:1.6;font-size:14.5px;text-align:left} 
 #goL{columns:3 240px;column-gap:26px;margin:12px 0;padding-left:30px;font-size:14.5px;line-height:1.45;text-align:left;max-width:1320px} #goL li{break-inside:avoid;margin:0 0 6px} #goL li::marker{color:var(--gold);font-weight:700}
 #goL .cov{color:transparent;background:var(--line2);border-radius:6px;cursor:pointer;user-select:none}
-#galZoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.93);display:grid;place-items:center;cursor:zoom-out} #galZoom[hidden]{display:none} #galZoom img{width:96vw;height:94vh;object-fit:contain} #galZoom.key{background:#fff}
-@media (max-width:760px){ #galView{padding-inline-start:0} #galScroll,#galOne{inset-inline-start:0;padding:6px 12px 24px} #galGrid{grid-template-columns:repeat(2,1fr);gap:10px} .gpair{grid-template-columns:1fr} .gpair img{height:auto;max-height:60vh} #goL{columns:1}
+#galZoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.93);display:grid;place-items:center;cursor:zoom-out} #galZoom[hidden]{display:none} #galZoom img{width:96vw;height:94vh;object-fit:contain} #galZoom.key{background:#fff} #galZoom svg{width:98vw;height:97vh}
+@media (max-width:760px){ #galView{padding-inline-start:0} #galScroll,#galOne{inset-inline-start:0;padding:6px 12px 24px} #galGrid{grid-template-columns:repeat(2,1fr);gap:10px} .gpair{grid-template-columns:1fr} .gpair #goP{height:auto;max-height:60vh} #goK svg{width:760px;height:auto} #galZoom.key{overflow:auto;place-items:center start} #galZoom.key svg{width:860px;height:auto} #goL{columns:1}
   .top3d.six button.b3d:nth-child(n){grid-column:span 4} }
 #goD,#goL,.gpair,#galOne h2,#galOne .gt{margin-right:auto;margin-left:0}
 

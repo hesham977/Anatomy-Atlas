@@ -58,6 +58,7 @@ Files in `data-gal/` (`index.json` and `img/`), built by `tools/build_gallery.py
 - Source: **Bassett Collection of Stereoscopic Images of Human Anatomy** (David L. Bassett, MD; photography William B. Gruber), Lane Medical Library, Stanford University,
   https://lane.stanford.edu/biomed-resources/bassett/, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) as stated on the collection's pages.
 - Each item keeps its Bassett number and links to its page in the collection. The titles, descriptions and numbered legends are the collection's own text, unchanged apart from spacing; where one number marks several structures, the "Upper pointer / Lower pointer" wording of the source is kept.
+- Changes made for this atlas: on the numbered key drawings the names of the legend are written beside their numbers with thin coloured lines (added on top by the viewer; the drawing itself is unchanged; long remarks are shortened there and remain complete in the list). The adapted drawings are shared under the same licence, CC BY-SA 4.0.
 - Changes: one image of each stereo pair is used; the black border of the photograph and the white border of the key drawing are cropped; both are converted to WebP. Nothing is drawn on the photographs.
 - Region and topic filters come from the collection's own index. The photographs date from 1948 to 1962, and some legend terms follow the nomenclature of that time.
 - These files, as adapted, are shared under the same licence, CC BY-SA 4.0.

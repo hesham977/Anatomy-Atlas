@@ -8,7 +8,7 @@
 <title>3D Anatomy Atlas</title>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui57">
+<link rel="stylesheet" href="style.css?v=ui58">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -297,13 +297,13 @@
   <article id="galOne" hidden>
     <div class="gbar"><button id="goBack" data-i18n="gal_back">All photos</button><span id="goPos"></span><button id="goHide"></button><button id="goPrev" class="icon tiny" data-i18n-title="prev_s"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="goNext" class="icon tiny" data-i18n-title="next_s"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <h2 id="goU" dir="ltr"></h2><p id="goT" class="gt" dir="ltr"></p>
-    <div class="gpair"><img id="goP"><img id="goK"></div>
+    <div class="gpair"><img id="goP"><div id="goK"></div></div>
     <p id="goD" dir="ltr"></p>
     <ol id="goL" dir="ltr"></ol>
     <div id="goN" dir="ltr" hidden></div>
     <p class="hint"><a id="goSrc" target="_blank" rel="noopener"></a> &middot; CC BY-SA 4.0</p>
   </article>
-  <div id="galZoom" hidden><img alt=""></div>
+  <div id="galZoom" hidden></div>
 </section>
 <section id="radView" hidden>
   <canvas id="radCv" aria-label="Imaging viewer"></canvas>
@@ -361,8 +361,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui57"></script>
-<script type="module" src="account.js?v=ui57"></script>
+<script type="module" src="app.js?v=ui58"></script>
+<script type="module" src="account.js?v=ui58"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>
