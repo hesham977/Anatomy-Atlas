@@ -222,12 +222,12 @@ export const getMode = () => mode;
 /* the same study view for the reproductive system: sections and dissections of the 'repro_s' layer */
 const R_ = {
   male: [['r_org', 'Organs', /^(RD_(?!cf|ta_|pp_|da_|gn_)|FJ31[34])/], ['r_med', 'Median section', /^RM_/], ['r_tes', 'Testis & epididymis', /^RT_/], ['r_cord', 'Spermatic cord', /^RD_(cf|ta|pp|da|gn|dd_|te|e[hbt]|at)/], ['r_cs', 'Cord section', /^RC_/], ['r_pen', 'Penis', /^RP_/], ['r_ps', 'Penis section', /^RX_/], ['r_ure', 'Prostate & urethra', /^RU_/], ['r_per', 'Perineum', /^RI_|^RD_(bug|ur_memb)/]],
-  female: [['r_org', 'Organs', /^RD_/], ['r_med', 'Median section', /^RM_/], ['r_ute', 'Uterus, tubes & vessels', /^RO_/], ['r_ova', 'Ovary', /^RO_(ot|oc|om|f[gcoa210]|cl|ca|ch|ol|fi[mo]|tif|tam|pli|ms|mv|oa|vn)_R/], ['r_vul', 'External genitalia', /^RV_/], ['r_per', 'Deep perineum', /^RI_/], ['r_mri', 'Real pelvis (MRI)', /^MR_/]] };
+  female: [['r_org', 'Organs', /^RD_/], ['r_med', 'Median section', /^RM_/], ['r_uts', 'Uterus & vagina', /^RO_(per|myo|ist|cmu|csu|cva|pal|vmu|vwa|hym|cav[01]|t(in|is|am|if)_[RL]|pli_R|fi[mo]_[RL]|ov_L|o[tcm]_R|f[gcoa210]_R|c[lah]_R|ol_[RL])$/], ['r_ute', 'Uterus, tubes & vessels', /^RO_/], ['r_ova', 'Ovary', /^RO_(ot|oc|om|f[gcoa210]|cl|ca|ch|ol|fi[mo]|tif|tam|pli|ms|mv|oa|vn)_R/], ['r_vul', 'External genitalia', /^RV_/], ['r_cli', 'Clitoris & bulbs', /^RK_/], ['r_per', 'Deep perineum', /^RI_/], ['r_mri', 'Real pelvis (MRI)', /^MR_/]] };
 const REPRO = new Set([...R_.male, ...R_.female].map(e => e[0]));
 export const setKind = (k) => { if (k !== kind) { kind = k; items = []; } if ((kind === 'repro') !== REPRO.has(mode)) setMode(kind === 'repro' ? 'r_org' : 'gyri', false); };
 export const getKind = () => kind;
 export const modes = () => kind === 'repro' ? R_[C.sex()] : MODES;
-export const rModeOf = (p) => (/^RO_/.test(p.id) && R_[C.sex()].find(e => e[0] === 'r_ova' && e[2].test(p.id)) || R_[C.sex()].find(e => (e[0] !== 'r_org' || p.s === 'reproductive') && e[2].test(p.id)))?.[0] || 'r_org';
+export const rModeOf = (p) => (/^RO_/.test(p.id) && (R_[C.sex()].find(e => e[0] === 'r_ova' && e[2].test(p.id)) || R_[C.sex()].find(e => e[0] === 'r_ute')) || R_[C.sex()].find(e => (e[0] !== 'r_org' || p.s === 'reproductive') && e[2].test(p.id)))?.[0] || 'r_org';
 const MRI = { bones: /^MR_(hip|fem|sac|L\d|si_|sym|hj_|d[45S1])/, art: /^MR_(ao|ci|ei|fa|pf|ii)/, ner: /^MR_(du|rl|fn|lf|ls|sp|sg|sn|dr)/ }, mriOn = { bones: true, art: true, ner: true };
 export const mriGet = (k) => mriOn[k]; export const mriSet = (k, v) => { mriOn[k] = v; };
 let fat = true; export const getFat = () => fat; export const setFat = (f) => { fat = f; };
@@ -238,7 +238,7 @@ const RMARK = {
   male: { r_med: [['Retropubic space', 0, 862, 1], ['Rectovesical pouch', 0, 889, -52], ['Cavity of urinary bladder', 0, 892, -8], ['Ampulla of rectum', 0, 885, -62], ['Superficial perineal pouch', 0, 836.5, -27]], r_tes: [['Cavity of tunica vaginalis', -17, 787, 64.4]], r_pen: [], r_ure: [['Internal urethral orifice', 0, 868, -17]] },
   female: { r_med: [['Vesico-uterine pouch', -12.6, 817.2, -50], ['Recto-uterine pouch (of Douglas)', -12.6, 812, -107], ['Anterior fornix of vagina', -12.6, 804, -79], ['Posterior fornix of vagina', -12.6, 807.5, -101.5], ['Cavity of uterus', -12.6, 834.5, -52.5], ['External os of uterus', -12.6, 808, -90], ['Internal os of uterus', -12.6, 823, -68.7], ['Cavity of urinary bladder', -12.6, 806, -36], ['Retropubic space', -12.6, 776, -45], ['Vestibule of vagina', -12.6, 742.5, -58], ['Rectovaginal septum', -12.6, 785, -92]],
     r_ute: [['Fundus of uterus', -12.5, 861, -55], ['Cavity of uterus', -12.5, 844, -54], ['Internal os', -12.5, 816, -54.5], ['Cervical canal', -11.5, 803, -53.5], ['External os', -12.5, 790, -55], ['Lateral fornix of vagina', 1.2, 795, -53], ['Uterine horn (cornu)', 7.5, 850, -55], ['Abdominal ostium of uterine tube', 60.5, 833, -57]],
-    r_ova: [['Hilum of ovary', 41.5, 845.2, -62]], r_vul: [['Interlabial sulcus', -2.2, 737.6, -56], ['Anterior commissure of labia majora', -12.5, 750, -29], ['Site of perineal body', -12.5, 739.6, -92]], r_per: [] } };
+    r_ova: [['Hilum of ovary', 41.5, 845.2, -62]], r_vul: [['Interlabial sulcus', -2.2, 737.6, -56], ['Anterior commissure of labia majora', -12.5, 750, -29], ['Site of perineal body', -12.5, 739.6, -92]], r_uts: [['Fundus of uterus', -12.5, 861, -55], ['Cavity of uterus', -12.5, 844, -54], ['Internal os', -12.5, 816, -54.5], ['Cervical canal', -11.5, 803, -53.5], ['External os', -12.5, 790, -55], ['Lateral fornix of vagina', 1.2, 795, -53]], r_cli: [['Angle (knee) of clitoris', -12.5, 777.5, -29], ['External urethral orifice', -12.5, 746, -52.4], ['Vaginal orifice', -12.5, 746, -66]], r_per: [] } };
 export const isMedial = () => medial;
 const LOBE = [
   ['Insula', '#8f86c9', /nsula/i],
@@ -487,8 +487,9 @@ function surfaceItems() {
     let bi = hit[0], bd = 1e9; for (const i of hit) { const d = (i % w - mx) ** 2 + (Math.floor(i / w) - my) ** 2; if (d < bd) { bd = d; bi = i; } } seen.set(t, { text: t, col: '#ffffff', sul: true, area: hit.length, rank: -9000, p: at(bi), s: 0 });
   }
   items = [...seen.values()];
+  const hiddenMark = (q) => { const v = q.clone().project(C.camera), X = Math.round((v.x * 0.5 + 0.5) * w), Y = Math.round((v.y * 0.5 + 0.5) * h), j = Y * w + X; return X >= 0 && X < w && Y >= 0 && Y < h && !!pid[j] && C.camera.position.distanceTo(q) - C.camera.position.distanceTo(at(j)) > 0.004; };
   if (mode === 'vent') for (const [t, q] of [['Interventricular foramen (of Monro)', D.pt.ivf], ['Lateral recess and aperture (of Luschka)', D.pt.lat], ['Median aperture (of Magendie), site', D.pt.med]]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -8000, p: toBody(sideShown() * Math.abs(q[0]), q[1], q[2]), s: 0 });
-  for (const [t, ...q] of RMARK[C.sex()]?.[mode] || []) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: _p().set(q[0] / 1000, q[1] / 1000, q[2] / 1000), s: 0 });
+  for (const [t, ...q] of RMARK[C.sex()]?.[mode] || []) if (mode !== 'r_cli' || !hiddenMark(_p().set(q[0] / 1000, q[1] / 1000, q[2] / 1000))) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: _p().set(q[0] / 1000, q[1] / 1000, q[2] / 1000), s: 0 });
   if (NM[mode]) for (const [t, ...q] of NMARK[mode + ':' + nsub()[0]] || []) {   // a mark behind an opaque part (more than 7 mm in front of it) is left out: its line would seem to point at that part
     const b = toBody(...q), v = b.clone().project(C.camera), X = Math.round((v.x * 0.5 + 0.5) * w), Y = Math.round((v.y * 0.5 + 0.5) * h), j = Y * w + X;
     if (X >= 0 && X < w && Y >= 0 && Y < h && pid[j] && C.camera.position.distanceTo(b) - C.camera.position.distanceTo(at(j)) > 0.007) continue;

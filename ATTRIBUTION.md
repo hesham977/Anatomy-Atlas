@@ -40,6 +40,7 @@ Part names are the FMA/BodyParts3D English names, corrected as listed under "Sci
 - Female model, ui62: skull, face, hands, feet, right humerus and the soft tissues around them (adapted from the male model) were fitted again to the brain, eyes, teeth, first cervical vertebra and skin of the female reference body.
 - Female model, ui63: muscles, tendons, ligaments, attachment areas, vessels and nerves of the forearm, hand, thigh, leg and foot (BodyParts3D CC BY 4.0 and Z-Anatomy CC BY-SA 4.0, adapted from the male model) were fitted again to the female bones and skin; the distal end of the femur was closed between the condyles; the nerves of the orbit (branches of the ophthalmic and oculomotor nerves, trochlear nerve, ciliary ganglion; BodyParts3D, CC BY 4.0) were added from the male model.
 - Both models, ui63: drawn for this atlas: the oculomotor nerve through the cavernous sinus to its two branches and the abducens nerve to the lateral rectus. The brainstem and basilar artery of the male model were moved up to 4 mm back from the clivus, and small vessels and nerves that touched bone were moved beside it.
+- Female model, ui65: clitoris, bulbs of the vestibule, lower urethra and vagina with their nerves and vessels (`RK_` parts) were drawn for this atlas (`tools/repro/clitoris.py`).
 - `data-female/arterial_h.bin.gz`, `data-female/venous_h.bin.gz`: vessels of BodyParts3D (CC BY 4.0) adapted from the male model.
 
 ## Lectures (`lessons.js`, `data-les/`)
