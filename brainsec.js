@@ -260,6 +260,10 @@ const STEM = [['Thalamus', '#b9a3cf', /\bthalamus$|^Midline nuclear/i], ['Medial
   ['Medulla: pyramid', '#e39a62', /^Pyramid/], ['Medulla: olive (inferior olivary nucleus)', '#c9713f', /^Inferior olive/], ['Medulla: tegmentum', '#efb98a', /^Tegmentum of medulla/], ['Fourth ventricle (cast of the cavity)', '#5a7fa0', /^Fourth/]];
 const core = (p) => p.n.replace(/^(Right|Left) (\w)/, (q, a, b) => b.toUpperCase()).replace(/ \((left|right) half\)/, '');
 const isBrain = (p) => /^(HB_|Allen_)/.test(p.id);
+// midline structures of the medial surface: [name test, label, colour]
+const MID = [[/^Corpus callosum/, 'Corpus callosum', '#f2cf73'], [/^Fornix/, 'Fornix', '#e59a55'], [/^Septal/, 'Septum pellucidum and septal nuclei', '#d8c3b4'], [/^Anterior commissure/, 'Anterior commissure', '#f7e3a1'], [/^Pineal/, 'Pineal body', '#c98a5a'],
+  [/lateral ventricle/, 'Lateral ventricle', '#79b4e8'], [/^Third ventricle/, 'Third ventricle', '#4a8fd6'], [/aqueduct/, 'Cerebral aqueduct', '#4a8fd6'], [/^Fourth ventricle/, 'Fourth ventricle', '#4a8fd6'], [/\bthalamus$|^Midline nuclear/i, 'Thalamus', '#a98bc6'], [/ypothalamus/, 'Hypothalamus', '#c962c1'], [/colliculus/, 'Tectum of midbrain (colliculi)', '#7dbb8a'], [/^Midbrain teg/, 'Tegmentum of midbrain', '#6fb082']];
+const midOf = (n) => medial && (mode === 'gyri' ? MID.find(e => e[0].test(n)) : /^(lobes|func)$/.test(mode) && MID[0][0].test(n) ? MID[0] : null) || null;
 const table = () => mode === 'lobes' ? LOBE : mode === 'vent' ? VENT : mode === 'stem' ? STEM : null;
 const CORTEX = /gyr|lobule|cuneus|pole|opercul|planum|fusiform|erebellum|vermis|insula/i;
 /* spinal cord, cranial nerves, nuclei and tracts: the 'cord' layer (and the cord segments of the female body) */
@@ -414,12 +418,13 @@ export function hides(p) {
   const n = core(p), s = p.id.slice(-1); if (/capsule/.test(n)) return true;
   if (mode === 'vent') return !VENT.some(e => e[2].test(n)) && (!CORTEX.test(n) || /nucle/.test(n));
   if (mode === 'stem') return !STEM.some(e => e[2].test(n));
+  if (medial && /^White matter of forebrain/.test(n)) return true;   // its cut face would cover the corpus callosum, the septum and the fornix
   return medial && s === 'R';
 }
 const look = new Map();
 export function material(m, p) {                       // the material of the current mode, or null for the part's own
   if (m.userData.colFor && !(NM[mode] && /^(terr|lobe)$/.test(nsub()[4](core(p))?.[0]))) restoreFa(m);
-  if (cordMode()) return cordMaterial(m, p); if (mode === 'gyri' || !isBrain(p)) return null; const n = core(p), T = table();
+  if (cordMode()) return cordMaterial(m, p); const md = isBrain(p) && midOf(core(p)); if (md) return get('mid', md[2], {}, m); if (mode === 'gyri' || !isBrain(p)) return null; const n = core(p), T = table();
   if (mode === 'sec') { if (!natural || !D) return null; const l = D.names.indexOf(n), q = l > 0 ? D.nat[l] : [205, 150, 128]; return get('nat' + q.join(), `rgb(${q.join(',')})`, {}, m); }
   if (mode === 'vent' && !VENT.some(e => e[2].test(n))) return glassMat('#d9c4bb', 0.06);
   if (mode === 'func') {
@@ -468,6 +473,7 @@ function surfaceItems() {
     const p = C.partById.get(list[i].userData.id), n = nm[i], right = p.id.endsWith('_L'); let t, c, s = right ? 'r' : 'l';
     if (REPRO.has(mode)) { if (p.id === 'RM_fat') return 0; const e = rLabel(p), k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: true }); } return key.get(k); }
     if (/White matter/.test(n) || isBone(p)) return 0;
+    const md = midOf(n); if (md) { if (!key.has(md[1])) { key.set(md[1], G.length); G.push({ text: md[1], col: md[2], s: '', mid: true }); } return key.get(md[1]); }
     if (NM[mode] || isN(p)) { const e = isN(p) ? (mode === 'art' && zoomK === 'terr' ? null : neuroLabel(p)) : isCord(p) ? (kindC(p) === 'seg' ? ['Spinal cord', '#e2cbb8'] : cordLabel(p)) : fa >= 32 ? [TNAME[TK[fa - 32]], TCOL[TK[fa - 32]]] : nBrainLabel(n, p); if (!e) return 0; const k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: isN(p) || fa >= 32 }); } return key.get(k); }
     if (cordMode()) { const e = isCord(p) ? cordLabel(p) : mode === 'nerves' ? STEM.find(e => e[2].test(n) && !/ventricle|^Hypothalamus$/.test(e[0])) || (/lfactory/.test(n) ? [n, '#f4e6b0'] : null) : mode === 'cord' ? ['Brain stem and diencephalon', '#dcc3ae'] : null; if (!e) return 0; const k = e[0]; if (!key.has(k)) { key.set(k, G.length); G.push({ text: k, col: e[1], s: '', lead: isCord(p) }); } return key.get(k); }
     if (mode === 'func' && fa) { t = D.fa[fa]; c = FCOL[fa]; if (/^Broca/.test(t)) t = right ? 'Area opposite Broca (BA 44, 45), right side' : "Broca's area (BA 44, 45)"; if (/^Wernicke/.test(t)) t = right ? 'Area opposite Wernicke (posterior BA 22), right side' : "Wernicke's area (posterior BA 22)"; }
@@ -478,7 +484,14 @@ function surfaceItems() {
   const memo = new Map();
   for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; pid[i] = id; const fa = Math.round(A[i * 4 + 1]), k = id * 64 + fa; let g = memo.get(k); if (g === undefined) memo.set(k, g = grp(id, fa)); pg[i] = g; }
   const best = widest(pg, w, h, G.length), seen = new Map(), at = (i) => _p().set(P[i * 4], P[i * 4 + 1], P[i * 4 + 2]), small = mode === 'vent' || mode === 'stem', fine = cordMode() && mode !== 'thal', slab = mode === 'thal';
-  best.forEach(([r, x, y, n], i) => { if (!i || r < (fine ? 0.4 : small || slab ? 1.6 : mode === 'func' ? 2.8 : 5) || n < (fine ? 4 : small ? 14 : slab ? 30 : mode === 'func' ? 60 : 130)) return; const e = G[i], was = seen.get(e.text); if (was && was.area >= n) return; seen.set(e.text, { text: e.text, col: e.col, area: n, rank: e.lead ? -1e6 - n : -n, p: at(y * w + x), s: 0 }); });
+  best.forEach(([r, x, y, n], i) => { const midl = G[i]?.mid; if (!i || r < (midl ? 0.9 : fine ? 0.4 : small || slab ? 1.6 : mode === 'func' ? 2.8 : 5) || n < (midl ? 10 : fine ? 4 : small ? 14 : slab ? 30 : mode === 'func' ? 60 : 130)) return; const e = G[i], was = seen.get(e.text); if (was && was.area >= n) return; seen.set(e.text, { text: e.text, col: e.col, area: n, rank: e.lead ? -1e6 - n : e.mid ? -9500 - n : -n, p: at(y * w + x), s: 0 }); });
+  const ccg = key.get('Corpus callosum'); if (mode === 'gyri' && ccg && seen.has('Corpus callosum')) {   // its four parts, each marked in the middle of its thickness
+    const Q = []; for (let i = 0; i < pg.length; i++) if (pg[i] === ccg) { let r = 1; const x = i % w; while (r < 14 && x >= r && x < w - r && pg[i - r] === ccg && pg[i + r] === ccg && pg[i - r * w] === ccg && pg[i + r * w] === ccg) r++; const q = at(i); Q.push([i, r, q.y, q.z]); }
+    const z0 = Math.min(...Q.map(q => q[3])), z1 = Math.max(...Q.map(q => q[3])), y0 = Math.min(...Q.map(q => q[2])), y1 = Math.max(...Q.map(q => q[2])), was = seen.get('Corpus callosum');
+    seen.delete('Corpus callosum'); for (const [t, f] of [['Corpus callosum: rostrum', (a, b) => a < 0.42 && b > 0.5 && b < 0.88], ['Corpus callosum: genu', (a, b) => a > 0.3 && a < 0.75 && b > 0.86], ['Corpus callosum: trunk (body)', (a, b) => a > 0.7 && b > 0.42 && b < 0.62], ['Corpus callosum: splenium', (a, b) => b < 0.16]]) {
+      let b = null; for (const q of Q) if (f((q[2] - y0) / (y1 - y0), (q[3] - z0) / (z1 - z0)) && (!b || (/rostrum/.test(t) ? q[1] > 1 && (b[1] < 2 || q[3] < b[3]) : q[1] > b[1]))) b = q; if (b) seen.set(t, { ...was, text: t, rank: -2e6, p: at(b[0]) });
+    }
+  }
   if (mode === 'gyri' || mode === 'lobes' || mode === 'func') for (const [t, a, b] of SULCI) {   // a sulcus is named where the two gyri that border it meet
     if (mode !== 'gyri' && !LOBESUL.has(t)) continue; if (/Cingulate|Calcarine|Callosal|Subparietal/.test(t) && !medial) continue; if (mode === 'func' && t !== 'Central sulcus' && t !== 'Lateral sulcus') continue;
     const ia = nm.map(n => !!n && a.test(n)), ib = nm.map(n => !!n && b.test(n)), hit = [];
@@ -511,7 +524,7 @@ const css = (c) => Array.isArray(c) ? `rgb(${c.join(',')})` : c;
 export function draw() {
   if (!svg) return;
   if (!items.length || !namesOn || C.busy()) { svg.replaceChildren(); lay = []; return; }
-  const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), RH = w < 1100 ? 20 : 23, fs = w < 1100 ? 11.5 : 13, v = _p();
+  const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), v = _p(); let RH = w < 1100 ? 20 : 23, fs = w < 1100 ? 11.5 : 13;
   let P = items.map(e => { v.copy(e.p).project(C.camera); return { e, x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h }; }).filter(q => q.x > box.l && q.x < box.r && q.y > box.t - 10 && q.y < box.b + 10);
   if (!P.length) { svg.replaceChildren(); lay = []; return; }
   if (w <= 760) return phone(P, w, h, box);
@@ -519,6 +532,7 @@ export function draw() {
   let dR = 1; if (one) { const a = P.filter(q => q.e.s < 0), m = a.reduce((s, q) => s + q.x, 0) / Math.max(1, a.length); dR = m > cx ? 1 : -1; }
   const cols = { 1: [], '-1': [] }; for (const q of P) cols[one && q.e.s ? (q.e.s < 0 ? dR : -dR) : (q.x > cx ? 1 : -1)].push(q);
   if (cordMode()) for (let n = 0; n < 40; n++) { const a = cols[1].length > cols['-1'].length ? 1 : -1, B = cols[a], S = cols[-a]; if (B.length - S.length < 3) break; let j = 0; B.forEach((q, i) => { if (Math.abs(q.x - cx) < Math.abs(B[j].x - cx)) j = i; }); if (Math.abs(B[j].x - cx) > (ext.r - ext.l) * 0.3) break; S.push(B.splice(j, 1)[0]); }
+  if (mode === 'gyri' && medial) { const n = Math.max(cols[1].length, cols['-1'].length), r = (box.b - box.t) / (n + 1.05); if (r < RH) { RH = Math.max(15.5, r); fs = Math.min(fs, RH * 0.66); } }   // many names: closer rows instead of missing names
   const B0 = box.b; const cap = Math.max(4, Math.floor((box.b - box.t) / RH) - 1); lay = [];
   for (const s of [1, -1]) {
     let L = cols[s]; if (L.length > cap) L = L.sort((a, b) => a.e.rank - b.e.rank).slice(0, cap); L.sort((a, b) => a.y - b.y); if (!L.length) continue;

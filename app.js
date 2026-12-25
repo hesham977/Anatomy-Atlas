@@ -5,14 +5,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui69';
-import * as sec from './brainsec.js?v=ui69';
-import * as xsec from './cordsec.js?v=ui69';
-import * as figs from './neurofig.js?v=ui69';
-import * as net from './net.js?v=ui69';
-import * as names3 from './names3d.js?v=ui69';
-import * as les from './lessons.js?v=ui69';
-import { unpack } from './meshz.js?v=ui69';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui70';
+import * as sec from './brainsec.js?v=ui70';
+import * as xsec from './cordsec.js?v=ui70';
+import * as figs from './neurofig.js?v=ui70';
+import * as net from './net.js?v=ui70';
+import * as names3 from './names3d.js?v=ui70';
+import * as les from './lessons.js?v=ui70';
+import { unpack } from './meshz.js?v=ui70';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -108,7 +108,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui69';
+const DATA_VER = '20261225ui70';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -267,7 +267,6 @@ const MAT = {
   nerve: mkMat('#ff9d33', { roughness: 0.3 }, { surf: 'gloss', pulse: true, fat: 1.8 }),
   quiet: mkMat('#b9a46a', { transparent: true, opacity: 0.22, depthWrite: false }),
   sel:   mkMat('#ffb347', { emissive: '#ff8a1f', emissiveIntensity: 0.55 }),
-  hover: mkMat('#8fdcff', { emissive: '#2aa9e8', emissiveIntensity: 0.4 }),
   ok:    mkMat('#3ecf8e', { emissive: '#12a366', emissiveIntensity: 0.5 }),
   bad:   mkMat('#ff5d6c', { emissive: '#d9213a', emissiveIntensity: 0.5 }),
   cmpA:  mkMat('#f1c75b', { emissive: '#c98f12', emissiveIntensity: 0.6 }),
@@ -467,7 +466,17 @@ function pulse(now) {                                                   // the l
 }
 
 /* ---------------------------------------------------------------- appearance */
+// under the pointer a structure keeps its own colour and look, with a soft light on it
+let lit = null;
+function glow(o) {
+  const c = o.clone(); c.onBeforeCompile = o.onBeforeCompile; c.customProgramCacheKey = o.customProgramCacheKey; c.userData = o.userData;
+  c.emissive = o.color.clone().lerp(new THREE.Color('#ffffff'), 0.1); c.emissiveIntensity = o.vertexColors ? 0.1 : 0.2; if (c.transparent && c.opacity < 0.75) c.opacity += 0.25;
+  lit?.dispose(); return (lit = c);
+}
 function stateMat(m) {
+  const id = m.userData.id, o = plainMat(m); return id === hoverId && !quiz.active && id !== selected && !m.userData.base.userData.glass && !cmpIds.a?.has(id) && !cmpIds.b?.has(id) ? glow(o) : o;   // the skin stays see-through under the pointer
+}
+function plainMat(m) {
   const id = m.userData.id;
   if (quiz.active && quiz.fb && quiz.fb.has(id)) return quiz.fb.get(id) === 'ok' ? MAT.ok : MAT.bad;
   if (quiz.active && quiz.hi && quiz.hi.has(id)) return MAT.sel;
@@ -476,7 +485,6 @@ function stateMat(m) {
     if (cmp.a && cmpIds.a.has(id)) return MAT.cmpA;
     if (cmp.b && cmpIds.b.has(id)) return MAT.cmpB;
     if (id === selected) return isNerve(partById.get(id)) && nervePath(m) ? MAT.nerve : MAT.sel;
-    if (id === hoverId && !m.userData.base.userData.glass) return MAT.hover;   // the skin stays see-through under the pointer
     if (focusMode && selected) return m.userData.ghost;
     if (selected && !brainOn && !les.active() && /^(nerves_z|nervous|cord)$/.test(m.userData.sys) && id !== selected && meshOf.get(selected) && isNerve(partById.get(selected))) return MAT.quiet;   // the other nerves step back while the light runs in the chosen one
   }
@@ -1176,7 +1184,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui69').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui70').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1227,8 +1235,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui69').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui69').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui70').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui70').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
