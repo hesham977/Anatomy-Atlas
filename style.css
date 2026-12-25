@@ -691,3 +691,21 @@ body.lesson #top,body.lesson #side,body.lesson #sceneBar,body.lesson #studyBar,b
 @media (min-width:761px){ body.lesson #viewCtl{right:8px!important;left:auto!important;bottom:12px;flex-direction:column;gap:6px} body.lesson #viewCtl button{width:32px;height:32px} }
 @media (max-width:760px){ body.lesson #viewCtl{display:none} }
 #lesCard table:has(th:nth-child(4)){font-size:10.8px} #lesCard table:has(th:nth-child(4)) td{padding-inline-end:3px}
+
+/* full-screen picture: the pad that moves and turns it */
+#viewCtl .icon.wide{width:auto;border-radius:18px;padding:0 14px;gap:8px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--goldTxt);display:flex;align-items:center} #viewCtl .icon.wide b{font-size:13px;font-weight:700;white-space:nowrap} body.bigView #viewCtl .icon.wide b,body.lesson #viewCtl .icon.wide b,body.brainView:not(.bigView) #viewCtl .icon.wide b{display:none}
+body.bigView #viewCtl .icon.wide,body.lesson #viewCtl .icon.wide{padding:0;width:36px;justify-content:center}
+#pad{position:fixed;z-index:13;right:18px;bottom:66px;width:132px;display:flex;flex-direction:column;gap:8px;align-items:center} #pad[hidden]{display:none} [dir=rtl] #pad{right:auto;left:18px}
+#pad .px{direction:ltr;display:grid;grid-template:repeat(3,34px)/repeat(3,34px);gap:3px;padding:5px;border-radius:50%;background:color-mix(in srgb,var(--panel,#1b1c20) 72%,transparent);border:1px solid var(--line,#ffffff1c)}
+#pad .px button{display:grid;place-items:center;border-radius:10px;touch-action:none;cursor:pointer;color:var(--txt);background:color-mix(in srgb,var(--txt) 9%,transparent);border:0} #pad .px button:hover{background:var(--gold);color:var(--goldTxt)}
+#pad .up{grid-area:1/2} #pad .left{grid-area:2/1} #pad .right{grid-area:2/3} #pad .down{grid-area:3/2} #pad i{grid-area:2/2;display:grid;place-items:center;color:var(--mut)}
+#pad svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#padR{width:132px;height:32px;border-radius:10px;padding:0 8px;color:var(--txt);background:var(--panel2,#24262b);border:1px solid var(--line,#ffffff1c);font:600 12.5px/1 inherit}
+#pad .pd{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:132px} #pad .pd button{height:28px;padding:0;min-width:0;border-radius:9px;font-size:12px;font-weight:600;color:var(--txt);background:color-mix(in srgb,var(--txt) 9%,transparent);border:0;cursor:pointer} #pad .pd button:hover{background:var(--gold);color:var(--goldTxt)}
+#pad .pd button:last-child{grid-column:1/3}
+@media (max-width:760px){ #pad .pd,#pad #padR{display:none!important} body:not(.lesson) #viewCtl{display:flex} body:not(.bigView):not(.lesson) #viewCtl{display:none} }
+body.rad #pad,body.lesson #pad{display:none!important}
+body.bigView.hasInfo #viewCtl{top:auto;bottom:18px}
+@media (min-width:761px){ body:not(.bigView):not(.lesson):not(.brainView) #zBig{position:absolute;right:0;bottom:44px;height:34px} [dir=rtl] body:not(.bigView):not(.lesson):not(.brainView) #zBig{right:auto;left:0} }
+@media (max-height:620px){ #pad{bottom:58px;gap:5px} #pad .px{grid-template:repeat(3,28px)/repeat(3,28px);gap:2px} #pad .pd button{height:25px} #padR{height:28px} }
+body.bigView.hasInfo #pad{right:auto;left:18px} [dir=rtl] body.bigView.hasInfo #pad{left:auto;right:18px}

@@ -9,7 +9,7 @@
 <script src="guard.js?v=1"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui66">
+<link rel="stylesheet" href="style.css?v=ui67">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -319,10 +319,11 @@
   </div>
 </section>
 
+<div id="pad" hidden></div>
 <div id="viewCtl">
   <button id="zOut" class="icon" data-i18n-title="zoom_out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="zIn" class="icon" data-i18n-title="zoom_in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-  <button id="zBig" class="icon" data-i18n-title="big_view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="zBig" class="icon wide" data-i18n-title="big_view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><b data-i18n="big_view">Full screen</b></button>
   <button id="zReset" class="icon" data-i18n-title="reset_view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
 </div>
 
@@ -362,8 +363,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui66"></script>
-<script type="module" src="account.js?v=ui66"></script>
+<script type="module" src="app.js?v=ui67"></script>
+<script type="module" src="account.js?v=ui67"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

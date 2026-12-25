@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui66';
+import { t } from './i18n.js?v=ui67';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -9,6 +9,7 @@ let early = null;
 export const active = () => !!cur;
 export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
+const GREAT = /(?:aorta|pulmonary trunk|pulmonary artery|brachiocephalic trunk)$/i;   // the great arteries of the female body are kept with her heart
 const S2 = { B: ['skeletal', 'skeletal_h'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h','arterial_z'], V: ['venous', 'venous_h','venous_z'], N: ['nerves_z'], J: ['joints_z'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z'], T: ['attach_z'],
   H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'], P: ['repro_s', 'prostate_hra'], Z: ['neuro'] };
 const BONE = ['#7db7ea', '#8ed49b', '#f3c553', '#ee8d7c', '#b99fe6', '#5fcfc6', '#f4a55f', '#e085a8', '#a9cb5f', '#7297e0', '#d9b38c', '#76c7a0'];
@@ -62,7 +63,7 @@ function resolve(q) {
     for (const raw of g.x) {
       i++; const [tok, col] = raw.split('#');
       const r = rx(tok), sd = g.side || side, knee = g.y === 'J' && C.sex() === 'female';   // the female knee has its own menisci and ligaments among the bones
-      for (const s of knee ? [...S2.J, 'skeletal'] : S2[g.y]) for (const p of by[s] || []) { const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(tok[0] === '%' ? p.id : tok[0] === '@' ? p.n : nm) || (g.no && g.no.some(n => rx(n).test(n[0] === '%' ? p.id : n[0] === '@' ? p.n : nm)))) continue;
+      for (const s of knee ? [...S2.J, 'skeletal'] : g.y === 'A' ? [...S2.A, 'cardiac'] : S2[g.y]) for (const p of by[s] || []) { if (s === 'cardiac' && g.y === 'A' && !GREAT.test(p.n)) continue; const z = sideOf(p.n) || (/[AVN]/.test(g.y) && Math.abs(p.b[0] + p.b[3]) > 0.12 && p.b[0] * p.b[3] > 0 ? (p.b[0] > 0 ? 'l' : 'r') : ''); if (z && sd !== 'b' && z !== sd) continue; const nm = g.y === 'B' ? boneName(p.n) : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? 'medial meniscus, lateral meniscus' : /ligament/i.test(p.n) ? bare(p.n) : '') : bare(p.n); if (!nm || !r.test(tok[0] === '%' ? p.id : tok[0] === '@' ? p.n : nm) || (g.no && g.no.some(n => rx(n).test(n[0] === '%' ? p.id : n[0] === '@' ? p.n : nm)))) continue;
         const o = map.get(p.id); if (o && o.k >= g.k) continue; map.set(p.id, { k: g.k, y: g.y, key: g.y + i, tok, c: col ? '#' + col : knee && s === 'skeletal' ? (/menisci/i.test(p.n) ? '#5fb3d9' : /anterior cruciate/i.test(p.n) ? '#9fd8d0' : /posterior cruciate/i.test(p.n) ? '#a6d69a' : '#d8cfa4') : null, i }); if ((g.y === 'B' && g.k > 1) || g.y === 'P') bones.add(p.id); }
     }
   }
