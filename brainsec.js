@@ -473,7 +473,7 @@ function surfaceItems() {
     if (mode === 'func' && fa) { t = D.fa[fa]; c = FCOL[fa]; if (/^Broca/.test(t)) t = right ? 'Area opposite Broca (BA 44, 45), right side' : "Broca's area (BA 44, 45)"; if (/^Wernicke/.test(t)) t = right ? 'Area opposite Wernicke (posterior BA 22), right side' : "Wernicke's area (posterior BA 22)"; }
     else if (T) { const e = T.find(e => e[2].test(n)); if (!e) return 0; t = e[0]; c = e[1]; }
     else if (mode === 'func') return 0; else { t = short(n); c = p.col || '#cccccc'; if (/ventricle/i.test(t)) return 0; }
-    const k = t + s; if (!key.has(k)) { key.set(k, G.length); G.push({ text: t, col: c, s }); } return key.get(k);
+    if (!t) return 0; const k = t + s; if (!key.has(k)) { key.set(k, G.length); G.push({ text: t, col: c, s }); } return key.get(k);
   };
   const memo = new Map();
   for (let i = 0; i < pg.length; i++) { const id = Math.round(A[i * 4]); if (A[i * 4 + 3] < 0.5 || !id || !list[id]) continue; pid[i] = id; const fa = Math.round(A[i * 4 + 1]), k = id * 64 + fa; let g = memo.get(k); if (g === undefined) memo.set(k, g = grp(id, fa)); pg[i] = g; }
