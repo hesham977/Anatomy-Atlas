@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui67';
+import { t } from './i18n.js?v=ui68';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -80,7 +80,7 @@ export function material(id, base) {                                     // the 
   if (v.y === 'S') { if (!mats.has('skin')) mats.set('skin', C.mkMat('#5f7894', { roughness: 0.35, metalness: 0.1, transparent: true, opacity: 1, depthWrite: false, side: C.THREE.BackSide }, { glass: true, near: NEAR })); return mats.get('skin'); }   // only the far wall of the body: it never lies in front of the structures
   const key = [v.k === 1 ? 'g' : 's' + v.y, c || base.color.getHexString(), v.k === 1 ? '' : p.n, v.y === 'B' ? 1 : 0, p.co ? 1 : 0].join('|'); if (mats.has(key)) return mats.get(key);
   const m = v.k === 1 ? C.mkMat(c || '#' + base.color.getHexString(), { transparent: true, opacity: v.y === 'B' ? 0.17 : 0.13, depthWrite: false, roughness: 0.4 })
-    : C.mkMat(c ? C.jitter(c, v.y === 'B' || q.flat ? '' : bare(p.n)) : base.color.clone(), { roughness: c ? 0.3 : 0.42, metalness: 0.02 }, { fat: v.y === 'N' || v.y === 'L' ? 1 : v.y === 'A' || v.y === 'V' ? 0.45 : 0, bias: v.y === 'J' ? 0.006 : v.y === 'T' ? 0.0008 : v.y === 'F' && /sheath|bursa/.test(p.n) ? 0.0015 : 0, cav: !!p.co, surf: v.y === 'B' && !c && !/cartilage|disc|tooth/.test(p.n) ? 'bone' : null });
+    : C.mkMat(c ? C.jitter(c, v.y === 'B' || q.flat ? '' : bare(p.n)) : base.color.clone(), { roughness: c ? 0.3 : 0.42, metalness: 0.02 }, { fat: v.y === 'N' || v.y === 'L' ? 1 : v.y === 'A' || v.y === 'V' ? 0.45 : 0, bias: v.y === 'J' ? 0.006 : v.y === 'T' ? 0.0008 : v.y === 'F' && /sheath|bursa/.test(p.n) ? 0.0015 : 0, cav: !!p.co, surf: v.y === 'B' && !c && !/cartilage|disc|tooth/.test(p.n) ? 'bone' : v.y === 'M' && /^muscular/.test(p.s) ? 'muscle' : /[AVN]/.test(v.y) ? 'gloss' : null });
   mats.set(key, m); return m;
 }
 export async function go(m, l, i, keep, stay) {                       // stay: the reader chose this body himself

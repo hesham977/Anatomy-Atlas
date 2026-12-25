@@ -5,13 +5,13 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui67';
-import * as sec from './brainsec.js?v=ui67';
-import * as xsec from './cordsec.js?v=ui67';
-import * as figs from './neurofig.js?v=ui67';
-import * as net from './net.js?v=ui67';
-import * as names3 from './names3d.js?v=ui67';
-import * as les from './lessons.js?v=ui67';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui68';
+import * as sec from './brainsec.js?v=ui68';
+import * as xsec from './cordsec.js?v=ui68';
+import * as figs from './neurofig.js?v=ui68';
+import * as net from './net.js?v=ui68';
+import * as names3 from './names3d.js?v=ui68';
+import * as les from './lessons.js?v=ui68';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -36,7 +36,7 @@ const SYSTEMS = [
   { id: 'fascia_z',      label: 'Fascia, bursae & tendon sheaths', color: '#c9b7d8' },
   { id: 'attach_z',      label: 'Muscle attachments (red origin, blue insertion)', color: '#e0483e' },
   { id: 'nodes_z',       label: 'Lymph nodes',          color: '#74cf86' },
-  { id: 'organs_z',      label: 'Pleura, omenta, sinuses, pharynx, tonsils, parathyroids & conducting system', labelF: 'Sinuses, pharynx, tonsils, parathyroids & conducting system', color: '#e6c267' },
+  { id: 'organs_z',      label: 'Pleura, omenta, sinuses, pharynx, tonsils, parathyroids & conducting system', labelF: 'Pleura, lesser omentum, sinuses, pharynx, tonsils, parathyroids & conducting system', color: '#e6c267' },
   { id: 'cardiac',       label: 'Heart',                color: '#c75b59' },
   { id: 'respiratory',   label: 'Respiratory',          color: '#86c6d8' },
   { id: 'digestive',     label: 'Digestive',            color: '#dc9a62' },
@@ -107,7 +107,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui67';
+const DATA_VER = '20261225ui68';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -145,7 +145,7 @@ function drawAO() {
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.88, 0);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
-controls.minDistance = 0.12; controls.maxDistance = 8; controls.screenSpacePanning = true;
+controls.minDistance = 0.04; controls.maxDistance = 8; controls.zoomToCursor = true; controls.screenSpacePanning = true;
 controls.update();
 
 const body = new THREE.Group(); scene.add(body);
@@ -184,6 +184,9 @@ float oct(vec3 p, float fr){ float w = clamp(1.6 - length(fwidth(p * fr)) * 2.2,
 float poreH(vec3 p){ return 0.5 * oct(p, 420.0) + 0.32 * oct(p, 160.0) + 0.18 * oct(p, 55.0); }
 // relief in metres: each octave's height is proportional to its wavelength, so the surface slope stays small (fine grain, not bumps)
 float poreZ(vec3 p){ return 0.42 * (0.5 * oct(p, 420.0) / 420.0 + 0.25 * oct(p, 160.0) / 160.0 + 0.08 * oct(p, 55.0) / 55.0); }`;
+const SKIN = { value: 1 };                                              // the glass skin melts away while the camera comes closer
+let skinGone = false;
+const PULSE = { value: new THREE.Vector2(0, 0.35) };                     // time and wave length (metres) of the light in a chosen nerve
 const FAT = { value: 0.0008 };                                          // thin nerves are drawn a little thicker when the picture is far away
 const WET_GLSL = `
 float wH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -194,23 +197,39 @@ float wFib(vec3 p){ vec3 q = p * 60.0; float w = wFbm(q) * 5.0; return 1.6 * wN(
 `;
 function mkMat(color, extra = {}, look = {}) {
   const wet = look.surf === 'wet', m = new (wet ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ ...(wet ? { clearcoat: 0.55, clearcoatRoughness: 0.24 } : {}), color, roughness: 0.48, metalness: 0.03, clippingPlanes: clipPlanes, clipShadows: true, side: THREE.FrontSide, ...extra });
-  const cav = !!look.cav, bone = look.surf === 'bone', glass = !!look.glass;
+  const cav = !!look.cav, bone = look.surf === 'bone', mus = look.surf === 'muscle', gloss = look.surf === 'gloss', glass = !!look.glass, light = !!look.pulse;
   m.onBeforeCompile = (sh) => {
+    if (glass) { sh.uniforms.uSkin = SKIN; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSkin;'); }
     if (look.fat) { sh.uniforms.uFat = FAT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uFat;').replace('#include <project_vertex>', `transformed += normalize(normal) * uFat * ${(+look.fat).toFixed(2)};\n#include <project_vertex>`); }
     if (look.bias) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\n { vec4 qb = projectionMatrix * vec4(mvPosition.xy, mvPosition.z + ${look.bias.toFixed(4)}, 1.0); gl_Position.z = qb.z / qb.w * gl_Position.w; }`);   // thin ligaments stay visible on the bone they lie on
     if (look.near) { sh.uniforms.uNear = look.near; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uNear;\nvarying vec3 vWP;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a *= 1.0 - smoothstep(uNear.w * 1.5 + 0.12, uNear.w * 2.5 + 0.28, distance(vWP, uNear.xyz));'); }
-    if (cav || bone || wet) {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nattribute float cav;\nvarying float vCav;' : ''}`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvObjPos = position;${cav ? '\nvCav = cav;' : ''}`);
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nvarying float vCav;' : ''}${bone ? NOISE_GLSL : wet ? WET_GLSL : ''}`);
+    if (cav || bone || wet || mus || gloss) {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nattribute float cav;\nvarying float vCav;' : ''}${mus ? '\nattribute vec3 fib;\nattribute float ten;\nvarying vec3 vFib;\nvarying float vTen;' : ''}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvObjPos = position;${cav ? '\nvCav = cav;' : ''}${mus ? '\nvFib = fib; vTen = ten;' : ''}`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;${cav ? '\nvarying float vCav;' : ''}${mus ? '\nvarying vec3 vFib;\nvarying float vTen;' : ''}${bone || mus || gloss ? NOISE_GLSL : wet ? WET_GLSL : ''}${mus ? FIB_GLSL : ''}${bone ? PIT_GLSL : ''}`);
     }
     if (cav) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.38, 1.12, smoothstep(0.05, 0.95, vCav));');
     if (bone) sh.fragmentShader = sh.fragmentShader
-      .replace('#include <color_fragment>', '#include <color_fragment>\n float pH = poreH(vObjPos); diffuseColor.rgb *= 1.0 + 0.13 * pH;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n float pH = poreH(vObjPos), pT = pits(vObjPos), pM = vnoise(vObjPos * 17.0) * 0.6 + vnoise(vObjPos * 45.0) * 0.4; diffuseColor.rgb *= 1.0 + 0.15 * pH; diffuseColor.rgb *= mix(vec3(0.93, 0.87, 0.78), vec3(1.05, 1.04, 1.02), smoothstep(0.25, 0.7, pM)); diffuseColor.rgb *= 1.0 - 0.36 * pT;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
- { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float pZ = poreZ(vObjPos); float hx = dFdx(pZ), hy = dFdy(pZ);
+ { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float pZ = poreZ(vObjPos) - 0.0006 * pits(vObjPos); float hx = dFdx(pZ), hy = dFdy(pZ);
    vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
    vec3 g = sign(det) * (hx * r1 + hy * r2); normal = normalize(abs(det) * normal - g); }`);
+    if (mus) sh.fragmentShader = sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+ float fK = fB(vFib), fT = smoothstep(0.34, 0.66, vTen + 0.42 * (oct(vFib + 1.3, 420.0) + oct(vFib, 150.0)) * step(0.02, vTen));
+ diffuseColor.rgb *= (1.0 + 0.56 * fK) * (1.0 + 0.22 * (vnoise(vObjPos * 24.0) - 0.5));
+ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.62, 0.56), 0.30 * smoothstep(0.24, 0.5, oct(vFib + 5.1, 1150.0)) * (1.0 - fT));      // thin pale septa between the bundles
+ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.76, 0.66) * (1.0 + 0.16 * fK), fT);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.34, fT);')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+ { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float pZ = fZ(vFib) * 0.55; float hx = dFdx(pZ), hy = dFdy(pZ);
+   vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1);
+   vec3 g = sign(det) * (hx * r1 + hy * r2); normal = normalize(abs(det) * normal - g); }`);
+    if (gloss) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= 1.0 + 0.16 * oct(vObjPos, 210.0) + 0.12 * (vnoise(vObjPos * 40.0) - 0.5);');
+    // a chosen nerve: light runs along it from its beginning to its end
+    if (light) { sh.uniforms.uTime = PULSE; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float path;\nvarying float vPath;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPath = path;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uTime;\nvarying float vPath;').replace('#include <opaque_fragment>', `{ float q = fract(vPath / uTime.y - uTime.x), h = pow(q, 7.0) + 0.9 * smoothstep(0.06, 0.0, q); outgoingLight += vec3(1.0, 0.34, 0.06) * (0.35 + 1.1 * h) + vec3(1.0, 0.86, 0.6) * h * h * 1.2; }\n#include <opaque_fragment>`); }
     // Moist living tissue: uneven blood colour, fine relief or muscle fibres, and light that glows through the thin edges.
     if (wet) sh.fragmentShader = sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -227,16 +246,25 @@ function mkMat(color, extra = {}, look = {}) {
     // Glass skin: see-through in the middle, glowing at the silhouette, so the organs inside stay visible.
     if (glass) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `float gf = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 2.2);
  outgoingLight = mix(outgoingLight * 0.5, vec3(0.60, 0.76, 0.95), gf * 0.8);
- diffuseColor.a *= mix(0.04, 0.78, gf);
+ diffuseColor.a *= mix(0.04, 0.78, gf) * uSkin;
 #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'edge2' + (cav ? 'c' : '') + (bone ? 'b' : '') + (wet ? 'w' + (look.fib ? 'f' : '') + (look.vein ?? '') : '') + (glass ? 'g' : '') + (look.fat ? 'f' + (+look.fat).toFixed(2) : '') + (look.bias ? 'z' + look.bias : '') + (look.near ? 'n' : '');
+  m.customProgramCacheKey = () => 'edge3' + (cav ? 'c' : '') + (bone ? 'b' : '') + (mus ? 'm' : '') + (gloss ? 'o' : '') + (light ? 'p' : '') + (wet ? 'w' + (look.fib ? 'f' : '') + (look.vein ?? '') : '') + (glass ? 'g' : '') + (look.fat ? 'f' + (+look.fat).toFixed(2) : '') + (look.bias ? 'z' + look.bias : '') + (look.near ? 'n' : '');
   m.userData.fat = +look.fat || 0; m.userData.bias = look.bias || 0; allMats.add(m); return m;
 }
+const PIT_GLSL = `
+// small nutrient holes: crowded in some areas, absent in others
+float pits(vec3 p){ float w = clamp(1.5 - length(fwidth(p * 300.0)) * 1.9, 0.0, 1.0); return w * smoothstep(0.80, 0.90, vnoise(p * 300.0)) * smoothstep(0.52, 0.80, vnoise(p * 26.0)); }`;
+// Muscle: every fibre keeps its own "address" (attribute fib, from data*/fib.bin.gz), so the stripes run from origin to insertion; ten = share of tendon.
+const FIB_GLSL = `
+float fB(vec3 p){ return oct(p, 330.0) + 0.6 * oct(p + 3.7, 760.0); }
+float fZ(vec3 p){ return 0.30 * oct(p, 330.0) / 330.0 + 0.34 * oct(p + 3.7, 760.0) / 760.0 + 0.3 * oct(p + 9.1, 1900.0) / 1900.0; }`;
 const WETS = /^(reproductive|repro_s)$/, DRY = /^(RM_(fat|pt|sy|pu|sa|co)|R[ID]_ra|RI_pm|RV_sk|RV_mon|RV_lma|RP_sk)/, WFIB = /^R[OM]_(myo|ist|vwa|csu)|^RI_(bs|ic|st|ea|us)/, VESS = /^R\w_(ua|uv|oa|vn|ii|ur|dn|da|dv|gd|sl|ol|rl|ul)(_|$)/;      // the reproductive organs are drawn as moist tissue
 const CARTILAGE = /cartilage|intervertebral disc|meniscus|articular dis[ck]|symphysis|nucleus pulposus|annulus fibrosus|labrum|epiglottis/i;
 const TOOTH = /\btooth\b|teeth/i;
 const MAT = {
+  nerve: mkMat('#ff9d33', { roughness: 0.3 }, { surf: 'gloss', pulse: true, fat: 1.8 }),
+  quiet: mkMat('#b9a46a', { transparent: true, opacity: 0.22, depthWrite: false }),
   sel:   mkMat('#ffb347', { emissive: '#ff8a1f', emissiveIntensity: 0.55 }),
   hover: mkMat('#8fdcff', { emissive: '#2aa9e8', emissiveIntensity: 0.4 }),
   ok:    mkMat('#3ecf8e', { emissive: '#12a366', emissiveIntensity: 0.5 }),
@@ -377,9 +405,9 @@ function buildSystem(id, buf) {
     const k = sex === 'female' ? (/omentum|epiploic/i.test(p.n) ? 0.35 : /^buccal mucosa$/i.test(p.n) ? 0.2 : 1) : 1;
     const isSkel = /^skeletal/.test(id), cart = CARTILAGE.test(p.n), tooth = isSkel && TOOTH.test(p.n);
     const glass = id === 'integumentary';
-    const look = { fat: id === 'nerves_z' || id === 'nodes_z', bias: id === 'joints_z' ? 0.003 : id === 'attach_z' ? 0.0008 : 0, cav: !!p.co && !glass, surf: isSkel && !cart && !tooth ? 'bone' : WETS.test(id) && !DRY.test(p.id) && !cart ? 'wet' : null, glass, fib: WFIB.test(p.id), vein: VESS.test(p.id) ? 0 : 0.16 };
+    const look = { fat: id === 'nerves_z' || id === 'nodes_z', bias: id === 'joints_z' ? 0.003 : id === 'attach_z' ? 0.0008 : 0, cav: !!p.co && !glass, surf: isSkel && !cart && !tooth ? 'bone' : WETS.test(id) && !DRY.test(p.id) && !cart ? 'wet' : /^muscular/.test(id) ? 'muscle' : /^(arterial|venous|nerves_z|digestive|cardiac|lymphatic|endocrine|urinary)/.test(id) || (id !== 'integumentary' && isNerve(p)) ? 'gloss' : null, glass, fib: WFIB.test(p.id), vein: VESS.test(p.id) ? 0 : 0.16 };
     const pcol = glass ? '#5f7894' : cart && (isSkel || id === 'connective' || id === 'connective_h') ? '#bccfdc' : tooth ? '#efe9da' : pc;
-    const finish = cart ? { roughness: 0.42 } : tooth ? { roughness: 0.28 } : isSkel ? { roughness: 0.62 } : {};
+    const finish = cart ? { roughness: 0.42 } : tooth ? { roughness: 0.28 } : isSkel ? { roughness: 0.6 } : look.surf === 'gloss' ? { roughness: 0.3 } : look.surf === 'muscle' ? { roughness: 0.42 } : {};
     const mat = mkMat(glass ? new THREE.Color(pcol) : jitter(pcol, pairKey(p)), { ...finish, ...(glass ? { roughness: 0.35, metalness: 0.1 } : {}), transparent: glass || st.opacity * k < 1, opacity: st.opacity * k, depthWrite: !glass && st.opacity * k >= 1,
       ...(onSurface ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 } : {}) }, look);
     mat.userData.k = k; mat.userData.glass = glass;
@@ -391,7 +419,50 @@ function buildSystem(id, buf) {
     body.add(m);
     st.meshes.push(m); st.mats.push(mat); meshOf.set(p.id, m);
   }
+  if (/^muscular/.test(id)) addFibres(id);
   refreshAll();
+}
+// the skin steps aside as the camera comes closer, so zooming in leads to the organs
+function skinFade() {
+  const d = camera.position.distanceTo(controls.target) / camera.zoom, v = les.active() ? 1 : Math.min(1, Math.max(0, d / (0.95 * bodyScale) - 1)); if (v !== SKIN.value) { SKIN.value = v; markDirty(); }
+  const g = v < 0.03 && !quiz.active && !les.active() && SYSTEMS.some(s => s.id !== 'integumentary' && sysState[s.id].visible); if (g !== skinGone) { skinGone = g; refreshAll(); }
+}
+// The fibre file of this body: read once, after the muscles are already on the screen; without it the muscles are simply smooth.
+let fibData = null;
+function addFibres(id) {
+  const my = epoch, dir = sex === 'female' ? 'data-female' : 'data';
+  if (!fibData || fibData.sex !== sex) fibData = { sex, p: (async () => { const ix = await net.json(`${dir}/fib.json?v=${DATA_VER}`); return { ix, buf: new Uint8Array(await inflate(await net.bytes(`${dir}/fib.bin.gz?v=${DATA_VER}`, { keep: true }))) }; })() };
+  fibData.p.then(({ ix, buf }) => {
+    if (my !== epoch) return;
+    for (const m of sysState[id].meshes) {
+      const e = ix[m.userData.id], g = m.geometry; if (!e || g.attributes.fib || g.attributes.position.count !== e[1]) continue;
+      const [o, n, x0, y0, z0] = e, b = o * 7, F = new Float32Array(n * 3), a = [x0, y0, z0];
+      for (let k = 0; k < 3; k++) { let q = 0; const lo = b + k * n, hi = lo + 3 * n; for (let i = 0; i < n; i++) { q = (q + buf[lo + i] + (buf[hi + i] << 8)) & 65535; F[i * 3 + k] = a[k] + q * 1e-4; } }
+      g.setAttribute('fib', new THREE.BufferAttribute(F, 3)); g.setAttribute('ten', new THREE.BufferAttribute(buf.slice(b + 6 * n, b + 7 * n), 1, true));
+    }
+    markDirty();
+  }).catch(() => { if (fibData?.sex === sex) fibData = null; });
+}
+const isNerve = (p) => !!p && (p.s === 'nerves_z' || (/^(nervous|cord)$/.test(p.s) && /\bnerve|\bplexus|\broot|\btrunk|\bcord of|chorda tympani|\brami?\b/i.test(p.n) && !/nucle|segment|white|grey|gyrus|lobule|corpus|callosum/i.test(p.n)));
+// distance along a nerve from its beginning (its point nearest to the brain or spinal cord), in metres, for the running light
+function nervePath(m) {
+  const g = m.geometry; if (g.attributes.path) return true; const P = g.attributes.position, n = P.count, I = g.index?.array; if (!I || n > 60000) return false;
+  const id = new Int32Array(n), key = new Map(), X = []; for (let i = 0; i < n; i++) { const k = `${Math.round(P.getX(i) * 5e4)},${Math.round(P.getY(i) * 5e4)},${Math.round(P.getZ(i) * 5e4)}`; let j = key.get(k); if (j === undefined) { j = X.length / 3; key.set(k, j); X.push(P.getX(i), P.getY(i), P.getZ(i)); } id[i] = j; }
+  const N = X.length / 3, nb = Array.from({ length: N }, () => new Set()); for (let i = 0; i < I.length; i += 3) for (let a = 0; a < 3; a++) { const u = id[I[i + a]], v = id[I[i + (a + 1) % 3]]; if (u !== v) { nb[u].add(v); nb[v].add(u); } }
+  const mid = sex === 'female' ? -0.0105 : 0, D = new Float32Array(N).fill(Infinity), H = [], dist = (a, b) => Math.hypot(X[a * 3] - X[b * 3], X[a * 3 + 1] - X[b * 3 + 1], X[a * 3 + 2] - X[b * 3 + 2]);
+  const push = (d, v) => { let i = H.length; H.push([d, v]); while (i) { const p = (i - 1) >> 1; if (H[p][0] <= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } };
+  const pop = () => { const r = H[0], l = H.pop(); if (H.length) { H[0] = l; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1][0] < H[c][0]) c++; if (H[i][0] <= H[c][0]) break; [H[i], H[c]] = [H[c], H[i]]; i = c; } } return r; };
+  const run = () => { while (H.length) { const [d, u] = pop(); if (d > D[u]) continue; for (const v of nb[u]) { const e = Math.fround(d + dist(u, v)); if (e < D[v]) { D[v] = e; push(e, v); } } } };
+  let s = 0, best = Infinity; for (let i = 0; i < N; i++) { const q = Math.abs(X[i * 3] - mid) - 0.15 * X[i * 3 + 1]; if (q < best) { best = q; s = i; } } D[s] = 0; push(0, s); run();
+  for (let c = 0; c < 60; c++) {                                       // separate pieces go on from the piece beside them
+    const un = []; for (let i = 0; i < N; i++) if (D[i] === Infinity) un.push(i); if (!un.length) break; const st = Math.max(1, (N / 700) | 0), us = Math.max(1, (un.length / 500) | 0); let B = [Infinity]; for (let a = 0; a < un.length; a += us) for (let b = 0; b < N; b += st) if (D[b] < Infinity) { const d = dist(un[a], b); if (d < B[0]) B = [d, un[a], b]; } if (B[0] === Infinity) break; D[B[1]] = D[B[2]] + B[0]; push(D[B[1]], B[1]); run();
+  }
+  const F = new Float32Array(n); for (let i = 0; i < n; i++) F[i] = D[id[i]] < Infinity ? D[id[i]] : 0; g.setAttribute('path', new THREE.BufferAttribute(F, 1)); return true;
+}
+const CALM = matchMedia('(prefers-reduced-motion: reduce)'); let pulseId = null, pulseT = 0;
+function pulse(now) {                                                   // the light runs for some seconds after a nerve is chosen, then stays still
+  if (selected !== pulseId) { pulseId = selected; pulseT = now; const m = selected && meshOf.get(selected); if (m?.material === MAT.nerve) { let x = 0; const a = m.geometry.attributes.path.array; for (let i = 0; i < a.length; i++) if (a[i] > x) x = a[i]; PULSE.value.y = Math.max(0.03, x * 0.6); } }
+  if (!selected || CALM.matches || now - pulseT > 12000 || meshOf.get(selected)?.material !== MAT.nerve) return; PULSE.value.x = (now - pulseT) / 1900; markDirty();
 }
 
 /* ---------------------------------------------------------------- appearance */
@@ -403,14 +474,16 @@ function stateMat(m) {
   if (!quiz.active) {
     if (cmp.a && cmpIds.a.has(id)) return MAT.cmpA;
     if (cmp.b && cmpIds.b.has(id)) return MAT.cmpB;
-    if (id === selected) return MAT.sel;
-    if (id === hoverId) return MAT.hover;
+    if (id === selected) return isNerve(partById.get(id)) && nervePath(m) ? MAT.nerve : MAT.sel;
+    if (id === hoverId && !m.userData.base.userData.glass) return MAT.hover;   // the skin stays see-through under the pointer
     if (focusMode && selected) return m.userData.ghost;
+    if (selected && !brainOn && !les.active() && /^(nerves_z|nervous|cord)$/.test(m.userData.sys) && id !== selected && meshOf.get(selected) && isNerve(partById.get(selected))) return MAT.quiet;   // the other nerves step back while the light runs in the chosen one
   }
   if (les.active() && !quiz.active) return les.material(id, m.userData.base);
   return (brainOn && !st0(m) && sec.material(m, partById.get(id))) || m.userData.base;
 }
 const st0 = (m) => sysState[m.userData.sys].opacity < 1;
+const big0 = () => document.body.classList.contains('bigView');
 let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
 const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s', 'pelvis_mri'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord', 'neuro'];
 function brainOnly() {
@@ -435,6 +508,7 @@ function refreshAll() {
     }
   }
   if (brainOn) sec.invalidate(); else names3.invalidate();
+  if (skinGone) for (const m of sysState.integumentary?.meshes || []) if (m.userData.id !== selected) m.visible = false;
   updateLayerUI(); if (typeof splitK !== 'undefined' && splitK) applySplit(); markScene();
 }
 function refreshMesh(id) { const m = meshOf.get(id); if (m) m.material = stateMat(m); markDirty(); }
@@ -481,7 +555,7 @@ function pick(cx, cy) {
   secHit = null;
   const hits = ray.intersectObjects(visibleMeshes(), false);
   let faint = null;                                                    // a faint layer does not get in the way of what lies behind it
-  for (const h of hits) if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') { if (h.object.material.transparent && h.object.material.opacity < 0.3) { faint ??= h.object.userData.id; continue; } return h.object.userData.id; }
+  for (const h of hits) if (plane.distanceToPoint(h.point) >= 0 || cutAxis === 'off') { if (h.object.userData.sys === 'integumentary' || (h.object.material.transparent && h.object.material.opacity < 0.3)) { faint ??= h.object.userData.id; continue; } return h.object.userData.id; }
   return faint;
 }
 
@@ -749,7 +823,7 @@ let lesBack = null;
 les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, names: (v) => { names3.set(v); $('#nameBtn').classList.toggle('on', v); }, namesOn: () => names3.shown(),
   clear: () => names3.set(names3.shown()),
   enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
-  leave: () => { names3.set(names3.shown()); controls.minDistance = 0.12; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
+  leave: () => { names3.set(names3.shown()); controls.minDistance = 0.04; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
   link: (k, v) => lesLink(k, v) });
 async function lesLink(k, v) {
   if (k === 'gal') { les.close(); setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const q = $('#galQ'); q.value = ''; q.dispatchEvent(new Event('input')); [...$('#galR').children].find(b => b.textContent.startsWith(v))?.click(); }
@@ -765,7 +839,8 @@ $('#nameBtn').onclick = () => { names3.set(!names3.shown()); $('#nameBtn').class
 controls.addEventListener('change', () => names3.invalidate());
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
-  return { l: rtl ? sl : pad, r: w - (rtl ? pad : sl), t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - 34 : h - Math.max(150, h * 0.27) };
+  const pd = document.body.classList.contains('bigView') && wide ? $('#pad').getBoundingClientRect() : null, L = Math.max(rtl ? sl : big0() ? 10 : pad, pd?.width && pd.left < w / 2 ? pd.right + 8 : 0), Rr = Math.min(w - (rtl ? (big0() ? 10 : pad) : sl), pd?.width && pd.left > w / 2 ? pd.left - 8 : w);
+  return { l: L, r: Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - 34 : h - Math.max(150, h * 0.27) };
 }
 function brainExtent() {
   const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -902,7 +977,7 @@ function search(text) {
   for (const p of manifest.parts) {
     if (p.id === 'CORD_ghost') continue;
     const n = p._n; let ok = true; for (const k of toks) if (!n.includes(k)) { ok = false; break; }
-    if (ok) out.push([p, (n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 2) * 100 + p.n.length + (/^(arterial|venous|nervous|lymphatic)$/.test(p.s) ? 40 : 0)]);
+    if (ok) out.push([p, (n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 2) * 100 + p.n.length + (p.s === 'pelvis_mri' || (p.s === 'repro_s' && !/uter|vagin|vulv|clitor|penis|testi|prostat|semin/i.test(p.n)) ? 70 : /^(arterial|venous|nervous|lymphatic)$/.test(p.s) ? 40 : 0)]);
   }
   out.sort((a, b) => a[1] - b[1]);
   return out.slice(0, 14).map(x => x[0]);
@@ -1067,7 +1142,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui67').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui68').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1118,8 +1193,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui67').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui67').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui68').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui68').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1160,6 +1235,7 @@ function frame(now) {
     if (k >= 1) tween = null; markDirty();
   }
   if (controls.update()) markDirty();
+  if (manifest) skinFade(); pulse(now);
   if (dirty) {
     dirty = false; aoDone = false; idleAt = now + 180;
     if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; }
