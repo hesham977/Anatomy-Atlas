@@ -1,7 +1,7 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { json } from './net.js?v=ui58';
-import { t, dn } from './i18n.js?v=ui58';
+import { json } from './net.js?v=ui61';
+import { t, dn } from './i18n.js?v=ui61';
 
 const $ = (s) => document.querySelector(s);
 const DIR = 'data-qbank/', VER = 'q3';
