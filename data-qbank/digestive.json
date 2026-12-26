@@ -308,6 +308,68 @@
    "links": [
     "Rectum"
    ]
+  },
+  {
+   "id": "DG21",
+   "type": "sba",
+   "stem": "The transpyloric plane passes through the lower border of L1 and crosses the pylorus, fundus of the gallbladder, hilum of the kidneys and the:",
+   "options": [
+    "Neck of the pancreas",
+    "Apex of the heart",
+    "Appendix",
+    "Umbilicus",
+    "Bifurcation of the aorta"
+   ],
+   "answer": 0,
+   "explanation": "It lies halfway between the jugular notch and the upper border of the pubic symphysis.",
+   "links": [
+    "First lumbar vertebra"
+   ]
+  },
+  {
+   "id": "DG22",
+   "type": "sba",
+   "stem": "Bleeding from a Meckel diverticulum is usually due to:",
+   "options": [
+    "Ectopic gastric mucosa",
+    "Appendicitis",
+    "Portal hypertension",
+    "A carcinoid tumour",
+    "Ulcerative colitis"
+   ],
+   "answer": 0,
+   "explanation": "Acid causes an ulcer in the ileum beside it. It lies on the antimesenteric border about 60 cm from the ileocaecal valve in adults.",
+   "links": []
+  },
+  {
+   "id": "DG23",
+   "type": "sba",
+   "stem": "Three features tell the large intestine from the small intestine: taeniae coli, haustra and:",
+   "options": [
+    "Peyer patches",
+    "Circular folds",
+    "Villi",
+    "Omental appendices",
+    "Long vasa recta"
+   ],
+   "answer": 3,
+   "explanation": "The taeniae are three bands of longitudinal muscle. They are missing in the rectum and appendix, where the coat is complete.",
+   "links": []
+  },
+  {
+   "id": "DG24",
+   "type": "sba",
+   "stem": "The most fixed point of the small intestine, used to divide upper from lower gastrointestinal bleeding, is held by the suspensory ligament of the duodenum at the:",
+   "options": [
+    "Duodenojejunal flexure",
+    "Pylorus",
+    "Major papilla",
+    "First part of the duodenum",
+    "Ileocaecal junction"
+   ],
+   "answer": 0,
+   "explanation": "The ligament of Treitz joins the flexure to the right crus of the diaphragm.",
+   "links": []
   }
  ]
 }

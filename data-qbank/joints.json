@@ -281,6 +281,102 @@
    "answer": 1,
    "explanation": "For example, the obturator and femoral nerves supply both the hip and knee, which is why hip disease can present as knee pain.",
    "links": []
+  },
+  {
+   "id": "JT21",
+   "type": "sba",
+   "stem": "The menisci, articular discs and labra are made of:",
+   "options": [
+    "Dense bone",
+    "Hyaline cartilage",
+    "Elastic cartilage",
+    "Fibrocartilage",
+    "Synovial membrane"
+   ],
+   "answer": 3,
+   "explanation": "They deepen the joint and spread the load. Most of a meniscus has few vessels and heals poorly.",
+   "links": []
+  },
+  {
+   "id": "JT22",
+   "type": "sba",
+   "stem": "The bones of the skull vault are joined by:",
+   "options": [
+    "Symphyses",
+    "Synchondroses",
+    "Sutures (fibrous joints)",
+    "Synovial plane joints",
+    "Gomphoses"
+   ],
+   "answer": 2,
+   "explanation": "A gomphosis holds a tooth in its socket, and a syndesmosis joins bones by a ligament or membrane.",
+   "links": []
+  },
+  {
+   "id": "JT23",
+   "type": "sba",
+   "stem": "The atlanto-occipital joint is what type of synovial joint?",
+   "options": [
+    "Hinge",
+    "Saddle",
+    "Ball and socket",
+    "Pivot",
+    "Condyloid (ellipsoid)"
+   ],
+   "answer": 4,
+   "explanation": "It allows nodding. The median atlanto-axial joint is a pivot joint.",
+   "links": [
+    "Atlas"
+   ]
+  },
+  {
+   "id": "JT24",
+   "type": "sba",
+   "stem": "The acetabular labrum and the transverse acetabular ligament together:",
+   "options": [
+    "Supply blood to the femoral neck",
+    "Attach the ligamentum flavum",
+    "Limit rotation of the knee",
+    "Deepen the socket and hold the head of the femur",
+    "Separate the joint into two cavities"
+   ],
+   "answer": 3,
+   "explanation": "The labrum goes beyond the equator of the head. The transverse ligament bridges the acetabular notch.",
+   "links": [
+    "Right hip bone"
+   ]
+  },
+  {
+   "id": "JT25",
+   "type": "sba",
+   "stem": "Which bursa around the knee communicates with the joint cavity?",
+   "options": [
+    "Prepatellar bursa",
+    "Suprapatellar bursa",
+    "Subcutaneous infrapatellar bursa",
+    "Deep infrapatellar bursa",
+    "Bursa under the pes anserinus"
+   ],
+   "answer": 1,
+   "explanation": "Fluid in the joint therefore causes a swelling above the patella. Prepatellar bursitis is outside the joint.",
+   "links": []
+  },
+  {
+   "id": "JT26",
+   "type": "sba",
+   "stem": "The articular disc of the temporomandibular joint divides it into two parts. In the upper part the movement is:",
+   "options": [
+    "Rotation like a hinge",
+    "Turning round the ramus",
+    "No movement",
+    "Gliding forward and backward",
+    "Side bending only"
+   ],
+   "answer": 3,
+   "explanation": "The lower part works as a hinge. Wide opening of the mouth needs both movements.",
+   "links": [
+    "Mandible"
+   ]
   }
  ]
 }

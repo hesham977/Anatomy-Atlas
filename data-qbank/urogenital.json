@@ -304,6 +304,66 @@
    "answer": 1,
    "explanation": "The round ligament is a remnant of the gubernaculum. It crosses the pelvic brim, passes through the deep ring and inguinal canal, and blends into the labium majus.",
    "links": []
+  },
+  {
+   "id": "UG21",
+   "type": "sba",
+   "stem": "The ureter is supplied with blood by:",
+   "options": [
+    "The inferior mesenteric artery only",
+    "The superior mesenteric artery",
+    "Branches of the renal, gonadal, aortic, iliac and vesical arteries",
+    "The internal pudendal artery only",
+    "The renal artery only"
+   ],
+   "answer": 2,
+   "explanation": "The branches reach the abdominal part from the medial side and the pelvic part from the lateral side.",
+   "links": []
+  },
+  {
+   "id": "UG22",
+   "type": "sba",
+   "stem": "A calyx receives urine from the:",
+   "options": [
+    "Perirenal fat",
+    "Renal papilla",
+    "Glomerulus directly",
+    "Renal cortex",
+    "Renal column"
+   ],
+   "answer": 1,
+   "explanation": "The apex of each pyramid is the papilla. Minor calyces join to form 2 or 3 major calyces and then the renal pelvis.",
+   "links": []
+  },
+  {
+   "id": "UG23",
+   "type": "sba",
+   "stem": "The tunica vaginalis of the testis is derived from the:",
+   "options": [
+    "Processus vaginalis of the peritoneum",
+    "Internal oblique",
+    "Gubernaculum",
+    "Transversalis fascia",
+    "External oblique"
+   ],
+   "answer": 0,
+   "explanation": "If the processus stays open, a congenital hydrocele or an indirect hernia may develop.",
+   "links": []
+  },
+  {
+   "id": "UG24",
+   "type": "sba",
+   "stem": "Lymph from the testis goes to the para-aortic nodes and not to the inguinal nodes because:",
+   "options": [
+    "The inguinal nodes drain only the penis",
+    "The scrotum has no lymph vessels",
+    "The testis has no capsule",
+    "The spermatic cord has valves",
+    "The testis descended from the posterior abdominal wall with its vessels"
+   ],
+   "answer": 4,
+   "explanation": "A tumour of the testis therefore spreads first to nodes beside the aorta at the level of the renal veins.",
+   "links": []
   }
  ]
 }

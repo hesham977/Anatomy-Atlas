@@ -1,1 +1,913 @@
-{"id": "neuro", "title": "Neuroanatomy", "questions": [{"id": "NR01", "stem": "A 65-year-old man has weakness and sensory loss of the right leg more than the arm, with urinary incontinence. Which artery is most likely occluded?", "options": ["Left middle cerebral artery", "Left anterior cerebral artery", "Right anterior cerebral artery", "Left posterior cerebral artery", "Basilar artery"], "answer": 1, "explanation": "The anterior cerebral artery supplies the medial surface of the hemisphere, including the leg area of the motor and sensory cortex and the paracentral lobule (bladder control). Lesions cause contralateral leg-predominant deficits.", "links": []}, {"id": "NR02", "stem": "A right-handed woman has right face and arm weakness with non-fluent speech but good comprehension. Which area is damaged?", "options": ["Wernicke's area", "Broca's area in the left inferior frontal gyrus", "Right inferior frontal gyrus", "Left occipital lobe", "Left angular gyrus"], "answer": 1, "explanation": "Broca's area (pars opercularis and triangularis of the left inferior frontal gyrus) is supplied by the superior division of the middle cerebral artery. Damage causes expressive aphasia with preserved comprehension.", "links": ["Left inferior frontal gyrus"]}, {"id": "NR03", "stem": "Occlusion of the posterior cerebral artery typically causes:", "options": ["Contralateral leg weakness", "Contralateral homonymous hemianopia with macular sparing", "Broca's aphasia", "Ipsilateral facial palsy", "Bitemporal hemianopia"], "answer": 1, "explanation": "The posterior cerebral artery supplies the occipital visual cortex. Its occlusion causes contralateral homonymous hemianopia; the macula is often spared because its cortex also receives middle cerebral supply.", "links": ["Left occipital lobe"]}, {"id": "NR04", "stem": "A pituitary adenoma pressing on the optic chiasm causes which visual field defect?", "options": ["Right homonymous hemianopia", "Bitemporal hemianopia", "Total blindness of one eye", "Upper quadrantanopia", "Central scotoma"], "answer": 1, "explanation": "Compression from below damages the crossing nasal fibres, which carry the temporal visual fields of both eyes.", "links": ["Optic chiasm", "Pituitary gland"]}, {"id": "NR05", "stem": "A lesion of the left Meyer's loop in the temporal lobe causes:", "options": ["Right upper homonymous quadrantanopia", "Right lower homonymous quadrantanopia", "Left upper quadrantanopia", "Bitemporal hemianopia", "Left homonymous hemianopia"], "answer": 0, "explanation": "Meyer's loop carries fibres from the inferior retina (upper visual field) through the temporal lobe. A left lesion gives a right upper quadrantanopia ('pie in the sky').", "links": ["Left middle temporal gyrus"]}, {"id": "NR06", "stem": "Hemisection of the spinal cord on the left at T10 produces which pattern below the lesion?", "options": ["Left loss of pain and temperature, right weakness", "Left weakness and loss of proprioception, right loss of pain and temperature", "Bilateral loss of all sensation", "Right weakness and left loss of vibration", "Loss of pain only at the level of the lesion"], "answer": 1, "explanation": "In Brown-Séquard syndrome the corticospinal tract and dorsal columns, which have already crossed or cross higher, are affected on the same side. The spinothalamic tract has crossed within a segment or two, so pain and temperature are lost on the opposite side.", "links": ["Central canal of spinal cord"]}, {"id": "NR07", "stem": "Syringomyelia in the cervical cord classically causes:", "options": ["Loss of proprioception in the legs", "Cape-like loss of pain and temperature with preserved touch", "Complete paralysis below the lesion", "Loss of vibration in the arms only", "Unilateral Horner syndrome only"], "answer": 1, "explanation": "An expanding central cavity first damages the spinothalamic fibres crossing in the anterior white commissure. Pain and temperature are lost bilaterally over the involved segments (shoulders and arms) while dorsal column sensation is spared.", "links": ["Central canal of spinal cord"]}, {"id": "NR08", "stem": "Where does the corticospinal tract decussate?", "options": ["Internal capsule", "Midbrain", "Pons", "Pyramids of the lower medulla", "Anterior white commissure at each level"], "answer": 3, "explanation": "About 85% of corticospinal fibres cross in the pyramidal decussation in the lower medulla to form the lateral corticospinal tract.", "links": ["Medulla oblongata"]}, {"id": "NR09", "stem": "A small stroke in the posterior limb of the internal capsule causes:", "options": ["Contralateral pure motor hemiparesis", "Ipsilateral hemiparesis", "Contralateral leg weakness only", "Aphasia", "Bilateral blindness"], "answer": 0, "explanation": "The posterior limb carries corticospinal fibres tightly packed, so a small lacunar infarct from a lenticulostriate artery causes dense contralateral face, arm and leg weakness.", "links": ["Left thalamus", "Left caudate nucleus"]}, {"id": "NR10", "stem": "Degeneration of dopaminergic neurones in which structure causes Parkinson's disease?", "options": ["Caudate nucleus", "Substantia nigra pars compacta", "Subthalamic nucleus", "Red nucleus", "Cerebellar dentate nucleus"], "answer": 1, "explanation": "Loss of nigrostriatal dopamine from the substantia nigra in the midbrain leads to resting tremor, rigidity and bradykinesia.", "links": ["Midbrain"]}, {"id": "NR11", "stem": "Huntington's disease characteristically shows atrophy of which structure?", "options": ["Substantia nigra", "Caudate nucleus", "Thalamus", "Cerebellum", "Hippocampus"], "answer": 1, "explanation": "Loss of GABAergic neurones of the striatum, especially the caudate, widens the frontal horns of the lateral ventricles on imaging and causes chorea and dementia.", "links": ["Left caudate nucleus", "Right caudate nucleus"]}, {"id": "NR12", "stem": "A lesion of the right cerebellar hemisphere causes ataxia of which limbs?", "options": ["Left limbs", "Right limbs", "All four limbs equally", "Lower limbs only", "No limb ataxia"], "answer": 1, "explanation": "Cerebellar output crosses twice (superior cerebellar peduncle, then corticospinal tract), so each hemisphere coordinates the limbs on the same side.", "links": ["Cerebellum"]}, {"id": "NR13", "stem": "Bilateral damage to which structure causes inability to form new long-term memories?", "options": ["Amygdala", "Hippocampus", "Mammillary bodies only", "Caudate nucleus", "Cingulate gyrus"], "answer": 1, "explanation": "The hippocampus in the medial temporal lobe is essential for consolidating new declarative memories. It is affected early in Alzheimer's disease.", "links": ["Left hippocampus", "Right hippocampus"]}, {"id": "NR14", "stem": "Cerebrospinal fluid passes from the third ventricle to the fourth ventricle through:", "options": ["Interventricular foramen", "Cerebral aqueduct", "Foramen of Magendie", "Arachnoid granulations", "Central canal"], "answer": 1, "explanation": "CSF flows from the lateral ventricles via the interventricular foramina to the third ventricle, through the cerebral aqueduct in the midbrain to the fourth ventricle, then into the subarachnoid space. Aqueductal stenosis causes hydrocephalus of the lateral and third ventricles.", "links": ["Third ventricle", "Midbrain"]}, {"id": "NR15", "stem": "Where is CSF mainly reabsorbed into the venous blood?", "options": ["Choroid plexus", "Arachnoid granulations into the dural venous sinuses", "Ependyma of the central canal", "Pia mater", "Lymphatics of the neck only"], "answer": 1, "explanation": "CSF is produced by the choroid plexuses and returns to the blood mainly through arachnoid granulations projecting into the superior sagittal sinus.", "links": []}, {"id": "NR16", "stem": "Damage to which nucleus causes hemiballismus?", "options": ["Contralateral subthalamic nucleus", "Ipsilateral subthalamic nucleus", "Red nucleus", "Caudate nucleus", "Ventral posterolateral nucleus"], "answer": 0, "explanation": "A lacunar stroke in the subthalamic nucleus produces violent flinging movements of the opposite limbs.", "links": []}, {"id": "NR17", "stem": "Which thalamic nucleus relays sensation from the body (not the face) to the somatosensory cortex?", "options": ["Ventral posteromedial", "Ventral posterolateral", "Lateral geniculate", "Medial geniculate", "Anterior nucleus"], "answer": 1, "explanation": "VPL relays the dorsal column-medial lemniscus and spinothalamic pathways from the body; VPM relays the trigeminal pathways from the face. LGN serves vision and MGN hearing.", "links": ["Left thalamus"]}, {"id": "NR18", "stem": "A lesion of the hypothalamus is most likely to disturb which function?", "options": ["Fine motor control", "Temperature regulation, thirst and appetite", "Visual acuity", "Hearing", "Coordination of gait"], "answer": 1, "explanation": "The hypothalamus controls homeostasis: temperature, hunger, thirst and water balance (ADH), circadian rhythms and the pituitary.", "links": ["Hypothalamus"]}, {"id": "NR19", "stem": "A medial medullary stroke (anterior spinal artery) causes contralateral hemiparesis and which ipsilateral sign?", "options": ["Facial palsy", "Tongue deviation to the side of the lesion", "Horner syndrome", "Hoarseness", "Ptosis"], "answer": 1, "explanation": "Medial medullary syndrome affects the pyramid, medial lemniscus and hypoglossal nerve fibres: contralateral weakness and loss of proprioception with ipsilateral tongue weakness.", "links": ["Medulla oblongata"]}, {"id": "NR20", "stem": "Which fibre bundle connects the two cerebral hemispheres most extensively?", "options": ["Anterior commissure", "Corpus callosum", "Internal capsule", "Fornix", "Arcuate fasciculus"], "answer": 1, "explanation": "The corpus callosum is the largest commissure. Its section ('split-brain') disconnects the hemispheres, for example preventing naming of objects held in the left hand.", "links": ["Corpus callosum"]}, {"id": "NR21", "stem": "A newborn has a skin-covered midline sac over the lower back. Imaging shows cerebrospinal fluid and meninges in the sac, while the cord lies in its normal place. The defect is:", "options": ["Meningocele", "Myelomeningocele", "Spina bifida occulta", "Anencephaly", "Syringomyelia"], "answer": 0, "explanation": "In a meningocele only the meninges and cerebrospinal fluid protrude through the open vertebral arch. In a myelomeningocele the cord or its roots lie in the sac as well.", "links": []}, {"id": "NR22", "stem": "A tumour arises from cells that migrated away from the closing edges of the neural tube. Which cell type has this origin?", "options": ["Oligodendrocyte", "Schwann cell", "Astrocyte", "Ependymal cell", "Purkinje cell"], "answer": 1, "explanation": "Schwann cells, sensory and autonomic ganglion cells, adrenal chromaffin cells and melanocytes come from the neural crest. The other cells listed come from the neural tube.", "links": []}, {"id": "NR23", "stem": "During dissection a ribbon of pia is seen on each side of the cord, reaching the dura by tooth-like processes between the dorsal and ventral roots. Its function is to:", "options": ["Produce cerebrospinal fluid", "Carry the radicular arteries", "Anchor the cord in the middle of the dural sac", "Enclose the dorsal root ganglia", "Join the cord to the coccyx"], "answer": 2, "explanation": "The denticulate ligament is a lateral extension of the pia. The structure that reaches the coccyx is the filum terminale.", "links": []}, {"id": "NR24", "stem": "In which part of the cord does a section show the largest amount of white matter compared with grey matter?", "options": ["Lower lumbar segments", "Upper sacral segments", "Lower sacral segments", "Upper cervical segments", "Coccygeal segment"], "answer": 3, "explanation": "Ascending tracts gain fibres and descending tracts still hold most of theirs in the cervical cord. Sacral segments have relatively little white matter.", "links": []}, {"id": "NR25", "stem": "A patient cannot feel a tuning fork on the right foot; pinprick is normal in both legs. A lesion of which fibre bundle in the cord explains this?", "options": ["Left gracile fasciculus", "Right cuneate fasciculus", "Left spinothalamic tract", "Right posterior spinocerebellar tract", "Right gracile fasciculus"], "answer": 4, "explanation": "Vibration from the leg ascends uncrossed in the gracile fasciculus of the same side; it crosses only in the medulla.", "links": []}, {"id": "NR26", "stem": "Rubbing a bumped elbow eases the pain. Which fibres close the 'gate' in the posterior horn?", "options": ["Large myelinated A-beta touch fibres", "Unmyelinated C fibres", "Thin A-delta fibres", "Gamma motor fibres", "Preganglionic sympathetic fibres"], "answer": 0, "explanation": "A-beta fibres excite inhibitory interneurons in the substantia gelatinosa, which reduce the transmission of pain to the second-order neurons.", "links": []}, {"id": "NR27", "stem": "Which descending tract starts in the lateral vestibular nucleus and runs uncrossed through the whole cord, favouring the extensor muscles?", "options": ["Rubrospinal tract", "Lateral vestibulospinal tract", "Tectospinal tract", "Lateral corticospinal tract", "Medullary reticulospinal tract"], "answer": 1, "explanation": "The lateral vestibulospinal tract keeps balance by facilitating extensors. Rubrospinal and tectospinal fibres cross in the midbrain.", "links": []}, {"id": "NR28", "stem": "A small lesion lies in the medial part of the left lateral corticospinal tract at C4. Which limb is affected most?", "options": ["Left lower limb", "Right upper limb", "Left upper limb", "Right lower limb", "Both lower limbs"], "answer": 2, "explanation": "The tract has already crossed, so the signs are on the same side. Arm fibres lie medial and leg fibres lateral in the lateral corticospinal tract.", "links": []}, {"id": "NR29", "stem": "A muscle shows wasting and visible twitching at rest, and its tendon reflex is lost. Damage to which structure explains all three findings?", "options": ["Precentral gyrus", "Posterior limb of the internal capsule", "Lateral column of the cord", "Anterior horn cells", "Cerebellar hemisphere"], "answer": 3, "explanation": "Wasting, fasciculation and areflexia are signs of the lower motor neuron, whose cell bodies lie in the anterior horn.", "links": []}, {"id": "NR30", "stem": "Six hours after a complete tear of the thoracic cord the legs are limp and without reflexes. The best explanation is:", "options": ["Damage to the cauda equina", "Lesion of the motor cortex", "Cerebellar hypotonia", "Neuromuscular block", "Spinal shock"], "answer": 4, "explanation": "After sudden loss of the descending input the cord below the lesion stops working for days to weeks; later spasticity and brisk reflexes appear.", "links": []}, {"id": "NR31", "stem": "A vegan patient has unsteady gait in the dark, loss of vibration sense, brisk knee reflexes and Babinski signs. Which columns of the cord are damaged?", "options": ["Posterior and lateral columns", "Anterior horns only", "Anterior columns only", "Central grey matter", "Dorsal roots only"], "answer": 0, "explanation": "Lack of vitamin B12 causes subacute combined degeneration of the posterior columns and the corticospinal tracts in the lateral columns.", "links": []}, {"id": "NR32", "stem": "A cavity in the centre of the cervical cord first damages:", "options": ["Fibres of the gracile fasciculus", "Pain and temperature fibres crossing in the anterior white commissure", "Fibres of the posterior spinocerebellar tract", "Lateral corticospinal fibres to the legs", "Dorsal root ganglia"], "answer": 1, "explanation": "The crossing spinothalamic fibres lie just in front of the central canal, so the first sign of syringomyelia is a cape-like loss of pain and temperature.", "links": []}, {"id": "NR33", "stem": "A patient is hoarse and chokes on fluids; the right half of the face and the left half of the body do not feel pinprick. Tongue and limb power are normal. The lesion is in the:", "options": ["Left lateral medulla", "Right medial medulla", "Right lateral medulla", "Left basal pons", "Right crus cerebri"], "answer": 2, "explanation": "Nucleus ambiguus and the spinal trigeminal tract give signs on the same side; the spinothalamic tract gives signs on the opposite side of the body (Wallenberg syndrome).", "links": []}, {"id": "NR34", "stem": "Which elevation in the floor of the fourth ventricle lies directly over the nucleus of the nerve that moves the tongue?", "options": ["Vagal trigone", "Facial colliculus", "Vestibular area", "Hypoglossal trigone", "Gracile tubercle"], "answer": 3, "explanation": "The hypoglossal nucleus lies beside the midline under the hypoglossal trigone in the lower part of the rhomboid fossa.", "links": []}, {"id": "NR35", "stem": "In a section through the lower pons, fibres of one cranial nerve bend around the nucleus of another and raise the facial colliculus. The nucleus inside the bend belongs to the:", "options": ["Facial nerve", "Trigeminal nerve", "Vestibulocochlear nerve", "Trochlear nerve", "Abducens nerve"], "answer": 4, "explanation": "Facial nerve fibres form the internal genu around the abducens nucleus; a lesion here causes a gaze palsy and a facial palsy of the same side.", "links": []}, {"id": "NR36", "stem": "A conscious patient can communicate only by blinking and moving the eyes up and down. An angiogram shows a blocked artery. Which one?", "options": ["Basilar artery", "Anterior spinal artery", "Left middle cerebral artery", "Right posterior cerebral artery", "Right superior cerebellar artery"], "answer": 0, "explanation": "Infarction of the ventral pons on both sides gives the locked-in syndrome. The tegmentum and the midbrain are spared.", "links": []}, {"id": "NR37", "stem": "A pineal tumour presses on the roof of the midbrain. Which eye movement is lost first?", "options": ["Looking to the right", "Looking up", "Looking to the left", "Convergence", "Looking down"], "answer": 1, "explanation": "Fibres for upward gaze cross near the posterior commissure. Loss of upward gaze with poor light reaction is Parinaud syndrome.", "links": []}, {"id": "NR38", "stem": "Which cranial nerve leaves the back of the brain stem after its fibres have crossed?", "options": ["Oculomotor nerve", "Abducens nerve", "Trochlear nerve", "Hypoglossal nerve", "Trigeminal nerve"], "answer": 2, "explanation": "The trochlear fibres cross in the superior medullary velum and appear below the inferior colliculus.", "links": []}, {"id": "NR39", "stem": "A child with a midline tumour of the cerebellum sits and walks unsteadily, but finger-nose testing is accurate. Which part is affected?", "options": ["Right hemisphere", "Left hemisphere", "Right dentate nucleus", "Vermis", "Middle cerebellar peduncle"], "answer": 3, "explanation": "The vermis controls the trunk and gait. Lesions of a hemisphere give ataxia of the limbs on the same side.", "links": []}, {"id": "NR40", "stem": "Climbing fibres that wrap around the dendrites of Purkinje cells come from the:", "options": ["Pontine nuclei", "Nucleus dorsalis of the cord", "Vestibular nuclei", "Red nucleus", "Contralateral inferior olivary nucleus"], "answer": 4, "explanation": "All climbing fibres come from the inferior olivary complex of the opposite side. The other afferents end as mossy fibres.", "links": []}, {"id": "NR41", "stem": "On the medial surface of the hemisphere, the gyrus between the parieto-occipital sulcus and the calcarine sulcus is the:", "options": ["Cuneus", "Precuneus", "Lingual gyrus", "Paracentral lobule", "Cingulate gyrus"], "answer": 0, "explanation": "The cuneus belongs to the occipital lobe and receives the lower quadrants of the opposite visual field. The lingual gyrus lies below the calcarine sulcus.", "links": []}, {"id": "NR42", "stem": "A surgeon opens the lateral sulcus and holds the opercula apart. Which cortex appears in the depth?", "options": ["Uncus", "Insula", "Cuneus", "Gyrus rectus", "Parahippocampal gyrus"], "answer": 1, "explanation": "The insula is hidden by the frontal, parietal and temporal opercula; the branches of the middle cerebral artery run over it.", "links": []}, {"id": "NR43", "stem": "After a stroke a patient understands and speaks fluently but cannot repeat a sentence. The damaged bundle is the:", "options": ["Uncinate fasciculus", "Cingulum", "Arcuate fasciculus", "Forceps minor", "Inferior longitudinal fasciculus"], "answer": 2, "explanation": "The arcuate fasciculus joins the language areas of Wernicke and Broca; its lesion gives conduction aphasia.", "links": []}, {"id": "NR44", "stem": "Fibres to the motor nuclei of the cranial nerves pass through which part of the internal capsule?", "options": ["Anterior limb", "Retrolentiform part", "Sublentiform part", "Genu", "Back of the posterior limb"], "answer": 3, "explanation": "Corticonuclear fibres run in the genu; corticospinal fibres follow in the posterior limb, with the arm in front of the leg.", "links": []}, {"id": "NR45", "stem": "A patient has short attacks of jerking that begin in the left big toe. The focus is most likely in the:", "options": ["Left paracentral lobule", "Lower part of the right precentral gyrus", "Right superior temporal gyrus", "Left postcentral gyrus", "Right paracentral lobule"], "answer": 4, "explanation": "The foot is represented on the medial surface of the opposite motor cortex, in the front of the paracentral lobule.", "links": []}, {"id": "NR46", "stem": "With the eyes closed a patient feels a key in the hand but cannot say what it is. Primary sensation is normal. The lesion lies in the:", "options": ["Opposite superior parietal lobule", "Same-side superior parietal lobule", "Opposite precentral gyrus", "Opposite cuneus", "Same-side angular gyrus"], "answer": 0, "explanation": "Astereognosis results from a lesion of the somatosensory association cortex (areas 5 and 7).", "links": []}, {"id": "NR47", "stem": "A nucleus in the lateral part of the brain stem receives taste. In the classification of functional columns these fibres are:", "options": ["General somatic efferent", "Special visceral afferent", "Special visceral efferent", "General visceral efferent", "Special somatic afferent"], "answer": 1, "explanation": "Taste fibres of VII, IX and X end in the upper part of the solitary nucleus and are special visceral afferent.", "links": []}, {"id": "NR48", "stem": "When a patient opens the mouth the jaw moves to the right. Which nucleus is damaged?", "options": ["Left motor nucleus of the trigeminal nerve", "Right facial motor nucleus", "Right motor nucleus of the trigeminal nerve", "Left hypoglossal nucleus", "Right nucleus ambiguus"], "answer": 2, "explanation": "The normal left lateral pterygoid pushes the jaw towards the weak side.", "links": []}, {"id": "NR49", "stem": "A patient cannot close the right eye, has lost taste on the front of the tongue on the right, and loud sounds disturb the right ear. Tears are normal. Where is the facial nerve damaged?", "options": ["At the stylomastoid foramen", "In the parotid gland", "In the left internal capsule", "In the facial canal, between the geniculate ganglion and the nerve to stapedius", "In the internal acoustic meatus"], "answer": 3, "explanation": "Taste (chorda tympani) and the stapedius are affected, so the lesion is above both branches. Normal tears show that the greater petrosal nerve, which leaves at the geniculate ganglion, is spared.", "links": []}, {"id": "NR50", "stem": "When a patient says 'ah' the uvula moves to the right. Which nerve is weak?", "options": ["Right vagus nerve", "Left hypoglossal nerve", "Right glossopharyngeal nerve", "Left trigeminal nerve", "Left vagus nerve"], "answer": 4, "explanation": "The healthy side lifts the soft palate and pulls the uvula towards itself, so the weak side is the left.", "links": []}, {"id": "NR51", "stem": "After a small stroke all sensation is lost on the left side of the face and body, with normal power. Months later burning pain appears on that side. The lesion is in the:", "options": ["Right ventral posterior nuclei of the thalamus", "Left ventral posterior nuclei of the thalamus", "Right mediodorsal nucleus", "Right pulvinar", "Left posterior limb of the internal capsule"], "answer": 0, "explanation": "VPL and VPM relay all sensation of the opposite body and face. Late burning pain is the thalamic pain syndrome.", "links": []}, {"id": "NR52", "stem": "Cutting the pituitary stalk leads to passing large volumes of dilute urine. The missing hormone is made mainly in the:", "options": ["Arcuate nucleus", "Supraoptic nucleus", "Suprachiasmatic nucleus", "Ventromedial nucleus", "Anterior lobe of the pituitary"], "answer": 1, "explanation": "Vasopressin is made mainly in the supraoptic nucleus and carried along its axons to the posterior lobe.", "links": []}, {"id": "NR53", "stem": "A patient suddenly throws the right arm about in wide, violent movements. Which nucleus is damaged?", "options": ["Right subthalamic nucleus", "Left caudate nucleus", "Left subthalamic nucleus", "Right putamen", "Left red nucleus"], "answer": 2, "explanation": "Hemiballismus follows a lesion of the subthalamic nucleus of the opposite side.", "links": []}, {"id": "NR54", "stem": "Fibres of the hippocampus reach the mammillary body in the order:", "options": ["Fimbria, alveus, column, body and crus of the fornix", "Stria terminalis, body and crus of the fornix", "Cingulum, crus and fimbria", "Alveus, fimbria, crus, body and column of the fornix", "Alveus, column, crus and body of the fornix"], "answer": 3, "explanation": "The alveus collects on the ventricular surface of the hippocampus and continues as the fimbria and the fornix. The stria terminalis belongs to the amygdaloid body.", "links": []}, {"id": "NR55", "stem": "Light shone into the left eye constricts neither pupil; light in the right eye constricts both. The lesion is in the:", "options": ["Left oculomotor nerve", "Right optic tract", "Left lateral geniculate body", "Right Edinger-Westphal nucleus", "Left optic nerve"], "answer": 4, "explanation": "The afferent limb of the left eye is cut. The efferent limb to both pupils works, as the response from the right eye shows.", "links": []}, {"id": "NR56", "stem": "A tumour in the right temporal lobe cuts Meyer's loop. The visual field defect is:", "options": ["Left upper quadrantanopia in both eyes", "Left lower quadrantanopia in both eyes", "Right upper quadrantanopia in both eyes", "Bitemporal hemianopia", "Blindness of the right eye"], "answer": 0, "explanation": "Meyer's loop carries the lower retinal quadrants, which see the upper field, to the lingual gyrus.", "links": []}, {"id": "NR57", "stem": "A stroke destroys the auditory cortex on one side. The usual effect on hearing is:", "options": ["Complete deafness of the opposite ear", "Slight loss in both ears, more on the opposite side", "Complete deafness of the same ear", "Complete deafness of both ears", "No change in either ear at any frequency"], "answer": 1, "explanation": "Above the cochlear nuclei the pathway is bilateral, so a lesion on one side never makes one ear deaf.", "links": []}, {"id": "NR58", "stem": "Which sensory pathway reaches the cortex without passing through the thalamus first?", "options": ["Taste", "Hearing", "Smell", "Vision", "Touch from the face"], "answer": 2, "explanation": "The axons of the mitral cells run in the lateral olfactory stria directly to the primary olfactory cortex near the uncus.", "links": []}, {"id": "NR59", "stem": "A patient has sudden severe headache, a drooping right eyelid and a dilated right pupil. An aneurysm of which artery is most likely?", "options": ["Right anterior cerebral artery", "Left middle cerebral artery", "Right anterior inferior cerebellar artery", "Right posterior communicating artery", "Anterior spinal artery"], "answer": 3, "explanation": "The oculomotor nerve runs beside the posterior communicating artery. Its superficial parasympathetic fibres are pressed first, so the pupil dilates.", "links": []}, {"id": "NR60", "stem": "Long-standing hypertension causes a bleed into the putamen and internal capsule. The vessels that rupture are branches of the:", "options": ["Anterior cerebral artery", "Posterior communicating artery", "Superior cerebellar artery", "Anterior spinal artery", "Middle cerebral artery"], "answer": 4, "explanation": "The lenticulostriate arteries leave the first part of the middle cerebral artery and pass through the anterior perforated substance.", "links": []}, {"id": "NR61", "stem": "A scan shows large lateral and third ventricles and a normal fourth ventricle. Where is the block?", "options": ["Cerebral aqueduct", "One interventricular foramen", "Median aperture", "Arachnoid granulations", "Central canal of the cord"], "answer": 0, "explanation": "All cavities above the block enlarge. A block at the aqueduct spares the fourth ventricle.", "links": []}, {"id": "NR62", "stem": "In a lumbar puncture, which layer does the needle cross last before cerebrospinal fluid appears?", "options": ["Ligamentum flavum", "Arachnoid mater", "Epidural fat", "Pia mater", "Interspinous ligament"], "answer": 1, "explanation": "After the ligamentum flavum come the epidural space, dura and arachnoid. The fluid lies deep to the arachnoid; the pia covers the cord and roots.", "links": []}]}
+{
+ "id": "neuro",
+ "title": "Neuroanatomy",
+ "questions": [
+  {
+   "id": "NR01",
+   "stem": "A 65-year-old man has weakness and sensory loss of the right leg more than the arm, with urinary incontinence. Which artery is most likely occluded?",
+   "options": [
+    "Left middle cerebral artery",
+    "Left anterior cerebral artery",
+    "Right anterior cerebral artery",
+    "Left posterior cerebral artery",
+    "Basilar artery"
+   ],
+   "answer": 1,
+   "explanation": "The anterior cerebral artery supplies the medial surface of the hemisphere, including the leg area of the motor and sensory cortex and the paracentral lobule (bladder control). Lesions cause contralateral leg-predominant deficits.",
+   "links": []
+  },
+  {
+   "id": "NR02",
+   "stem": "A right-handed woman has right face and arm weakness with non-fluent speech but good comprehension. Which area is damaged?",
+   "options": [
+    "Wernicke's area",
+    "Broca's area in the left inferior frontal gyrus",
+    "Right inferior frontal gyrus",
+    "Left occipital lobe",
+    "Left angular gyrus"
+   ],
+   "answer": 1,
+   "explanation": "Broca's area (pars opercularis and triangularis of the left inferior frontal gyrus) is supplied by the superior division of the middle cerebral artery. Damage causes expressive aphasia with preserved comprehension.",
+   "links": [
+    "Left inferior frontal gyrus"
+   ]
+  },
+  {
+   "id": "NR03",
+   "stem": "Occlusion of the posterior cerebral artery typically causes:",
+   "options": [
+    "Contralateral leg weakness",
+    "Contralateral homonymous hemianopia with macular sparing",
+    "Broca's aphasia",
+    "Ipsilateral facial palsy",
+    "Bitemporal hemianopia"
+   ],
+   "answer": 1,
+   "explanation": "The posterior cerebral artery supplies the occipital visual cortex. Its occlusion causes contralateral homonymous hemianopia; the macula is often spared because its cortex also receives middle cerebral supply.",
+   "links": [
+    "Left occipital lobe"
+   ]
+  },
+  {
+   "id": "NR04",
+   "stem": "A pituitary adenoma pressing on the optic chiasm causes which visual field defect?",
+   "options": [
+    "Right homonymous hemianopia",
+    "Bitemporal hemianopia",
+    "Total blindness of one eye",
+    "Upper quadrantanopia",
+    "Central scotoma"
+   ],
+   "answer": 1,
+   "explanation": "Compression from below damages the crossing nasal fibres, which carry the temporal visual fields of both eyes.",
+   "links": [
+    "Optic chiasm",
+    "Pituitary gland"
+   ]
+  },
+  {
+   "id": "NR05",
+   "stem": "A lesion of the left Meyer's loop in the temporal lobe causes:",
+   "options": [
+    "Right upper homonymous quadrantanopia",
+    "Right lower homonymous quadrantanopia",
+    "Left upper quadrantanopia",
+    "Bitemporal hemianopia",
+    "Left homonymous hemianopia"
+   ],
+   "answer": 0,
+   "explanation": "Meyer's loop carries fibres from the inferior retina (upper visual field) through the temporal lobe. A left lesion gives a right upper quadrantanopia ('pie in the sky').",
+   "links": [
+    "Left middle temporal gyrus"
+   ]
+  },
+  {
+   "id": "NR06",
+   "stem": "Hemisection of the spinal cord on the left at T10 produces which pattern below the lesion?",
+   "options": [
+    "Left loss of pain and temperature, right weakness",
+    "Left weakness and loss of proprioception, right loss of pain and temperature",
+    "Bilateral loss of all sensation",
+    "Right weakness and left loss of vibration",
+    "Loss of pain only at the level of the lesion"
+   ],
+   "answer": 1,
+   "explanation": "In Brown-Séquard syndrome the corticospinal tract and dorsal columns, which have already crossed or cross higher, are affected on the same side. The spinothalamic tract has crossed within a segment or two, so pain and temperature are lost on the opposite side.",
+   "links": [
+    "Central canal of spinal cord"
+   ]
+  },
+  {
+   "id": "NR07",
+   "stem": "Syringomyelia in the cervical cord classically causes:",
+   "options": [
+    "Loss of proprioception in the legs",
+    "Cape-like loss of pain and temperature with preserved touch",
+    "Complete paralysis below the lesion",
+    "Loss of vibration in the arms only",
+    "Unilateral Horner syndrome only"
+   ],
+   "answer": 1,
+   "explanation": "An expanding central cavity first damages the spinothalamic fibres crossing in the anterior white commissure. Pain and temperature are lost bilaterally over the involved segments (shoulders and arms) while dorsal column sensation is spared.",
+   "links": [
+    "Central canal of spinal cord"
+   ]
+  },
+  {
+   "id": "NR08",
+   "stem": "Where does the corticospinal tract decussate?",
+   "options": [
+    "Internal capsule",
+    "Midbrain",
+    "Pons",
+    "Pyramids of the lower medulla",
+    "Anterior white commissure at each level"
+   ],
+   "answer": 3,
+   "explanation": "About 85% of corticospinal fibres cross in the pyramidal decussation in the lower medulla to form the lateral corticospinal tract.",
+   "links": [
+    "Medulla oblongata"
+   ]
+  },
+  {
+   "id": "NR09",
+   "stem": "A small stroke in the posterior limb of the internal capsule causes:",
+   "options": [
+    "Contralateral pure motor hemiparesis",
+    "Ipsilateral hemiparesis",
+    "Contralateral leg weakness only",
+    "Aphasia",
+    "Bilateral blindness"
+   ],
+   "answer": 0,
+   "explanation": "The posterior limb carries corticospinal fibres tightly packed, so a small lacunar infarct from a lenticulostriate artery causes dense contralateral face, arm and leg weakness.",
+   "links": [
+    "Left thalamus",
+    "Left caudate nucleus"
+   ]
+  },
+  {
+   "id": "NR10",
+   "stem": "Degeneration of dopaminergic neurones in which structure causes Parkinson's disease?",
+   "options": [
+    "Caudate nucleus",
+    "Substantia nigra pars compacta",
+    "Subthalamic nucleus",
+    "Red nucleus",
+    "Cerebellar dentate nucleus"
+   ],
+   "answer": 1,
+   "explanation": "Loss of nigrostriatal dopamine from the substantia nigra in the midbrain leads to resting tremor, rigidity and bradykinesia.",
+   "links": [
+    "Midbrain"
+   ]
+  },
+  {
+   "id": "NR11",
+   "stem": "Huntington's disease characteristically shows atrophy of which structure?",
+   "options": [
+    "Substantia nigra",
+    "Caudate nucleus",
+    "Thalamus",
+    "Cerebellum",
+    "Hippocampus"
+   ],
+   "answer": 1,
+   "explanation": "Loss of GABAergic neurones of the striatum, especially the caudate, widens the frontal horns of the lateral ventricles on imaging and causes chorea and dementia.",
+   "links": [
+    "Left caudate nucleus",
+    "Right caudate nucleus"
+   ]
+  },
+  {
+   "id": "NR12",
+   "stem": "A lesion of the right cerebellar hemisphere causes ataxia of which limbs?",
+   "options": [
+    "Left limbs",
+    "Right limbs",
+    "All four limbs equally",
+    "Lower limbs only",
+    "No limb ataxia"
+   ],
+   "answer": 1,
+   "explanation": "Cerebellar output crosses twice (superior cerebellar peduncle, then corticospinal tract), so each hemisphere coordinates the limbs on the same side.",
+   "links": [
+    "Cerebellum"
+   ]
+  },
+  {
+   "id": "NR13",
+   "stem": "Bilateral damage to which structure causes inability to form new long-term memories?",
+   "options": [
+    "Amygdala",
+    "Hippocampus",
+    "Mammillary bodies only",
+    "Caudate nucleus",
+    "Cingulate gyrus"
+   ],
+   "answer": 1,
+   "explanation": "The hippocampus in the medial temporal lobe is essential for consolidating new declarative memories. It is affected early in Alzheimer's disease.",
+   "links": [
+    "Left hippocampus",
+    "Right hippocampus"
+   ]
+  },
+  {
+   "id": "NR14",
+   "stem": "Cerebrospinal fluid passes from the third ventricle to the fourth ventricle through:",
+   "options": [
+    "Interventricular foramen",
+    "Cerebral aqueduct",
+    "Foramen of Magendie",
+    "Arachnoid granulations",
+    "Central canal"
+   ],
+   "answer": 1,
+   "explanation": "CSF flows from the lateral ventricles via the interventricular foramina to the third ventricle, through the cerebral aqueduct in the midbrain to the fourth ventricle, then into the subarachnoid space. Aqueductal stenosis causes hydrocephalus of the lateral and third ventricles.",
+   "links": [
+    "Third ventricle",
+    "Midbrain"
+   ]
+  },
+  {
+   "id": "NR15",
+   "stem": "Where is CSF mainly reabsorbed into the venous blood?",
+   "options": [
+    "Choroid plexus",
+    "Arachnoid granulations into the dural venous sinuses",
+    "Ependyma of the central canal",
+    "Pia mater",
+    "Lymphatics of the neck only"
+   ],
+   "answer": 1,
+   "explanation": "CSF is produced by the choroid plexuses and returns to the blood mainly through arachnoid granulations projecting into the superior sagittal sinus.",
+   "links": []
+  },
+  {
+   "id": "NR16",
+   "stem": "Damage to which nucleus causes hemiballismus?",
+   "options": [
+    "Contralateral subthalamic nucleus",
+    "Ipsilateral subthalamic nucleus",
+    "Red nucleus",
+    "Caudate nucleus",
+    "Ventral posterolateral nucleus"
+   ],
+   "answer": 0,
+   "explanation": "A lacunar stroke in the subthalamic nucleus produces violent flinging movements of the opposite limbs.",
+   "links": []
+  },
+  {
+   "id": "NR17",
+   "stem": "Which thalamic nucleus relays sensation from the body (not the face) to the somatosensory cortex?",
+   "options": [
+    "Ventral posteromedial",
+    "Ventral posterolateral",
+    "Lateral geniculate",
+    "Medial geniculate",
+    "Anterior nucleus"
+   ],
+   "answer": 1,
+   "explanation": "VPL relays the dorsal column-medial lemniscus and spinothalamic pathways from the body; VPM relays the trigeminal pathways from the face. LGN serves vision and MGN hearing.",
+   "links": [
+    "Left thalamus"
+   ]
+  },
+  {
+   "id": "NR18",
+   "stem": "A lesion of the hypothalamus is most likely to disturb which function?",
+   "options": [
+    "Fine motor control",
+    "Temperature regulation, thirst and appetite",
+    "Visual acuity",
+    "Hearing",
+    "Coordination of gait"
+   ],
+   "answer": 1,
+   "explanation": "The hypothalamus controls homeostasis: temperature, hunger, thirst and water balance (ADH), circadian rhythms and the pituitary.",
+   "links": [
+    "Hypothalamus"
+   ]
+  },
+  {
+   "id": "NR19",
+   "stem": "A medial medullary stroke (anterior spinal artery) causes contralateral hemiparesis and which ipsilateral sign?",
+   "options": [
+    "Facial palsy",
+    "Tongue deviation to the side of the lesion",
+    "Horner syndrome",
+    "Hoarseness",
+    "Ptosis"
+   ],
+   "answer": 1,
+   "explanation": "Medial medullary syndrome affects the pyramid, medial lemniscus and hypoglossal nerve fibres: contralateral weakness and loss of proprioception with ipsilateral tongue weakness.",
+   "links": [
+    "Medulla oblongata"
+   ]
+  },
+  {
+   "id": "NR20",
+   "stem": "Which fibre bundle connects the two cerebral hemispheres most extensively?",
+   "options": [
+    "Anterior commissure",
+    "Corpus callosum",
+    "Internal capsule",
+    "Fornix",
+    "Arcuate fasciculus"
+   ],
+   "answer": 1,
+   "explanation": "The corpus callosum is the largest commissure. Its section ('split-brain') disconnects the hemispheres, for example preventing naming of objects held in the left hand.",
+   "links": [
+    "Corpus callosum"
+   ]
+  },
+  {
+   "id": "NR21",
+   "stem": "A newborn has a skin-covered midline sac over the lower back. Imaging shows cerebrospinal fluid and meninges in the sac, while the cord lies in its normal place. The defect is:",
+   "options": [
+    "Meningocele",
+    "Myelomeningocele",
+    "Spina bifida occulta",
+    "Anencephaly",
+    "Syringomyelia"
+   ],
+   "answer": 0,
+   "explanation": "In a meningocele only the meninges and cerebrospinal fluid protrude through the open vertebral arch. In a myelomeningocele the cord or its roots lie in the sac as well.",
+   "links": []
+  },
+  {
+   "id": "NR22",
+   "stem": "A tumour arises from cells that migrated away from the closing edges of the neural tube. Which cell type has this origin?",
+   "options": [
+    "Oligodendrocyte",
+    "Schwann cell",
+    "Astrocyte",
+    "Ependymal cell",
+    "Purkinje cell"
+   ],
+   "answer": 1,
+   "explanation": "Schwann cells, sensory and autonomic ganglion cells, adrenal chromaffin cells and melanocytes come from the neural crest. The other cells listed come from the neural tube.",
+   "links": []
+  },
+  {
+   "id": "NR23",
+   "stem": "During dissection a ribbon of pia is seen on each side of the cord, reaching the dura by tooth-like processes between the dorsal and ventral roots. Its function is to:",
+   "options": [
+    "Produce cerebrospinal fluid",
+    "Carry the radicular arteries",
+    "Anchor the cord in the middle of the dural sac",
+    "Enclose the dorsal root ganglia",
+    "Join the cord to the coccyx"
+   ],
+   "answer": 2,
+   "explanation": "The denticulate ligament is a lateral extension of the pia. The structure that reaches the coccyx is the filum terminale.",
+   "links": []
+  },
+  {
+   "id": "NR24",
+   "stem": "In which part of the cord does a section show the largest amount of white matter compared with grey matter?",
+   "options": [
+    "Lower lumbar segments",
+    "Upper sacral segments",
+    "Lower sacral segments",
+    "Upper cervical segments",
+    "Coccygeal segment"
+   ],
+   "answer": 3,
+   "explanation": "Ascending tracts gain fibres and descending tracts still hold most of theirs in the cervical cord. Sacral segments have relatively little white matter.",
+   "links": []
+  },
+  {
+   "id": "NR25",
+   "stem": "A patient cannot feel a tuning fork on the right foot; pinprick is normal in both legs. A lesion of which fibre bundle in the cord explains this?",
+   "options": [
+    "Left gracile fasciculus",
+    "Right cuneate fasciculus",
+    "Left spinothalamic tract",
+    "Right posterior spinocerebellar tract",
+    "Right gracile fasciculus"
+   ],
+   "answer": 4,
+   "explanation": "Vibration from the leg ascends uncrossed in the gracile fasciculus of the same side; it crosses only in the medulla.",
+   "links": []
+  },
+  {
+   "id": "NR26",
+   "stem": "Rubbing a bumped elbow eases the pain. Which fibres close the 'gate' in the posterior horn?",
+   "options": [
+    "Large myelinated A-beta touch fibres",
+    "Unmyelinated C fibres",
+    "Thin A-delta fibres",
+    "Gamma motor fibres",
+    "Preganglionic sympathetic fibres"
+   ],
+   "answer": 0,
+   "explanation": "A-beta fibres excite inhibitory interneurons in the substantia gelatinosa, which reduce the transmission of pain to the second-order neurons.",
+   "links": []
+  },
+  {
+   "id": "NR27",
+   "stem": "Which descending tract starts in the lateral vestibular nucleus and runs uncrossed through the whole cord, favouring the extensor muscles?",
+   "options": [
+    "Rubrospinal tract",
+    "Lateral vestibulospinal tract",
+    "Tectospinal tract",
+    "Lateral corticospinal tract",
+    "Medullary reticulospinal tract"
+   ],
+   "answer": 1,
+   "explanation": "The lateral vestibulospinal tract keeps balance by facilitating extensors. Rubrospinal and tectospinal fibres cross in the midbrain.",
+   "links": []
+  },
+  {
+   "id": "NR28",
+   "stem": "A small lesion lies in the medial part of the left lateral corticospinal tract at C4. Which limb is affected most?",
+   "options": [
+    "Left lower limb",
+    "Right upper limb",
+    "Left upper limb",
+    "Right lower limb",
+    "Both lower limbs"
+   ],
+   "answer": 2,
+   "explanation": "The tract has already crossed, so the signs are on the same side. Arm fibres lie medial and leg fibres lateral in the lateral corticospinal tract.",
+   "links": []
+  },
+  {
+   "id": "NR29",
+   "stem": "A muscle shows wasting and visible twitching at rest, and its tendon reflex is lost. Damage to which structure explains all three findings?",
+   "options": [
+    "Precentral gyrus",
+    "Posterior limb of the internal capsule",
+    "Lateral column of the cord",
+    "Anterior horn cells",
+    "Cerebellar hemisphere"
+   ],
+   "answer": 3,
+   "explanation": "Wasting, fasciculation and areflexia are signs of the lower motor neuron, whose cell bodies lie in the anterior horn.",
+   "links": []
+  },
+  {
+   "id": "NR30",
+   "stem": "Six hours after a complete tear of the thoracic cord the legs are limp and without reflexes. The best explanation is:",
+   "options": [
+    "Damage to the cauda equina",
+    "Lesion of the motor cortex",
+    "Cerebellar hypotonia",
+    "Neuromuscular block",
+    "Spinal shock"
+   ],
+   "answer": 4,
+   "explanation": "After sudden loss of the descending input the cord below the lesion stops working for days to weeks; later spasticity and brisk reflexes appear.",
+   "links": []
+  },
+  {
+   "id": "NR31",
+   "stem": "A vegan patient has unsteady gait in the dark, loss of vibration sense, brisk knee reflexes and Babinski signs. Which columns of the cord are damaged?",
+   "options": [
+    "Posterior and lateral columns",
+    "Anterior horns only",
+    "Anterior columns only",
+    "Central grey matter",
+    "Dorsal roots only"
+   ],
+   "answer": 0,
+   "explanation": "Lack of vitamin B12 causes subacute combined degeneration of the posterior columns and the corticospinal tracts in the lateral columns.",
+   "links": []
+  },
+  {
+   "id": "NR32",
+   "stem": "A cavity in the centre of the cervical cord first damages:",
+   "options": [
+    "Fibres of the gracile fasciculus",
+    "Pain and temperature fibres crossing in the anterior white commissure",
+    "Fibres of the posterior spinocerebellar tract",
+    "Lateral corticospinal fibres to the legs",
+    "Dorsal root ganglia"
+   ],
+   "answer": 1,
+   "explanation": "The crossing spinothalamic fibres lie just in front of the central canal, so the first sign of syringomyelia is a cape-like loss of pain and temperature.",
+   "links": []
+  },
+  {
+   "id": "NR33",
+   "stem": "A patient is hoarse and chokes on fluids; the right half of the face and the left half of the body do not feel pinprick. Tongue and limb power are normal. The lesion is in the:",
+   "options": [
+    "Left lateral medulla",
+    "Right medial medulla",
+    "Right lateral medulla",
+    "Left basal pons",
+    "Right crus cerebri"
+   ],
+   "answer": 2,
+   "explanation": "Nucleus ambiguus and the spinal trigeminal tract give signs on the same side; the spinothalamic tract gives signs on the opposite side of the body (Wallenberg syndrome).",
+   "links": []
+  },
+  {
+   "id": "NR34",
+   "stem": "Which elevation in the floor of the fourth ventricle lies directly over the nucleus of the nerve that moves the tongue?",
+   "options": [
+    "Vagal trigone",
+    "Facial colliculus",
+    "Vestibular area",
+    "Hypoglossal trigone",
+    "Gracile tubercle"
+   ],
+   "answer": 3,
+   "explanation": "The hypoglossal nucleus lies beside the midline under the hypoglossal trigone in the lower part of the rhomboid fossa.",
+   "links": []
+  },
+  {
+   "id": "NR35",
+   "stem": "In a section through the lower pons, fibres of one cranial nerve bend around the nucleus of another and raise the facial colliculus. The nucleus inside the bend belongs to the:",
+   "options": [
+    "Facial nerve",
+    "Trigeminal nerve",
+    "Vestibulocochlear nerve",
+    "Trochlear nerve",
+    "Abducens nerve"
+   ],
+   "answer": 4,
+   "explanation": "Facial nerve fibres form the internal genu around the abducens nucleus; a lesion here causes a gaze palsy and a facial palsy of the same side.",
+   "links": []
+  },
+  {
+   "id": "NR36",
+   "stem": "A conscious patient can communicate only by blinking and moving the eyes up and down. An angiogram shows a blocked artery. Which one?",
+   "options": [
+    "Basilar artery",
+    "Anterior spinal artery",
+    "Left middle cerebral artery",
+    "Right posterior cerebral artery",
+    "Right superior cerebellar artery"
+   ],
+   "answer": 0,
+   "explanation": "Infarction of the ventral pons on both sides gives the locked-in syndrome. The tegmentum and the midbrain are spared.",
+   "links": []
+  },
+  {
+   "id": "NR37",
+   "stem": "A pineal tumour presses on the roof of the midbrain. Which eye movement is lost first?",
+   "options": [
+    "Looking to the right",
+    "Looking up",
+    "Looking to the left",
+    "Convergence",
+    "Looking down"
+   ],
+   "answer": 1,
+   "explanation": "Fibres for upward gaze cross near the posterior commissure. Loss of upward gaze with poor light reaction is Parinaud syndrome.",
+   "links": []
+  },
+  {
+   "id": "NR38",
+   "stem": "Which cranial nerve leaves the back of the brain stem after its fibres have crossed?",
+   "options": [
+    "Oculomotor nerve",
+    "Abducens nerve",
+    "Trochlear nerve",
+    "Hypoglossal nerve",
+    "Trigeminal nerve"
+   ],
+   "answer": 2,
+   "explanation": "The trochlear fibres cross in the superior medullary velum and appear below the inferior colliculus.",
+   "links": []
+  },
+  {
+   "id": "NR39",
+   "stem": "A child with a midline tumour of the cerebellum sits and walks unsteadily, but finger-nose testing is accurate. Which part is affected?",
+   "options": [
+    "Right hemisphere",
+    "Left hemisphere",
+    "Right dentate nucleus",
+    "Vermis",
+    "Middle cerebellar peduncle"
+   ],
+   "answer": 3,
+   "explanation": "The vermis controls the trunk and gait. Lesions of a hemisphere give ataxia of the limbs on the same side.",
+   "links": []
+  },
+  {
+   "id": "NR40",
+   "stem": "Climbing fibres that wrap around the dendrites of Purkinje cells come from the:",
+   "options": [
+    "Pontine nuclei",
+    "Nucleus dorsalis of the cord",
+    "Vestibular nuclei",
+    "Red nucleus",
+    "Contralateral inferior olivary nucleus"
+   ],
+   "answer": 4,
+   "explanation": "All climbing fibres come from the inferior olivary complex of the opposite side. The other afferents end as mossy fibres.",
+   "links": []
+  },
+  {
+   "id": "NR41",
+   "stem": "On the medial surface of the hemisphere, the gyrus between the parieto-occipital sulcus and the calcarine sulcus is the:",
+   "options": [
+    "Cuneus",
+    "Precuneus",
+    "Lingual gyrus",
+    "Paracentral lobule",
+    "Cingulate gyrus"
+   ],
+   "answer": 0,
+   "explanation": "The cuneus belongs to the occipital lobe and receives the lower quadrants of the opposite visual field. The lingual gyrus lies below the calcarine sulcus.",
+   "links": []
+  },
+  {
+   "id": "NR42",
+   "stem": "A surgeon opens the lateral sulcus and holds the opercula apart. Which cortex appears in the depth?",
+   "options": [
+    "Uncus",
+    "Insula",
+    "Cuneus",
+    "Gyrus rectus",
+    "Parahippocampal gyrus"
+   ],
+   "answer": 1,
+   "explanation": "The insula is hidden by the frontal, parietal and temporal opercula; the branches of the middle cerebral artery run over it.",
+   "links": []
+  },
+  {
+   "id": "NR43",
+   "stem": "After a stroke a patient understands and speaks fluently but cannot repeat a sentence. The damaged bundle is the:",
+   "options": [
+    "Uncinate fasciculus",
+    "Cingulum",
+    "Arcuate fasciculus",
+    "Forceps minor",
+    "Inferior longitudinal fasciculus"
+   ],
+   "answer": 2,
+   "explanation": "The arcuate fasciculus joins the language areas of Wernicke and Broca; its lesion gives conduction aphasia.",
+   "links": []
+  },
+  {
+   "id": "NR44",
+   "stem": "Fibres to the motor nuclei of the cranial nerves pass through which part of the internal capsule?",
+   "options": [
+    "Anterior limb",
+    "Retrolentiform part",
+    "Sublentiform part",
+    "Genu",
+    "Back of the posterior limb"
+   ],
+   "answer": 3,
+   "explanation": "Corticonuclear fibres run in the genu; corticospinal fibres follow in the posterior limb, with the arm in front of the leg.",
+   "links": []
+  },
+  {
+   "id": "NR45",
+   "stem": "A patient has short attacks of jerking that begin in the left big toe. The focus is most likely in the:",
+   "options": [
+    "Left paracentral lobule",
+    "Lower part of the right precentral gyrus",
+    "Right superior temporal gyrus",
+    "Left postcentral gyrus",
+    "Right paracentral lobule"
+   ],
+   "answer": 4,
+   "explanation": "The foot is represented on the medial surface of the opposite motor cortex, in the front of the paracentral lobule.",
+   "links": []
+  },
+  {
+   "id": "NR46",
+   "stem": "With the eyes closed a patient feels a key in the hand but cannot say what it is. Primary sensation is normal. The lesion lies in the:",
+   "options": [
+    "Opposite superior parietal lobule",
+    "Same-side superior parietal lobule",
+    "Opposite precentral gyrus",
+    "Opposite cuneus",
+    "Same-side angular gyrus"
+   ],
+   "answer": 0,
+   "explanation": "Astereognosis results from a lesion of the somatosensory association cortex (areas 5 and 7).",
+   "links": []
+  },
+  {
+   "id": "NR47",
+   "stem": "A nucleus in the lateral part of the brain stem receives taste. In the classification of functional columns these fibres are:",
+   "options": [
+    "General somatic efferent",
+    "Special visceral afferent",
+    "Special visceral efferent",
+    "General visceral efferent",
+    "Special somatic afferent"
+   ],
+   "answer": 1,
+   "explanation": "Taste fibres of VII, IX and X end in the upper part of the solitary nucleus and are special visceral afferent.",
+   "links": []
+  },
+  {
+   "id": "NR48",
+   "stem": "When a patient opens the mouth the jaw moves to the right. Which nucleus is damaged?",
+   "options": [
+    "Left motor nucleus of the trigeminal nerve",
+    "Right facial motor nucleus",
+    "Right motor nucleus of the trigeminal nerve",
+    "Left hypoglossal nucleus",
+    "Right nucleus ambiguus"
+   ],
+   "answer": 2,
+   "explanation": "The normal left lateral pterygoid pushes the jaw towards the weak side.",
+   "links": []
+  },
+  {
+   "id": "NR49",
+   "stem": "A patient cannot close the right eye, has lost taste on the front of the tongue on the right, and loud sounds disturb the right ear. Tears are normal. Where is the facial nerve damaged?",
+   "options": [
+    "At the stylomastoid foramen",
+    "In the parotid gland",
+    "In the left internal capsule",
+    "In the facial canal, between the geniculate ganglion and the nerve to stapedius",
+    "In the internal acoustic meatus"
+   ],
+   "answer": 3,
+   "explanation": "Taste (chorda tympani) and the stapedius are affected, so the lesion is above both branches. Normal tears show that the greater petrosal nerve, which leaves at the geniculate ganglion, is spared.",
+   "links": []
+  },
+  {
+   "id": "NR50",
+   "stem": "When a patient says 'ah' the uvula moves to the right. Which nerve is weak?",
+   "options": [
+    "Right vagus nerve",
+    "Left hypoglossal nerve",
+    "Right glossopharyngeal nerve",
+    "Left trigeminal nerve",
+    "Left vagus nerve"
+   ],
+   "answer": 4,
+   "explanation": "The healthy side lifts the soft palate and pulls the uvula towards itself, so the weak side is the left.",
+   "links": []
+  },
+  {
+   "id": "NR51",
+   "stem": "After a small stroke all sensation is lost on the left side of the face and body, with normal power. Months later burning pain appears on that side. The lesion is in the:",
+   "options": [
+    "Right ventral posterior nuclei of the thalamus",
+    "Left ventral posterior nuclei of the thalamus",
+    "Right mediodorsal nucleus",
+    "Right pulvinar",
+    "Left posterior limb of the internal capsule"
+   ],
+   "answer": 0,
+   "explanation": "VPL and VPM relay all sensation of the opposite body and face. Late burning pain is the thalamic pain syndrome.",
+   "links": []
+  },
+  {
+   "id": "NR52",
+   "stem": "Cutting the pituitary stalk leads to passing large volumes of dilute urine. The missing hormone is made mainly in the:",
+   "options": [
+    "Arcuate nucleus",
+    "Supraoptic nucleus",
+    "Suprachiasmatic nucleus",
+    "Ventromedial nucleus",
+    "Anterior lobe of the pituitary"
+   ],
+   "answer": 1,
+   "explanation": "Vasopressin is made mainly in the supraoptic nucleus and carried along its axons to the posterior lobe.",
+   "links": []
+  },
+  {
+   "id": "NR53",
+   "stem": "A patient suddenly throws the right arm about in wide, violent movements. Which nucleus is damaged?",
+   "options": [
+    "Right subthalamic nucleus",
+    "Left caudate nucleus",
+    "Left subthalamic nucleus",
+    "Right putamen",
+    "Left red nucleus"
+   ],
+   "answer": 2,
+   "explanation": "Hemiballismus follows a lesion of the subthalamic nucleus of the opposite side.",
+   "links": []
+  },
+  {
+   "id": "NR54",
+   "stem": "Fibres of the hippocampus reach the mammillary body in the order:",
+   "options": [
+    "Fimbria, alveus, column, body and crus of the fornix",
+    "Stria terminalis, body and crus of the fornix",
+    "Cingulum, crus and fimbria",
+    "Alveus, fimbria, crus, body and column of the fornix",
+    "Alveus, column, crus and body of the fornix"
+   ],
+   "answer": 3,
+   "explanation": "The alveus collects on the ventricular surface of the hippocampus and continues as the fimbria and the fornix. The stria terminalis belongs to the amygdaloid body.",
+   "links": []
+  },
+  {
+   "id": "NR55",
+   "stem": "Light shone into the left eye constricts neither pupil; light in the right eye constricts both. The lesion is in the:",
+   "options": [
+    "Left oculomotor nerve",
+    "Right optic tract",
+    "Left lateral geniculate body",
+    "Right Edinger-Westphal nucleus",
+    "Left optic nerve"
+   ],
+   "answer": 4,
+   "explanation": "The afferent limb of the left eye is cut. The efferent limb to both pupils works, as the response from the right eye shows.",
+   "links": []
+  },
+  {
+   "id": "NR56",
+   "stem": "A tumour in the right temporal lobe cuts Meyer's loop. The visual field defect is:",
+   "options": [
+    "Left upper quadrantanopia in both eyes",
+    "Left lower quadrantanopia in both eyes",
+    "Right upper quadrantanopia in both eyes",
+    "Bitemporal hemianopia",
+    "Blindness of the right eye"
+   ],
+   "answer": 0,
+   "explanation": "Meyer's loop carries the lower retinal quadrants, which see the upper field, to the lingual gyrus.",
+   "links": []
+  },
+  {
+   "id": "NR57",
+   "stem": "A stroke destroys the auditory cortex on one side. The usual effect on hearing is:",
+   "options": [
+    "Complete deafness of the opposite ear",
+    "Slight loss in both ears, more on the opposite side",
+    "Complete deafness of the same ear",
+    "Complete deafness of both ears",
+    "No change in either ear at any frequency"
+   ],
+   "answer": 1,
+   "explanation": "Above the cochlear nuclei the pathway is bilateral, so a lesion on one side never makes one ear deaf.",
+   "links": []
+  },
+  {
+   "id": "NR58",
+   "stem": "Which sensory pathway reaches the cortex without passing through the thalamus first?",
+   "options": [
+    "Taste",
+    "Hearing",
+    "Smell",
+    "Vision",
+    "Touch from the face"
+   ],
+   "answer": 2,
+   "explanation": "The axons of the mitral cells run in the lateral olfactory stria directly to the primary olfactory cortex near the uncus.",
+   "links": []
+  },
+  {
+   "id": "NR59",
+   "stem": "A patient has sudden severe headache, a drooping right eyelid and a dilated right pupil. An aneurysm of which artery is most likely?",
+   "options": [
+    "Right anterior cerebral artery",
+    "Left middle cerebral artery",
+    "Right anterior inferior cerebellar artery",
+    "Right posterior communicating artery",
+    "Anterior spinal artery"
+   ],
+   "answer": 3,
+   "explanation": "The oculomotor nerve runs beside the posterior communicating artery. Its superficial parasympathetic fibres are pressed first, so the pupil dilates.",
+   "links": []
+  },
+  {
+   "id": "NR60",
+   "stem": "Long-standing hypertension causes a bleed into the putamen and internal capsule. The vessels that rupture are branches of the:",
+   "options": [
+    "Anterior cerebral artery",
+    "Posterior communicating artery",
+    "Superior cerebellar artery",
+    "Anterior spinal artery",
+    "Middle cerebral artery"
+   ],
+   "answer": 4,
+   "explanation": "The lenticulostriate arteries leave the first part of the middle cerebral artery and pass through the anterior perforated substance.",
+   "links": []
+  },
+  {
+   "id": "NR61",
+   "stem": "A scan shows large lateral and third ventricles and a normal fourth ventricle. Where is the block?",
+   "options": [
+    "Cerebral aqueduct",
+    "One interventricular foramen",
+    "Median aperture",
+    "Arachnoid granulations",
+    "Central canal of the cord"
+   ],
+   "answer": 0,
+   "explanation": "All cavities above the block enlarge. A block at the aqueduct spares the fourth ventricle.",
+   "links": []
+  },
+  {
+   "id": "NR62",
+   "stem": "In a lumbar puncture, which layer does the needle cross last before cerebrospinal fluid appears?",
+   "options": [
+    "Ligamentum flavum",
+    "Arachnoid mater",
+    "Epidural fat",
+    "Pia mater",
+    "Interspinous ligament"
+   ],
+   "answer": 1,
+   "explanation": "After the ligamentum flavum come the epidural space, dura and arachnoid. The fluid lies deep to the arachnoid; the pia covers the cord and roots.",
+   "links": []
+  }
+ ]
+}

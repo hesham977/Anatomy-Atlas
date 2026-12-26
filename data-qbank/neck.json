@@ -308,6 +308,377 @@
     "Right internal jugular vein",
     "Right sternocleidomastoid"
    ]
+  },
+  {
+   "id": "NK21",
+   "type": "sba",
+   "stem": "The posterior triangle of the neck is bounded by sternocleidomastoid, the clavicle and the:",
+   "options": [
+    "Trapezius",
+    "Scalenus anterior",
+    "Digastric",
+    "Omohyoid",
+    "Levator scapulae"
+   ],
+   "answer": 0,
+   "explanation": "The accessory nerve crosses the triangle on levator scapulae and is close to the surface.",
+   "links": []
+  },
+  {
+   "id": "NK22",
+   "type": "sba",
+   "stem": "The cutaneous branches of the cervical plexus emerge at the:",
+   "options": [
+    "Angle of the mandible",
+    "Carotid triangle",
+    "Middle of the posterior border of sternocleidomastoid",
+    "Anterior border of trapezius",
+    "Upper border of the clavicle"
+   ],
+   "answer": 2,
+   "explanation": "This is the nerve point of the neck. The branches are the lesser occipital, great auricular, transverse cervical and supraclavicular nerves.",
+   "links": []
+  },
+  {
+   "id": "NK23",
+   "type": "sba",
+   "stem": "The external jugular vein usually drains into the:",
+   "options": [
+    "Axillary vein",
+    "Subclavian vein",
+    "Superior vena cava",
+    "Brachiocephalic vein directly on the right only",
+    "Internal jugular vein"
+   ],
+   "answer": 1,
+   "explanation": "It crosses sternocleidomastoid on its surface. When it is cut where it pierces the deep fascia, air may be sucked in.",
+   "links": []
+  },
+  {
+   "id": "NK24",
+   "type": "sba",
+   "stem": "Which infrahyoid muscle divides the posterior triangle into occipital and supraclavicular parts?",
+   "options": [
+    "Stylohyoid",
+    "Thyrohyoid",
+    "Sternohyoid",
+    "Omohyoid (inferior belly)",
+    "Sternothyroid"
+   ],
+   "answer": 3,
+   "explanation": "It has two bellies joined by a tendon, which a fascial sling holds to the clavicle.",
+   "links": []
+  },
+  {
+   "id": "NK25",
+   "type": "sba",
+   "stem": "Thyrohyoid is supplied by:",
+   "options": [
+    "The recurrent laryngeal nerve",
+    "C1 fibres that travel with the hypoglossal nerve",
+    "The accessory nerve",
+    "The ansa cervicalis inferior root",
+    "The facial nerve"
+   ],
+   "answer": 1,
+   "explanation": "Geniohyoid has the same supply. The other infrahyoid muscles are supplied by the ansa cervicalis (C1 to C3).",
+   "links": []
+  },
+  {
+   "id": "NK26",
+   "type": "sba",
+   "stem": "The carotid triangle is bounded by the superior belly of omohyoid, the posterior belly of digastric and the:",
+   "options": [
+    "Midline of the neck",
+    "Anterior border of sternocleidomastoid",
+    "Trapezius",
+    "Lower border of the mandible",
+    "Clavicle"
+   ],
+   "answer": 1,
+   "explanation": "The common carotid artery divides here at the upper border of the thyroid cartilage (C4).",
+   "links": [
+    "Thyroid cartilage"
+   ]
+  },
+  {
+   "id": "NK27",
+   "type": "sba",
+   "stem": "The inferior thyroid artery arises from the:",
+   "options": [
+    "Thyrocervical trunk",
+    "External carotid artery",
+    "Arch of the aorta",
+    "Internal thoracic artery",
+    "Costocervical trunk"
+   ],
+   "answer": 0,
+   "explanation": "It lies close to the recurrent laryngeal nerve, which must be found before the artery is tied.",
+   "links": []
+  },
+  {
+   "id": "NK28",
+   "type": "sba",
+   "stem": "The superior thyroid artery runs close to which nerve?",
+   "options": [
+    "Internal branch of the superior laryngeal nerve",
+    "Hypoglossal nerve",
+    "Recurrent laryngeal nerve",
+    "Phrenic nerve",
+    "External branch of the superior laryngeal nerve"
+   ],
+   "answer": 4,
+   "explanation": "The artery should be tied close to the upper pole of the gland to protect the nerve to cricothyroid.",
+   "links": []
+  },
+  {
+   "id": "NK29",
+   "type": "sba",
+   "stem": "The thyroid gland moves up in swallowing because:",
+   "options": [
+    "It is attached to the hyoid by muscle",
+    "The oesophagus pulls it",
+    "It lies in front of the sternohyoid",
+    "It is fixed to the skin",
+    "The pretracheal fascia fixes it to the larynx and trachea"
+   ],
+   "answer": 4,
+   "explanation": "A lump that moves with swallowing is therefore likely to belong to the thyroid gland.",
+   "links": [
+    "Thyroid cartilage"
+   ]
+  },
+  {
+   "id": "NK30",
+   "type": "sba",
+   "stem": "Veins of the thyroid gland: the superior and middle veins drain into the internal jugular vein, the inferior veins into the:",
+   "options": [
+    "Subclavian veins",
+    "Brachiocephalic veins",
+    "Vertebral veins",
+    "External jugular veins",
+    "Azygos vein"
+   ],
+   "answer": 1,
+   "explanation": "The inferior thyroid veins lie in front of the trachea and may bleed in tracheostomy.",
+   "links": []
+  },
+  {
+   "id": "NK31",
+   "type": "sba",
+   "stem": "The isthmus of the thyroid gland lies in front of tracheal rings:",
+   "options": [
+    "8 to 10",
+    "2 to 4",
+    "1 only",
+    "5 to 7",
+    "None, it covers the cricoid"
+   ],
+   "answer": 1,
+   "explanation": "A tracheostomy is usually made through rings 2 to 4, after the isthmus is moved or divided.",
+   "links": [
+    "Trachea"
+   ]
+  },
+  {
+   "id": "NK32",
+   "type": "sba",
+   "stem": "The vertebral artery enters the foramen transversarium of which vertebra?",
+   "options": [
+    "C7",
+    "C2",
+    "C6",
+    "T1",
+    "C5"
+   ],
+   "answer": 2,
+   "explanation": "It is the first branch of the subclavian artery and ascends to the foramen magnum.",
+   "links": [
+    "Sixth cervical vertebra"
+   ]
+  },
+  {
+   "id": "NK33",
+   "type": "sba",
+   "stem": "Which branch of the external carotid artery supplies the tongue?",
+   "options": [
+    "Lingual artery",
+    "Ascending pharyngeal artery",
+    "Maxillary artery",
+    "Facial artery",
+    "Superior thyroid artery"
+   ],
+   "answer": 0,
+   "explanation": "It passes deep to hyoglossus, while the hypoglossal nerve passes on the outer surface of the muscle.",
+   "links": []
+  },
+  {
+   "id": "NK34",
+   "type": "sba",
+   "stem": "The glossopharyngeal nerve supplies only one muscle. It is the:",
+   "options": [
+    "Stylohyoid",
+    "Styloglossus",
+    "Superior constrictor",
+    "Stylopharyngeus",
+    "Palatopharyngeus"
+   ],
+   "answer": 3,
+   "explanation": "It also carries taste and general sensation from the posterior third of the tongue, and fibres from the carotid sinus and body.",
+   "links": []
+  },
+  {
+   "id": "NK35",
+   "type": "sba",
+   "stem": "The submandibular gland folds round the free posterior border of the:",
+   "options": [
+    "Masseter",
+    "Genioglossus",
+    "Hyoglossus",
+    "Mylohyoid",
+    "Digastric"
+   ],
+   "answer": 3,
+   "explanation": "Its duct opens beside the frenulum of the tongue. The lingual nerve crosses under the duct from lateral to medial.",
+   "links": []
+  },
+  {
+   "id": "NK36",
+   "type": "sba",
+   "stem": "When the submandibular gland is removed, an incision too close to the mandible may injure the:",
+   "options": [
+    "Accessory nerve",
+    "Mental nerve",
+    "Buccal branch of the facial nerve",
+    "Great auricular nerve",
+    "Marginal mandibular branch of the facial nerve"
+   ],
+   "answer": 4,
+   "explanation": "The corner of the mouth then droops. The skin is cut about two finger breadths (4 cm) below the mandible.",
+   "links": []
+  },
+  {
+   "id": "NK37",
+   "type": "sba",
+   "stem": "Stones form most often in which salivary gland?",
+   "options": [
+    "Palatine glands",
+    "Submandibular",
+    "Labial glands",
+    "Parotid",
+    "Sublingual"
+   ],
+   "answer": 1,
+   "explanation": "Its secretion is thick and its duct runs upward, so flow is slow.",
+   "links": []
+  },
+  {
+   "id": "NK38",
+   "type": "sba",
+   "stem": "The piriform fossa lies on each side of the laryngeal inlet. Which nerve runs under its mucosa?",
+   "options": [
+    "Internal branch of the superior laryngeal nerve",
+    "Glossopharyngeal nerve",
+    "Recurrent laryngeal nerve",
+    "External branch of the superior laryngeal nerve",
+    "Phrenic nerve"
+   ],
+   "answer": 0,
+   "explanation": "A fish bone may stop here and injure the nerve, which would weaken the cough reflex.",
+   "links": []
+  },
+  {
+   "id": "NK39",
+   "type": "sba",
+   "stem": "Which muscle lengthens and tightens the vocal folds?",
+   "options": [
+    "Lateral crico-arytenoid",
+    "Thyroarytenoid",
+    "Cricothyroid",
+    "Posterior crico-arytenoid",
+    "Transverse arytenoid"
+   ],
+   "answer": 2,
+   "explanation": "It tilts the cricoid cartilage and is the only laryngeal muscle supplied by the external laryngeal nerve.",
+   "links": [
+    "Thyroid cartilage",
+    "Cricoid cartilage"
+   ]
+  },
+  {
+   "id": "NK40",
+   "type": "sba",
+   "stem": "The narrowest part of the larynx in an adult is the:",
+   "options": [
+    "Laryngeal inlet",
+    "Rima glottidis",
+    "Vestibule",
+    "Ventricle",
+    "Infraglottic cavity"
+   ],
+   "answer": 1,
+   "explanation": "In a young child the cricoid region has long been taught as the narrowest part and is the most rigid.",
+   "links": []
+  },
+  {
+   "id": "NK41",
+   "type": "sba",
+   "stem": "Pain from the pharynx or tonsil is felt in the ear because of the:",
+   "options": [
+    "Facial nerve",
+    "Glossopharyngeal nerve",
+    "Hypoglossal nerve",
+    "Trochlear nerve",
+    "Accessory nerve"
+   ],
+   "answer": 1,
+   "explanation": "Its tympanic branch supplies the middle ear. Pain from the larynx reaches the ear by the auricular branch of the vagus.",
+   "links": []
+  },
+  {
+   "id": "NK42",
+   "type": "sba",
+   "stem": "The main artery of the palatine tonsil is a branch of the:",
+   "options": [
+    "Lingual artery",
+    "Superior thyroid artery",
+    "Internal carotid artery",
+    "Vertebral artery",
+    "Facial artery"
+   ],
+   "answer": 4,
+   "explanation": "The tonsillar artery pierces the superior constrictor. Bleeding after tonsillectomy more often comes from the external palatine vein.",
+   "links": []
+  },
+  {
+   "id": "NK43",
+   "type": "sba",
+   "stem": "The sympathetic trunk in the neck lies:",
+   "options": [
+    "In front of the internal jugular vein",
+    "On the surface of sternocleidomastoid",
+    "Between the trachea and oesophagus",
+    "Behind the carotid sheath, in front of the longus muscles",
+    "Inside the carotid sheath"
+   ],
+   "answer": 3,
+   "explanation": "It has superior, middle and inferior ganglia. The inferior often joins the first thoracic ganglion to form the stellate ganglion.",
+   "links": []
+  },
+  {
+   "id": "NK44",
+   "type": "sba",
+   "stem": "Horner syndrome consists of ptosis, dry skin of the face and:",
+   "options": [
+    "Protrusion of the eyeball",
+    "A large pupil",
+    "Loss of eye movement",
+    "A small pupil",
+    "Loss of corneal sensation"
+   ],
+   "answer": 3,
+   "explanation": "The dilator pupillae and the superior tarsal muscle lose their sympathetic supply.",
+   "links": []
   }
  ]
 }

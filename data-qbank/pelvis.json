@@ -302,6 +302,249 @@
    "answer": 0,
    "explanation": "The two ischio-anal fossae communicate behind the anal canal, above the anococcygeal body, so an abscess can become horseshoe-shaped. Each fossa lies between levator ani medially and obturator internus laterally.",
    "links": []
+  },
+  {
+   "id": "PE21",
+   "type": "sba",
+   "stem": "The pelvic inlet is bounded behind by the sacral promontory, at the sides by the arcuate and pectineal lines and in front by the:",
+   "options": [
+    "Inferior pubic rami",
+    "Ischial spines",
+    "Upper border of the pubic symphysis",
+    "Tip of the coccyx",
+    "Inguinal ligaments"
+   ],
+   "answer": 2,
+   "explanation": "The line of the inlet separates the greater (false) pelvis from the lesser (true) pelvis.",
+   "links": [
+    "Right hip bone",
+    "Sacrum and coccyx"
+   ]
+  },
+  {
+   "id": "PE22",
+   "type": "sba",
+   "stem": "Which muscle leaves the pelvis through the lesser sciatic foramen and forms part of the side wall of the pelvis?",
+   "options": [
+    "Obturator externus",
+    "Obturator internus",
+    "Piriformis",
+    "Levator ani",
+    "Coccygeus"
+   ],
+   "answer": 1,
+   "explanation": "Its tendon turns sharply round the lesser sciatic notch. Piriformis leaves by the greater sciatic foramen.",
+   "links": []
+  },
+  {
+   "id": "PE23",
+   "type": "sba",
+   "stem": "In childbirth, the part of levator ani most often torn is the:",
+   "options": [
+    "Coccygeus",
+    "Obturator internus",
+    "Iliococcygeus",
+    "Piriformis",
+    "Puborectalis and pubococcygeus"
+   ],
+   "answer": 4,
+   "explanation": "Tearing weakens support of the bladder neck, vagina and rectum, with prolapse and stress incontinence.",
+   "links": []
+  },
+  {
+   "id": "PE24",
+   "type": "sba",
+   "stem": "The perineal body lies between the:",
+   "options": [
+    "Vagina (or bulb of the penis) and the anal canal",
+    "Ischial tuberosity and anus",
+    "Anal canal and coccyx",
+    "Pubic symphysis and urethra",
+    "Bladder and uterus"
+   ],
+   "answer": 0,
+   "explanation": "Muscles of the perineum meet here. An episiotomy is often cut to the side to protect the anal sphincter.",
+   "links": []
+  },
+  {
+   "id": "PE25",
+   "type": "sba",
+   "stem": "After rupture of the bulbous urethra, urine collects in the superficial perineal pouch and may spread to the:",
+   "options": [
+    "Scrotum, penis and anterior abdominal wall",
+    "Ischio-anal fossa",
+    "Retropubic space only",
+    "Buttocks",
+    "Thighs and legs"
+   ],
+   "answer": 0,
+   "explanation": "The membranous layer of superficial fascia (Colles) is fixed to the fascia lata, the ischiopubic rami and the perineal membrane, so urine cannot enter the thigh or the anal triangle.",
+   "links": []
+  },
+  {
+   "id": "PE26",
+   "type": "sba",
+   "stem": "Injury of the membranous urethra with a fracture of the pelvis lets urine collect in the:",
+   "options": [
+    "Peritoneal cavity",
+    "Inguinal canal",
+    "Ischio-anal fossa",
+    "Retropubic and paravesical space (extraperitoneal)",
+    "Superficial perineal pouch"
+   ],
+   "answer": 3,
+   "explanation": "The membranous part passes through the external urethral sphincter, just below the prostate.",
+   "links": []
+  },
+  {
+   "id": "PE27",
+   "type": "sba",
+   "stem": "The normal position of the uterus over the empty bladder is:",
+   "options": [
+    "Retroverted and retroflexed",
+    "Vertical without bending",
+    "Anteverted and retroflexed",
+    "Anteverted and anteflexed",
+    "Retroverted and anteflexed"
+   ],
+   "answer": 3,
+   "explanation": "Anteversion is the forward angle between cervix and vagina. Anteflexion is the forward bend of the body on the cervix.",
+   "links": []
+  },
+  {
+   "id": "PE28",
+   "type": "sba",
+   "stem": "The uterine artery is a branch of the:",
+   "options": [
+    "Ovarian artery",
+    "Internal iliac artery",
+    "Inferior mesenteric artery",
+    "Internal pudendal artery",
+    "External iliac artery"
+   ],
+   "answer": 1,
+   "explanation": "It crosses above the ureter near the lateral fornix and joins the ovarian artery at the upper lateral angle of the uterus.",
+   "links": []
+  },
+  {
+   "id": "PE29",
+   "type": "sba",
+   "stem": "Lymph from the cervix of the uterus passes mainly to the:",
+   "options": [
+    "Inferior mesenteric nodes",
+    "Popliteal nodes",
+    "Para-aortic nodes only",
+    "Internal and external iliac nodes",
+    "Superficial inguinal nodes"
+   ],
+   "answer": 3,
+   "explanation": "The ovary and fundus drain to para-aortic nodes. A few vessels from the uterus near the round ligament reach the superficial inguinal nodes.",
+   "links": []
+  },
+  {
+   "id": "PE30",
+   "type": "sba",
+   "stem": "The suspensory ligament of the ovary contains the:",
+   "options": [
+    "Ovarian vessels, lymph vessels and nerves",
+    "Uterine artery",
+    "Round ligament",
+    "Ureter",
+    "Uterine tube"
+   ],
+   "answer": 0,
+   "explanation": "The ureter lies close behind it at the pelvic brim and may be injured when the ligament is tied.",
+   "links": []
+  },
+  {
+   "id": "PE31",
+   "type": "sba",
+   "stem": "A collection of pus in the recto-uterine pouch can be drained through the:",
+   "options": [
+    "Sacral foramina",
+    "Anterior fornix of the vagina",
+    "Posterior fornix of the vagina",
+    "Urinary bladder",
+    "Anterior abdominal wall only"
+   ],
+   "answer": 2,
+   "explanation": "Only the thin vaginal wall and peritoneum separate the posterior fornix from the pouch.",
+   "links": []
+  },
+  {
+   "id": "PE32",
+   "type": "sba",
+   "stem": "The peripheral zone of the prostate is clinically important because:",
+   "options": [
+    "Most carcinomas arise there",
+    "It has no glands",
+    "The urethra passes through it",
+    "The ejaculatory ducts open into it",
+    "Benign hyperplasia begins there"
+   ],
+   "answer": 0,
+   "explanation": "It lies at the back and can be felt through the rectum. Benign hyperplasia arises in the transition zone around the urethra.",
+   "links": []
+  },
+  {
+   "id": "PE33",
+   "type": "sba",
+   "stem": "The ductus deferens crosses which structure before it reaches the back of the bladder?",
+   "options": [
+    "Internal pudendal artery",
+    "External iliac vein only",
+    "Inferior epigastric artery at its end",
+    "Obturator nerve",
+    "Ureter"
+   ],
+   "answer": 4,
+   "explanation": "It passes above and in front of the ureter. It then widens as the ampulla and joins the duct of the seminal gland to form the ejaculatory duct.",
+   "links": []
+  },
+  {
+   "id": "PE34",
+   "type": "sba",
+   "stem": "Above the pectineal line, lymph from the anal canal drains to the internal iliac nodes. Below the line it drains to the:",
+   "options": [
+    "Inferior mesenteric nodes",
+    "Sacral nodes",
+    "Superficial inguinal nodes",
+    "Common iliac nodes",
+    "Para-aortic nodes"
+   ],
+   "answer": 2,
+   "explanation": "Below the line the lining comes from ectoderm, the nerve supply is somatic (inferior rectal nerve) and external haemorrhoids are painful.",
+   "links": []
+  },
+  {
+   "id": "PE35",
+   "type": "sba",
+   "stem": "Blood supply of the upper rectum comes from the:",
+   "options": [
+    "Median sacral artery",
+    "Superior rectal artery, the end of the inferior mesenteric",
+    "Inferior rectal artery from the internal pudendal",
+    "Middle rectal artery from the internal iliac",
+    "Sigmoid artery only"
+   ],
+   "answer": 1,
+   "explanation": "The rectum has a double venous drainage: the superior rectal vein to the portal system, the middle and inferior rectal veins to the systemic veins.",
+   "links": []
+  },
+  {
+   "id": "PE36",
+   "type": "sba",
+   "stem": "The greater vestibular (Bartholin) glands open:",
+   "options": [
+    "Into the urethra",
+    "Into the cervix",
+    "Into the anal canal",
+    "On each side of the vaginal opening",
+    "At the tip of the clitoris"
+   ],
+   "answer": 3,
+   "explanation": "They lie at the posterior ends of the bulbs of the vestibule. A blocked duct causes a painful cyst or abscess.",
+   "links": []
   }
  ]
 }

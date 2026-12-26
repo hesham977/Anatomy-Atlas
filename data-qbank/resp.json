@@ -289,6 +289,66 @@
    "answer": 1,
    "explanation": "Lung lymph drains through intrapulmonary nodes along the lobar bronchi to the bronchopulmonary (hilar) nodes, then to tracheobronchial and paratracheal nodes and the bronchomediastinal trunks. Spread to supraclavicular nodes indicates advanced disease.",
    "links": []
+  },
+  {
+   "id": "RS21",
+   "type": "sba",
+   "stem": "The bronchopulmonary segment is a surgical unit because it has its own:",
+   "options": [
+    "Vein only",
+    "Visceral pleura",
+    "Nerve root",
+    "Lymph node group only",
+    "Segmental bronchus and artery"
+   ],
+   "answer": 4,
+   "explanation": "The veins run between the segments and guide the surgeon. The right lung has 10 segments and the left 8 to 10.",
+   "links": []
+  },
+  {
+   "id": "RS22",
+   "type": "sba",
+   "stem": "At the root of the left lung the uppermost structure is the:",
+   "options": [
+    "Superior pulmonary vein",
+    "Left pulmonary artery",
+    "Left main bronchus",
+    "Bronchial artery",
+    "Inferior pulmonary vein"
+   ],
+   "answer": 1,
+   "explanation": "The artery passes above the left main bronchus. On both sides the pulmonary veins lie in front and below.",
+   "links": []
+  },
+  {
+   "id": "RS23",
+   "type": "sba",
+   "stem": "The visceral pleura differs from the parietal pleura in that it:",
+   "options": [
+    "Is supplied by intercostal nerves",
+    "Is supplied by the phrenic nerve",
+    "Is not sensitive to touch and pain",
+    "Lines the ribs",
+    "Has no contact with the lung"
+   ],
+   "answer": 2,
+   "explanation": "It is supplied by autonomic nerves and is sensitive to stretch only. Pain appears when disease reaches the parietal pleura.",
+   "links": []
+  },
+  {
+   "id": "RS24",
+   "type": "sba",
+   "stem": "The lower border of the pleura in the midaxillary line lies at rib:",
+   "options": [
+    "10",
+    "12",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "The lung lies about two ribs higher: 6 in the midclavicular, 8 in the midaxillary line and 10 at the back.",
+   "links": []
   }
  ]
 }

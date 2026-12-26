@@ -346,6 +346,278 @@
     "Wall of ventricle",
     "Cavity of left ventricle"
    ]
+  },
+  {
+   "id": "TH21",
+   "type": "sba",
+   "stem": "The typical intercostal space contains, from above downward in the costal groove, the:",
+   "options": [
+    "Vein, artery, nerve",
+    "Nerve, artery, vein",
+    "Artery, vein, nerve",
+    "Nerve, vein, artery",
+    "Vein, nerve, artery"
+   ],
+   "answer": 0,
+   "explanation": "The bundle runs between the internal and innermost intercostal muscles. The nerve is the lowest and the least protected by the rib.",
+   "links": []
+  },
+  {
+   "id": "TH22",
+   "type": "sba",
+   "stem": "The posterior intercostal arteries of spaces 3 to 11 arise from the:",
+   "options": [
+    "Thoracic aorta",
+    "Musculophrenic artery",
+    "Internal thoracic artery",
+    "Subclavian artery",
+    "Costocervical trunk"
+   ],
+   "answer": 0,
+   "explanation": "The first two spaces receive theirs from the supreme intercostal artery, a branch of the costocervical trunk.",
+   "links": []
+  },
+  {
+   "id": "TH23",
+   "type": "sba",
+   "stem": "Which rib joins the sternum at the sternal angle and is used to count the ribs?",
+   "options": [
+    "Third",
+    "Fourth",
+    "First",
+    "Fifth",
+    "Second"
+   ],
+   "answer": 4,
+   "explanation": "The sternal angle lies at the level of the disc between T4 and T5. The arch of the aorta begins and ends here, and the trachea divides close to this level.",
+   "links": [
+    "Manubrium of sternum"
+   ]
+  },
+  {
+   "id": "TH24",
+   "type": "sba",
+   "stem": "The most common site of a rib fracture is:",
+   "options": [
+    "Just in front of the angle of the rib",
+    "The tubercle",
+    "The neck of the rib",
+    "The costal cartilage",
+    "The sternal end of the first rib"
+   ],
+   "answer": 0,
+   "explanation": "This is the weakest point when the chest is compressed. Middle ribs are broken most often.",
+   "links": []
+  },
+  {
+   "id": "TH25",
+   "type": "sba",
+   "stem": "A cervical rib may compress the:",
+   "options": [
+    "Upper trunk of the brachial plexus",
+    "Common carotid artery",
+    "External jugular vein",
+    "Lower trunk of the brachial plexus and subclavian artery",
+    "Phrenic nerve and vagus nerve"
+   ],
+   "answer": 3,
+   "explanation": "The patient has pain and numbness on the medial side of the forearm and hand, and the radial pulse may be weak.",
+   "links": []
+  },
+  {
+   "id": "TH26",
+   "type": "sba",
+   "stem": "Which structure makes the vertical groove on the medial surface of the left lung behind the hilum?",
+   "options": [
+    "Superior vena cava",
+    "Trachea",
+    "Descending thoracic aorta",
+    "Oesophagus only",
+    "Azygos vein"
+   ],
+   "answer": 2,
+   "explanation": "The arch of the aorta marks the left lung above the hilum and the descending aorta behind it. The azygos vein marks the right lung.",
+   "links": []
+  },
+  {
+   "id": "TH27",
+   "type": "sba",
+   "stem": "The pulmonary ligament is a fold of:",
+   "options": [
+    "Peritoneum below the diaphragm",
+    "Fascia at the thoracic inlet",
+    "Fibrous tissue in the oblique fissure",
+    "Pleura below the root of the lung",
+    "Pericardium behind the heart"
+   ],
+   "answer": 3,
+   "explanation": "It gives space for the root to move in breathing and for the pulmonary veins to widen.",
+   "links": []
+  },
+  {
+   "id": "TH28",
+   "type": "sba",
+   "stem": "The horizontal fissure of the right lung follows which rib and cartilage?",
+   "options": [
+    "Second",
+    "Eighth",
+    "Sixth",
+    "Fourth",
+    "Tenth"
+   ],
+   "answer": 3,
+   "explanation": "It meets the oblique fissure in the midaxillary line. The oblique fissure ends in front at the sixth costochondral junction.",
+   "links": []
+  },
+  {
+   "id": "TH29",
+   "type": "sba",
+   "stem": "Which vein drains the lower left posterior intercostal spaces and crosses the vertebral column to the azygos vein?",
+   "options": [
+    "Internal thoracic vein",
+    "Hemi-azygos vein",
+    "Left superior intercostal vein",
+    "Left brachiocephalic vein",
+    "Musculophrenic vein"
+   ],
+   "answer": 1,
+   "explanation": "It crosses at about T8 or T9. The accessory hemi-azygos vein drains the middle spaces.",
+   "links": []
+  },
+  {
+   "id": "TH30",
+   "type": "sba",
+   "stem": "The oesophagus passes through the diaphragm at the level of:",
+   "options": [
+    "T8",
+    "T12",
+    "T6",
+    "L1",
+    "T10"
+   ],
+   "answer": 4,
+   "explanation": "The caval opening is at T8, the oesophageal hiatus at T10 with the vagal trunks, and the aortic hiatus at T12 with the thoracic duct.",
+   "links": []
+  },
+  {
+   "id": "TH31",
+   "type": "sba",
+   "stem": "Which structure passes through the aortic hiatus with the aorta?",
+   "options": [
+    "Thoracic duct",
+    "Left phrenic nerve",
+    "Sympathetic trunk",
+    "Anterior vagal trunk",
+    "Superior epigastric vessels"
+   ],
+   "answer": 0,
+   "explanation": "The azygos vein often passes with them. The sympathetic trunks pass behind the medial arcuate ligaments.",
+   "links": []
+  },
+  {
+   "id": "TH32",
+   "type": "sba",
+   "stem": "The oesophagus is narrowed in the thorax where it is crossed by the:",
+   "options": [
+    "Thoracic duct and trachea",
+    "Azygos vein and right main bronchus",
+    "Pulmonary trunk and thymus",
+    "Arch of the aorta and left main bronchus",
+    "Superior vena cava and right atrium"
+   ],
+   "answer": 3,
+   "explanation": "Foreign bodies stop at the narrow places: the beginning (C6), the arch of the aorta, the left main bronchus and the diaphragm.",
+   "links": []
+  },
+  {
+   "id": "TH33",
+   "type": "sba",
+   "stem": "Which tumour or swelling is most typical of the anterior mediastinum?",
+   "options": [
+    "Thymoma",
+    "Aneurysm of the descending aorta",
+    "Neurogenic tumour",
+    "Oesophageal carcinoma",
+    "Bronchogenic cyst"
+   ],
+   "answer": 0,
+   "explanation": "Thymus, thyroid, teratoma and lymphoma are the usual anterior masses. Neurogenic tumours lie in the posterior mediastinum.",
+   "links": []
+  },
+  {
+   "id": "TH34",
+   "type": "sba",
+   "stem": "The left recurrent laryngeal nerve hooks round the arch of the aorta beside the:",
+   "options": [
+    "Left bronchial artery",
+    "Azygos arch",
+    "Ligamentum arteriosum",
+    "Left coronary artery",
+    "Superior vena cava"
+   ],
+   "answer": 2,
+   "explanation": "Enlarged lymph nodes in this space, between the aorta and the pulmonary trunk, may cause hoarseness.",
+   "links": []
+  },
+  {
+   "id": "TH35",
+   "type": "sba",
+   "stem": "The superior vena cava is formed behind the right first costal cartilage by the union of the:",
+   "options": [
+    "External jugular veins",
+    "Internal thoracic veins",
+    "Azygos and hemi-azygos veins",
+    "Right subclavian and right internal jugular veins",
+    "Right and left brachiocephalic veins"
+   ],
+   "answer": 4,
+   "explanation": "The left brachiocephalic vein is longer and crosses in front of the branches of the aortic arch.",
+   "links": []
+  },
+  {
+   "id": "TH36",
+   "type": "sba",
+   "stem": "A needle in the pericardial cavity from the left xiphocostal angle avoids the pleura because of the:",
+   "options": [
+    "Thymus",
+    "Cardiac notch and bare area of the pericardium",
+    "Pulmonary ligament",
+    "Costodiaphragmatic recess",
+    "Oblique sinus"
+   ],
+   "answer": 1,
+   "explanation": "The left lung and pleura curve away from the sternum here, so the pericardium touches the chest wall.",
+   "links": []
+  },
+  {
+   "id": "TH37",
+   "type": "sba",
+   "stem": "In quiet breathing, movement of the middle ribs outward and upward like a bucket handle increases which diameter of the chest?",
+   "options": [
+    "Anteroposterior only",
+    "None",
+    "Transverse",
+    "Oblique only",
+    "Vertical"
+   ],
+   "answer": 2,
+   "explanation": "The upper ribs and sternum move like a pump handle and increase the anteroposterior diameter. The diaphragm increases the vertical diameter.",
+   "links": []
+  },
+  {
+   "id": "TH38",
+   "type": "sba",
+   "stem": "Sympathetic fibres for the abdominal organs leave the thorax as the greater splanchnic nerve, which arises from ganglia:",
+   "options": [
+    "T10 to T11",
+    "T5 to T9",
+    "L1 to L2",
+    "C5 to T1",
+    "T1 to T4"
+   ],
+   "answer": 1,
+   "explanation": "They are mainly preganglionic fibres to the coeliac ganglion. The lesser splanchnic nerve comes from T10 and T11.",
+   "links": []
   }
  ]
 }

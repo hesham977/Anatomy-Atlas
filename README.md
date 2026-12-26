@@ -16,7 +16,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Names checked against FMA and Terminologia Anatomica (TA2); every left/right label checked against the mesh position
 - Region and direction shortcuts; sagittal / coronal / transverse section plane
 - Quiz mode: "Find it" (click the named structure) and "Name it" (multiple choice), with a review list of missed structures
-- **Question bank** (Quiz tab): original single-best-answer questions with explanations, by region, each linked to the 3D structures it is about (`data-qbank/`, English). Upper limb so far; more regions are being added.
+- **Question bank** (Quiz tab): original single-best-answer questions with explanations, by region, each linked to the 3D structures it is about (`data-qbank/`, English). 537 questions in 15 sets.
 - **Imaging** button: opens the separate Virtual Radiology Atlas (CT, MRI and X-ray cases with labelled structures).
 
 **Run locally**

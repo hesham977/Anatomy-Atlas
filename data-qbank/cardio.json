@@ -301,6 +301,158 @@
    "answer": 1,
    "explanation": "The fibrous pericardium blends with the central tendon of the diaphragm below and the adventitia of the great vessels above. It is inelastic, so rapid fluid build-up causes cardiac tamponade.",
    "links": []
+  },
+  {
+   "id": "CV21",
+   "type": "sba",
+   "stem": "The sinuatrial node lies:",
+   "options": [
+    "At the upper end of the crista terminalis near the superior vena cava",
+    "In the interventricular septum",
+    "At the apex of the right ventricle",
+    "In the left atrial appendage",
+    "Near the opening of the coronary sinus"
+   ],
+   "answer": 0,
+   "explanation": "The atrioventricular node lies in the interatrial septum just above the opening of the coronary sinus.",
+   "links": []
+  },
+  {
+   "id": "CV22",
+   "type": "sba",
+   "stem": "Papillary muscles and chordae tendineae:",
+   "options": [
+    "Conduct the impulse to the atria",
+    "Close the pulmonary valve",
+    "Open the aortic valve",
+    "Pull the septum in diastole",
+    "Prevent the cusps from turning into the atrium in systole"
+   ],
+   "answer": 4,
+   "explanation": "Rupture of a papillary muscle after infarction causes sudden mitral regurgitation.",
+   "links": []
+  },
+  {
+   "id": "CV23",
+   "type": "sba",
+   "stem": "The transverse pericardial sinus lies behind the:",
+   "options": [
+    "Apex of the heart",
+    "Ascending aorta and pulmonary trunk",
+    "Inferior vena cava",
+    "Superior vena cava and right atrium only",
+    "Left atrium"
+   ],
+   "answer": 1,
+   "explanation": "A surgeon can pass a clamp through it round the great arteries. The oblique sinus lies behind the left atrium.",
+   "links": []
+  },
+  {
+   "id": "CV24",
+   "type": "sba",
+   "stem": "The base (posterior surface) of the heart is formed mainly by the:",
+   "options": [
+    "Apex",
+    "Right atrium only",
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium"
+   ],
+   "answer": 4,
+   "explanation": "The oesophagus lies behind it. The diaphragmatic surface is formed mainly by the left ventricle.",
+   "links": []
+  },
+  {
+   "id": "CV25",
+   "type": "sba",
+   "stem": "The posterior interventricular vein that runs with the posterior interventricular artery is the:",
+   "options": [
+    "Middle cardiac vein",
+    "Small cardiac vein",
+    "Oblique vein of the left atrium",
+    "Great cardiac vein",
+    "Anterior cardiac vein"
+   ],
+   "answer": 0,
+   "explanation": "The great cardiac vein runs with the anterior interventricular artery. Both end in the coronary sinus.",
+   "links": []
+  },
+  {
+   "id": "CV26",
+   "type": "sba",
+   "stem": "After birth the ductus arteriosus becomes the:",
+   "options": [
+    "Ligamentum arteriosum",
+    "Fossa ovalis",
+    "Ligamentum venosum",
+    "Median umbilical ligament",
+    "Ligamentum teres of the liver"
+   ],
+   "answer": 0,
+   "explanation": "The ductus venosus becomes the ligamentum venosum and the umbilical vein the ligamentum teres.",
+   "links": []
+  },
+  {
+   "id": "CV27",
+   "type": "sba",
+   "stem": "The common carotid pulse is felt against the transverse process of:",
+   "options": [
+    "C6",
+    "C4",
+    "C7",
+    "T1",
+    "C2"
+   ],
+   "answer": 0,
+   "explanation": "This carotid tubercle lies at the level of the cricoid cartilage.",
+   "links": [
+    "Sixth cervical vertebra"
+   ]
+  },
+  {
+   "id": "CV28",
+   "type": "sba",
+   "stem": "The azygos vein can carry blood to the heart when which vessel is blocked?",
+   "options": [
+    "Inferior vena cava",
+    "Portal vein only",
+    "Pulmonary vein",
+    "Coronary sinus",
+    "Internal jugular vein"
+   ],
+   "answer": 0,
+   "explanation": "It joins the superior vena cava and connects below with the lumbar veins and the inferior vena cava.",
+   "links": []
+  },
+  {
+   "id": "CV29",
+   "type": "sba",
+   "stem": "The dorsalis pedis artery is the continuation of the:",
+   "options": [
+    "Popliteal artery directly",
+    "Anterior tibial artery",
+    "Medial plantar artery",
+    "Posterior tibial artery",
+    "Fibular artery"
+   ],
+   "answer": 1,
+   "explanation": "Its name changes in front of the ankle joint. It ends in the first intermetatarsal space and joins the plantar arch.",
+   "links": []
+  },
+  {
+   "id": "CV30",
+   "type": "sba",
+   "stem": "The pain of pericarditis is often felt at the shoulder because the pericardium is supplied by the:",
+   "options": [
+    "Greater splanchnic nerve",
+    "Vagus nerve",
+    "Long thoracic nerve",
+    "Phrenic nerve",
+    "Axillary nerve"
+   ],
+   "answer": 3,
+   "explanation": "The fibrous and parietal serous pericardium are supplied by the phrenic nerve (C3 to C5). The skin of the shoulder has the same segments.",
+   "links": []
   }
  ]
 }

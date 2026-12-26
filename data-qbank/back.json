@@ -302,6 +302,134 @@
    "links": [
     "Sacrum"
    ]
+  },
+  {
+   "id": "BK21",
+   "type": "sba",
+   "stem": "Which ligament holds the dens against the anterior arch of the atlas?",
+   "options": [
+    "Transverse ligament of the atlas",
+    "Tectorial membrane",
+    "Apical ligament",
+    "Alar ligament",
+    "Nuchal ligament"
+   ],
+   "answer": 0,
+   "explanation": "If it is torn or weakened, as in rheumatoid arthritis, the dens may press on the spinal cord.",
+   "links": [
+    "Atlas",
+    "Axis"
+   ]
+  },
+  {
+   "id": "BK22",
+   "type": "sba",
+   "stem": "Turning the head from side to side (saying no) occurs mainly at the:",
+   "options": [
+    "C2 to C3 facet joints",
+    "Uncovertebral joints",
+    "Atlanto-occipital joints",
+    "C7 to T1 joint",
+    "Median and lateral atlanto-axial joints"
+   ],
+   "answer": 4,
+   "explanation": "Nodding (saying yes) occurs at the atlanto-occipital joints. The alar ligaments limit rotation.",
+   "links": [
+    "Atlas",
+    "Axis"
+   ]
+  },
+  {
+   "id": "BK23",
+   "type": "sba",
+   "stem": "Typical cervical vertebrae are recognised by:",
+   "options": [
+    "Fused bodies",
+    "Costal facets on the body",
+    "A large kidney-shaped body",
+    "A long spine that points down",
+    "A foramen in each transverse process"
+   ],
+   "answer": 4,
+   "explanation": "The vertebral artery passes through the foramina of C6 to C1. C7 usually transmits only small veins.",
+   "links": []
+  },
+  {
+   "id": "BK24",
+   "type": "sba",
+   "stem": "Facets on the sides of the body for the heads of the ribs are found on:",
+   "options": [
+    "Lumbar vertebrae",
+    "Thoracic vertebrae",
+    "Cervical vertebrae",
+    "The coccyx",
+    "The sacrum"
+   ],
+   "answer": 1,
+   "explanation": "A typical thoracic vertebra has a facet above and one below, because each rib head meets two vertebrae.",
+   "links": []
+  },
+  {
+   "id": "BK25",
+   "type": "sba",
+   "stem": "There are eight cervical nerves and seven cervical vertebrae. The C8 nerve leaves:",
+   "options": [
+    "Between C7 and T1",
+    "Below T1",
+    "Between C6 and C7",
+    "Above C7",
+    "Above the atlas"
+   ],
+   "answer": 0,
+   "explanation": "C1 to C7 leave above the vertebra of the same number. All nerves from T1 downward leave below it.",
+   "links": []
+  },
+  {
+   "id": "BK26",
+   "type": "sba",
+   "stem": "The artery of Adamkiewicz (great anterior segmental medullary artery) usually arises on the left between:",
+   "options": [
+    "T1 and T4",
+    "S2 and S4",
+    "C4 and C6",
+    "T8 and L2",
+    "L4 and S1"
+   ],
+   "answer": 3,
+   "explanation": "It is the main supply of the lower spinal cord. Its loss in aortic surgery may cause paraplegia.",
+   "links": []
+  },
+  {
+   "id": "BK27",
+   "type": "sba",
+   "stem": "Rhomboid major and minor are supplied by the:",
+   "options": [
+    "Dorsal scapular nerve",
+    "Thoracodorsal nerve",
+    "Long thoracic nerve",
+    "Suprascapular nerve",
+    "Accessory nerve"
+   ],
+   "answer": 0,
+   "explanation": "The nerve comes from the C5 root. The rhomboids pull the medial border of the scapula toward the spine.",
+   "links": []
+  },
+  {
+   "id": "BK28",
+   "type": "sba",
+   "stem": "The suboccipital triangle contains the suboccipital nerve and the:",
+   "options": [
+    "Internal carotid artery",
+    "External jugular vein",
+    "Greater occipital nerve only",
+    "Occipital artery",
+    "Vertebral artery"
+   ],
+   "answer": 4,
+   "explanation": "The artery lies in a groove on the posterior arch of the atlas. The triangle is formed by rectus capitis posterior major and the two oblique muscles.",
+   "links": [
+    "Atlas"
+   ]
   }
  ]
 }

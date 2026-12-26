@@ -346,6 +346,336 @@
     "Celiac trunk",
     "Abdominal aorta"
    ]
+  },
+  {
+   "id": "AB21",
+   "type": "sba",
+   "stem": "Below the arcuate line, the posterior wall of the rectus sheath is formed by:",
+   "options": [
+    "The external oblique",
+    "The aponeurosis of transversus abdominis",
+    "The internal oblique and transversus",
+    "Transversalis fascia only",
+    "The peritoneum and all three aponeuroses"
+   ],
+   "answer": 3,
+   "explanation": "All three aponeuroses pass in front of rectus abdominis below this line. The inferior epigastric vessels enter the sheath here.",
+   "links": []
+  },
+  {
+   "id": "AB22",
+   "type": "sba",
+   "stem": "The deep inguinal ring is an opening in the:",
+   "options": [
+    "External oblique aponeurosis",
+    "Internal oblique",
+    "Conjoint tendon",
+    "Transversalis fascia",
+    "Inguinal ligament"
+   ],
+   "answer": 3,
+   "explanation": "It lies above the middle of the inguinal ligament, lateral to the inferior epigastric vessels. The superficial ring is a gap in the external oblique aponeurosis.",
+   "links": []
+  },
+  {
+   "id": "AB23",
+   "type": "sba",
+   "stem": "A direct inguinal hernia passes through the inguinal triangle, whose lateral border is formed by the:",
+   "options": [
+    "Femoral vein",
+    "Inguinal ligament",
+    "Lacunar ligament",
+    "Rectus abdominis",
+    "Inferior epigastric vessels"
+   ],
+   "answer": 4,
+   "explanation": "The medial border is rectus abdominis and the lower border the inguinal ligament. Direct hernias are acquired and occur mainly in older men.",
+   "links": []
+  },
+  {
+   "id": "AB24",
+   "type": "sba",
+   "stem": "The cremaster muscle and fascia of the spermatic cord come from the:",
+   "options": [
+    "External oblique",
+    "Internal oblique",
+    "Transversalis fascia",
+    "Transversus abdominis",
+    "Peritoneum"
+   ],
+   "answer": 1,
+   "explanation": "The external spermatic fascia comes from external oblique and the internal from transversalis fascia. The genital branch of the genitofemoral nerve supplies cremaster.",
+   "links": []
+  },
+  {
+   "id": "AB25",
+   "type": "sba",
+   "stem": "A perforated ulcer of the posterior wall of the stomach leaks first into the:",
+   "options": [
+    "Greater sac below the liver",
+    "Right paracolic gutter",
+    "Left subphrenic space",
+    "Omental bursa",
+    "Pelvis"
+   ],
+   "answer": 3,
+   "explanation": "The omental bursa (lesser sac) lies behind the stomach and opens to the greater sac through the omental foramen.",
+   "links": []
+  },
+  {
+   "id": "AB26",
+   "type": "sba",
+   "stem": "The greater curvature of the stomach is supplied by the:",
+   "options": [
+    "Splenic and cystic arteries",
+    "Superior and inferior pancreaticoduodenal arteries",
+    "Right and left gastro-omental arteries",
+    "Right and left gastric arteries",
+    "Middle and left colic arteries"
+   ],
+   "answer": 2,
+   "explanation": "The left gastro-omental artery comes from the splenic and the right from the gastroduodenal artery. The short gastric arteries supply the fundus.",
+   "links": []
+  },
+  {
+   "id": "AB27",
+   "type": "sba",
+   "stem": "The major duodenal papilla opens into which part of the duodenum?",
+   "options": [
+    "Third part, lower wall",
+    "First part, anterior wall",
+    "Second part, posteromedial wall",
+    "Fourth part, left wall",
+    "Duodenojejunal flexure"
+   ],
+   "answer": 2,
+   "explanation": "The bile duct and main pancreatic duct open here. It also marks the change from foregut to midgut blood supply.",
+   "links": []
+  },
+  {
+   "id": "AB28",
+   "type": "sba",
+   "stem": "During an operation the surgeon finds the base of the appendix by following the:",
+   "options": [
+    "Right ureter",
+    "Haustra of the ascending colon",
+    "Ileocolic vein",
+    "Taeniae coli of the caecum",
+    "Omental appendices"
+   ],
+   "answer": 3,
+   "explanation": "The three taeniae meet at the base of the appendix. Its tip is most often behind the caecum.",
+   "links": []
+  },
+  {
+   "id": "AB29",
+   "type": "sba",
+   "stem": "A clot blocks the superior mesenteric artery at its origin. Which part keeps its blood supply?",
+   "options": [
+    "Jejunum",
+    "Descending colon",
+    "Ascending colon",
+    "Ileum",
+    "Caecum"
+   ],
+   "answer": 1,
+   "explanation": "The descending colon is supplied by the left colic branch of the inferior mesenteric artery.",
+   "links": []
+  },
+  {
+   "id": "AB30",
+   "type": "sba",
+   "stem": "The marginal artery of the colon is important because it:",
+   "options": [
+    "Joins the branches of the superior and inferior mesenteric arteries",
+    "Supplies the jejunum",
+    "Runs in the root of the mesentery",
+    "Drains to the portal vein",
+    "Supplies the stomach"
+   ],
+   "answer": 0,
+   "explanation": "It can keep the left colon alive when the inferior mesenteric artery is tied.",
+   "links": []
+  },
+  {
+   "id": "AB31",
+   "type": "sba",
+   "stem": "The root of the mesentery of the small intestine crosses, from left to right, the third part of the duodenum, aorta, inferior vena cava and:",
+   "options": [
+    "Left ureter",
+    "Spleen",
+    "Bile duct",
+    "Right ureter",
+    "Left kidney"
+   ],
+   "answer": 3,
+   "explanation": "It runs from the duodenojejunal flexure (left of L2) to the right iliac fossa and is about 15 cm long.",
+   "links": []
+  },
+  {
+   "id": "AB32",
+   "type": "sba",
+   "stem": "Dilated veins around the umbilicus in portal hypertension are due to anastomosis between para-umbilical veins and:",
+   "options": [
+    "Phrenic veins",
+    "Middle rectal veins",
+    "Azygos vein",
+    "Lumbar veins",
+    "Superficial epigastric veins"
+   ],
+   "answer": 4,
+   "explanation": "The other sites are the lower oesophagus, the anal canal and the bare areas of retroperitoneal organs.",
+   "links": []
+  },
+  {
+   "id": "AB33",
+   "type": "sba",
+   "stem": "The porta hepatis transmits the hepatic ducts, hepatic arteries and:",
+   "options": [
+    "Inferior vena cava",
+    "Hepatic veins",
+    "Cystic vein only",
+    "Gastroduodenal artery",
+    "Portal vein"
+   ],
+   "answer": 4,
+   "explanation": "The hepatic veins leave the liver at the back directly into the inferior vena cava, not at the porta.",
+   "links": []
+  },
+  {
+   "id": "AB34",
+   "type": "sba",
+   "stem": "The functional right and left lobes of the liver are divided by a plane through the:",
+   "options": [
+    "Falciform ligament",
+    "Gallbladder fossa and inferior vena cava",
+    "Quadrate lobe",
+    "Ligamentum teres",
+    "Coronary ligament"
+   ],
+   "answer": 1,
+   "explanation": "The middle hepatic vein runs in this plane. Each side has its own branch of the hepatic artery, portal vein and bile duct.",
+   "links": []
+  },
+  {
+   "id": "AB35",
+   "type": "sba",
+   "stem": "To control bleeding from the liver, the surgeon compresses the hepatic artery and portal vein in the:",
+   "options": [
+    "Hepatoduodenal ligament",
+    "Coronary ligament",
+    "Falciform ligament",
+    "Gastrosplenic ligament",
+    "Splenorenal ligament"
+   ],
+   "answer": 0,
+   "explanation": "This is the Pringle manoeuvre. A finger is placed in the omental foramen behind the ligament.",
+   "links": []
+  },
+  {
+   "id": "AB36",
+   "type": "sba",
+   "stem": "A tumour of the head of the pancreas causes painless jaundice because it compresses the:",
+   "options": [
+    "Right hepatic duct",
+    "Cystic duct",
+    "Bile duct",
+    "Accessory pancreatic duct",
+    "Portal vein"
+   ],
+   "answer": 2,
+   "explanation": "The bile duct runs in or behind the head. The gallbladder often becomes large and can be felt.",
+   "links": []
+  },
+  {
+   "id": "AB37",
+   "type": "sba",
+   "stem": "Which vessel runs behind the neck of the pancreas?",
+   "options": [
+    "Left renal vein",
+    "Beginning of the portal vein",
+    "Coeliac trunk",
+    "Splenic artery",
+    "Inferior mesenteric artery"
+   ],
+   "answer": 1,
+   "explanation": "The splenic and superior mesenteric veins join here. The splenic artery runs along the upper border.",
+   "links": []
+  },
+  {
+   "id": "AB38",
+   "type": "sba",
+   "stem": "The left renal vein reaches the inferior vena cava by passing:",
+   "options": [
+    "In front of the superior mesenteric artery",
+    "Behind the aorta at L4",
+    "In front of the aorta, below the superior mesenteric artery",
+    "Above the coeliac trunk",
+    "Behind the inferior vena cava"
+   ],
+   "answer": 2,
+   "explanation": "It receives the left suprarenal and left gonadal veins. Compression between the two arteries is called nutcracker syndrome.",
+   "links": []
+  },
+  {
+   "id": "AB39",
+   "type": "sba",
+   "stem": "From outside inward, the coverings of the kidney are:",
+   "options": [
+    "Renal fascia, pararenal fat, capsule, perirenal fat",
+    "Pararenal fat, renal fascia, perirenal fat, fibrous capsule",
+    "Peritoneum, capsule, renal fascia, fat",
+    "Perirenal fat, renal fascia, pararenal fat, capsule",
+    "Capsule, renal fascia, perirenal fat, pararenal fat"
+   ],
+   "answer": 1,
+   "explanation": "The renal fascia also encloses the suprarenal gland, but a septum separates the gland from the kidney.",
+   "links": []
+  },
+  {
+   "id": "AB40",
+   "type": "sba",
+   "stem": "The posterior relations of the kidney include the diaphragm, psoas major, transversus abdominis and:",
+   "options": [
+    "Quadratus lumborum",
+    "External oblique",
+    "Piriformis",
+    "Iliacus",
+    "Rectus abdominis"
+   ],
+   "answer": 0,
+   "explanation": "The subcostal, iliohypogastric and ilio-inguinal nerves descend behind the kidney. The pleura lies behind its upper part, close to the 12th rib.",
+   "links": []
+  },
+  {
+   "id": "AB41",
+   "type": "sba",
+   "stem": "The femoral nerve in the abdomen appears at which border of psoas major?",
+   "options": [
+    "It does not touch the muscle",
+    "Lateral border",
+    "It pierces the front of the muscle",
+    "Medial border",
+    "Upper border"
+   ],
+   "answer": 1,
+   "explanation": "The obturator nerve appears at the medial border, and the genitofemoral nerve pierces the front of the muscle.",
+   "links": []
+  },
+  {
+   "id": "AB42",
+   "type": "sba",
+   "stem": "The cisterna chyli lies:",
+   "options": [
+    "In front of the inferior vena cava at L4",
+    "In the pelvis on the sacrum",
+    "In the root of the mesentery",
+    "In front of L1 and L2, behind the right crus and to the right of the aorta",
+    "Behind the pancreas head at L3"
+   ],
+   "answer": 3,
+   "explanation": "It receives the lumbar and intestinal lymph trunks and continues as the thoracic duct.",
+   "links": []
   }
  ]
 }

@@ -337,6 +337,444 @@
    "answer": 2,
    "explanation": "The snuffbox is bounded anteriorly (volarly) by abductor pollicis longus and extensor pollicis brevis, and posteriorly by extensor pollicis longus. Its floor is formed by the scaphoid and trapezium, and the radial artery crosses it.",
    "links": []
+  },
+  {
+   "id": "UL21",
+   "type": "sba",
+   "stem": "Which ligament transmits the weight of the upper limb from the scapula to the clavicle?",
+   "options": [
+    "Coraco-acromial ligament",
+    "Costoclavicular ligament",
+    "Coracoclavicular ligament",
+    "Interclavicular ligament",
+    "Coracohumeral ligament"
+   ],
+   "answer": 2,
+   "explanation": "The coracoclavicular ligament (conoid and trapezoid parts) hangs the scapula and limb from the lateral part of the clavicle. When it tears, the shoulder drops and the clavicle stands up (complete acromioclavicular dislocation).",
+   "links": [
+    "Right clavicle",
+    "Right scapula"
+   ]
+  },
+  {
+   "id": "UL22",
+   "type": "sba",
+   "stem": "Infection of the upper outer part of the breast spreads mainly through lymph vessels to the:",
+   "options": [
+    "Parasternal nodes",
+    "Inferior phrenic nodes",
+    "Cubital nodes",
+    "Anterior (pectoral) axillary nodes",
+    "Deep cervical nodes"
+   ],
+   "answer": 3,
+   "explanation": "More than 75% of breast lymph passes to the axillary nodes, first of all to the anterior (pectoral) group. The medial part also drains to parasternal nodes.",
+   "links": []
+  },
+  {
+   "id": "UL23",
+   "type": "sba",
+   "stem": "Dimpling of the skin over a carcinoma of the breast is caused by traction on the:",
+   "options": [
+    "Retromammary space",
+    "Suspensory ligaments of the breast",
+    "Clavipectoral fascia",
+    "Areolar glands",
+    "Lactiferous sinuses"
+   ],
+   "answer": 1,
+   "explanation": "The suspensory (Cooper) ligaments join the dermis to the deep layer of superficial fascia. Tumour and fibrosis shorten them and pull the skin inward.",
+   "links": []
+  },
+  {
+   "id": "UL24",
+   "type": "sba",
+   "stem": "Which structure pierces the clavipectoral fascia?",
+   "options": [
+    "Long thoracic nerve",
+    "Basilic vein",
+    "Subscapular artery",
+    "Axillary nerve",
+    "Cephalic vein"
+   ],
+   "answer": 4,
+   "explanation": "The cephalic vein, thoraco-acromial artery, lateral pectoral nerve and lymph vessels pierce the clavipectoral fascia above pectoralis minor.",
+   "links": []
+  },
+  {
+   "id": "UL25",
+   "type": "sba",
+   "stem": "Pectoralis minor divides the axillary artery into three parts. Which branch arises from the first part?",
+   "options": [
+    "Thoraco-acromial artery",
+    "Superior thoracic artery",
+    "Anterior circumflex humeral artery",
+    "Lateral thoracic artery",
+    "Subscapular artery"
+   ],
+   "answer": 1,
+   "explanation": "The first part has one branch (superior thoracic), the second two (thoraco-acromial, lateral thoracic) and the third three (subscapular, anterior and posterior circumflex humeral).",
+   "links": []
+  },
+  {
+   "id": "UL26",
+   "type": "sba",
+   "stem": "The axillary artery is tied between the thyrocervical trunk and the subscapular artery. Blood still reaches the arm mainly through the:",
+   "options": [
+    "Deep brachial artery",
+    "Anastomosis around the elbow",
+    "Anastomosis around the scapula",
+    "Superficial palmar arch",
+    "Internal thoracic artery alone"
+   ],
+   "answer": 2,
+   "explanation": "The suprascapular and dorsal scapular arteries (from the subclavian) join the circumflex scapular branch of the subscapular artery, so blood flows back into the third part of the axillary artery.",
+   "links": [
+    "Right scapula"
+   ]
+  },
+  {
+   "id": "UL27",
+   "type": "sba",
+   "stem": "Which structure passes through the triangular interval below teres major, with the profunda brachii artery?",
+   "options": [
+    "Ulnar nerve",
+    "Circumflex scapular artery",
+    "Axillary nerve",
+    "Musculocutaneous nerve",
+    "Radial nerve"
+   ],
+   "answer": 4,
+   "explanation": "The quadrangular space transmits the axillary nerve and posterior circumflex humeral artery, and the triangular space the circumflex scapular artery. The radial nerve passes through the lower triangular interval.",
+   "links": []
+  },
+  {
+   "id": "UL28",
+   "type": "sba",
+   "stem": "A patient cannot abduct the arm above the horizontal, and the lateral border of the scapula does not turn upward. Which two muscles rotate the scapula in this movement?",
+   "options": [
+    "Trapezius and serratus anterior",
+    "Latissimus dorsi and teres major",
+    "Pectoralis minor and subclavius",
+    "Rhomboids and levator scapulae",
+    "Deltoid and supraspinatus"
+   ],
+   "answer": 0,
+   "explanation": "The upper and lower fibres of trapezius and the lower fibres of serratus anterior turn the glenoid cavity upward. Rhomboids and levator scapulae turn it downward.",
+   "links": [
+    "Right scapula"
+   ]
+  },
+  {
+   "id": "UL29",
+   "type": "sba",
+   "stem": "Which rotator cuff muscle rotates the arm medially?",
+   "options": [
+    "Subscapularis",
+    "Supraspinatus",
+    "Infraspinatus",
+    "Deltoid",
+    "Teres minor"
+   ],
+   "answer": 0,
+   "explanation": "Subscapularis is inserted into the lesser tubercle and rotates the humerus medially. Infraspinatus and teres minor rotate it laterally.",
+   "links": [
+    "Right subscapularis"
+   ]
+  },
+  {
+   "id": "UL30",
+   "type": "sba",
+   "stem": "Pressure on the suprascapular nerve in the suprascapular notch weakens:",
+   "options": [
+    "Subscapularis and teres major",
+    "Trapezius and levator scapulae",
+    "Supraspinatus and infraspinatus",
+    "Teres minor and deltoid",
+    "Rhomboid major and minor"
+   ],
+   "answer": 2,
+   "explanation": "The nerve (C5, C6) passes under the superior transverse scapular ligament, supplies supraspinatus, then winds round the spinoglenoid notch to infraspinatus.",
+   "links": [
+    "Right supraspinatus",
+    "Right infraspinatus muscle"
+   ]
+  },
+  {
+   "id": "UL31",
+   "type": "sba",
+   "stem": "The musculocutaneous nerve is cut. Besides weak flexion of the elbow, where is feeling lost?",
+   "options": [
+    "Lateral side of the upper arm",
+    "Lateral side of the forearm",
+    "Back of the hand",
+    "Medial side of the forearm",
+    "Palm over the thenar eminence"
+   ],
+   "answer": 1,
+   "explanation": "After it supplies coracobrachialis, biceps and brachialis, the nerve continues as the lateral cutaneous nerve of the forearm.",
+   "links": []
+  },
+  {
+   "id": "UL32",
+   "type": "sba",
+   "stem": "In the cubital fossa the order of the main structures from lateral to medial is:",
+   "options": [
+    "Median nerve, biceps tendon, ulnar nerve",
+    "Radial artery, ulnar nerve, biceps tendon",
+    "Median nerve, brachial artery, biceps tendon",
+    "Brachial artery, biceps tendon, median nerve",
+    "Biceps tendon, brachial artery, median nerve"
+   ],
+   "answer": 4,
+   "explanation": "The bicipital aponeurosis covers the artery and the nerve and separates them from the median cubital vein. The radial nerve lies deep to brachioradialis.",
+   "links": []
+  },
+  {
+   "id": "UL33",
+   "type": "sba",
+   "stem": "Which muscle forms most of the floor of the cubital fossa together with supinator?",
+   "options": [
+    "Biceps brachii",
+    "Anconeus",
+    "Pronator teres",
+    "Brachialis",
+    "Coracobrachialis"
+   ],
+   "answer": 3,
+   "explanation": "Brachialis and supinator form the floor. Pronator teres is the medial border and brachioradialis the lateral border.",
+   "links": []
+  },
+  {
+   "id": "UL34",
+   "type": "sba",
+   "stem": "The median nerve enters the forearm between the two heads of:",
+   "options": [
+    "Flexor carpi ulnaris",
+    "Supinator",
+    "Pronator teres",
+    "Biceps brachii",
+    "Flexor digitorum superficialis only"
+   ],
+   "answer": 2,
+   "explanation": "The nerve then runs deep to flexor digitorum superficialis. The ulnar nerve enters between the heads of flexor carpi ulnaris, and the deep branch of the radial nerve pierces supinator.",
+   "links": []
+  },
+  {
+   "id": "UL35",
+   "type": "sba",
+   "stem": "A patient can extend the wrist, but it turns to the radial side, and the fingers do not extend at the metacarpophalangeal joints. Feeling is normal. The lesion is in the:",
+   "options": [
+    "Median nerve at the elbow",
+    "Radial nerve in the axilla",
+    "Deep branch of the radial nerve (posterior interosseous)",
+    "Superficial branch of the radial nerve",
+    "Ulnar nerve at the wrist"
+   ],
+   "answer": 2,
+   "explanation": "Extensor carpi radialis longus is supplied above the deep branch, so wrist extension remains with radial deviation. The deep branch has no skin supply.",
+   "links": []
+  },
+  {
+   "id": "UL36",
+   "type": "sba",
+   "stem": "Which tendon turns round the dorsal tubercle of the radius?",
+   "options": [
+    "Abductor pollicis longus",
+    "Extensor indicis",
+    "Extensor carpi ulnaris",
+    "Extensor carpi radialis longus",
+    "Extensor pollicis longus"
+   ],
+   "answer": 4,
+   "explanation": "The tubercle works as a pulley, so the tendon reaches the thumb obliquely. It may rupture after a fracture of the distal radius.",
+   "links": [
+    "Right radius"
+   ]
+  },
+  {
+   "id": "UL37",
+   "type": "sba",
+   "stem": "Pain on ulnar deviation with the thumb held in the fist (Finkelstein test) shows inflammation of the sheath of:",
+   "options": [
+    "Extensor carpi radialis longus and brevis",
+    "Extensor pollicis longus",
+    "Flexor pollicis longus",
+    "Abductor pollicis longus and extensor pollicis brevis",
+    "Extensor digiti minimi"
+   ],
+   "answer": 3,
+   "explanation": "These two tendons share the first compartment of the extensor retinaculum (de Quervain tenosynovitis).",
+   "links": []
+  },
+  {
+   "id": "UL38",
+   "type": "sba",
+   "stem": "A patient can bend the proximal interphalangeal joint of the middle finger when the other fingers are held straight. Which muscle is being tested?",
+   "options": [
+    "Flexor digitorum superficialis",
+    "Palmaris longus",
+    "Flexor digitorum profundus",
+    "Lumbricals",
+    "Palmar interossei"
+   ],
+   "answer": 0,
+   "explanation": "Holding the other fingers straight blocks flexor digitorum profundus, whose tendons to the medial fingers act together. Only superficialis can then bend the proximal joint.",
+   "links": []
+  },
+  {
+   "id": "UL39",
+   "type": "sba",
+   "stem": "The common flexor sheath (ulnar bursa) usually continues without a break to the sheath of which finger?",
+   "options": [
+    "Little finger",
+    "Thumb",
+    "Middle finger",
+    "Index finger",
+    "Ring finger"
+   ],
+   "answer": 0,
+   "explanation": "Infection in the sheath of the little finger can therefore spread to the palm and wrist. The sheath of the thumb continues as the radial bursa.",
+   "links": []
+  },
+  {
+   "id": "UL40",
+   "type": "sba",
+   "stem": "The recurrent branch of the median nerve supplies:",
+   "options": [
+    "The three thenar muscles",
+    "The hypothenar muscles",
+    "All lumbricals",
+    "Adductor pollicis",
+    "The palmar interossei"
+   ],
+   "answer": 0,
+   "explanation": "It supplies opponens pollicis, abductor pollicis brevis and the superficial head of flexor pollicis brevis. It is superficial and easily cut at the thenar eminence.",
+   "links": []
+  },
+  {
+   "id": "UL41",
+   "type": "sba",
+   "stem": "Abduction of the fingers away from the middle finger is done by the:",
+   "options": [
+    "Extensor digitorum",
+    "Palmar interossei",
+    "Lumbricals",
+    "Dorsal interossei",
+    "Flexor digitorum superficialis"
+   ],
+   "answer": 3,
+   "explanation": "Remember DAB and PAD: dorsal interossei abduct, palmar interossei adduct. All are supplied by the deep branch of the ulnar nerve (T1).",
+   "links": []
+  },
+  {
+   "id": "UL42",
+   "type": "sba",
+   "stem": "The deep palmar arch is formed mainly by the:",
+   "options": [
+    "Ulnar artery",
+    "Radial artery",
+    "Anterior interosseous artery",
+    "Posterior interosseous artery",
+    "Median artery"
+   ],
+   "answer": 1,
+   "explanation": "The radial artery enters the palm between the heads of the first dorsal interosseous and is completed by the deep branch of the ulnar artery.",
+   "links": []
+  },
+  {
+   "id": "UL43",
+   "type": "sba",
+   "stem": "A cut over the front of the wrist at the pisiform is most likely to injure the:",
+   "options": [
+    "Radial artery",
+    "Median nerve",
+    "Radial nerve",
+    "Anterior interosseous nerve",
+    "Ulnar nerve and artery"
+   ],
+   "answer": 4,
+   "explanation": "They cross in front of the flexor retinaculum, beside the pisiform, and enter the ulnar (Guyon) canal.",
+   "links": [
+    "Right pisiform"
+   ]
+  },
+  {
+   "id": "UL44",
+   "type": "sba",
+   "stem": "Injury to the lower trunk of the brachial plexus (C8, T1), as when a falling person grasps a branch, produces:",
+   "options": [
+    "Winged scapula only",
+    "Wrist drop only",
+    "Loss of flexion at the elbow",
+    "Claw hand with loss of feeling on the medial side of the hand and forearm",
+    "Arm in the waiter's tip position"
+   ],
+   "answer": 3,
+   "explanation": "Klumpke palsy paralyses the small muscles of the hand. Horner syndrome is added when the T1 root is torn near the spinal cord.",
+   "links": []
+  },
+  {
+   "id": "UL45",
+   "type": "sba",
+   "stem": "Which nerve lies on the medial side of the axillary artery between the artery and the vein?",
+   "options": [
+    "Lateral root of the median nerve",
+    "Radial nerve",
+    "Musculocutaneous nerve",
+    "Ulnar nerve",
+    "Axillary nerve"
+   ],
+   "answer": 3,
+   "explanation": "The ulnar nerve comes from the medial cord and descends between the axillary artery and vein.",
+   "links": []
+  },
+  {
+   "id": "UL46",
+   "type": "sba",
+   "stem": "The skin over the tip of the middle finger is supplied by which spinal segment?",
+   "options": [
+    "C5",
+    "T1",
+    "C6",
+    "C8",
+    "C7"
+   ],
+   "answer": 4,
+   "explanation": "C6 supplies the thumb, C7 the middle finger, C8 the little finger and T1 the medial side of the forearm.",
+   "links": []
+  },
+  {
+   "id": "UL47",
+   "type": "sba",
+   "stem": "Which joint is the only true bony joint between the upper limb and the trunk?",
+   "options": [
+    "Scapulothoracic joint",
+    "Sternoclavicular joint",
+    "Acromioclavicular joint",
+    "Shoulder joint",
+    "First sternocostal joint"
+   ],
+   "answer": 1,
+   "explanation": "It has an articular disc, and the strong costoclavicular ligament holds it. Dislocation is rare because the clavicle breaks first.",
+   "links": [
+    "Right clavicle"
+   ]
+  },
+  {
+   "id": "UL48",
+   "type": "sba",
+   "stem": "Which part of the capsule of the shoulder joint is weakest?",
+   "options": [
+    "Inferior part",
+    "All parts are equal",
+    "Superior part",
+    "Posterior part",
+    "Anterior part"
+   ],
+   "answer": 0,
+   "explanation": "The rotator cuff covers the front, top and back of the joint but not the lower part. The head therefore leaves the socket below and then moves forward.",
+   "links": []
   }
  ]
 }

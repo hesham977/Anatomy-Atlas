@@ -350,6 +350,432 @@
     "Right femoral artery",
     "Left femoral artery"
    ]
+  },
+  {
+   "id": "LL21",
+   "type": "sba",
+   "stem": "The angle between the neck and the shaft of the femur in an adult is about 125 degrees. When this angle becomes smaller the deformity is called:",
+   "options": [
+    "Genu varum",
+    "Genu valgum",
+    "Coxa vara",
+    "Hallux valgus",
+    "Coxa valga"
+   ],
+   "answer": 2,
+   "explanation": "In coxa vara the limb is shorter and abduction is limited. In coxa valga the angle is larger.",
+   "links": [
+    "Right femur"
+   ]
+  },
+  {
+   "id": "LL22",
+   "type": "sba",
+   "stem": "Avulsion of the ischial tuberosity in a sprinter is caused by the pull of the:",
+   "options": [
+    "Gluteus maximus",
+    "Iliopsoas",
+    "Quadriceps",
+    "Sartorius",
+    "Hamstrings"
+   ],
+   "answer": 4,
+   "explanation": "Semitendinosus, semimembranosus and the long head of biceps femoris arise from the tuberosity.",
+   "links": [
+    "Right hip bone"
+   ]
+  },
+  {
+   "id": "LL23",
+   "type": "sba",
+   "stem": "Which muscle is inserted into the lesser trochanter and is the strongest flexor of the hip?",
+   "options": [
+    "Rectus femoris",
+    "Sartorius",
+    "Iliopsoas",
+    "Tensor fasciae latae",
+    "Pectineus"
+   ],
+   "answer": 2,
+   "explanation": "A psoas abscess follows this muscle from the lumbar vertebrae to a swelling in the femoral triangle.",
+   "links": []
+  },
+  {
+   "id": "LL24",
+   "type": "sba",
+   "stem": "From lateral to medial, the structures below the inguinal ligament are the femoral:",
+   "options": [
+    "Nerve, artery, vein, canal",
+    "Canal, vein, artery, nerve",
+    "Artery, nerve, vein, canal",
+    "Vein, artery, nerve, canal",
+    "Artery, vein, nerve, canal"
+   ],
+   "answer": 0,
+   "explanation": "The femoral sheath covers the artery, vein and canal, but not the nerve.",
+   "links": []
+  },
+  {
+   "id": "LL25",
+   "type": "sba",
+   "stem": "The femoral ring is bounded medially by the:",
+   "options": [
+    "Inguinal ligament",
+    "Femoral vein",
+    "Femoral nerve",
+    "Lacunar ligament",
+    "Pectineal ligament"
+   ],
+   "answer": 3,
+   "explanation": "The sharp edge of the lacunar ligament may strangulate a femoral hernia. An abnormal obturator artery may lie on it and is in danger during surgery.",
+   "links": []
+  },
+  {
+   "id": "LL26",
+   "type": "sba",
+   "stem": "Which nerve passes through the adductor canal and then becomes superficial to supply the skin on the medial side of the leg?",
+   "options": [
+    "Tibial nerve",
+    "Saphenous nerve",
+    "Obturator nerve",
+    "Sural nerve",
+    "Deep fibular nerve"
+   ],
+   "answer": 1,
+   "explanation": "It is a branch of the femoral nerve and runs with the great saphenous vein in the leg. The nerve to vastus medialis is also in the canal.",
+   "links": []
+  },
+  {
+   "id": "LL27",
+   "type": "sba",
+   "stem": "The femoral artery becomes the popliteal artery when it passes through an opening in the:",
+   "options": [
+    "Soleus",
+    "Biceps femoris",
+    "Adductor magnus",
+    "Adductor longus",
+    "Vastus medialis"
+   ],
+   "answer": 2,
+   "explanation": "The adductor hiatus lies between the adductor part of the muscle and the femur.",
+   "links": [
+    "Right femur"
+   ]
+  },
+  {
+   "id": "LL28",
+   "type": "sba",
+   "stem": "Which artery gives the perforating branches that supply the back of the thigh?",
+   "options": [
+    "Inferior gluteal artery",
+    "Descending genicular artery",
+    "Profunda femoris artery",
+    "Popliteal artery",
+    "Obturator artery"
+   ],
+   "answer": 2,
+   "explanation": "The perforating arteries pass through adductor magnus close to the femur and join the cruciate anastomosis above.",
+   "links": []
+  },
+  {
+   "id": "LL29",
+   "type": "sba",
+   "stem": "The key to the gluteal region, from which nerves and vessels leave above and below, is the:",
+   "options": [
+    "Piriformis",
+    "Gluteus minimus",
+    "Gemellus superior",
+    "Quadratus femoris",
+    "Obturator internus"
+   ],
+   "answer": 0,
+   "explanation": "The superior gluteal nerve and vessels leave above piriformis. The sciatic, inferior gluteal and pudendal nerves leave below it.",
+   "links": []
+  },
+  {
+   "id": "LL30",
+   "type": "sba",
+   "stem": "Which structure leaves the pelvis by the greater sciatic foramen and enters the perineum by the lesser sciatic foramen?",
+   "options": [
+    "Sciatic nerve",
+    "Posterior cutaneous nerve of the thigh",
+    "Pudendal nerve",
+    "Inferior gluteal nerve",
+    "Obturator nerve"
+   ],
+   "answer": 2,
+   "explanation": "The pudendal nerve and internal pudendal vessels hook round the ischial spine and the sacrospinous ligament.",
+   "links": [
+    "Right hip bone"
+   ]
+  },
+  {
+   "id": "LL31",
+   "type": "sba",
+   "stem": "A patient has difficulty climbing stairs and rising from a chair, but walks almost normally on flat ground. Which nerve is injured?",
+   "options": [
+    "Inferior gluteal nerve",
+    "Superior gluteal nerve",
+    "Obturator nerve",
+    "Femoral nerve",
+    "Common fibular nerve"
+   ],
+   "answer": 0,
+   "explanation": "It supplies gluteus maximus, the strong extensor of the hip that is needed for climbing and rising but little in quiet walking.",
+   "links": []
+  },
+  {
+   "id": "LL32",
+   "type": "sba",
+   "stem": "All the hamstrings are supplied by the tibial part of the sciatic nerve except the:",
+   "options": [
+    "Short head of biceps femoris",
+    "Semitendinosus",
+    "Long head of biceps femoris",
+    "Hamstring part of adductor magnus",
+    "Semimembranosus"
+   ],
+   "answer": 0,
+   "explanation": "The short head arises from the linea aspera, crosses only the knee and is supplied by the common fibular part.",
+   "links": []
+  },
+  {
+   "id": "LL33",
+   "type": "sba",
+   "stem": "The deepest of the main structures in the popliteal fossa is the:",
+   "options": [
+    "Small saphenous vein",
+    "Popliteal artery",
+    "Common fibular nerve",
+    "Tibial nerve",
+    "Popliteal vein"
+   ],
+   "answer": 1,
+   "explanation": "The artery lies on the femur and the capsule of the knee joint. A supracondylar fracture of the femur may injure it.",
+   "links": [
+    "Right femur"
+   ]
+  },
+  {
+   "id": "LL34",
+   "type": "sba",
+   "stem": "Foot drop with loss of feeling only in the cleft between the first and second toes indicates injury to the:",
+   "options": [
+    "Saphenous nerve",
+    "Deep fibular nerve",
+    "Sural nerve",
+    "Superficial fibular nerve",
+    "Tibial nerve"
+   ],
+   "answer": 1,
+   "explanation": "The deep fibular nerve supplies the anterior compartment of the leg and the skin of the first cleft. The superficial nerve supplies the lateral compartment and most of the dorsum.",
+   "links": []
+  },
+  {
+   "id": "LL35",
+   "type": "sba",
+   "stem": "Severe pain in the front of the leg after a fracture of the tibia, worse on passive bending of the toes, with tense muscles, suggests compartment syndrome. Which nerve is compressed?",
+   "options": [
+    "Superficial fibular nerve",
+    "Deep fibular nerve",
+    "Saphenous nerve",
+    "Sural nerve",
+    "Tibial nerve"
+   ],
+   "answer": 1,
+   "explanation": "The anterior compartment has stiff walls. Its fascia must be opened early, before the muscle and nerve die.",
+   "links": [
+    "Right tibia"
+   ]
+  },
+  {
+   "id": "LL36",
+   "type": "sba",
+   "stem": "Fibularis longus is inserted into the:",
+   "options": [
+    "Tuberosity of the fifth metatarsal",
+    "Navicular tuberosity",
+    "Base of the first metatarsal and medial cuneiform",
+    "Calcaneal tuberosity",
+    "Base of the second metatarsal only"
+   ],
+   "answer": 2,
+   "explanation": "Its tendon crosses the sole in the groove of the cuboid and supports the transverse arch. Fibularis brevis goes to the fifth metatarsal.",
+   "links": []
+  },
+  {
+   "id": "LL37",
+   "type": "sba",
+   "stem": "The order of the structures behind the medial malleolus from front to back is tibialis posterior, flexor digitorum longus, posterior tibial vessels, tibial nerve and:",
+   "options": [
+    "Flexor hallucis longus",
+    "Fibularis longus",
+    "Extensor hallucis longus",
+    "Plantaris",
+    "Tibialis anterior"
+   ],
+   "answer": 0,
+   "explanation": "The flexor retinaculum covers them. Pressure on the tibial nerve here causes tarsal tunnel syndrome.",
+   "links": []
+  },
+  {
+   "id": "LL38",
+   "type": "sba",
+   "stem": "Which vein ascends behind the lateral malleolus and usually ends in the popliteal vein?",
+   "options": [
+    "Accessory saphenous vein",
+    "Fibular vein",
+    "Anterior tibial vein",
+    "Small saphenous vein",
+    "Great saphenous vein"
+   ],
+   "answer": 3,
+   "explanation": "The sural nerve runs with it, so the nerve may be injured when the vein is removed.",
+   "links": []
+  },
+  {
+   "id": "LL39",
+   "type": "sba",
+   "stem": "In the calf, blood is pumped from superficial to deep veins through perforating veins. Varicose veins develop when:",
+   "options": [
+    "The arteries are narrow",
+    "The valves of the perforating or saphenous veins fail",
+    "The deep fascia is tight",
+    "The lymph vessels are blocked",
+    "The deep veins have too many valves"
+   ],
+   "answer": 1,
+   "explanation": "Blood then flows back from deep to superficial veins, which become wide and tortuous.",
+   "links": []
+  },
+  {
+   "id": "LL40",
+   "type": "sba",
+   "stem": "The first layer of muscles in the sole contains abductor hallucis, abductor digiti minimi and:",
+   "options": [
+    "Flexor digitorum brevis",
+    "Flexor hallucis brevis",
+    "Plantar interossei",
+    "Flexor accessorius",
+    "Adductor hallucis"
+   ],
+   "answer": 0,
+   "explanation": "The second layer has the long tendons, flexor accessorius (quadratus plantae) and lumbricals. The third has flexor hallucis brevis, adductor hallucis and flexor digiti minimi brevis.",
+   "links": []
+  },
+  {
+   "id": "LL41",
+   "type": "sba",
+   "stem": "Which nerve supplies most of the small muscles of the sole?",
+   "options": [
+    "Medial plantar nerve",
+    "Sural nerve",
+    "Deep fibular nerve",
+    "Lateral plantar nerve",
+    "Saphenous nerve"
+   ],
+   "answer": 3,
+   "explanation": "The medial plantar nerve supplies only abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical.",
+   "links": []
+  },
+  {
+   "id": "LL42",
+   "type": "sba",
+   "stem": "Heel pain that is worst with the first steps in the morning is typical of inflammation of the:",
+   "options": [
+    "Long plantar ligament",
+    "Deltoid ligament",
+    "Calcaneal tendon",
+    "Plantar aponeurosis",
+    "Spring ligament"
+   ],
+   "answer": 3,
+   "explanation": "The pain is felt at the medial process of the calcaneal tuberosity, where the aponeurosis is attached.",
+   "links": [
+    "Right calcaneus"
+   ]
+  },
+  {
+   "id": "LL43",
+   "type": "sba",
+   "stem": "A strong eversion of the ankle most often pulls off the:",
+   "options": [
+    "Lateral malleolus tip",
+    "Base of the first metatarsal",
+    "Tuberosity of the fifth metatarsal",
+    "Medial malleolus",
+    "Head of the talus"
+   ],
+   "answer": 3,
+   "explanation": "The deltoid ligament is so strong that the bone breaks before it tears (Pott fracture).",
+   "links": [
+    "Right tibia"
+   ]
+  },
+  {
+   "id": "LL44",
+   "type": "sba",
+   "stem": "The posterior cruciate ligament prevents the:",
+   "options": [
+    "Knee from bending sideways",
+    "Patella from moving laterally",
+    "Lateral meniscus from turning",
+    "Tibia from moving backward on the femur",
+    "Tibia from moving forward on the femur"
+   ],
+   "answer": 3,
+   "explanation": "It is the stronger cruciate ligament. It is injured when the front of the tibia hits the dashboard with the knee bent.",
+   "links": [
+    "Right femur",
+    "Right tibia"
+   ]
+  },
+  {
+   "id": "LL45",
+   "type": "sba",
+   "stem": "Which meniscus moves more freely, partly because popliteus is attached to it?",
+   "options": [
+    "Lateral meniscus",
+    "Only the anterior horn of the medial",
+    "Medial meniscus",
+    "Both equally",
+    "Neither moves"
+   ],
+   "answer": 0,
+   "explanation": "The medial meniscus is fixed to the tibial collateral ligament and is therefore torn more often.",
+   "links": []
+  },
+  {
+   "id": "LL46",
+   "type": "sba",
+   "stem": "The dermatome over the lateral malleolus, lateral border and sole of the foot is:",
+   "options": [
+    "S3",
+    "S1",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "answer": 1,
+   "explanation": "L4 covers the medial side of the leg and L5 the dorsum of the foot and great toe. The ankle jerk tests S1 and S2.",
+   "links": []
+  },
+  {
+   "id": "LL47",
+   "type": "sba",
+   "stem": "Blood reaches the body of the talus mainly through its neck, so a fracture of the talar neck may cause:",
+   "options": [
+    "Rupture of the plantar aponeurosis",
+    "Avascular necrosis of the body of the talus",
+    "Injury of the sural nerve",
+    "Loss of the dorsalis pedis pulse",
+    "Necrosis of the calcaneus"
+   ],
+   "answer": 1,
+   "explanation": "The vessels run backward through the neck. No muscle is attached to the talus, so its blood supply is limited.",
+   "links": [
+    "Right talus"
+   ]
   }
  ]
 }

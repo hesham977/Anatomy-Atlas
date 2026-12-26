@@ -292,6 +292,368 @@
    "answer": 2,
    "explanation": "The handle of the malleus is attached to the tympanic membrane; the incus links it to the stapes, whose footplate sits in the oval window. Tensor tympani (V3) and stapedius (VII) damp their movement.",
    "links": []
+  },
+  {
+   "id": "HD21",
+   "type": "sba",
+   "stem": "The layer of the scalp in which bleeding and infection spread easily (the dangerous area) is the:",
+   "options": [
+    "Pericranium",
+    "Skin",
+    "Epicranial aponeurosis",
+    "Dense connective tissue",
+    "Loose areolar tissue"
+   ],
+   "answer": 4,
+   "explanation": "Emissary veins pass through this layer and can carry infection to the intracranial sinuses.",
+   "links": []
+  },
+  {
+   "id": "HD22",
+   "type": "sba",
+   "stem": "Wounds of the scalp bleed freely because:",
+   "options": [
+    "The vessels are held open by the dense connective tissue",
+    "The blood does not clot",
+    "The aponeurosis has large arteries",
+    "There are no veins in the scalp",
+    "The pericranium is very vascular"
+   ],
+   "answer": 0,
+   "explanation": "The cut ends cannot contract. The scalp has a rich supply from both external and internal carotid arteries.",
+   "links": []
+  },
+  {
+   "id": "HD23",
+   "type": "sba",
+   "stem": "Which muscle of the cheek is pierced by the parotid duct?",
+   "options": [
+    "Orbicularis oris",
+    "Risorius",
+    "Medial pterygoid",
+    "Buccinator",
+    "Masseter"
+   ],
+   "answer": 3,
+   "explanation": "The duct crosses masseter, turns inward round its front border and opens opposite the upper second molar tooth.",
+   "links": []
+  },
+  {
+   "id": "HD24",
+   "type": "sba",
+   "stem": "The buccinator is supplied by the:",
+   "options": [
+    "Glossopharyngeal nerve",
+    "Buccal branch of the mandibular nerve",
+    "Hypoglossal nerve",
+    "Maxillary nerve",
+    "Buccal branch of the facial nerve"
+   ],
+   "answer": 4,
+   "explanation": "The buccal branch of the mandibular nerve is sensory: it supplies the skin and mucosa of the cheek but not the muscle.",
+   "links": []
+  },
+  {
+   "id": "HD25",
+   "type": "sba",
+   "stem": "The sensory supply of the skin over the angle of the mandible is from the:",
+   "options": [
+    "Facial nerve",
+    "Mental nerve",
+    "Great auricular nerve",
+    "Auriculotemporal nerve",
+    "Buccal nerve"
+   ],
+   "answer": 2,
+   "explanation": "It comes from C2 and C3 and is the only part of the face not supplied by the trigeminal nerve.",
+   "links": []
+  },
+  {
+   "id": "HD26",
+   "type": "sba",
+   "stem": "The ophthalmic artery enters the orbit through the:",
+   "options": [
+    "Optic canal",
+    "Inferior orbital fissure",
+    "Infra-orbital foramen",
+    "Superior orbital fissure",
+    "Ethmoidal foramen"
+   ],
+   "answer": 0,
+   "explanation": "It runs with the optic nerve. Its central retinal branch is an end artery, and its block causes sudden blindness.",
+   "links": []
+  },
+  {
+   "id": "HD27",
+   "type": "sba",
+   "stem": "All of these pass through the superior orbital fissure except the:",
+   "options": [
+    "Abducens nerve",
+    "Ophthalmic nerve branches",
+    "Trochlear nerve",
+    "Oculomotor nerve",
+    "Optic nerve"
+   ],
+   "answer": 4,
+   "explanation": "The optic nerve passes through the optic canal. The superior ophthalmic vein also leaves through or near the fissure.",
+   "links": []
+  },
+  {
+   "id": "HD28",
+   "type": "sba",
+   "stem": "The lacrimal gland receives its secretomotor fibres from the facial nerve through which ganglion?",
+   "options": [
+    "Otic ganglion",
+    "Ciliary ganglion",
+    "Pterygopalatine ganglion",
+    "Geniculate ganglion (synapse)",
+    "Submandibular ganglion"
+   ],
+   "answer": 2,
+   "explanation": "The preganglionic fibres run in the greater petrosal nerve. The fibres then join the zygomatic and lacrimal nerves.",
+   "links": []
+  },
+  {
+   "id": "HD29",
+   "type": "sba",
+   "stem": "Tears drain from the lacrimal sac through the nasolacrimal duct to the:",
+   "options": [
+    "Sphenoethmoidal recess",
+    "Nasopharynx",
+    "Inferior nasal meatus",
+    "Middle nasal meatus",
+    "Superior nasal meatus"
+   ],
+   "answer": 2,
+   "explanation": "This is why the nose runs when one cries. The maxillary, frontal and anterior ethmoidal sinuses open into the middle meatus.",
+   "links": []
+  },
+  {
+   "id": "HD30",
+   "type": "sba",
+   "stem": "A fracture of the cribriform plate typically causes:",
+   "options": [
+    "Double vision only",
+    "Paralysis of the tongue",
+    "Loss of taste",
+    "Loss of smell and leakage of cerebrospinal fluid from the nose",
+    "Deafness"
+   ],
+   "answer": 3,
+   "explanation": "The olfactory nerve fibres pass through the plate and tear easily, together with the dura.",
+   "links": []
+  },
+  {
+   "id": "HD31",
+   "type": "sba",
+   "stem": "Which foramen transmits the middle meningeal artery?",
+   "options": [
+    "Foramen ovale",
+    "Foramen rotundum",
+    "Stylomastoid foramen",
+    "Foramen spinosum",
+    "Foramen lacerum"
+   ],
+   "answer": 3,
+   "explanation": "Its anterior branch crosses the inner surface of the pterion. The mandibular nerve passes through the foramen ovale and the maxillary nerve through the foramen rotundum.",
+   "links": []
+  },
+  {
+   "id": "HD32",
+   "type": "sba",
+   "stem": "The facial nerve leaves the skull through the:",
+   "options": [
+    "Stylomastoid foramen",
+    "Jugular foramen",
+    "Internal acoustic meatus",
+    "Foramen ovale",
+    "Petrotympanic fissure"
+   ],
+   "answer": 0,
+   "explanation": "It enters the temporal bone at the internal acoustic meatus. The chorda tympani leaves by the petrotympanic fissure.",
+   "links": []
+  },
+  {
+   "id": "HD33",
+   "type": "sba",
+   "stem": "The secretomotor fibres to the parotid gland synapse in the:",
+   "options": [
+    "Pterygopalatine ganglion",
+    "Superior cervical ganglion",
+    "Otic ganglion",
+    "Ciliary ganglion",
+    "Submandibular ganglion"
+   ],
+   "answer": 2,
+   "explanation": "They come from the glossopharyngeal nerve through the lesser petrosal nerve and reach the gland with the auriculotemporal nerve.",
+   "links": []
+  },
+  {
+   "id": "HD34",
+   "type": "sba",
+   "stem": "Sweating over the cheek during meals after parotid surgery (Frey syndrome) is caused by wrong regrowth of fibres of the:",
+   "options": [
+    "Auriculotemporal nerve",
+    "Facial nerve",
+    "Mental nerve",
+    "Buccal nerve",
+    "Great auricular nerve"
+   ],
+   "answer": 0,
+   "explanation": "Parasympathetic fibres that were cut in the gland grow into the sweat glands of the skin.",
+   "links": []
+  },
+  {
+   "id": "HD35",
+   "type": "sba",
+   "stem": "Within the parotid gland the most superficial of the main structures is the:",
+   "options": [
+    "Retromandibular vein",
+    "Facial nerve",
+    "Maxillary artery",
+    "Superficial temporal artery",
+    "External carotid artery"
+   ],
+   "answer": 1,
+   "explanation": "From superficial to deep: facial nerve, retromandibular vein, external carotid artery.",
+   "links": []
+  },
+  {
+   "id": "HD36",
+   "type": "sba",
+   "stem": "Which muscle pulls the mandible backward?",
+   "options": [
+    "Digastric (anterior belly) only",
+    "Masseter (superficial part)",
+    "Lateral pterygoid",
+    "Posterior fibres of temporalis",
+    "Medial pterygoid"
+   ],
+   "answer": 3,
+   "explanation": "Lateral pterygoid pulls it forward. Temporalis, masseter and medial pterygoid close the mouth.",
+   "links": []
+  },
+  {
+   "id": "HD37",
+   "type": "sba",
+   "stem": "For an inferior alveolar nerve block the solution is placed near the:",
+   "options": [
+    "Angle of the mandible",
+    "Coronoid process tip",
+    "Mandibular foramen",
+    "Foramen ovale",
+    "Mental foramen"
+   ],
+   "answer": 2,
+   "explanation": "The lower teeth, lower lip and chin become numb. The lingual nerve, just in front, is often blocked too.",
+   "links": [
+    "Mandible"
+   ]
+  },
+  {
+   "id": "HD38",
+   "type": "sba",
+   "stem": "The lingual nerve is in danger during removal of the lower third molar. Injury causes loss of:",
+   "options": [
+    "Taste on the posterior third",
+    "Sensation of the lower lip",
+    "Sensation of the palate",
+    "Movement of the tongue",
+    "General sensation and taste on the anterior two-thirds of the tongue"
+   ],
+   "answer": 4,
+   "explanation": "The chorda tympani has joined the lingual nerve by this point, so taste is also lost.",
+   "links": []
+  },
+  {
+   "id": "HD39",
+   "type": "sba",
+   "stem": "All the muscles of the tongue are supplied by the hypoglossal nerve except:",
+   "options": [
+    "Styloglossus",
+    "Genioglossus",
+    "Palatoglossus",
+    "Hyoglossus",
+    "Superior longitudinal muscle"
+   ],
+   "answer": 2,
+   "explanation": "Palatoglossus is supplied by the pharyngeal plexus (vagus).",
+   "links": []
+  },
+  {
+   "id": "HD40",
+   "type": "sba",
+   "stem": "Lymph from the tip of the tongue drains first to the:",
+   "options": [
+    "Retropharyngeal nodes",
+    "Submandibular nodes",
+    "Submental nodes",
+    "Superior deep cervical nodes",
+    "Parotid nodes"
+   ],
+   "answer": 2,
+   "explanation": "The sides drain to submandibular nodes and the back third to deep cervical nodes of both sides.",
+   "links": []
+  },
+  {
+   "id": "HD41",
+   "type": "sba",
+   "stem": "All the muscles of the soft palate are supplied by the pharyngeal plexus except the:",
+   "options": [
+    "Palatopharyngeus",
+    "Palatoglossus",
+    "Tensor veli palatini",
+    "Musculus uvulae",
+    "Levator veli palatini"
+   ],
+   "answer": 2,
+   "explanation": "Tensor veli palatini is supplied by the mandibular nerve. It turns round the pterygoid hamulus and opens the auditory tube in swallowing.",
+   "links": []
+  },
+  {
+   "id": "HD42",
+   "type": "sba",
+   "stem": "In a lesion of the left vagus nerve, on saying Ah the uvula moves to the:",
+   "options": [
+    "Midline and forward",
+    "Right",
+    "Left",
+    "Left and downward",
+    "It does not matter"
+   ],
+   "answer": 1,
+   "explanation": "The healthy right levator veli palatini pulls the uvula to its own side, away from the lesion.",
+   "links": []
+  },
+  {
+   "id": "HD43",
+   "type": "sba",
+   "stem": "Infection of the middle ear can reach the mastoid air cells through the:",
+   "options": [
+    "Round window",
+    "Auditory tube",
+    "Aditus to the mastoid antrum",
+    "Oval window",
+    "Internal acoustic meatus"
+   ],
+   "answer": 2,
+   "explanation": "The roof of the middle ear is the thin tegmen tympani, through which infection may reach the middle cranial fossa.",
+   "links": []
+  },
+  {
+   "id": "HD44",
+   "type": "sba",
+   "stem": "Loud sounds are painful (hyperacusis) after a facial nerve lesion because of paralysis of the:",
+   "options": [
+    "Buccinator",
+    "Tensor veli palatini",
+    "Tensor tympani",
+    "Auricularis superior",
+    "Stapedius"
+   ],
+   "answer": 4,
+   "explanation": "Stapedius pulls the stapes and reduces its movement. Tensor tympani is supplied by the mandibular nerve.",
+   "links": []
   }
  ]
 }
