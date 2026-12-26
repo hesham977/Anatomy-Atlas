@@ -1,8 +1,8 @@
 /* The study card and the names under the pointer.
    Bones: the named bony points light up on the bone under the pointer and give their names; the card lists them.
    Muscles: origin, insertion, nerve and action, and the places of origin and insertion marked on the bones. */
-import { t } from './i18n.js?v=ui82';
-import * as nm from './namemode.js?v=ui82';
+import { t } from './i18n.js?v=ui83';
+import * as nm from './namemode.js?v=ui83';
 let C, svg, MUS = null, LMK = {}, loading = null, bone = null, pts = [], due = 0, queue = null, hot = null, pin = null, lmOn = null, ov = null, card = 0;
 const $ = (s) => document.querySelector(s), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bare = (n) => n.toLowerCase().replace(/ \((left|right|half)\)/g, '').replace(/\b(left|right)\b\s*/g, '').replace(/\s+/g, ' ').trim();
@@ -23,9 +23,9 @@ const FAM = [/\b(ilium|ischium|pubis)\b/i, /\bfemur\b/i];
 export const kin = (a, b) => { if (!a || !b) return false; if (a.id === b.id) return true; const s = sideOf(a.n); return C.sex() === 'female' && /^skeletal/.test(a.s) && /^skeletal/.test(b.s) && s === sideOf(b.n) && FAM.some(r => r.test(a.n) && r.test(b.n)); };
 const cache = new Map();
 export function clearBody() { cache.clear(); bone = null; pts = []; hot = pin = null; lmOn = null; ov = null; queue = null; draw(); }
-// only the bones whose points have been checked one by one are offered here (26 December 2026); the skull, vertebrae and sacrum follow after their check
-const CHECKED = /^(left|right) (humerus|femur|tibia|fibula|radius|ulna|scapula|clavicle|hip bone|talus|calcaneus|sixth rib)$|(ilium|ischium|pubis) \((compact|trabecular) bone\)$|\bof (left|right) femur\b/i;
-const DOUBT = [['humerus', /^Anteromedial surface/], ['scapula', /^Lateral angle/], ['fibula', /^(Posterior surface|Malleolar groove)/], ['calcaneus', /^(Anterior process|Calcaneal sulcus|Groove for tendon|Medial process|Lateral process)/], ['talus', /^(Lateral malleolar facet|Superior facet|Groove for tendon|Facet for)/], ['hip bone|ilium|ischium|pubis', /^(Body of pubis|Obturator foramen)/]].map(([b, r]) => [new RegExp(b, 'i'), r]);
+// the bones whose points have been placed and checked one by one on the surface of the model (26 December 2026)
+const CHECKED = /^(left|right) (humerus|femur|tibia|fibula|radius|ulna|scapula|clavicle|hip bone|talus|calcaneus|sixth rib|temporal bone|parietal bone)$|(ilium|ischium|pubis) \((compact|trabecular) bone\)$|\bof (left|right) femur\b|^(sphenoid bone|occipital bone|frontal bone|mandible|hyoid bone|atlas|axis|sacrum|sacrum and coccyx|(fourth cervical|eighth thoracic|third lumbar) vertebra|cervical vertebra c?4|thoracic vertebra t?8|lumbar vertebra l?3)( \(c[12]\))?$/i;
+const DOUBT = [];
 const fine = (n, x) => !DOUBT.some(([b, r]) => b.test(n) && r.test(x.t));
 export function marksOf(p) {
   const L = LMK[C.sex()]; if (!p || !L || !/^skeletal/.test(p.s) || !CHECKED.test(p.n)) return [];
