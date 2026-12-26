@@ -46,8 +46,33 @@ async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(l
 function hideMenu() { $('#lesMenu').hidden = true; }
 async function menu(m) {
   try { const x = await index(); m = typeof m === 'string' ? m : cur?.m || x[0].id; const d = await mod(m);
-    $('#lesMenu').innerHTML = `<div class="lm"><div class="lt"><b>${esc(t('lectures'))}</b><div class="lk">${x.map(q => `<button data-mod="${q.id}" class="${q.id === m ? 'on' : ''}">${esc(q.t)}</button>`).join('')}</div><button id="lesMenuX" class="x" aria-label="Close">×</button></div>
-      <div class="ll">${d.lectures.map((l, a) => `<section><h3><i>${a + 1}</i>${esc(l.t)}</h3><div>${l.topics.map((q, b) => `<button data-go="${m}|${a}|${b}" class="${cur && cur.m === m && cur.l === a && cur.i === b ? 'on' : ''}">${esc(q.t)}</button>`).join('')}</div></section>`).join('')}</div></div>`;
+    // Build the menu as DOM nodes: lesson data must never be interpreted as HTML.
+    const el = (tag, cls, label) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (label !== undefined) node.textContent = String(label);
+      return node;
+    };
+    const panel = el('div', 'lm'), title = el('div', 'lt'), tabs = el('div', 'lk'), list = el('div', 'll');
+    title.append(el('b', '', t('lectures')), tabs);
+    for (const q of x) {
+      const button = el('button', q.id === m ? 'on' : '', q.t);
+      button.dataset.mod = String(q.id);
+      tabs.append(button);
+    }
+    const close = el('button', 'x', '×');
+    close.id = 'lesMenuX'; close.setAttribute('aria-label', 'Close'); title.append(close);
+    d.lectures.forEach((l, a) => {
+      const section = el('section'), heading = el('h3'), topics = el('div');
+      heading.append(el('i', '', a + 1), document.createTextNode(String(l.t)));
+      l.topics.forEach((q, b) => {
+        const button = el('button', cur && cur.m === m && cur.l === a && cur.i === b ? 'on' : '', q.t);
+        button.dataset.go = `${m}|${a}|${b}`;
+        topics.append(button);
+      });
+      section.append(heading, topics); list.append(section);
+    });
+    panel.append(title, list); $('#lesMenu').replaceChildren(panel);
     $('#lesMenu').hidden = false; $('#lesMenu .ll button.on')?.scrollIntoView({ block: 'center' });
   } catch (e) { C.error(e); }
 }
