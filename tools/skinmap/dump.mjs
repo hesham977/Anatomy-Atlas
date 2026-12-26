@@ -1,0 +1,5 @@
+import fs from 'fs'; import zlib from 'zlib'; import {unpack} from '/home/claude/w/Anatomy-Atlas/meshz.js';
+const R='/home/claude/w/Anatomy-Atlas/', out='/home/claude/dm/', m=JSON.parse(fs.readFileSync(R+'data/manifest.json')); const ix=[];
+for (const s of ['integumentary','skeletal']) { const inf=m.systems[s]; let b=inf.parts?Buffer.concat(Array.from({length:inf.parts},(_,i)=>fs.readFileSync(R+inf.file+'.'+i))):fs.readFileSync(R+inf.file); b=zlib.gunzipSync(b); const P=m.parts.filter(p=>p.s===s); const buf=inf.z?unpack(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),P,inf.raw).buf:b.buffer.slice(b.byteOffset,b.byteOffset+b.length);
+ for (const p of P) { const q=new Uint16Array(buf,p.po,p.vc*3),v=new Float32Array(p.vc*3),[a,b1,c,d,e,f]=p.qb,S=[(d-a)/65535,(e-b1)/65535,(f-c)/65535],o=[a,b1,c]; for(let i=0;i<q.length;i++)v[i]=o[i%3]+q[i]*S[i%3]; const I=Uint32Array.from(p.i2?new Uint16Array(buf,p.io,p.ic):new Uint32Array(buf,p.io,p.ic)); fs.writeFileSync(out+p.id+'.v',Buffer.from(v.buffer)); fs.writeFileSync(out+p.id+'.i',Buffer.from(I.buffer)); ix.push([p.id,p.n,p.s,p.vc,p.ic]); } }
+fs.writeFileSync(out+'ix.json',JSON.stringify(ix));

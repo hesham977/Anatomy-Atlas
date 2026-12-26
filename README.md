@@ -7,7 +7,10 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Male / Female switch at the top (the female model combines the HRA female organs with male-derived bones fitted to it, and says so inside the app)
 - 14 body-system layers with per-layer opacity (bones, cartilage and ligaments, muscles, arteries, veins, brain and nerves, heart, organs, skin...); each layer downloads only when first switched on
 - Dissection photos: real cadaver dissections from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its numbered key drawing (names written beside the numbers), legend and a hide-names self-test
-- **Real body sections**: photographs of a real body (Visible Human Male, U.S. National Library of Medicine) in the transverse (927), coronal (110) and sagittal (187) planes, with the CT of the same body on its own or blended in; the name of 194 structures appears under the pointer; outlines, names, self-test, find-it quiz, and a link from a structure to its 3D model
+- **Real body sections**: photographs of a real male and a real female body (Visible Human Male and Female, U.S. National Library of Medicine). Male: 927 transverse, 110 coronal and 187 sagittal sections, 297 named structures; female: 853, 102 and 179 sections, 294 named structures. CT of the same body on its own or blended in; names under the pointer or beside the picture, outlines, self-test, find-it quiz, and a link from a structure to its 3D model
+- **Dermatomes and skin nerves**: 32 dermatome and trigeminal areas and 43 skin-nerve areas painted on the male and female body, each with its roots, area and test point
+- **Enlarged models**: tooth in its socket, end of the airway with alveoli, hepatic lobule, wall of the small intestine; 51 named parts with a short text for each
+- **13 interface languages** plus Latin structure names: English, French, Spanish, Portuguese, German, Arabic, Chinese, Japanese, Korean, Hindi, Italian, Turkish, Vietnamese
 - **Dissect**: click structures away one by one and put them back
 - Search across all structures (2,319 male, 1,686 female), also by former or alternative names; focus, isolate or hide any structure
 - Full-resolution BodyParts3D 4.0 geometry (about 10 million triangles in the male body), with depth shading (ambient occlusion) once the view is still

@@ -5,3 +5,8 @@ How the pictures were made, in order: `step1` (photographs to 0.66 mm), `bones` 
 - Photographs and CT: Visible Human Male, U.S. National Library of Medicine. 1,878 photographs, 1 mm apart; 927 are shown in the transverse plane (every second one; 1505, 2017-2020 and 2424-2435, lost or damaged at the saw cuts, are left out). In the coronal and sagittal pictures those gaps are filled from the neighbouring photographs.
 - The blue ice and the blue paint that fills air spaces were made dark. Nothing else in the photographs was changed except size and a little brightness.
 - Orientation: transverse sections are seen from below (the right side of the body is on the left of the picture).
+
+## Female, leg muscles and brain (ui90)
+- `muscle_models` cuts the University of Denver surface models into slices, `muscle_fit` finds their place on the photographs, `final2` merges them with the brain parts, `export_lab` writes the names (two bytes per point, `"b":2` in index.json).
+- `brain/`: SynthSeg network in PyTorch form (`net`), run on the photographs; `parts` turns its labels into names; `fossa_m` and `fossa_f` hold the outlines of the brain stem and cerebellum.
+- `female/`: the same steps for the Visible Human Female: `prep`, `off2` and `align` (level and position of the CT for each photograph), `mask2`, `grid`, `man` (organs outlined by hand), `arms`, `muscle_models`, `muscle_fit`, `final`, `export`.

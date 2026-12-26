@@ -1,12 +1,13 @@
-/* Real sections: photographs of the Visible Human Male (courtesy of the U.S. National Library of Medicine) in three planes,
+/* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
-   Data (built by tools/sections/): data-sec/m/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui89';
-import { t, dn } from './i18n.js?v=ui89';
+   Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
+import { json, bytes } from './net.js?v=ui90';
+import { t, dn } from './i18n.js?v=ui90';
 
-const DIR = 'data-sec/m/', VER = 's2', PACK = 16, NS = 'http://www.w3.org/2000/svg';
+let body = 'm', DIR = 'data-sec/m/'; const VER = 's3', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
 const ICON = { x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6' };
+const IDX = {}, CRED = { m: 'Visible Human Male. Leg muscles', f: 'Visible Human Female. Leg muscles' };
 let C, X = null, el = null, U = {}, cv, g;
 let P = 'a', at = { a: 0, c: 0, s: 0 }, mode = 'p', mix = 50, win = 'soft', names = false, lines = false, test = false, quiz = null, hot = 0, pick = 0, open = false, job = 0;
 let zoom = 1, level = 420, px = 0, py = 0, cur = null, seen = new Set(), queued = false;
@@ -18,14 +19,14 @@ const store = (k, v) => { try { if (v === undefined) return localStorage.getItem
 
 export const isOpen = () => open;
 export function init(api) { C = api; addEventListener('hashchange', fromHash); fromHash(); }
-function fromHash() { const m = /^#section=([acs])\.(\d+)$/.exec(location.hash); if (m) show(m[1], +m[2]); }
+function fromHash() { const m = /^#section=(?:([fm])\.)?([acs])\.(\d+)$/.exec(location.hash); if (m) show(m[2], +m[3], m[1] || 'm'); }
 export function langChanged() { if (!el) return; const was = open; el.remove(); el = null; if (was) { build(); el.hidden = false; go(at[P]); } }
 
-export async function show(p, mm) {
-  open = true; document.body.classList.add('sec');
-  if (!X) { X = await json(`${DIR}index.json?v=${VER}`); at = { a: near('a', 1450), c: near('c', 0, true), s: near('s', 0, true) }; }
+export async function show(p, mm, who) {
+  open = true; document.body.classList.add('sec'); who ||= X ? body : C.sex() === 'female' ? 'f' : 'm';
+  if (!X || who !== body) { const x = IDX[who] ||= await json(`data-sec/${who}/index.json?v=${VER}`); const had = !!X; body = who; DIR = `data-sec/${who}/`; X = x; cur = null; hot = pick = 0; seen.clear(); quiz = null; if (had && el) { el.remove(); el = null; } at = { a: near('a', 1450), c: near('c', 0, true), s: near('s', 0, true) }; level = X.level || 420; }
   if (!el) build(); el.hidden = false; if (p) { P = p; if (mm != null) at[P] = near(P, mm); }
-  fit(); go(at[P]);
+  sync(); fit(); go(at[P]);
 }
 export function close() { open = false; quiz = null; document.body.classList.remove('sec'); if (el) el.hidden = true; if (/^#section=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
 const near = (p, mm, mid) => { const a = X.planes[p].n; if (mid) return a.length >> 1; let b = 0; a.forEach((v, i) => { if (Math.abs(v - mm) < Math.abs(a[b] - mm)) b = i; }); return b; };
@@ -35,21 +36,22 @@ function build() {
   const b = (txt, on, a = {}) => h('button', { type: 'button', onclick: on, ...a }, txt), ib = (i, key, on) => h('button', { type: 'button', cls: 'icon tiny', title: t(key), 'aria-label': t(key), onclick: on }, svg(ICON[i]));
   U = {}; cv = h('canvas', { tabindex: 0, 'aria-label': t('sec') }); g = cv.getContext('2d');
   const seg = (list, get, set) => { const box = h('div', { cls: 'sseg', role: 'group' }); for (const [v, key] of list) box.append(b(t(key), () => { set(v); sync(); }, { 'data-v': v })); (U.segs ||= []).push([box, get]); return box; };
+  U.body = seg([['m', 'male'], ['f', 'female']], () => body, (v) => { if (v !== body) { const reg = P === 'a' ? place() : null; show(null, null, v).then(() => { if (reg) go(near('a', reg())); }).catch(C.error); } });
   U.planes = seg(Object.entries(PLANES), () => P, (v) => { P = v; hot = pick = 0; seen.clear(); fit(); go(at[P]); });
   U.modes = seg([['p', 'sec_photo'], ['t', 'sec_ct'], ['b', 'sec_blend']], () => mode, (v) => { mode = v; go(at[P]); });
   U.wins = seg([['soft', 'sec_w_soft'], ['lung', 'sec_w_lung'], ['bone', 'sec_w_bone']], () => win, (v) => { win = v; if (cur) cur.ctv = null; draw(); });
   U.mix = h('input', { type: 'range', min: 0, max: 100, value: mix, 'aria-label': t('sec_blend'), oninput: (e) => { mix = +e.target.value; draw(); } });
   U.bN = b(t('sec_names'), () => { names = !names; test = false; store('names', names ? 1 : ''); sync(); }); U.bL = b(t('sec_lines'), () => { lines = !lines; sync(); });
   U.bT = b(t('sec_test'), () => { test = !test; names = test; seen.clear(); quiz = null; sync(); }); U.bQ = b(t('sec_quiz'), () => { quiz ? stopQuiz() : startQuiz(); });
-  U.reg = h('select', { 'aria-label': t('sec_go'), onchange: (e) => { if (e.target.value === '') return; fit(); if (P === 'a') go(near('a', +e.target.value)); else { level = Math.max(330, Math.min(X.planes[P].h - 330, +e.target.value - 1001)); draw(); } e.target.selectedIndex = 0; } }, h('option', { value: '' }, t('sec_go')), ...X.regions.map(([k, v]) => h('option', { value: v }, t('sr_' + k))));
+  U.reg = h('select', { 'aria-label': t('sec_go'), onchange: (e) => { if (e.target.value === '') return; fit(); if (P === 'a') go(near('a', +e.target.value)); else { level = Math.max(330, Math.min(X.planes[P].h - 330, +e.target.value - X.planes.a.from)); draw(); } e.target.selectedIndex = 0; } }, h('option', { value: '' }, t('sec_go')), ...X.regions.map(([k, v]) => h('option', { value: v }, t('sr_' + k))));
   U.sl = h('input', { type: 'range', min: 0, max: 1, value: 0, 'aria-label': t('sec_level'), oninput: (e) => go(+e.target.value) }); U.pos = h('b', {}, '');
   U.loc = h('div', { cls: 'sloc' }); U.tip = h('div', { cls: 'stip', hidden: '' }); U.card = h('div', { cls: 'scard', hidden: '' }); U.ask = h('div', { cls: 'sask', hidden: '' });
   U.stage = h('div', { cls: 'sstage' }, cv, U.tip, U.card, U.ask, U.loc);
   U.wait = h('i', { cls: 'swait', hidden: '' }); U.stage.append(U.wait);
   el = h('section', { id: 'secView', hidden: '' },
-    h('header', {}, h('h2', {}, t('sec')), U.planes, U.reg, U.modes, U.mix, U.wins, h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
+    h('header', {}, h('h2', {}, t('sec')), U.body, U.planes, U.reg, U.modes, U.mix, U.wins, h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
     h('div', { cls: 'sbody' }, U.stage, h('div', { cls: 'sslide' }, ib('up', 'prev_s', () => go(at[P] - 1)), U.sl, ib('down', 'next_s', () => go(at[P] + 1)), U.pos)),
-    h('footer', { dir: 'ltr' }, 'Visible Human Male. Courtesy of the U.S. National Library of Medicine. Bones: BoneHub / Univ. of Denver, CC BY 4.0. Organs and muscles: automatic outlines (TotalSegmentator), checked by eye; edges are approximate.'));
+    h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs and CT: courtesy of the U.S. National Library of Medicine. Organs and brain: automatic outlines (TotalSegmentator, SynthSeg) completed by hand and checked by eye; edges are approximate.`));
   document.body.append(el); names = names || !!store('names'); events(); sync();
 }
 function sync() {
@@ -63,15 +65,19 @@ const img = (dir, k) => { const u = `${DIR}${dir}/${k}.webp?v=${VER}`; let p = i
   p = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { imgs.delete(u); no(Object.assign(new Error(u), { net: true })); }; i.src = u; }); imgs.set(u, p); if (imgs.size > 90) imgs.delete(imgs.keys().next().value); return p; };
 async function inflate(b) { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
 const pack = (p, k) => { const u = `${DIR}${p}l/${k}.bin.gz?v=${VER}`; let q = packs.get(u); if (!q) { q = bytes(u).then(inflate); q.catch(() => packs.delete(u)); packs.set(u, q); if (packs.size > 24) packs.delete(packs.keys().next().value); } return q; };
+// names are stored in one byte, or (X.b = 2) as all low bytes of the file followed by all high bytes
+function slice(u, o, s) { if (X.b !== 2) return u.subarray(o, o + s); const q = u.length / 2, a = new Uint16Array(s); for (let i = 0; i < s; i++) a[i] = u[o + i] | (u[q + o + i] << 8); return a; }
+// the same level in the other body: between the two nearest landmarks
+function place() { const R = X.regions.map((r) => r[1]), v = pl().n[at.a]; let i = R.findIndex((r) => r > v); i = i < 0 ? R.length - 1 : Math.max(1, i); const f = (v - R[i - 1]) / (R[i] - R[i - 1]); return () => { const Q = X.regions.map((r) => r[1]); return Q[i - 1] + f * (Q[i] - Q[i - 1]); }; }
 async function go(i) {
   i = Math.max(0, Math.min(n() - 1, i)); at[P] = i; const my = ++job, p = P, D = pl(), k = D.n[i]; U.sl.max = n() - 1; U.sl.value = i;
   U.pos.textContent = `${i + 1} / ${n()}`; locate(); const late = setTimeout(() => { if (my === job) U.wait.hidden = false; }, 180);
   try {
     const needP = mode !== 't', needT = mode !== 'p';
     const [ph, ct, pk] = await Promise.all([needP ? img(p, k) : null, needT ? img(p + 't', k) : null, pack(p, Math.floor(i / PACK))]); if (my !== job || !open) return;
-    const s = D.lw * D.lh, o = (i % PACK) * s, same = cur && cur.p === p && cur.i === i, was = seen; cur = { p, i, k, ph, ct, lab: pk.subarray(o, o + s), w: D.lw, h: D.lh, ctv: null, sh: null }; if (!same) { seen = new Set(); if (quiz) nextQ(); } else seen = was;
+    const s = D.lw * D.lh, o = (i % PACK) * s, same = cur && cur.p === p && cur.i === i, was = seen; cur = { p, i, k, ph, ct, lab: slice(pk, o, s), w: D.lw, h: D.lh, ctv: null, sh: null }; if (!same) { seen = new Set(); if (quiz) nextQ(); } else seen = was;
     if (hot && !has(hot)) hot = 0; cur.sh = shapes(cur); card(); draw();
-    history.replaceState(null, '', `#section=${p}.${k}`);
+    history.replaceState(null, '', `#section=${body === 'f' ? 'f.' : ''}${p}.${k}`);
     for (const d of [1, -1, 2, -2, 3]) if (D.n[i + d] !== undefined) { if (needP) img(p, D.n[i + d]).catch(() => {}); if (needT) img(p + 't', D.n[i + d]).catch(() => {}); }
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
@@ -106,7 +112,7 @@ function shapes(c) {
 
 /* ------------------------------------------------------------------ drawing */
 const size = () => { const r = U.stage.getBoundingClientRect(); return [r.width, r.height]; };
-function base() { const [W, H] = size(), D = pl(), m = names && W > 700 ? 190 : 10; const q = D.box?.[at[P]] || [0, level - 330, D.w, level + 330], s = Math.min((W - 2 * m) / (q[2] - q[0]), (H - 34) / (q[3] - q[1])); return { W, H, s, x: W / 2 - (q[0] + q[2]) / 2 * s, y: H / 2 - (q[1] + q[3]) / 2 * s }; }   // box: the smallest frame around the body, smoothed from picture to picture
+function base() { const [W, H] = size(), D = pl(), m = names && W > 700 ? 220 : 10; const q = D.box?.[at[P]] || [0, level - 330, D.w, level + 330], s = Math.min((W - 2 * m) / (q[2] - q[0]), (H - 34) / (q[3] - q[1])); return { W, H, s, x: W / 2 - (q[0] + q[2]) / 2 * s, y: H / 2 - (q[1] + q[3]) / 2 * s }; }   // box: the smallest frame around the body, smoothed from picture to picture
 function view() { const b = base(), z = zoom; return { W: b.W, H: b.H, s: b.s * z, x: b.W / 2 + (b.x - b.W / 2) * z + px, y: b.H / 2 + (b.y - b.H / 2) * z + py }; }
 function fit() { zoom = 1; px = py = 0; }
 function zoomBy(f, x, y) { const v = view(), z = Math.max(1, Math.min(9, zoom * f)); if (x === undefined) { x = v.W / 2; y = v.H / 2; } const k = z / zoom; px = (x - v.W / 2) - (x - v.W / 2 - px) * k; py = (y - v.H / 2) - (y - v.H / 2 - py) * k; zoom = z; if (z === 1) px = py = 0; draw(); }
@@ -127,7 +133,7 @@ function paint() {
   for (const id of new Set([pick, quiz ? 0 : hot])) if (id && S.has(id)) { const o = S.get(id); g.globalAlpha = .26; g.fillStyle = L()[id].c; g.fill(o.path, 'evenodd'); g.globalAlpha = 1; g.strokeStyle = '#ffe9a8'; g.lineWidth = 2 / k; g.stroke(o.path); }
   g.restore(); g.globalAlpha = 1; side(v, D); if (names) tags(v, S, k); else hits = [];
 }
-function side(v, D) { g.font = '700 14px system-ui,sans-serif'; g.fillStyle = 'rgba(255,255,255,.72)'; g.textAlign = 'center'; g.textBaseline = 'middle'; const m = names && v.W > 700 ? 196 : 16, [l, r, u, d] = { a: ['R', 'L', 'A', 'P'], c: ['R', 'L', 'S', 'I'], s: ['A', 'P', 'S', 'I'] }[P]; g.fillText(l, m, v.H / 2); g.fillText(r, v.W - m, v.H / 2); g.fillText(u, v.W / 2, 13); g.fillText(d, v.W / 2, v.H - 12); }
+function side(v, D) { g.font = '700 14px system-ui,sans-serif'; g.fillStyle = 'rgba(255,255,255,.72)'; g.textAlign = 'center'; g.textBaseline = 'middle'; const m = names && v.W > 700 ? 226 : 16, [l, r, u, d] = { a: ['R', 'L', 'A', 'P'], c: ['R', 'L', 'S', 'I'], s: ['A', 'P', 'S', 'I'] }[P]; g.fillText(l, m, v.H / 2); g.fillText(r, v.W - m, v.H / 2); g.fillText(u, v.W / 2, 13); g.fillText(d, v.W / 2, v.H - 12); }
 let hits = [];
 function tags(v, S, k) {
   hits = []; const A = [[], []], small = v.W < 700, fs = small ? 11 : 12.5; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle';
@@ -140,7 +146,7 @@ function tags(v, S, k) {
     }
     let y = 20; if (!q.set) for (const z of q) { z.t = Math.max(y, z.y); y = z.t + lh; } let lim = r ? v.H - 16 : v.H - U.loc.offsetHeight - 26; if (!q.set) for (const z of [...q].reverse()) { z.t = Math.min(z.t, lim); lim = z.t - lh; }
     for (const z of q) {
-      const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? v.W - 8 : 8, max = small ? v.W * .4 : 182; let s = txt; while (g.measureText(s).width > max && s.length > 5) s = s.slice(0, -2); if (s !== txt) s += '…'; const w = g.measureText(s).width;
+      const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? v.W - 8 : 8, max = small ? v.W * .4 : 212; let s = txt; while (g.measureText(s).width > max && s.length > 5) s = s.slice(0, -2); if (s !== txt) s += '…'; const w = g.measureText(s).width;
       const e = r ? x - w - 6 : x + w + 6; g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.5)'; g.lineWidth = on ? 1.6 : .9; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -12 : 12), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = L()[z.id].c; g.beginPath(); g.arc(z.x, z.y, on ? 4 : 2.8, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = .8; g.stroke();
       g.textAlign = r ? 'right' : 'left'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, z.t); g.fillStyle = cov ? '#e4c07e' : on ? '#ffe9a8' : '#fff'; g.fillText(s, x, z.t); hits.push({ id: z.id, x0: Math.min(x, e), x1: Math.max(x, e), y0: z.t - lh / 2, y1: z.t + lh / 2 });
     }
@@ -162,7 +168,7 @@ function card() {
   const c = U.card; c.hidden = !pick || !!quiz; if (c.hidden) return; const l = L()[pick], here = has(pick), D = pl(), rg = l.r[P]; const step = (d) => { const i = d < 0 ? rg[0] : rg[1]; go(i); };
   c.replaceChildren(h('b', {}, nameOf(pick)), h('span', {}, here ? '' : t('sec_absent')));
   const row = h('div', {}); if (rg) row.append(h('button', { type: 'button', onclick: () => step(-1) }, t('sec_first')), h('button', { type: 'button', onclick: () => go(Math.round((rg[0] + rg[1]) / 2)) }, t('sec_mid')), h('button', { type: 'button', onclick: () => step(1) }, t('sec_last')));
-  c.append(row); if (l.p?.length) c.append(h('button', { type: 'button', cls: 'gold', onclick: () => { close(); C.showByName(l.p); } }, t('sec_3d')));
+  c.append(row); if (l.p?.length) c.append(h('button', { type: 'button', cls: 'gold', onclick: () => { close(); C.showIn(body === 'f' ? 'female' : 'male', l.p); } }, t('sec_3d')));
 }
 function click(u) {
   if (quiz) return answer(u.id); if (test && u.id) { seen.has(u.id) ? seen.delete(u.id) : seen.add(u.id); hot = u.id; tip(u); return draw(); }
