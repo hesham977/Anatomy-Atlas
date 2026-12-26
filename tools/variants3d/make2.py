@@ -17,10 +17,10 @@ HB=['FJ3152']; O=Obs(HB+['FJ3568','FJ3567']); C,R=path([[-5.2,91.75,2.05],[-4.7,
 # sciatic parts and piriformis
 PI=M('FJ1428'); v,f=M('ZN_Sciatic_nerve_R')
 def cen(y,h=.5): w=v[abs(v[:,1]-y)<h]; return w.mean(0)
-SC=np.array([cen(y) for y in(56.3,60,64,68,72,76,80,84,88)]); print(np.round(SC,1).tolist())
-TB=[c+[ .16,0,0] for c in SC[1:-1]]; T=[[-7.5,55.7,-3.45]]+[list(c) for c in TB]+[[-5.5,87.2,-7.65],[-5.3,88.7,-7.35],[-5.05,89.8,-6.2],[-4.7,91.1,-5.0],[-4.0,93.0,-4.45],[-3.4,94.8,-4.2]]
+SC=np.array([cen(y) for y in(56.3,60,64,68,72,76,80,84,86.2)]); print(np.round(SC,1).tolist())
+TB=[c+[ .16,0,0] for c in SC[1:-2]]; T=[[-7.5,55.7,-3.45]]+[list(c) for c in TB]+(np.load('/home/claude/v3d/TR.npy')[6::9]+[.1,0,0]).tolist()+[[-4.2,93.5,-4.45],[-3.3,94.7,-4.6]]
 O=Obs(['FJ1417','FJ1416','FJ1426','FJ1428','FJ3152']); C,R=path(T,130,[.24,.3,.34,.38,.4]); C=relax(C,R,O,.03,120,14,.2); add('tib','Tibial part of right sciatic nerve, below piriformis (variation)',tube(C,R,18),'#f0a93f',O); TC=C
-Fb=[[-7.5,55.8,-3.5]]+[list(c-[.42,0,0]) for c in SC[1:]]; Fb+=[[-6.35,90.0,-8.0],[-6.3,91.2,-7.3],[-5.8,92.3,-6.0],[-5.0,93.4,-4.8],[-4.0,94.6,-4.25]]
+Fb=[[-7.5,55.8,-3.5]]+[list(c-[.42,0,0]) for c in SC[1:]]; Fb=Fb[:-1]+[[-6.6,87.0,-7.95],[-6.55,89.0,-8.2],[-6.45,91.0,-8.1],[-6.2,92.2,-7.3],[-5.7,92.95,-6.1],[-5.1,93.7,-4.9],[-4.0,94.7,-4.3]]
 C,R=path(Fb,130,[.2,.25,.27,.29,.3]); O=Obs(['FJ1417','FJ1416','FJ1426','FJ3152']); C=relax(C,R,O,.03,120,14,.2); d,_=cKDTree(TC).query(C); print('gap between parts',d[8:-8].min().round(2)); add('cfn','Common fibular part of right sciatic nerve, through piriformis (variation)',tube(C,R,16),YEL,O)
 d,_,_=Obs(['FJ1428']).sd(C); print('inside piriformis',[(np.round(c,1).tolist(),round(float(x),2)) for c,x in zip(C,d) if x<0][::4])
 # high division of the brachial artery

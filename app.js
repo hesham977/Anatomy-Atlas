@@ -12,7 +12,7 @@ import * as xsec from './cordsec.js?v=ui83';
 import * as figs from './neurofig.js?v=ui83';
 import * as net from './net.js?v=ui83';
 import * as names3 from './names3d.js?v=ui83';
-import * as les from './lessons.js?v=ui85';
+import * as les from './lessons.js?v=ui87';
 import * as nm from './namemode.js?v=ui83';
 import * as study from './study.js?v=ui83';
 import { unpack } from './meshz.js?v=ui83';
@@ -114,7 +114,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261226ui85';
+const DATA_VER = '20261226ui87';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
