@@ -1,7 +1,8 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
-import { SH } from './neuroshape.js?v=ui78';
-import { LV as CORD } from './cordsec.js?v=ui78';
+import { VAR } from './variants.js?v=ui79';
+import { SH } from './neuroshape.js?v=ui79';
+import { LV as CORD } from './cordsec.js?v=ui79';
 const BLUE = '#5b9be0', RED = '#e0574c', ORA = '#ee9a45', VIO = '#a274dc', TEAL = '#3fb4a8', GRN = '#62b56a', YEL = '#d9bf3c', PINK = '#e07aa0', GREY = '#a99a8c', WM = '#f6ecd8', GM = '#c9a08c', INK = '#2a211c', SKY = '#a9d4f5';
 const split = (t) => { if (t.length <= 27) return [t]; const m = t.length / 2; let b = -1; for (let i = 0; i < t.length; i++) if (t[i] === ' ' && Math.abs(i - m) < Math.abs(b - m)) b = i; const a = t.indexOf(' → '); if (a > 0 && Math.abs(a - m) < t.length * 0.3) b = a; return b > 0 ? [t.slice(0, b), t.slice(b + 1)] : [t]; };
 const f1 = (v) => +v.toFixed(2);
@@ -426,18 +427,19 @@ function render(F, W, H, phone) {
   }
   return { svg: `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(ox)} ${f1(oy)})"><g transform="scale(${k.toFixed(4)})">${g.s}</g>${inner(k)}</g><g class="nmz">${o}</g></svg>`, list: g.lab };
 }
+for (const f of VAR) { if (!CATS.includes(f.cat)) CATS.push(f.cat); FIG.push(f); }   // the variations share the viewer; arrows and list stay inside their own group
 let el = null, cur = 0, page = 'fig', api = {}, names = true, back = null;
 export const init = (a) => { api = a; };
 export const isOpen = () => !!el && !el.hidden;
 export function close() { if (el) el.hidden = true; document.body.classList.remove('xsecOn'); }
-export const count = () => FIG.length;
-export const list = () => FIG.map(f => [f.id, f.title, f.cat]);
+export const count = () => FIG.filter(f => !f.grp).length;
+export const list = () => FIG.filter(f => !f.grp).map(f => [f.id, f.title, f.cat]);
 function ensure() {
   if (!el) { el = document.createElement('div'); el.id = 'nfig'; el.dir = 'ltr'; document.body.appendChild(el); addEventListener('resize', () => isOpen() && draw()); addEventListener('keydown', (e) => { if (!isOpen() || e.target.closest?.('input,select')) return; if (e.key === 'Escape') { if (page === 'fig' && back) topics(); else close(); } else if (page === 'fig' && e.key === 'ArrowRight') go(1); else if (page === 'fig' && e.key === 'ArrowLeft') go(-1); }); }
   el.hidden = false; document.body.classList.add('xsecOn');
 }
-const go = (d) => { cur = (cur + d + FIG.length) % FIG.length; draw(); };
-export function open(id) { const i = FIG.findIndex(f => f.id === id); if (i >= 0) cur = i; page = 'fig'; back = null; ensure(); draw(); }
+const go = (d) => { const g = FIG[cur].grp; do cur = (cur + d + FIG.length) % FIG.length; while (FIG[cur].grp !== g); draw(); };
+export function open(id) { const i = FIG.findIndex(f => f.id === id); if (i >= 0) cur = i; else if (FIG[cur].grp) cur = 0; page = 'fig'; back = null; ensure(); draw(); }
 export function topics() { page = 'top'; ensure(); draw(); }
 function draw() {
   const ph = innerWidth <= 760;
@@ -447,7 +449,7 @@ function draw() {
     if (back) { el.querySelector('.tp').scrollTop = back; } back = null; return;
   }
   const F = FIG[cur];
-  el.innerHTML = `<div class="ct">${back !== null ? '<button data-a="back">‹ Topics</button>' : ''}<button data-a="-1" aria-label="Previous">‹</button><select>${CATS.map(c => `<optgroup label="${esc(c)}">${FIG.map((f, i) => f.cat === c ? `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(f.title)}</option>` : '').join('')}</optgroup>`).join('')}</select><button data-a="1" aria-label="Next">›</button>${F.head ? '' : `<button data-a="n" class="${names ? 'on' : ''}">Names</button>`}<button class="x" aria-label="Close">&times;</button></div><div class="cf2"></div><small>${esc(F.note)}</small>`;
+  el.innerHTML = `<div class="ct">${back !== null ? '<button data-a="back">‹ Topics</button>' : ''}<button data-a="-1" aria-label="Previous">‹</button><select>${CATS.filter(c => FIG.some(f => f.cat === c && f.grp === F.grp)).map(c => `<optgroup label="${esc(c)}">${FIG.map((f, i) => f.cat === c ? `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(f.title)}</option>` : '').join('')}</optgroup>`).join('')}</select><button data-a="1" aria-label="Next">›</button>${F.head ? '' : `<button data-a="n" class="${names ? 'on' : ''}">Names</button>`}<button class="x" aria-label="Close">&times;</button></div><div class="cf2"></div><small>${esc(F.note)}</small>`;
   const box = el.querySelector('.cf2'), r = box.getBoundingClientRect();
   if (F.head) { box.classList.add('tb'); box.innerHTML = `<table><thead><tr>${F.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${F.rows.map(q => `<tr>${q.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`; }
   else { const f = render(F, Math.round(r.width), Math.round(r.height), ph); box.innerHTML = f.svg + (ph && f.list.length ? `<ol>${f.list.map(q => `<li>${esc(q.t)}</li>`).join('')}</ol>` : ''); box.classList.toggle('hide', !names); }
