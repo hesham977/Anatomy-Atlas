@@ -6,10 +6,25 @@ const V = '11.0.2', CDN = `https://www.gstatic.com/firebasejs/${V}`;
 const $ = (s) => document.querySelector(s);
 let A, F, auth, db;
 
+// App Check is initialized before Firebase services; enforcement is not enabled here.
+async function setupAppCheck(fb) {
+  try {
+    const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import(`${CDN}/firebase-app-check.js`);
+    initializeAppCheck(fb, {
+      provider: new ReCaptchaEnterpriseProvider('6LdXdVEuAAAAAADlDiCP3gQQD7WsZhkt9vnAIm2a'),
+      isTokenAutoRefreshEnabled: true
+    });
+  } catch {
+    // Keep the atlas available if the attestation library cannot load.
+    console.warn('App Check initialization unavailable.');
+  }
+}
+
 async function boot() {
   const [app, au, fs] = await Promise.all([import(`${CDN}/firebase-app.js`), import(`${CDN}/firebase-auth.js`), import(`${CDN}/firebase-firestore.js`)]);
   A = au; F = fs;
   const fb = app.initializeApp(firebaseConfig);
+  await setupAppCheck(fb);
   auth = A.getAuth(fb); db = F.getFirestore(fb);
   A.onAuthStateChanged(auth, showUser);
   await countVisit();
