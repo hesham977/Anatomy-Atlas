@@ -868,7 +868,7 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   area: () => {
     const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
     const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, low = h < 481 && w > h, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = low ? null : R('#sliceAxis'), T2 = !low && (sb || sa) ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
-    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h, lc && !wide && !low ? lc.top - 10 : h); if (low && sb) { if (sb.left < w / 2) l = Math.max(l, sb.right + 8); else r = Math.min(r, sb.left - 8); } if (wide || low) for (const q of [inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h, lc && !wide && !low ? lc.top - 10 : h, inf && !wide && !low && inf.top > h * 0.3 ? inf.top - 10 : h); if (low && sb) { if (sb.left < w / 2) l = Math.max(l, sb.right + 8); else r = Math.min(r, sb.left - 8); } if (wide || low) for (const q of [inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
     if (!wide && sl) { if (sl.left > w / 2) r = Math.min(r, sl.left - 6); else l = Math.max(l, sl.right + 6); }      // phone: names keep clear of the slice slider
     return { l, r, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120) };
   } });
@@ -907,7 +907,7 @@ controls.addEventListener('change', () => names3.invalidate());
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760 || h < 481, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
   const pd = document.body.classList.contains('bigView') && wide ? $('#pad').getBoundingClientRect() : null, L = Math.max(rtl ? sl : big0() ? 10 : pad, pd?.width && pd.left < w / 2 ? pd.right + 8 : 0), Rr = Math.min(w - (rtl ? (big0() ? 10 : pad) : sl), pd?.width && pd.left > w / 2 ? pd.left - 8 : w);
-  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: tc && rtl ? L + tc + 14 : L, r: tc && !rtl ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : h < 481 ? 14 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : Math.max(150, h * 0.27)) };
+  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: tc && rtl ? L + tc + 14 : L, r: tc && !rtl ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : h < 481 ? 14 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : selected ? Math.max(150, h * 0.27) : 72) };
 }
 function brainExtent() {
   const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1030,7 +1030,7 @@ function fitBox(b, dir, side) {                                       // side: r
   const c = b.getCenter(new THREE.Vector3()), A = names3.area(), w = canvas.clientWidth, h = canvas.clientHeight, names = side ?? (w > 760 ? 230 : 96), top = Math.max(A.tl, A.tr), v = camera.view;
   const zx = dir.clone().normalize().negate(), right = new THREE.Vector3().crossVectors(zx, Math.abs(zx.y) > 0.99 ? new THREE.Vector3(0, 0, zx.y > 0 ? 1 : -1) : camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, zx), q = new THREE.Vector3();
   let hw = 0, hh = 0, hd = 0; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { q.set(x, y, z).sub(c); hw = Math.max(hw, Math.abs(q.dot(right))); hh = Math.max(hh, Math.abs(q.dot(up))); hd = Math.max(hd, Math.abs(q.dot(zx))); }
-  const ppm = Math.min((A.b - top - 10) / (2 * hh), Math.max(110, A.r - A.l - 2 * names) / (2 * hw)), dist = h / (2 * Math.tan(camera.fov * Math.PI / 360) / camera.zoom * ppm) + hd;
+  const ppm = Math.min(Math.max(110, A.b - top - 10) / (2 * hh), Math.max(110, A.r - A.l - 2 * names) / (2 * hw)), dist = h / (2 * Math.tan(camera.fov * Math.PI / 360) / camera.zoom * ppm) + hd;
   const t = c.addScaledVector(right, -((A.l + A.r) / 2 - (w / 2 - (v?.offsetX || 0))) / ppm).addScaledVector(up, ((top + A.b) / 2 - (h / 2 - (v?.offsetY || 0))) / ppm);
   flyTo(t, t.clone().addScaledVector(zx, -dist));
 }
@@ -1489,6 +1489,22 @@ function bigView(on, native = true) {
   if (brainOn) setTimeout(() => brainOn && !selected && frameBrain(), 60);
 }
 $('#zBig').onclick = () => bigView(!document.body.classList.contains('bigView'));
+/* phone: two keys under the picture. Center brings what is shown back to the middle, seen from the same side; Full screen hides the bars of the site */
+function centerView() {
+  const d = $('#lesDirs .on'); if (les.active()) return d?.click();
+  if (brainOn) return frameBrain();
+  const b = selected && partById.get(selected) ? partBox(partById.get(selected)) : shownBox(); if (b.isEmpty()) return $('#zReset').onclick();
+  fitBox(b, (tween ? tween.pb.clone().sub(tween.b) : camera.position.clone().sub(controls.target)), nm.all() ? 96 : 8);
+}
+const M_TXT = { c: ['Center', 'Centrer', 'Centrar', 'Centralizar', 'Zentrieren', 'توسيط', '居中', '中央へ', '가운데로', 'बीच में'], x: ['Exit', 'Quitter', 'Salir', 'Sair', 'Beenden', 'خروج', '退出', '終了', '나가기', 'बाहर'] };
+function phoneTools() {
+  const i = Math.max(0, ['en', 'fr', 'es', 'pt', 'de', 'ar', 'zh', 'ja', 'ko', 'hi'].indexOf(lang())), big = document.body.classList.contains('bigView'); $('#mCenter b').textContent = M_TXT.c[i]; $('#mBig b').textContent = big ? M_TXT.x[i] : t('big_view'); for (const q of ['#mCenter', '#mBig']) $(q).setAttribute('aria-label', $(q + ' b').textContent);
+  const h = innerHeight; let b = 0; for (const q of ['#studyBar', '#info', '#lesCard', '#trCard', '#nmBar', '#sliceAxis']) { const e = $(q), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.height && r.top > h * 0.3 && r.bottom > h * 0.8) b = Math.max(b, h - r.top); }
+  $('#mTools').style.bottom = `calc(${Math.round(b + 10)}px + ${b ? '0px' : 'env(safe-area-inset-bottom, 0px)'})`;
+}
+{ const seen = new ResizeObserver(phoneTools); for (const q of ['#studyBar', '#info', '#lesCard', '#nmBar', '#sliceAxis']) if ($(q)) seen.observe($(q)); new MutationObserver(phoneTools).observe(document.body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(phoneTools).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); addEventListener('resize', phoneTools); }
+$('#mCenter').onclick = centerView;
+$('#mBig').onclick = () => { bigView(!document.body.classList.contains('bigView')); phoneTools(); setTimeout(centerView, 350); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('bigView')) bigView(false, false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('bigView')) bigView(false); });
 // the pad beside the full-screen picture: move, turn, jump to a region or a side (hold a button to keep going)

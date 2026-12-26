@@ -783,3 +783,17 @@ body[data-names=test] #hints{display:none} body:not([data-names=hover]) #hints .
 #study .lec{display:flex;flex-wrap:wrap;gap:5px} #study .lec b{flex:1 0 100%;font-size:12px;color:var(--mut);font-weight:600} #study .lec button{font-size:12px;padding:5px 10px;border-radius:9px;text-align:start}
 @media (max-width:760px){ #sceneBar .cmpBtn{padding:6px 8px;margin-inline-start:0} #sceneBar #testBtn span{display:none} #info{max-height:52vh} #nmBar,body.brainView #nmBar,body.lesson #nmBar{bottom:64px} #nmBar button{padding:7px 9px;font-size:12px} #nmBar kbd{display:none} }
 #study .lml button.on{background:var(--gold);color:#1b1408;border-color:transparent}
+
+/* phone: keys that bring the picture back to the middle and fill the screen with it */
+#mTools{display:none}
+@media (max-width:760px),(max-height:480px) and (orientation:landscape){
+  #mTools{position:fixed;z-index:13;right:10px;bottom:10px;display:flex;gap:7px} [dir=rtl] #mTools{right:auto;left:10px}
+  #mTools button{display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border-radius:21px;border:1px solid var(--line2);background:var(--panel);color:var(--txt);font:700 13px/1 inherit;font-family:inherit;white-space:nowrap;box-shadow:var(--shadow);backdrop-filter:blur(10px);touch-action:manipulation}
+  #mTools button:active{border-color:var(--gold)} #mTools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--gold)}
+  #mTools #mBig{background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--goldTxt);border-color:transparent} #mTools #mBig svg{color:inherit} #mTools .z,body.bigView #mTools .a{display:none} body.bigView #mTools .z{display:inline}
+  body:not(.brainView):not(.hasInfo) #mTools{flex-direction:column;align-items:stretch} body.lesson:not(.bigView) #mTools b{display:none} body.lesson:not(.bigView) #mTools button{width:42px;padding:0;justify-content:center} body.hasInfo #mTools b{display:none} body.hasInfo #mTools button{width:42px;padding:0;justify-content:center} body:not(.brainView) #info{max-height:36vh}
+  body.bigView #viewCtl,body.bigView #pad{display:none!important} body.lesson.bigView #lesCard{display:none!important}
+  body.rad #mTools,body.gal #mTools,body.xray #mTools,body:has(#nfig:not([hidden])) #mTools{display:none}
+}
+@media (max-width:360px){ #mTools button{padding:0 10px;font-size:12px} }
+@media (max-height:480px) and (orientation:landscape){ #mTools button{height:34px;padding:0 11px;font-size:12px} body.hasInfo #mTools,[dir=rtl] body.hasInfo #mTools{right:auto;left:32%} [dir=rtl] body.hasInfo #mTools{left:auto;right:32%} body:not(.brainView) #info{max-height:none} body:not(.bigView) #mTools b{display:none} body:not(.bigView) #mTools button{width:36px;padding:0;justify-content:center} }

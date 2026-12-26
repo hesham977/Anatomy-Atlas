@@ -9,7 +9,7 @@
 <script src="guard.js?v=1"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui83">
+<link rel="stylesheet" href="style.css?v=ui88">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -322,6 +322,10 @@
   </div>
 </section>
 
+<div id="mTools">
+  <button id="mCenter"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><b>Center</b></button>
+  <button id="mBig"><svg viewBox="0 0 24 24"><path class="a" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="z" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><b>Full screen</b></button>
+</div>
 <div id="pad" hidden></div>
 <div id="viewCtl">
   <button id="zOut" class="icon" data-i18n-title="zoom_out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -366,7 +370,7 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui87"></script>
+<script type="module" src="app.js?v=ui88"></script>
 <script type="module" src="account.js?v=ui83"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
