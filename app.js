@@ -5,17 +5,17 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui83';
-import * as sec from './brainsec.js?v=ui83';
-import { TRACTS, card } from './tracts.js?v=ui83';
-import * as xsec from './cordsec.js?v=ui83';
-import * as figs from './neurofig.js?v=ui83';
-import * as net from './net.js?v=ui83';
-import * as names3 from './names3d.js?v=ui83';
-import * as les from './lessons.js?v=ui87';
-import * as nm from './namemode.js?v=ui83';
-import * as study from './study.js?v=ui83';
-import { unpack } from './meshz.js?v=ui83';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui89';
+import * as sec from './brainsec.js?v=ui89';
+import { TRACTS, card } from './tracts.js?v=ui89';
+import * as xsec from './cordsec.js?v=ui89';
+import * as figs from './neurofig.js?v=ui89';
+import * as net from './net.js?v=ui89';
+import * as names3 from './names3d.js?v=ui89';
+import * as les from './lessons.js?v=ui89';
+import * as nm from './namemode.js?v=ui89';
+import * as study from './study.js?v=ui89';
+import { unpack } from './meshz.js?v=ui89';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -114,7 +114,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261226ui87';
+const DATA_VER = '20261226ui89';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -704,7 +704,15 @@ $('#bFocus').onclick = () => { focusMode = !focusMode; if (focusMode) isoMode = 
 $('#bIso').onclick = () => { isoMode = !isoMode; if (isoMode) focusMode = false; $('#bIso').classList.toggle('on', isoMode); $('#bFocus').classList.toggle('on', focusMode); refreshAll(); };
 $('#bHide').onclick = () => { if (!selected) return; hidden.add(selected); select(null); };
 $('#bLabel').onclick = () => selected && addPin(selected);
-$('#restoreBtn').onclick = () => { hidden.clear(); refreshAll(); };
+$('#restoreBtn').onclick = () => { hidden.clear(); refreshAll(); if (dissecting) disShow(); };
+// Dissection: every click takes one structure away; the last one, or all, can be put back
+let dissecting = false; const taken = [];
+function disShow() { $('#disBar').hidden = !dissecting; $('#disBtn').classList.toggle('on', dissecting); while (taken.length && !hidden.has(taken.at(-1))) taken.pop(); const p = taken.length && partById.get(taken.at(-1)); $('#disMsg').textContent = p ? `${taken.length}  ·  ${dn(p.n)}` : t('dis_tip'); $('#disUndo').disabled = $('#disAll').disabled = !taken.length; }
+function disTake(id) { if (!id) return; hidden.add(id); taken.push(id); hoverId = null; tipEl.hidden = true; refreshAll(); disShow(); }
+function disBack() { const id = taken.pop(); if (id) { hidden.delete(id); refreshAll(); } disShow(); }
+$('#disBtn').onclick = () => { dissecting = !dissecting; if (dissecting) { select(null); if (nm.test()) nm.toggleTest(); } disShow(); };
+$('#disUndo').onclick = disBack; $('#disAll').onclick = () => { for (const id of taken) hidden.delete(id); taken.length = 0; refreshAll(); disShow(); }; $('#disEnd').onclick = () => { dissecting = false; disShow(); };
+addEventListener('keydown', (e) => { if (dissecting && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); disBack(); } });
 
 /* ---------------------------------------------------------------- pinned labels */
 const labelsEl = $('#labels');
@@ -876,7 +884,7 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
 let lesBack = null;
 les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, tip: (n, x, y) => { if (n) showTip(n, '', '#f0cd8f', x, y); else tipEl.hidden = true; },
   clear: () => { study.off(true); names3.reset(); },
-  enter: () => { if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; controls.zoomToCursor = true; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
+  enter: () => { dissecting = false; taken.length = 0; disShow(); if (quiz.active || (document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; controls.zoomToCursor = true; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
   leave: () => { names3.reset(); controls.minDistance = 0.04; controls.zoomToCursor = false; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
   link: (k, v) => lesLink(k, v) });
 async function lesLink(k, v) {
@@ -1108,11 +1116,12 @@ canvas.addEventListener('pointerup', (e) => {
   if (d > 6 || dt > 500) return;
   const id = pick(e.clientX, e.clientY);
   if (quiz.active) return quizClick(id);
+  if (dissecting) return disTake(id);
   if (e.pointerType !== 'mouse') touchName(id, e);
   if (id) select(id === selected ? null : id); else select(null);
   if (innerWidth < 760 || innerHeight < 481) $('#side').classList.add('closed');
 });
-canvas.addEventListener('dblclick', (e) => { if (quiz.active) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
+canvas.addEventListener('dblclick', (e) => { if (quiz.active || dissecting) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || e.buttons || quiz.active) { tipEl.hidden = true; return; }
   const now = performance.now(); if (now - lastMove < 70) return; lastMove = now;
@@ -1230,7 +1239,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui83').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui89').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1272,6 +1281,7 @@ $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return
 let galMod = null;                                     // dissection photographs (gallery.js)
 let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
+  if (t !== 'explore' && dissecting) { dissecting = false; disShow(); }
   const q = t === 'quiz', g = t === 'gal', r = t === 'rad' || g;   // the gallery and the imaging viewer both cover the 3D stage
   $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabRad').classList.toggle('on', r && !g); $('#tabGal').classList.toggle('on', g);
   $('#explorePanel').hidden = t !== 'explore'; $('#quizPanel').hidden = !q; $('#radPanel').hidden = $('#radView').hidden = !r || g; $('#galPanel').hidden = $('#galView').hidden = !g;
@@ -1281,8 +1291,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui83').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui83').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui89').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui89').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1294,6 +1304,10 @@ $('#goCs').onclick = () => openQuiz('case');
 $('#tabRad').onclick = () => { const u = 'https://hesham977.github.io/Virtual-Radiology-Atlas/'; if (location.protocol === 'app:') window.open(u, '_blank'); else location.href = u; };
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
+// Real body sections (Visible Human Male photographs with CT), loaded on first use
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui89').then((m) => { m.init({ showByName, error: showError }); return m; }).catch((e) => { bodySec = null; throw e; }));
+$('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
+if (location.protocol === 'app:') $('#secBtn').remove(); else if (/^#section=/.test(location.hash)) secLoad().catch(showError);
 if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
 /* ---------------------------------------------------------------- loop */
@@ -1499,10 +1513,10 @@ function centerView() {
 const M_TXT = { c: ['Center', 'Centrer', 'Centrar', 'Centralizar', 'Zentrieren', 'توسيط', '居中', '中央へ', '가운데로', 'बीच में'], x: ['Exit', 'Quitter', 'Salir', 'Sair', 'Beenden', 'خروج', '退出', '終了', '나가기', 'बाहर'] };
 function phoneTools() {
   const i = Math.max(0, ['en', 'fr', 'es', 'pt', 'de', 'ar', 'zh', 'ja', 'ko', 'hi'].indexOf(lang())), big = document.body.classList.contains('bigView'); $('#mCenter b').textContent = M_TXT.c[i]; $('#mBig b').textContent = big ? M_TXT.x[i] : t('big_view'); for (const q of ['#mCenter', '#mBig']) $(q).setAttribute('aria-label', $(q + ' b').textContent);
-  const h = innerHeight; let b = 0; for (const q of ['#studyBar', '#info', '#lesCard', '#trCard', '#nmBar', '#sliceAxis']) { const e = $(q), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.height && r.top > h * 0.3 && r.bottom > h * 0.8) b = Math.max(b, h - r.top); }
+  const h = innerHeight; let b = 0; for (const q of ['#studyBar', '#info', '#lesCard', '#trCard', '#nmBar', '#sliceAxis', '#disBar']) { const e = $(q), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.height && r.top > h * 0.3 && r.bottom > h * 0.8) b = Math.max(b, h - r.top); }
   $('#mTools').style.bottom = `calc(${Math.round(b + 10)}px + ${b ? '0px' : 'env(safe-area-inset-bottom, 0px)'})`;
 }
-{ const seen = new ResizeObserver(phoneTools); for (const q of ['#studyBar', '#info', '#lesCard', '#nmBar', '#sliceAxis']) if ($(q)) seen.observe($(q)); new MutationObserver(phoneTools).observe(document.body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(phoneTools).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); addEventListener('resize', phoneTools); }
+{ const seen = new ResizeObserver(phoneTools); for (const q of ['#studyBar', '#info', '#lesCard', '#nmBar', '#sliceAxis', '#disBar']) if ($(q)) seen.observe($(q)); new MutationObserver(phoneTools).observe(document.body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(phoneTools).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); addEventListener('resize', phoneTools); }
 $('#mCenter').onclick = centerView;
 $('#mBig').onclick = () => { bigView(!document.body.classList.contains('bigView')); phoneTools(); setTimeout(centerView, 350); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('bigView')) bigView(false, false); });
@@ -1607,7 +1621,8 @@ function changeLang(id) {
   if (quiz.active && !quiz.answered) nextQuestion();
   sliceUI(); nm.paint(); nameButtons(); names3.invalidate();
   if (radMod) radMod.radLang();
-  if (galMod) galMod.galLang();
+  if (galMod) galMod.galLang(); disShow();
+  if (bodySec) bodySec.then((m) => m.langChanged()).catch(() => {});
   if (qbMod) qbMod.qbLang();
   $('#hints').hidden = false; resize();
 }
