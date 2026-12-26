@@ -1,4 +1,4 @@
-# SHA-256 of the original content files, 25 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
+# SHA-256 of content files, baseline 25 December 2026; lessons.js updated 26 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
 8751cf5fe9b6a9f90724e6a4b8eb0dc063c3fb9817ce29c3320a39f7bb268896  data-qbank/abdomen.json
 ef1a6fd2e76d9bb4e5c23915dc38274a079ccd0eea9bd36e0f237751d587b35e  data-qbank/back.json
 2bee80b978579cfeb049db8a35962a53357af0e257ff1c5552ba7e866c639281  data-qbank/cardio.json
@@ -22,7 +22,7 @@ cc37fdddcdba29dafabef278a0316f223d7bf82c4cddc0499d89812c67fc6181  data-les/index
 ad4a03612229e65fd6799c0040ef6130634f17adc9081f31a267f3ab564bbd0f  data-les/ll.json
 ed381dd0bbc86695c409560638d9676717b5e7182ffc64f9246d6688d647a251  data-les/muscles.json
 901b3401f4d7d091c4c8d99d45ba909c618a65b75cc407fb332892a0b661522c  data-les/ul.json
-b1dabc9ad23e94ba5a82bd0d2d4961df1387704cba58b956ac98fe174b2042cb  lessons.js
+68319e71c286c6cb8511f215b046d8227847515954380edad80b9b7fbeeb4dbf  lessons.js
 de4e3e4c44c1d29212261288786465b6c74d02ed69fa4ac03661c27b9339ad94  data-les/cvs.json
 9391fedd640cfb29156c1fa9f67e67522690543970b830f32be02c441f7bf4fe  data-les/thx.json
 868259b1e6f441ffca208ab7322fd9760a4db9434d554781d2aecb44ca1848b0  data-les/abd.json
