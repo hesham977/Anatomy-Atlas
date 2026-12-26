@@ -266,6 +266,9 @@ def build_n(body):
     ch=add_csf(both,one,Vol,NM,ORG,tube,curve,join,blob)
     for k,(n,c,v,f,two) in ch['c'].items(): both('f_z'+k,n,(v,f),c) if two else one('f_z'+k,n[0].upper()+n[1:],(v,f),c)
     W=lambda P,**k:way(tube,curve,join,route(P,1.2,sm=5),**k)
+    # lumbar cistern: the dural sac below the conus, from the second lumbar to the second sacral vertebra
+    Cc_=SP[body]['C']; mk=json.load(open('/home/claude/Anatomy-Atlas/data/brain_vol.json'))['cord'][body]; ja,jb=[int(np.linalg.norm(Cc_-np.array(mk[q]),axis=1).argmin()) for q in('tip','dural')]; I=np.linspace(ja-4,jb,60).astype(int); t_=np.linspace(0,1,60)
+    v,f=tube(nd.gaussian_filter1d(Cc_[I],2,axis=0,mode='nearest'),np.interp(t_,[0,.04,.1,.6,.9,1],[.0062,.0074,.0076,.0070,.0045,.0012]),18,(1.,.84)); add('NV_f_lum','Lumbar cistern (L2 to S2)',v,f,'#5aa9ff')
     both('f_6','cerebral hemisphere: flow of cerebrospinal fluid through the subarachnoid space',join([W([(-4,-3,-20),(-16,4,-19),(-32,4,-14),(-52,-8,8),(-60,-22,28),(-46,-26,58),(-20,-30,80),(-7,-32,86)],gap=17),W([(-2.4,8,-20),(-2.4,38,-4),(-2.4,44,18),(-2.4,16,38),(-2.4,8,60),(-4,8,77)],gap=17)]),'#36c5f0')
     return parts
 def write_n(body,parts):

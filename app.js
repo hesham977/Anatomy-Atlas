@@ -5,14 +5,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui74';
-import * as sec from './brainsec.js?v=ui74';
-import * as xsec from './cordsec.js?v=ui74';
-import * as figs from './neurofig.js?v=ui74';
-import * as net from './net.js?v=ui74';
-import * as names3 from './names3d.js?v=ui74';
-import * as les from './lessons.js?v=ui74';
-import { unpack } from './meshz.js?v=ui74';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui75';
+import * as sec from './brainsec.js?v=ui75';
+import * as xsec from './cordsec.js?v=ui75';
+import * as figs from './neurofig.js?v=ui75';
+import * as net from './net.js?v=ui75';
+import * as names3 from './names3d.js?v=ui75';
+import * as les from './lessons.js?v=ui75';
+import { unpack } from './meshz.js?v=ui75';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -108,7 +108,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui74';
+const DATA_VER = '20261225ui75';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -923,7 +923,7 @@ function brainSet(m, a, z) {
   sec.setMode(m, brainDir === 'md'); if (z) { sec.setZoom(z); subView(m, z); } refreshAll(); brainBar(); brainLook(brainDir);
 }
 // some pictures are best seen from their own side
-const SUBV = { 'art:cow': 'inf', 'art:cort': 'rl', 'art:terr': 'rl', 'art:deep': 'ant', 'art:bs': 'ant', 'art:cord': 'ant', 'cbl:nuc': 'post', 'cbl:lobe': 'post', 'cbl:lob': 'post', 'cbl:sag': 'md', 'csf:cp': 'rl', 'csf:flow': 'rl', 'csf:cis': 'rl', 'cbl:zone': 'post', 'cbl:ped': 'post', 'cbt:sp': 'post', 'cbt:aff': 'post', 'cbt:eff': 'post', 'wm:com': 'sup', 'wm:cc': 'sup', 'wm:ass': 'rl', 'wm:pro': 'ant', 'vis:all': 'sup', 'vis:rad': 'rl', 'vis:lr': 'sup' };
+const SUBV = { 'art:cow': 'inf', 'art:cort': 'rl', 'art:terr': 'rl', 'art:deep': 'ant', 'art:bs': 'ant', 'art:cord': 'ant', 'cbl:nuc': 'post', 'cbl:lobe': 'post', 'cbl:lob': 'post', 'cbl:sag': 'md', 'csf:cp': 'rl', 'csf:flow': 'rl', 'csf:cis': 'rl', 'csf:lum': 'post', 'cbl:zone': 'post', 'cbl:ped': 'post', 'cbt:sp': 'post', 'cbt:aff': 'post', 'cbt:eff': 'post', 'wm:com': 'sup', 'wm:cc': 'sup', 'wm:ass': 'rl', 'wm:pro': 'ant', 'vis:all': 'sup', 'vis:rad': 'rl', 'vis:lr': 'sup' };
 function subView(m, z) { const k = SUBV[`${m}:${z}`]; if (k) { brainDir = k; sec.setMode(m, k === 'md'); } }
 function brainAxis(a) { $('#cutFlip').checked = true; const [lo, hi] = sec.RANGE[a]; $('#cutPos').value = (sec.START[a] - lo) / (hi - lo) * 1000; setCut(a); refreshAll(); brainBar(); brainLook(null); }
 const brainMm = () => { const [lo, hi] = sec.RANGE[cutAxis]; return lo + (hi - lo) * +$('#cutPos').value / 1000; };
@@ -942,7 +942,7 @@ function brainMode() {                                 // entering or leaving th
 }
 const lastOf = {};
 // useful sides of a picture that has its own set
-const VSUB = { 'art:cow': ['inf', 'ant', 'rl'], 'art:cort': ['rl', 'md', 'inf', 'sup'], 'art:terr': ['rl', 'md', 'inf', 'sup'], 'art:deep': ['ant', 'rl'], 'art:bs': ['ant', 'post', 'rl'], 'art:cord': ['ant', 'post'], 'cbl:sag': ['md'], 'csf:flow': ['rl', 'ant', 'sup'], 'csf:cis': ['rl', 'inf', 'ant', 'post'], 'cbl:nuc': ['post', 'sup'], 'cbl:ped': ['post', 'rl', 'ant'], 'dura:vein': ['rl', 'sup'], 'dura:dv': ['rl', 'sup'] };
+const VSUB = { 'art:cow': ['inf', 'ant', 'rl'], 'art:cort': ['rl', 'md', 'inf', 'sup'], 'art:terr': ['rl', 'md', 'inf', 'sup'], 'art:deep': ['ant', 'rl'], 'art:bs': ['ant', 'post', 'rl'], 'art:cord': ['ant', 'post'], 'cbl:sag': ['md'], 'csf:flow': ['rl', 'ant', 'sup'], 'csf:cis': ['rl', 'inf', 'ant', 'post'], 'csf:lum': ['post', 'rl', 'ant'], 'cbl:nuc': ['post', 'sup'], 'cbl:ped': ['post', 'rl', 'ant'], 'dura:vein': ['rl', 'sup'], 'dura:dv': ['rl', 'sup'] };
 const viewsOf = (m) => VSUB[`${m}:${sec.getZoom()}`] || BVIEWS[m];
 function brainBar() {
   xsec.close(); figs.close();
@@ -1184,7 +1184,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui74').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui75').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1235,8 +1235,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui74').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui74').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui75').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui75').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

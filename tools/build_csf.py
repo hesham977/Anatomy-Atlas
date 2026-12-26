@@ -27,15 +27,16 @@ def cisterns(Vol,ORG):
     B=Vol>0; i0=int(round(-ORG[0]*2)); H=B[:i0+1]; F=np.concatenate([H,H[:-1][::-1]],0); r=26; F=F[:, :330, :230]; Q=F[::2,::2,::2]; Q=np.pad(Q,14); D=nd.distance_transform_edt(~Q); hull=nd.distance_transform_edt(D<=r/2)>r/2-1.4; hull=hull[14:-14,14:-14,14:-14]; free=hull&~F[::2,::2,::2]
     x,y,z=[np.arange(s)*1.+o for s,o in zip(free.shape,(ORG[0],ORG[1],ORG[2]))]; X,Y,Z=np.meshgrid(x,y,z,indexing='ij'); A=np.abs(X); fine=F; out={}
     R={'cm':('cerebellomedullary cistern (cisterna magna)',(A<17)&(Y>-80)&(Y<-46)&(Z<-41)&(Z>-72),'#3f7fe6'),
-       'pont':('pontine (prepontine) cistern',(A<21)&(Y>-37)&(Y<2)&(Z<-24)&(Z>-52),'#43b0c9'),
-       'ip':('interpeduncular cistern',(A<10)&(Y>-24)&(Y<-5)&(Z<=-12)&(Z>=-24),'#f2b04e'),
-       'chi':('chiasmatic cistern',(A<12)&(Y>=-5)&(Y<16)&(Z<-9)&(Z>-27),'#e0607a'),
+       'pont':('pontine (prepontine) cistern',(A<12)&(Y>-37)&(Y<2)&(Z<-22)&(Z>-48.5),'#43b0c9'),
+       'cpa':('cerebellopontine cistern',(A>=12)&(A<31)&(Y>-46)&(Y<-14)&(Z<-24)&(Z>-50),'#1f8f9f'),
+       'ip':('interpeduncular cistern',(A<10.5)&(Y>-24)&(Y<-7)&(Z<=-9)&(Z>=-22),'#f2b04e'),
+       'chi':('chiasmatic cistern',(A<12)&(Y>=-7)&(Y<15)&(Z<-9)&(Z>-27),'#e0607a'),
        'quad':('quadrigeminal cistern (cisterna venae magnae cerebri)',(A<13)&(Y>-52)&(Y<-28)&(Z<9)&(Z>-19),'#62b56a'),
        'amb':('ambient cistern',(A>8)&(A<24)&(Y>-37)&(Y<-12)&(Z<2)&(Z>-23),'#a877d8'),
        'syl':('cistern of the lateral cerebral fossa',(A>14)&(A<62)&(Y>-34)&(Y<22)&(Z<18)&(Z>-22),'#e88a3c'),
        'peri':('pericallosal cistern',(A<5)&(Y>-52)&(Y<46)&(Z>2)&(Z<44)&~((Y>-52)&(Y<-28)&(Z<9)),'#8fce3a')}
     for k,(n,m,c) in R.items():
-        g=free&m; two=k in('amb','syl'); q=np.argwhere(m&(X<=0)); lo=np.array([a_[i] for a_,i in zip((x,y,z),q.min(0))]); hi=np.array([a_[i] for a_,i in zip((x,y,z),q.max(0))]); hi[0]=hi[0] if two else -lo[0]
+        g=free&m; two=k in('amb','syl','cpa'); q=np.argwhere(m&(X<=0)); lo=np.array([a_[i] for a_,i in zip((x,y,z),q.min(0))]); hi=np.array([a_[i] for a_,i in zip((x,y,z),q.max(0))]); hi[0]=hi[0] if two else -lo[0]
         ce=(lo+hi)/2; ra=(hi-lo)/2*1.1; e_=2.5 if k!='peri' else 6; g&=sum((np.abs(a_-c_)/r_)**e_ for a_,c_,r_ in zip((X,Y,Z),ce,ra))<1
         if two: g=g&(X<0)
         l,q=nd.label(g); 
