@@ -5,14 +5,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui72';
-import * as sec from './brainsec.js?v=ui72';
-import * as xsec from './cordsec.js?v=ui72';
-import * as figs from './neurofig.js?v=ui72';
-import * as net from './net.js?v=ui72';
-import * as names3 from './names3d.js?v=ui72';
-import * as les from './lessons.js?v=ui72';
-import { unpack } from './meshz.js?v=ui72';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui73';
+import * as sec from './brainsec.js?v=ui73';
+import * as xsec from './cordsec.js?v=ui73';
+import * as figs from './neurofig.js?v=ui73';
+import * as net from './net.js?v=ui73';
+import * as names3 from './names3d.js?v=ui73';
+import * as les from './lessons.js?v=ui73';
+import { unpack } from './meshz.js?v=ui73';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -108,7 +108,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui72';
+const DATA_VER = '20261225ui73';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -838,7 +838,7 @@ async function brainView() {
 let brainDir = 'rl';
 const BDIR = { rl: ['Right side', [-1, 0.12, 0.05]], ll: ['Left side', [1, 0.12, 0.05]], md: ['Medial surface', [1, 0.04, 0.02]], sup: ['Superior', [0, 1, -0.32]], inf: ['Inferior', [0, -1, 0.33]], ant: ['Anterior', [0, 0.2, 1]], post: ['Posterior', [0, 0.1, -1]], ob: ['Oblique', [0.75, 0.25, 0.8]], ob3: ['Oblique', [-0.75, 0.45, 0.6]], ob2: ['Oblique', [0.55, -0.8, 0.45]], ob4: ['Oblique', [0.35, -0.42, 1]] };
 // one side view is enough where both sides look alike
-const BVIEWS = { gyri: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'ant', 'sup'], stem: ['ant', 'post', 'rl'], nerves: ['ant', 'inf', 'rl', 'post'], nuc: ['post', 'rl'], cord: ['post', 'ant', 'rl'], motor: ['ant', 'rl'], sens: ['post', 'rl'], art: ['inf', 'rl', 'md', 'ant', 'post', 'sup'], dura: ['rl', 'ob3', 'sup', 'post', 'inf'], wm: ['rl', 'sup', 'ant'], bg: ['rl', 'ant', 'sup'], thal: ['rl', 'sup', 'ant'], hypo: ['rl', 'ant'], limb: ['rl', 'ob3', 'sup'], ret: ['post', 'rl'], cbl: ['post', 'sup', 'inf', 'ant', 'rl'], cbt: ['post', 'rl'], desc: ['ant', 'rl'], vis: ['sup', 'rl', 'inf'], aud: ['post', 'rl', 'sup'], olf: ['inf', 'rl'],
+const BVIEWS = { gyri: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], lobes: ['rl', 'md', 'sup', 'inf', 'ant', 'post'], func: ['ll', 'rl', 'md', 'sup', 'inf'], vent: ['rl', 'ant', 'sup'], stem: ['ant', 'post', 'rl'], nerves: ['ant', 'inf', 'rl', 'post'], nuc: ['post', 'rl'], cord: ['post', 'ant', 'rl'], motor: ['ant', 'rl'], sens: ['post', 'rl'], art: ['inf', 'rl', 'md', 'ant', 'post', 'sup'], dura: ['rl', 'ob3', 'sup', 'post', 'inf'], wm: ['rl', 'sup', 'ant'], bg: ['rl', 'ant', 'sup'], thal: ['rl', 'sup', 'ant'], hypo: ['rl', 'ant'], limb: ['rl', 'ob3', 'sup'], ret: ['post', 'rl'], cbl: ['post', 'sup', 'inf', 'ant', 'rl'], csf: ['rl', 'ant', 'sup'], cbt: ['post', 'rl'], desc: ['ant', 'rl'], vis: ['sup', 'rl', 'inf'], aud: ['post', 'rl', 'sup'], olf: ['inf', 'rl'],
   r_org: ['ant', 'rl', 'post', 'sup'], r_med: ['md'], r_tes: ['rl', 'ant'], r_cord: ['ant', 'post'], r_cs: ['ant'], r_pen: ['ob', 'll', 'inf'], r_ps: ['ant'], r_ure: ['ant'], r_per: ['inf', 'ob2'], r_ute: ['post', 'ant'], r_ova: ['post'], r_vul: ['inf', 'ob2'], r_cli: ['ob4', 'inf', 'ant', 'rl', 'post'], r_uts: ['post', 'ant'], r_mri: ['ant', 'post', 'rl', 'sup', 'inf'] };
 sec.init({ net, THREE, scene, camera, controls, canvas, renderer, markDirty, mkMat, inflate, ver: DATA_VER, clip: clipPlanes, partById, meshes: () => visibleMeshes().filter(m => studySys().includes(m.userData.sys)), sex: () => sex,
   busy: () => !brainOn || xsec.isOpen() || figs.isOpen() || quiz.active || !['', 'explore'].includes(document.body.dataset.tab || ''), area: brainArea, extent: brainExtent });
@@ -923,7 +923,7 @@ function brainSet(m, a, z) {
   sec.setMode(m, brainDir === 'md'); if (z) { sec.setZoom(z); subView(m, z); } refreshAll(); brainBar(); brainLook(brainDir);
 }
 // some pictures are best seen from their own side
-const SUBV = { 'art:cow': 'inf', 'art:cort': 'rl', 'art:terr': 'rl', 'art:deep': 'ant', 'art:bs': 'ant', 'art:cord': 'ant', 'cbl:nuc': 'post', 'cbl:lobe': 'post', 'cbl:zone': 'post', 'cbl:ped': 'post', 'cbt:sp': 'post', 'cbt:aff': 'post', 'cbt:eff': 'post', 'wm:com': 'sup', 'wm:cc': 'sup', 'wm:ass': 'rl', 'wm:pro': 'ant', 'vis:all': 'sup', 'vis:rad': 'rl', 'vis:lr': 'sup' };
+const SUBV = { 'art:cow': 'inf', 'art:cort': 'rl', 'art:terr': 'rl', 'art:deep': 'ant', 'art:bs': 'ant', 'art:cord': 'ant', 'cbl:nuc': 'post', 'cbl:lobe': 'post', 'cbl:lob': 'post', 'cbl:sag': 'md', 'csf:cp': 'rl', 'csf:flow': 'rl', 'csf:cis': 'rl', 'cbl:zone': 'post', 'cbl:ped': 'post', 'cbt:sp': 'post', 'cbt:aff': 'post', 'cbt:eff': 'post', 'wm:com': 'sup', 'wm:cc': 'sup', 'wm:ass': 'rl', 'wm:pro': 'ant', 'vis:all': 'sup', 'vis:rad': 'rl', 'vis:lr': 'sup' };
 function subView(m, z) { const k = SUBV[`${m}:${z}`]; if (k) { brainDir = k; sec.setMode(m, k === 'md'); } }
 function brainAxis(a) { $('#cutFlip').checked = true; const [lo, hi] = sec.RANGE[a]; $('#cutPos').value = (sec.START[a] - lo) / (hi - lo) * 1000; setCut(a); refreshAll(); brainBar(); brainLook(null); }
 const brainMm = () => { const [lo, hi] = sec.RANGE[cutAxis]; return lo + (hi - lo) * +$('#cutPos').value / 1000; };
@@ -942,7 +942,7 @@ function brainMode() {                                 // entering or leaving th
 }
 const lastOf = {};
 // useful sides of a picture that has its own set
-const VSUB = { 'art:cow': ['inf', 'ant', 'rl'], 'art:cort': ['rl', 'md', 'inf', 'sup'], 'art:terr': ['rl', 'md', 'inf', 'sup'], 'art:deep': ['ant', 'rl'], 'art:bs': ['ant', 'post', 'rl'], 'art:cord': ['ant', 'post'], 'cbl:nuc': ['post', 'sup'], 'cbl:ped': ['post', 'rl', 'ant'], 'dura:vein': ['rl', 'sup'], 'dura:dv': ['rl', 'sup'] };
+const VSUB = { 'art:cow': ['inf', 'ant', 'rl'], 'art:cort': ['rl', 'md', 'inf', 'sup'], 'art:terr': ['rl', 'md', 'inf', 'sup'], 'art:deep': ['ant', 'rl'], 'art:bs': ['ant', 'post', 'rl'], 'art:cord': ['ant', 'post'], 'cbl:sag': ['md'], 'csf:flow': ['rl', 'ant', 'sup'], 'csf:cis': ['rl', 'inf', 'ant', 'post'], 'cbl:nuc': ['post', 'sup'], 'cbl:ped': ['post', 'rl', 'ant'], 'dura:vein': ['rl', 'sup'], 'dura:dv': ['rl', 'sup'] };
 const viewsOf = (m) => VSUB[`${m}:${sec.getZoom()}`] || BVIEWS[m];
 function brainBar() {
   xsec.close(); figs.close();
@@ -1184,7 +1184,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui72').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui73').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1235,8 +1235,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui72').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui72').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui73').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui73').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');

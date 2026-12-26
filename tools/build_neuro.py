@@ -261,6 +261,12 @@ def build_n(body):
     one('r_med','Median column of the reticular formation (raphe nuclei)',T([(0,-27,-10),(0,-32,-20),(0,-36,-32),(0,-39,-44),(0,-41,-56)],1.1,40,8),'#e88a3c'); Rr('mdl','medial column of the reticular formation (large neurons)',T([(-3.6,-28,-11),(-3.8,-33,-21),(-4,-36,-32),(-3.8,-39,-44),(-3.4,-40.6,-57)],1.5,40,9),'#4f8fe0'); Rr('lat','lateral column of the reticular formation (small neurons)',T([(-7.4,-30,-12),(-7.4,-34.6,-22),(-7.4,-37,-34),(-6.8,-40,-46),(-5.6,-41.6,-57)],1.1,40,8),'#62b56a')
     Rr('lc','locus coeruleus',T([(-5.2,-39,-24),(-6,-40.4,-29.5)],.7,10,8),'#2f4fd0'); one('r_pag','Periaqueductal (central) grey matter',T([(0,-31.6,-7),(0,-33.6,-13),(0,-36,-18)],3.1,14,12,(1,.8)),'#d9c2a0')
     Rr('ara','ascending reticular activating system to the cortex',join([T([(-3.8,-33,-21),(-5,-24,-6),(-7,-17,5),(-13,-8,20),(-20,10,44),(-24,22,60)],[.8,.5],40,6),T([(-7,-17,5),(-14,-24,20),(-24,-40,46),(-30,-46,62)],[.6,.5],26,6),T([(-7,-17,5),(-16,-30,16),(-26,-62,24),(-28,-84,22)],[.6,.5],26,6),T([(-5,-24,-6),(-7,-8,-9),(-14,10,-4),(-18,40,8),(-20,58,12)],[.6,.5],30,6)]),'#f2d34a')
+    # ============================================================ lobules of the cerebellum, choroid plexus, cisterns, way of the cerebrospinal fluid
+    from build_csf import add_csf,way
+    ch=add_csf(both,one,Vol,NM,ORG,tube,curve,join,blob)
+    for k,(n,c,v,f,two) in ch['c'].items(): both('f_z'+k,n,(v,f),c) if two else one('f_z'+k,n[0].upper()+n[1:],(v,f),c)
+    W=lambda P,**k:way(tube,curve,join,route(P,1.2,sm=5),**k)
+    both('f_6','cerebral hemisphere: flow of cerebrospinal fluid through the subarachnoid space',join([W([(-4,-3,-20),(-16,4,-19),(-32,4,-14),(-52,-8,8),(-60,-22,28),(-46,-26,58),(-20,-30,80),(-7,-32,86)],gap=17),W([(-2.4,8,-20),(-2.4,38,-4),(-2.4,44,18),(-2.4,16,38),(-2.4,8,60),(-4,8,77)],gap=17)]),'#36c5f0')
     return parts
 def write_n(body,parts):
     buf=bytearray(); E=[]
