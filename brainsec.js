@@ -317,7 +317,7 @@ function terr(n, x, y, z) {
 }
 const zoneC = (n, x) => { x = Math.abs(x); return x < 5.4 ? 'ZV' : x < 15.5 ? 'ZP' : 'ZL'; };
 // lobules of the cerebellum: lobe and number of the lobule in the Schmahmann nomenclature
-const LOBULE = { lin: ['AN', 'I'], cen: ['AN', 'II–III'], cul: ['AN', 'IV–V'], dec: ['PO', 'VI'], fol: ['PO', 'VIIA'], tub: ['PO', 'VIIB'], pyr: ['PO', 'VIII'], uvu: ['PO', 'IX'], nod: ['FN', 'X'], ala: ['AN', 'II–III'], aqu: ['AN', 'IV–V'], sim: ['PO', 'VI'], ssl: ['PO', 'crus I'], isl: ['PO', 'crus II'], gra: ['PO', 'VIIB'], biv: ['PO', 'VIII'], ton: ['PO', 'IX'], flo: ['FN', 'X'], pfl: ['FN'] };
+const LOBULE = { lin: ['AN', 'I–II'], cen: ['AN', 'III'], cul: ['AN', 'IV–V'], dec: ['PO', 'VI'], fol: ['PO', 'VIIAf'], tub: ['PO', 'VIIAt–VIIB'], pyr: ['PO', 'VIII'], uvu: ['PO', 'IX'], nod: ['FN', 'X'], ala: ['AN', 'III'], aqu: ['AN', 'IV–V'], sim: ['PO', 'VI'], ssl: ['PO', 'crus I'], isl: ['PO', 'crus II'], gra: ['PO', 'VIIB'], biv: ['PO', 'VIII'], ton: ['PO', 'IX'], flo: ['FN', 'X'], pfl: ['FN'] };
 const lobuleOf = (p) => /^NV_bs?_(\w+?)(_[LR])?$/.exec(p.id)?.[1];
 function byPlace(m, p, k) {                          // colours per corner of the mesh
   const key = 'col_' + k, G = m.geometry; if (!m.userData[key]) {
@@ -358,8 +358,8 @@ const neuroLabel = (p) => { const lb = lobuleOf(p); if (lb) {
   const e = NNAME.find(e => e[0].test(p.id)); return [e ? e[1] : core(p).replace('middle cerebral artery', 'MCA').replace(/^Middle cerebral artery: (.)/, (a, b) => 'MCA: ' + b).replace(/ \((right|left) half\)/, ''), p.col]; };
 const NMARK = {
   'cbl:lobe': [['Primary fissure', -18, -57.7, -14], ['Horizontal fissure', 48, -70.3, -44.2], ['Posterior cerebellar notch', 0, -82, -25], ['Anterior cerebellar notch', 0, -41, -10]],
-  'cbl:lob': [['Primary fissure', -18, -57.7, -14], ['Posterior superior (postlunate) fissure', 28, -80.3, -20.6], ['Horizontal fissure', 48, -70.3, -44.2], ['Prebiventral fissure', -24, -69.7, -60.9], ['Retrotonsillar fissure', 12.3, -65, -60.4]],
-  'cbl:sag': [['Primary fissure', 1.1, -69, -11.5], ['Preculminate fissure', 1.1, -46.5, -10], ['Posterior superior fissure', 1.1, -78, -20.8], ['Horizontal fissure', 1.1, -78.6, -25], ['Prepyramidal fissure', 1.1, -78, -36.5], ['Secondary (postpyramidal) fissure', 1.1, -65, -45], ['Posterolateral fissure', 1.1, -50.5, -36.6], ['Fastigium of fourth ventricle', 1.1, -50.6, -30], ['Median aperture (of Magendie)', 1.1, -50.2, -57]],
+  'cbl:lob': [['Primary fissure', -18, -57.7, -14], ['Posterior superior (postlunate) fissure', 28, -80.3, -20.6], ['Horizontal fissure', 48, -70.3, -44.2], ['Ansoparamedian fissure', 26, -81.3, -52.2], ['Prepyramidal (prebiventral) fissure', -24, -69.7, -60.9], ['Retrotonsillar fissure', 12.3, -65, -60.4]],
+  'cbl:sag': [['Precentral fissure', 1.1, -42.6, -18.6], ['Primary fissure', 1.1, -69, -11.5], ['Preculminate fissure', 1.1, -46.5, -10], ['Posterior superior fissure', 1.1, -78, -20.8], ['Horizontal fissure', 1.1, -78.6, -25], ['Prepyramidal fissure', 1.1, -78, -36.5], ['Secondary (postpyramidal) fissure', 1.1, -65, -45], ['Posterolateral fissure', 1.1, -50.5, -36.6], ['Fastigium of fourth ventricle', 1.1, -50.6, -30], ['Median aperture (of Magendie)', 1.1, -50.2, -57]],
   'csf:cp': [['Interventricular foramen (of Monro)', -3.5, 0.5, 2.2], ['Cerebral aqueduct', 0, -34, -12], ['Median aperture (of Magendie)', 0, -49, -57], ['Lateral aperture (of Luschka)', -17, -42.6, -46], ['Glomus of choroid plexus', -24.5, -42, 10]],
   'csf:cis': [['Lateral aperture (of Luschka)', -17, -42.6, -46]],
   'vis:all': [['Optic chiasm', 0, 5.6, -19.5], ['Optic nerve', -20, 34, -31], ['Optic tract', -13, -8, -16], ['Visual cortex (calcarine sulcus)', -6, -90, 3]], 'vis:lr': [['Optic chiasm', 0, 5.6, -19.5], ['Iris: sphincter pupillae', -31, 71, -37]], 'aud:all': [['Auditory cortex (transverse temporal gyrus, BA 41, 42)', -47, -20, 10]], 'olf:all': [['Anterior perforated substance', -15, 5, -17]],
