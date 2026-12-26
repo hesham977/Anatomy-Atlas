@@ -12,7 +12,7 @@ import * as xsec from './cordsec.js?v=ui83';
 import * as figs from './neurofig.js?v=ui83';
 import * as net from './net.js?v=ui83';
 import * as names3 from './names3d.js?v=ui83';
-import * as les from './lessons.js?v=ui83';
+import * as les from './lessons.js?v=ui85';
 import * as nm from './namemode.js?v=ui83';
 import * as study from './study.js?v=ui83';
 import { unpack } from './meshz.js?v=ui83';
@@ -60,6 +60,8 @@ const SYSTEMS = [
   { id: 'pelvis_mri',    label: 'Real pelvis from MRI', color: '#d98fae', femaleOnly: true },
   // Arteries, meninges, fibre bundles, special senses, cerebellum: drawn for this atlas (tools/build_neuro.py); part of the brain study view only.
   { id: 'neuro',         label: 'Neuroanatomy pathways', color: '#e8c46a' },
+  // Anatomical variations: drawn for this atlas on the male body; shown only by the lecture "Anatomical variations in 3D".
+  { id: 'variants_z',    label: 'Anatomical variations', color: '#ffd23f' },
   { id: 'endocrine',     label: 'Endocrine',            color: '#d68ad9' },
   { id: 'endocrine_z',   label: 'Endocrine: thyroid, suprarenals', color: '#d68ad9' },
   { id: 'lymphatic',     label: 'Lymphatic',            color: '#8fd68f' },
@@ -112,7 +114,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261226ui83';
+const DATA_VER = '20261226ui85';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -772,7 +774,7 @@ const LAYER_GROUPS = [
 function layerRows() {
   const rows = [], done = new Set();
   for (const s of SYSTEMS) {
-    if (done.has(s.id) || !manifest.systems[s.id] || s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro') continue;   // the last ones belong to the study view
+    if (done.has(s.id) || !manifest.systems[s.id] || s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro' || s.id === 'variants_z') continue;   // the last ones belong to the study view
     const g = LAYER_GROUPS.find(g => g.ids.includes(s.id));
     const ids = (g ? g.ids : [s.id]).filter(i => manifest.systems[i]);
     ids.forEach(i => done.add(i));
@@ -1047,7 +1049,7 @@ function search(text) {
   const toks = t.split(/\s+/);
   const out = [];
   for (const p of manifest.parts) {
-    if (p.id === 'CORD_ghost') continue;
+    if (p.id === 'CORD_ghost' || p.s === 'variants_z') continue;
     const n = p._n; let ok = true; for (const k of toks) if (!n.includes(k)) { ok = false; break; }
     if (ok) out.push([p, (n.startsWith(t) ? 0 : n.includes(' ' + t) ? 1 : 2) * 100 + p.n.length + (p.s === 'pelvis_mri' || (p.s === 'repro_s' && !/uter|vagin|vulv|clitor|penis|testi|prostat|semin/i.test(p.n)) ? 70 : p.s === 'attach_z' ? 130 : /^(arterial|venous|nervous|lymphatic)$/.test(p.s) ? 40 : 0)]);
   }
