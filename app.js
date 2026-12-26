@@ -5,15 +5,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui79';
-import * as sec from './brainsec.js?v=ui79';
-import { TRACTS, card } from './tracts.js?v=ui79';
-import * as xsec from './cordsec.js?v=ui79';
-import * as figs from './neurofig.js?v=ui79';
-import * as net from './net.js?v=ui79';
-import * as names3 from './names3d.js?v=ui79';
-import * as les from './lessons.js?v=ui79';
-import { unpack } from './meshz.js?v=ui79';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui80';
+import * as sec from './brainsec.js?v=ui80';
+import { TRACTS, card } from './tracts.js?v=ui80';
+import * as xsec from './cordsec.js?v=ui80';
+import * as figs from './neurofig.js?v=ui80';
+import * as net from './net.js?v=ui80';
+import * as names3 from './names3d.js?v=ui80';
+import * as les from './lessons.js?v=ui80';
+import { unpack } from './meshz.js?v=ui80';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -109,7 +109,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui79';
+const DATA_VER = '20261225ui80';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -857,8 +857,9 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   busy: () => brainOn || quiz.active || !manifest || document.body.classList.contains('rad') || document.body.classList.contains('gal') || !$('#quizPanel').hidden,
   area: () => {
     const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
-    const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = R('#sliceAxis'), T2 = sb || sa ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
-    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h, lc && !wide ? lc.top - 10 : h); if (wide) for (const q of [inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, low = h < 481 && w > h, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = low ? null : R('#sliceAxis'), T2 = !low && (sb || sa) ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
+    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, hi && wide ? hi.top - 8 : h, lc && !wide && !low ? lc.top - 10 : h); if (low && sb) { if (sb.left < w / 2) l = Math.max(l, sb.right + 8); else r = Math.min(r, sb.left - 8); } if (wide || low) for (const q of [inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    if (!wide && sl) { if (sl.left > w / 2) r = Math.min(r, sl.left - 6); else l = Math.max(l, sl.right + 6); }      // phone: names keep clear of the slice slider
     return { l, r, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120) };
   } });
 // lectures: the topics of the course as ready 3D pictures (lessons.js, data-les)
@@ -881,9 +882,9 @@ async function lesLink(k, v) {
 $('#nameBtn').onclick = () => { names3.set(!names3.shown()); $('#nameBtn').classList.toggle('on', names3.shown()); };
 controls.addEventListener('change', () => names3.invalidate());
 function brainArea() {
-  const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
+  const w = innerWidth, h = innerHeight, wide = w > 760 || h < 481, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
   const pd = document.body.classList.contains('bigView') && wide ? $('#pad').getBoundingClientRect() : null, L = Math.max(rtl ? sl : big0() ? 10 : pad, pd?.width && pd.left < w / 2 ? pd.right + 8 : 0), Rr = Math.min(w - (rtl ? (big0() ? 10 : pad) : sl), pd?.width && pd.left > w / 2 ? pd.left - 8 : w);
-  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: tc && rtl ? L + tc + 14 : L, r: tc && !rtl ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : Math.max(150, h * 0.27)) };
+  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: tc && rtl ? L + tc + 14 : L, r: tc && !rtl ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : h < 481 ? 14 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : Math.max(150, h * 0.27)) };
 }
 function brainExtent() {
   const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1044,7 +1045,7 @@ function renderResults() {
 }
 async function chooseResult(p) {
   resEl.hidden = true; qEl.value = dn(p.n); qEl.blur();
-  if (window.innerWidth < 760) $('#side').classList.add('closed');
+  if (innerWidth < 760 || innerHeight < 481) $('#side').classList.add('closed');
   if (p.s === 'pelvis_mri' || p.s === 'repro_s' || (p.s === 'reproductive' && brainOn && sec.getKind() === 'repro')) { await reproView(sec.rModeOf(p)); select(p.id); return; }
   if (p.s === 'neuro') { const [m, z] = sec.nModeOf(p); if (!brainOn || sec.getKind() !== 'brain') await brainView(); await ensureSystem('neuro'); brainSet(m, null, z); select(p.id); return; }
   if (p.s === 'cord' && (sec.inner(p) || brainOn)) { if (!brainOn) await brainView(); brainSet(sec.modeOf(p)); select(p.id); return; }   // nuclei and tracts lie inside: shown in the study view
@@ -1072,7 +1073,7 @@ canvas.addEventListener('pointerup', (e) => {
   const id = pick(e.clientX, e.clientY);
   if (quiz.active) return quizClick(id);
   if (id) select(id === selected ? null : id); else select(null);
-  if (window.innerWidth < 760) $('#side').classList.add('closed');
+  if (innerWidth < 760 || innerHeight < 481) $('#side').classList.add('closed');
 });
 canvas.addEventListener('dblclick', (e) => { if (quiz.active) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
 canvas.addEventListener('pointermove', (e) => {
@@ -1192,7 +1193,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui79').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui80').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1242,9 +1243,9 @@ function setTab(t) {
   if (!q && quiz.active) leaveQuiz();
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
-  $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui79').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui79').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui80').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui80').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1264,8 +1265,8 @@ function resize() {
   camera.fov = w < h ? 44 : 32;
   const shift = (w > 760 && !$('#side').classList.contains('closed') && $('#side').offsetWidth) ? $('#side').offsetWidth / 2 - 5 : 0;   // keep the body centred beside the panel
   // fit the body between the top bar (two rows, plus the scene bar) and the view controls at the bottom
-  const big = document.body.classList.contains('bigView'), top = big ? 14 : $('#top').offsetHeight + 60, bot = big ? 14 : 78;
-  camera.zoom = w < h ? Math.max(0.6, 1 - Math.max(0, top - 124) / h) : Math.max(0.6, Math.min(big ? 1.15 : 1, (h - top - bot) / (h * 0.845)));
+  const big = document.body.classList.contains('bigView'), ph = w <= 760, low = h < 481 && w > h, top = big ? 14 : $('#top').offsetHeight + (low ? 4 : ph ? 46 : 60), bot = big ? 14 : low ? 4 : ph ? 58 : 78;
+  camera.zoom = w < h ? Math.max(0.5, Math.min(1, (h - top - bot) / (h * 0.68))) : Math.max(0.6, Math.min(big ? 1.15 : 1, (h - top - bot) / (h * 0.845)));
   const dy = -Math.round((top - bot) / 2 - h * 0.015);
   camera.setViewOffset(w, h, shift ? (document.documentElement.dir === 'rtl' ? shift : -shift) : 0, dy, w, h);
   camera.updateProjectionMatrix(); markDirty(); if (manifest) names3.invalidate(); if (brainOn) { sec.invalidate(); clearTimeout(resize.t); resize.t = setTimeout(() => brainOn && !selected && frameBrain(), 250); }
@@ -1578,7 +1579,7 @@ new ResizeObserver(() => { document.documentElement.style.setProperty('--top', $
     await loadBody('male').catch(e => { if (!net.isNet(e)) throw e; netMsg(() => openBody('male')); });
     window.__atlas = { les, quizClick, groupIds, nextQuestion, composer, gtao, get aoDone() { return aoDone; }, THREE, scene, camera, controls, select, setLayers, goRegion, goDir, partById, meshOf, sysState, quiz, startQuiz, renderer, pick, ensureSystem, setSystemVisible, loadBody, BODIES, get sex() { return sex; }, get manifest() { return manifest; } };
     document.body.dataset.ready = '1';
-    if (innerWidth < 760) $('#side').classList.add('closed');
+    if (innerWidth < 760 || innerHeight < 481) $('#side').classList.add('closed');
   } catch (e) { showError(e); }
 })();
 

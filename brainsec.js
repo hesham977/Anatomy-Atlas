@@ -2,7 +2,7 @@
    1. Section: the cut face of the brain is drawn from a 0.5 mm label volume (Allen Human Reference Atlas 3D, 2020, CC BY 4.0), so every nucleus, capsule and gyrus
       has its own clean area with a name and a leader line. The three planes are the brain's own axial, coronal and sagittal planes.
    2. Names: on the whole brain, the structures that are visible from the current side are named the same way. */
-import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui79';
+import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui80';
 let C = null;                                         // three.js objects and helpers handed over by app.js
 let D = null, vol = null, loading = null;             // description, label volume
 let hiL = 0, quads = [], tex = null, cv = null, cur = null;    // cut face
@@ -567,8 +567,8 @@ export function draw() {
   dots = P.filter(q => q.e.num).map(q => ({ x: q.x, y: q.y, n: q.e.num, c: q.e.col })); P = P.filter(q => q.e.text);
   for (let it = 0; it < 12; it++) for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d >= 18) continue; if (d < 0.5) { dx = 0; dy = 1; d = 1; } const k = (18 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
   const DOT = () => dots.map(d => `<circle class="cb" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="8.5" style="fill:${d.c}"/><text class="cbn" x="${d.x.toFixed(1)}" y="${(d.y + 4).toFixed(1)}" text-anchor="middle">${d.n}</text>`).join('');
-  if (w <= 760 && mode === 'tr') { lay = []; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = DOT(); return; }
-  if (w <= 760) return phone(P, w, h, box);
+  if (w <= 760 && h > 480 && mode === 'tr') { lay = []; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = DOT(); return; }
+  if (w <= 760 && h > 480) return phone(P, w, h, box);
   const ext = C.extent(), cx = (ext.l + ext.r) / 2, one = P.filter(q => q.e.s).length > P.length / 2;
   let dR = 1; if (one) { const a = P.filter(q => q.e.s < 0), m = a.reduce((s, q) => s + q.x, 0) / Math.max(1, a.length); dR = m > cx ? 1 : -1; }
   const cols = { 1: [], '-1': [] }; for (const q of P) cols[one && q.e.s ? (q.e.s < 0 ? dR : -dR) : (q.x > cx ? 1 : -1)].push(q);

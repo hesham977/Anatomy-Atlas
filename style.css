@@ -721,3 +721,42 @@ body.bigView.hasInfo #pad{right:auto;left:18px} [dir=rtl] body.bigView.hasInfo #
 body.tract #bbNote{display:none} body.lesson #trCard{display:none}
 @media (max-height:620px){ #trCard{font-size:11.3px;line-height:1.26;padding:7px 10px;max-height:calc(100vh - var(--bbT,170px) - 52px)} #trCard h3{font-size:13.5px} #trCard .o{margin:3px 0} #trCard .o i{height:18px;line-height:18px} }
 @media (max-width:760px){ #trCard{left:8px!important;right:8px!important;top:auto;bottom:8px;width:auto;max-height:33vh;font-size:11.5px;padding:7px 10px} #trCard h3{font-size:13.5px} #trCard .o{margin:3px 0} }
+
+/* ---- phone layout: compact header, two rows of keys that always hold their text ---- */
+@media (max-width:760px){
+  #top{row-gap:5px;padding:6px 8px 4px} #top button.icon,#top button.pill,#top a.pill,#top #langBtn,#top .logo{height:34px} #top button.icon,#top .logo{width:34px}
+  #top .seg a.tab,#top .seg button{padding:4px 5px;font-size:12.5px} #top .tabs a.tab{min-height:28px}
+  .top3d{gap:6px 5px;margin:0 0 4px}
+  .top3d button.b3d,.top3d button.b3d:nth-child(n+4),[dir=rtl] .top3d button.b3d,[dir=rtl] .top3d button.b3d:nth-child(n+4){height:33px;min-width:0;padding:0 3px;gap:4px;font-size:10.8px;line-height:1.04;letter-spacing:0;border-radius:10px;grid-column:span 3}
+  .top3d button.b3d svg{width:17px;height:17px;padding:3px;flex:none} .top3d button.b3d span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+}
+@media (max-width:380px){ .top3d button.b3d,.top3d button.b3d:nth-child(n+4),[dir=rtl] .top3d button.b3d,[dir=rtl] .top3d button.b3d:nth-child(n+4){font-size:9.9px;gap:3px;padding:0 2px} .top3d button.b3d svg{width:14px;height:14px;padding:2px} }
+@media (max-width:760px){
+  .top3d.six button.b3d:nth-child(n),[dir=rtl] .top3d.six button.b3d:nth-child(n){grid-column:span 3} .top3d.six button.b3d:nth-child(n+5),[dir=rtl] .top3d.six button.b3d:nth-child(n+5){grid-column:span 4}
+  body:not(.brainView) #sliceCtl{top:calc(var(--top) + 44px);transform:none;right:4px;padding:6px 2px;gap:4px} [dir=rtl] body:not(.brainView) #sliceCtl{right:auto;left:4px} #sliceCtl small{display:none} body:not(.brainView) #sliceCtl .rail{height:26vh}
+  #sliceAxis,body.panelClosed #sliceAxis{top:calc(var(--top) + 44px)!important;left:8px!important;right:auto!important;margin:0!important;transform:none!important} [dir=rtl] #sliceAxis,[dir=rtl] body.panelClosed #sliceAxis{left:auto!important;right:8px!important} #sliceAxis button{padding:6px 11px;font-size:12px} body:not(.brainView) #sLabel{padding:3px 7px;font-size:11px;right:calc(100% + 5px)} [dir=rtl] body:not(.brainView) #sLabel{right:auto;left:calc(100% + 5px)}
+  #top .search{height:34px} #top #bodySeg button{min-height:26px}
+  #sceneBar,[dir=rtl] #sceneBar,body.panelClosed #sceneBar{left:8px;right:8px;margin:0 auto;padding:3px;gap:3px;max-width:calc(100% - 16px)} #sceneBar button{padding:6px 10px;font-size:12px;height:32px;gap:5px} #sceneBar svg{width:14px;height:14px}
+  #studyBar,body.panelClosed #studyBar,[dir=rtl] #studyBar{left:8px;right:8px;max-width:calc(100% - 16px);bottom:8px;padding:4px 8px} #studyBar .seg button{padding:7px 7px;font-size:11.5px} #studyBar .split{min-width:0;flex:1 1 auto;gap:5px;font-size:11.5px} #studyBar .split input{width:auto;min-width:40px;flex:1 1 50px}
+  #side{max-height:calc(100% - var(--top) - 70px)}
+}
+
+/* phone held sideways: one line for the sites, one low line of keys, the rest of the screen for the picture */
+@media (max-height:480px) and (orientation:landscape){
+  #top{flex-wrap:wrap;gap:4px 6px;padding:4px 8px 3px} #top .brand .bt,#top .search{display:none} #top .brand{margin:0}
+  #top button.icon,#top button.pill,#top a.pill,#top #langBtn,#top .logo{height:30px} #top button.icon,#top .logo{width:30px}
+  #top .seg.tabs,#top .tabs{order:0;flex:1 1 auto;width:auto;display:flex} #top #bodySeg{order:0} #top .seg{padding:2px} #top .seg a.tab,#top .seg button{padding:3px 6px;font-size:12px;min-height:24px}
+  .top3d,.top3d.six{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 3px}
+  .top3d button.b3d,.top3d button.b3d:nth-child(n),.top3d.six button.b3d:nth-child(n),[dir=rtl] .top3d button.b3d:nth-child(n){flex:1 1 auto;height:27px;padding:0 5px;gap:3px;font-size:10.4px;border-radius:9px;white-space:nowrap} .top3d button.b3d svg{width:15px;height:15px;padding:2px}
+  #side{max-height:calc(100% - var(--top) - 12px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+  a.pill.offl{display:none!important} #top .seg.tabs a.tab{padding:3px 5px} body.brainView .top3d.six{display:none} #brainBar button{padding:4px 7px;font-size:11px}
+  body:not(.bigView) #viewCtl{display:none!important} #studyBar{display:none!important} #sceneBar,body.panelClosed #sceneBar{flex-direction:column;align-items:stretch;left:8px;right:auto;top:calc(var(--top) + 4px);margin:0;border-radius:18px;padding:3px} #sceneBar button{height:29px;padding:4px 9px;font-size:11.5px} [dir=rtl] #sceneBar,[dir=rtl] body.panelClosed #sceneBar{right:8px;left:auto}
+  body:not(.panelClosed) #sceneBar{display:none}
+  #sliceAxis,body.panelClosed #sliceAxis{top:auto!important;bottom:6px} body:not(.brainView) #sliceCtl{top:calc(var(--top) + 4px);transform:none;right:6px;padding:4px 2px;gap:2px} #sliceCtl small{display:none} body:not(.brainView) #sliceCtl .rail{height:36vh}
+  #info{left:auto!important;right:8px!important;top:calc(var(--top) + 4px);bottom:8px;width:44%!important;max-height:none} [dir=rtl] #info{right:auto!important;left:8px!important}
+  #lesBar{flex-wrap:nowrap;top:3px;left:4px;right:4px;padding:3px} #lesBar .pk{flex:0 1 auto;max-width:170px} #lesBar select{flex:1 1 90px;min-width:70px} #lesBar .x{order:9} #lesDirs{flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+  #lesCard{left:4px;right:auto;top:54px;bottom:4px;width:36%;max-height:none}
+  #qbCard,[dir=rtl] #qbCard{top:calc(var(--top) + 3px);bottom:4px;max-height:none}
+}
