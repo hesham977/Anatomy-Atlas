@@ -1,4 +1,4 @@
-# SHA-256 of the original content files, 25 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
+# SHA-256 of content files, baseline 25 December 2026; lessons.js, data-les/muscles.json and data-les/marks-*.json updated 26 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
 8751cf5fe9b6a9f90724e6a4b8eb0dc063c3fb9817ce29c3320a39f7bb268896  data-qbank/abdomen.json
 ef1a6fd2e76d9bb4e5c23915dc38274a079ccd0eea9bd36e0f237751d587b35e  data-qbank/back.json
 2bee80b978579cfeb049db8a35962a53357af0e257ff1c5552ba7e866c639281  data-qbank/cardio.json
@@ -16,21 +16,21 @@ ca514ea8154042c878d27388ebbe85cfee8f4cce80a6dc47aabce006cfd8136c  data-qbank/rad
 9941ef659557591c0d77bb462e7f470e22d9f84480072f83bebf6e31838edb2b  data-qbank/thorax.json
 d3b4fa1c24799ff8fda5e623a25b8bf0e84275a01aef7e9ab19f012464ab41a3  data-qbank/upper_limb.json
 bf2cd9fc460cb1ae09ff90e2b23f60a0a559f94a1b13021f2d0af6ca2ff52a86  data-qbank/urogenital.json
-d396f4c583660d93ee199b419c47ce72286427f1977da6a9ab8cd6a1a22c5f8f  neurofig.js
+7cd52a79be3a1e8764bc23411785e189b36eca289e609861c804c786fc983982  neurofig.js
 09d83eea25baf7eb1e0e298180069521e5e4a6a8ad1fcdeec5ceab2a1ae9d1de  cordsec.js
 cc37fdddcdba29dafabef278a0316f223d7bf82c4cddc0499d89812c67fc6181  data-les/index.json
 ad4a03612229e65fd6799c0040ef6130634f17adc9081f31a267f3ab564bbd0f  data-les/ll.json
-ed381dd0bbc86695c409560638d9676717b5e7182ffc64f9246d6688d647a251  data-les/muscles.json
+3ce781d4bbb95b1203e0f24c7498c6119228a3b2a395c4a888043e0f78b13f75  data-les/muscles.json
 901b3401f4d7d091c4c8d99d45ba909c618a65b75cc407fb332892a0b661522c  data-les/ul.json
-b1dabc9ad23e94ba5a82bd0d2d4961df1387704cba58b956ac98fe174b2042cb  lessons.js
+937402d7379f3ac7e1c1c846d1d1702735f54f2c6408d1622f1938865318e526  lessons.js
 de4e3e4c44c1d29212261288786465b6c74d02ed69fa4ac03661c27b9339ad94  data-les/cvs.json
 9391fedd640cfb29156c1fa9f67e67522690543970b830f32be02c441f7bf4fe  data-les/thx.json
 868259b1e6f441ffca208ab7322fd9760a4db9434d554781d2aecb44ca1848b0  data-les/abd.json
 f2ce446ae35ec136db94133df354d8ebbf584d4c5d0761c2d8d1e0699cd431ba  data-les/pel.json
 5951aed653b5cd5b32632daff005096ad4abaeef51da95253c476da6953fa16b  data-les/gen.json
 00dab5fb03d35d04e3d80463555798922f65b335d4b1ae17d22dc6a747d81500  data-les/hn.json
-3672239f850020bfbfee8ab2e9b2c4fa3fb2bb7dfae822983704202427036e1f  data-les/marks-female.json
-988131784bb0c25acd461ee88793b0ac1e321d93203fb3fbf22c06c0ca329364  data-les/marks-male.json
+c2643cc88909e039020882870d31d42f2eb0c92a3216121eebb84e44e295c655  data-les/marks-female.json
+df43ccd318c75cf671d6e10b97f2a176cbd722c907ac1c04fc2b9b38559619c3  data-les/marks-male.json
 3be3beb53d91671bf1c78f6fe9b688cb21d21d5a95fd87f111af5732717b8651  data-les/neu.json
 25f468a934fe04956d7b5fd8e0eff5cffcf703b5282857bb5cc105150b240ee6  meshz.js
 72693160e7422fc8784f212177b6133ba3d354853aab7f372ff6d3835eda4845  tracts.js

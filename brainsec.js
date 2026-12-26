@@ -2,11 +2,12 @@
    1. Section: the cut face of the brain is drawn from a 0.5 mm label volume (Allen Human Reference Atlas 3D, 2020, CC BY 4.0), so every nucleus, capsule and gyrus
       has its own clean area with a name and a leader line. The three planes are the brain's own axial, coronal and sagittal planes.
    2. Names: on the whole brain, the structures that are visible from the current side are named the same way. */
-import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui81';
+import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui82';
+import * as nm from './namemode.js?v=ui82';
 let C = null;                                         // three.js objects and helpers handed over by app.js
 let D = null, vol = null, loading = null;             // description, label volume
 let hiL = 0, quads = [], tex = null, cv = null, cur = null;    // cut face
-let items = [], svg = null, namesOn = true;
+let items = [], svg = null, spots = [], hot = null;
 const PXV = 4;                                        // texture pixels per voxel
 export const RANGE = { tra: [-62, 78], cor: [-100, 66], sag: [-66, 66] };
 export const LEVELS = {
@@ -473,7 +474,7 @@ let rt = null, idMat = null, surfDue = 0;
 export function invalidate() { surfDue = performance.now() + 240; if (!cur && items.length) draw(); }
 export function tick(now, on) {
   if (cur) return;
-  if (!on || !namesOn) { if (items.length) { items = []; draw(); } return; }
+  if (!on) { if (items.length) { items = []; draw(); } return; }
   if (surfDue && now > surfDue) { surfDue = 0; surfaceItems(); }
 }
 const nBrainLabel = (n, p) => {
@@ -560,14 +561,15 @@ let lay = [], dots = [];
 const css = (c) => Array.isArray(c) ? `rgb(${c.join(',')})` : c;
 export function draw() {
   if (!svg) return;
-  if (!items.length || !namesOn || C.busy()) { svg.replaceChildren(); lay = []; return; }
+  spots = []; if (!items.length || C.busy()) { svg.replaceChildren(); lay = []; return; }
   const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), v = _p(); let RH = w < 1100 ? 20 : 23, fs = w < 1100 ? 11.5 : 13;
   let P = items.map(e => { v.copy(e.p).project(C.camera); return { e, x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h }; }).filter(q => q.x > box.l && q.x < box.r && q.y > box.t - 10 && q.y < box.b + 10);
   if (!P.length) { svg.replaceChildren(); lay = []; return; }
-  dots = P.filter(q => q.e.num).map(q => ({ x: q.x, y: q.y, n: q.e.num, c: q.e.col })); P = P.filter(q => q.e.text);
+  dots = P.filter(q => q.e.num).map(q => ({ x: q.x, y: q.y, n: q.e.num, c: q.e.col })); P = P.filter(q => q.e.text); spots = P.map(q => ({ x: q.x, y: q.y, t: q.e.text })); const SP = (q) => `<circle class="sp${q.t === hot ? ' hot' : ''}" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.t === hot ? 5.5 : 3}"/>`;
   for (let it = 0; it < 12; it++) for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d >= 18) continue; if (d < 0.5) { dx = 0; dy = 1; d = 1; } const k = (18 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
   const DOT = () => dots.map(d => `<circle class="cb" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="8.5" style="fill:${d.c}"/><text class="cbn" x="${d.x.toFixed(1)}" y="${(d.y + 4).toFixed(1)}" text-anchor="middle">${d.n}</text>`).join('');
   if (w <= 760 && h > 480 && mode === 'tr') { lay = []; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = DOT(); return; }
+  if (nm.hover()) { lay = []; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = spots.map(SP).join('') + DOT() + (cur ? marks(w, h) : ''); return; }   // a clean picture: only the points, the name comes under the pointer
   if (w <= 760 && h > 480) return phone(P, w, h, box);
   const ext = C.extent(), cx = (ext.l + ext.r) / 2, one = P.filter(q => q.e.s).length > P.length / 2;
   let dR = 1; if (one) { const a = P.filter(q => q.e.s < 0), m = a.reduce((s, q) => s + q.x, 0) / Math.max(1, a.length); dR = m > cx ? 1 : -1; }
@@ -590,7 +592,8 @@ export function draw() {
   }
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/><rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : l.k ? ' class="cr"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('')
+  if (nm.test()) nm.count(names());
+  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/>${nm.covered(l.t) ? nm.cover(l, esc) : `<rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : l.k ? ' class="cr"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`}`).join('')
     + DOT() + (cur ? marks(w, h) : '');
 }
 // phones: numbers on the picture and the names in a list below it
@@ -598,7 +601,8 @@ function phone(P, w, h, box) {
   const top = box.b + 16, rows = Math.max(4, Math.floor((h - 14 - top) / 15)), N = rows * 2, esc = (t) => t.replace(/&/g, '&amp;'), keep = []; lay = [];
   for (const q of P.sort((a, b) => a.e.rank - b.e.rank)) { if (keep.length >= N) break; if (keep.some(k => Math.hypot(k.x - q.x, k.y - q.y) < 10)) continue; keep.push(q); }
   keep.sort((a, b) => a.y - b.y || a.x - b.x); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = keep.map((q, i) => { const c = Math.floor(i / rows), y = top + (i % rows) * 15; return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="6.5" class="n"/><text class="nn" x="${q.x.toFixed(1)}" y="${(q.y + 3).toFixed(1)}" text-anchor="middle">${i + 1}</text><text x="${12 + c * (w - 20) / 2}" y="${y}" font-size="10.5">${i + 1}. ${esc(q.e.text.length > 33 ? q.e.text.slice(0, 32) + '…' : q.e.text)}</text>`; }).join('');
+  phoneNames = keep.map(q => q.e.text); if (nm.test()) nm.count(phoneNames);
+  svg.innerHTML = keep.map((q, i) => { const c = Math.floor(i / rows), y = top + (i % rows) * 15; return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="6.5" class="n"/><text class="nn" x="${q.x.toFixed(1)}" y="${(q.y + 3).toFixed(1)}" text-anchor="middle">${i + 1}</text><text x="${12 + c * (w - 20) / 2}" y="${y}" font-size="10.5"${nm.covered(q.e.text) ? ` class="tq" data-q="${esc(q.e.text).replace(/"/g, '&quot;')}"` : ''}>${i + 1}. ${nm.covered(q.e.text) ? '? ? ?' : esc(q.e.text.length > 33 ? q.e.text.slice(0, 32) + '…' : q.e.text)}</text>`; }).join('');
 }
 function marks(w, h) {   // orientation letters around the section
   const e = C.extent(), a = cur.axis, c = [(e.l + e.r) / 2, (e.t + e.b) / 2], L = a === 'tra' ? ['A', 'P'] : a === 'cor' ? ['S', 'I'] : ['S', 'I'];
@@ -606,12 +610,13 @@ function marks(w, h) {   // orientation letters around the section
 }
 export function drawOn(g, k, white) {                  // the same names on the saved image
   g.save(); g.font = `600 ${13 * k}px system-ui,sans-serif`; g.textBaseline = 'middle';
-  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = css(l.c); g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(l.t, (l.X + l.s * 14) * k, l.Y * k); }
+  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = css(l.c); g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(nm.covered(l.t) ? '?' : l.t, (l.X + l.s * 14) * k, l.Y * k); }
   for (const d of dots) { g.fillStyle = d.c; g.strokeStyle = '#fff'; g.lineWidth = 1.5 * k; g.beginPath(); g.arc(d.x * k, d.y * k, 8.5 * k, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#000'; g.textAlign = 'center'; g.fillText(d.n, d.x * k, d.y * k); }
   g.restore();
 }
-export function setNames(on) { namesOn = on; if (cur) draw(); else { items = []; invalidate(); draw(); } }
-export const namesShown = () => namesOn;
+let phoneNames = [];
+export const names = () => lay.length ? [...lay].sort((a, b) => a.s - b.s || a.Y - b.Y).map(l => l.t) : phoneNames;
+export function near(x, y, r = 13) { let b = null, e = r; if (nm.hover()) for (const q of spots) { const d = Math.hypot(q.x - x, q.y - y); if (d < e) { e = d; b = q.t; } } if (b !== hot) { hot = b; draw(); } return b; }   // the named point under the pointer
 // corners of the brain in body space, for the camera and the label columns
 export function corners() {
   const o = D ? D.org : [-72, -106, -72], y = [-104, 72], z = cur && cur.axis === 'tra' ? [cur.mm, cur.mm] : [-66, 80], r = [];

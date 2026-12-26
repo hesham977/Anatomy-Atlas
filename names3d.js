@@ -1,11 +1,14 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-let C, svg, on = true, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
+import * as nm from './namemode.js?v=ui82';
+const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
+let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); }
-export const shown = () => on;
+export const shown = () => nm.on();
+export const names = () => [...lay].sort((a, b) => a.s - b.s || a.Y - b.Y).map(l => l.t0);
 export const area = () => C.area();
-export function set(v) { on = v; items = []; draw(); invalidate(); }
+export function reset() { items = []; draw(); invalidate(); }
 export function invalidate() { due = performance.now() + 240; }
 let zone = null;                                          // a limb view: its own structures come first
 export function focus(f) { zone = f; invalidate(); }
@@ -53,7 +56,7 @@ function nameOf(p, far, mid) {
 
 /* ---------------------------------------------------------------- what is on the screen */
 export function tick(now, idle) {
-  const b = C.busy() || !on;
+  const b = C.busy() || !live();
   if (b) { if (!wasBusy || items.length) { items = []; draw(); } wasBusy = true; return; }
   if (wasBusy) { wasBusy = false; invalidate(); }
   if (due && now > due && idle) { due = 0; measure(); }
@@ -101,7 +104,7 @@ function measure() {
   const mk = [], vv = new THREE.Vector3(); for (const m of C.marks?.() || []) { vv.copy(m.p).project(camera); if (vv.z > 1) continue; const x = Math.round((vv.x * 0.5 + 0.5) * w), y = Math.round((vv.y * 0.5 + 0.5) * h); if (x < 3 || y < 3 || x > w - 4 || y > h - 4) continue; if (m.n && vv.copy(camera.position).sub(m.p).normalize().dot(m.n) < -0.3) continue;
     let ok = false; for (let a = -2; a < 3 && !ok; a++) for (let b = -2; b < 3; b++) { const j = ((y + b) * w + x + a) * 4; if (A[j + 3] > 0.5 && Math.hypot(P[j] - m.p.x, P[j + 1] - m.p.y, P[j + 2] - m.p.z) < 0.009) { ok = true; break; } } if (!ok) continue;
     mk.push({ text: m.t, col: '#' + (old[list.findIndex(q => q && q.userData.id === m.b) - 1]?.[0].color.getHexString() || 'f0cd8f'), n: 1, lead: 0, thin: 0, sel: 0, mark: 1, at: [{ p: m.p, n: 1 }] }); }
-  items = [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1) * (les ? 1e4 : 1); }
+  items = C.only?.() ? [] : [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1) * (les ? 1e4 : 1); }
   if (mk.length) { mk.forEach(o => { o.rank = -1e4; }); items.push(...mk); }
   draw(); C.markDirty();
 }
@@ -109,7 +112,7 @@ function measure() {
 /* ---------------------------------------------------------------- drawing: the same style as in the brain views */
 export function draw() {
   if (!svg) return; lay = [];
-  if (!items.length || !on || C.busy()) { if (svg.childNodes.length) svg.replaceChildren(); return; }
+  if (!items.length || !live() || C.busy()) { if (svg.childNodes.length) svg.replaceChildren(); return; }
   const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), phone = w <= 760, v = new C.THREE.Vector3(), fs0 = phone ? 9.5 : w < 1100 ? 11.5 : 13;
   const cx = Math.max(box.l + 60, Math.min(box.r - 60, (ext.l + ext.r) / 2)), scr = (p) => { v.copy(p).project(C.camera); return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, z: v.z }; };
   let P = items.map(e => ({ e, a: e.at.map(a => scr(a.p)).filter(q => q.z < 1 && q.x > box.l && q.x < box.r && q.y > Math.min(box.tl, box.tr) - 14 && q.y < box.b + 14) })).filter(q => q.a.length);
@@ -132,14 +135,15 @@ export function draw() {
     for (let it = 0; it < 40; it++) { let c = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < Math.min(L.length, i + 9); j++) if (cr(i, j)) { [L[i], L[j]] = [L[j], L[i]]; c = true; } if (!c) break; }
     const room = Math.max(phone ? 96 : C.lesson?.() ? 236 : 190, (s > 0 ? box.r - ext.r : ext.l - box.l) - gap), fit = (t) => Math.max(fs * 0.76, Math.min(fs, (room - 18) / (t.length * 0.56))), cut = (t) => { const n = Math.floor((room - 14) / (fit(t) * 0.54)); return t.length > n ? t.slice(0, n - 1) + '…' : t; }, T = L.map(q => cut(q.e.text)), W = Math.max(...T.map(t => t.length * fit(t))) * 0.56 + 18;
     const X = s > 0 ? Math.min(ext.r + gap, box.r - W) : Math.max(ext.l - gap, box.l + W);
-    L.forEach((q, i) => lay.push({ t: T[i], f: fit(q.e.text), c: q.e.col, x: q.x, y: q.y, X, Y: y[i], s }));
+    L.forEach((q, i) => lay.push({ t: T[i], t0: q.e.text, f: fit(q.e.text), c: q.e.col, x: q.x, y: q.y, X, Y: y[i], s }));
   }
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   svg.innerHTML = lay.map(l => { const p = `d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"`; return `<path class="o" ${p}/><path class="l" ${p}/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/>`; }).join('')
-    + lay.map(l => `<rect x="${(l.s > 0 ? l.X + 1 : l.X - 9).toFixed(1)}" y="${(l.Y - 5).toFixed(1)}" width="8" height="10" rx="2.5" fill="${l.c}"/><text x="${(l.X + l.s * 14).toFixed(1)}" y="${(l.Y + l.f * 0.35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('');
+    + lay.map(l => nm.covered(l.t0) ? nm.cover(l, esc) : `<rect x="${(l.s > 0 ? l.X + 1 : l.X - 9).toFixed(1)}" y="${(l.Y - 5).toFixed(1)}" width="8" height="10" rx="2.5" fill="${l.c}"/><text x="${(l.X + l.s * 14).toFixed(1)}" y="${(l.Y + l.f * 0.35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('');
+  if (nm.test()) nm.count(names());
 }
 export function drawOn(g, k, white) {                  // the same names on the saved image
   g.save(); g.textBaseline = 'middle'; g.direction = 'ltr';
-  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; g.beginPath(); g.arc(l.x * k, l.y * k, 2.6 * k, 0, 7); g.fill(); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(l.t, (l.X + l.s * 14) * k, l.Y * k); }
+  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; g.beginPath(); g.arc(l.x * k, l.y * k, 2.6 * k, 0, 7); g.fill(); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(nm.covered(l.t0) ? '?' : l.t, (l.X + l.s * 14) * k, l.Y * k); }
   g.restore();
 }

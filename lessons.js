@@ -1,7 +1,8 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui81';
+import { t } from './i18n.js?v=ui82';
+import * as nm from './namemode.js?v=ui82';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -32,22 +33,48 @@ export function init(ctx) {
   $('#lesPrev').onclick = () => step(-1); $('#lesNext').onclick = () => step(1);
   $('#lesTopic').onchange = (e) => go(cur.m, cur.l, +e.target.value);
   $('#lesDirs').onclick = (e) => { const d = e.target.dataset?.d; if (d) look(d); };
-  $('#lesNames').onclick = () => { C.names(!C.namesOn()); $('#lesNames').classList.toggle('on', C.namesOn()); if (picK >= 0) pic(picK); };
+  $('#lesNames').onclick = nm.toggle; $('#lesTest').onclick = nm.toggleTest;
+  $('#lesPic').addEventListener('pointermove', (e) => picName(e.clientX, e.clientY)); $('#lesPic').addEventListener('pointerdown', (e) => picName(e.clientX, e.clientY)); $('#lesPic').addEventListener('pointerleave', () => { C.tip(null); });
   $('#lesFacts').onclick = () => { cardOn = !cardOn; paintCard(); setTimeout(() => look(dirK), 30); };
   $('#lesMenu').onclick = (e) => { const b = e.target.closest('button'); if (e.target.id === 'lesMenu' || b?.id === 'lesMenuX') return hideMenu(); if (!b) return; if (b.dataset.mod) return menu(b.dataset.mod); if (b.dataset.go) { const [m, l, i] = b.dataset.go.split('|'); hideMenu(); go(m, +l, +i); } };
   $('#lesCard').onclick = (e) => { const r = e.target.closest('[data-tok]'); if (r) { const id = [...map].find(([, v]) => v.k === 3 && v.key === r.dataset.tok)?.[0]; if (id) C.select(C.selected() === id ? null : id); return; } const g = e.target.closest('[data-link]'); if (g) { const [k, v] = g.dataset.link.split('|'); C.link(k, v); } };
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui81`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui82`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
 function hideMenu() { $('#lesMenu').hidden = true; }
 async function menu(m) {
   try { const x = await index(); m = typeof m === 'string' ? m : cur?.m || x[0].id; const d = await mod(m);
-    $('#lesMenu').innerHTML = `<div class="lm"><div class="lt"><b>${esc(t('lectures'))}</b><div class="lk">${x.map(q => `<button data-mod="${q.id}" class="${q.id === m ? 'on' : ''}">${esc(q.t)}</button>`).join('')}</div><button id="lesMenuX" class="x" aria-label="Close">×</button></div>
-      <div class="ll">${d.lectures.map((l, a) => `<section><h3><i>${a + 1}</i>${esc(l.t)}</h3><div>${l.topics.map((q, b) => `<button data-go="${m}|${a}|${b}" class="${cur && cur.m === m && cur.l === a && cur.i === b ? 'on' : ''}">${esc(q.t)}</button>`).join('')}</div></section>`).join('')}</div></div>`;
+    // Build the menu as DOM nodes: lesson data must never be interpreted as HTML.
+    const el = (tag, cls, label) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (label !== undefined) node.textContent = String(label);
+      return node;
+    };
+    const panel = el('div', 'lm'), title = el('div', 'lt'), tabs = el('div', 'lk'), list = el('div', 'll');
+    title.append(el('b', '', t('lectures')), tabs);
+    for (const q of x) {
+      const button = el('button', q.id === m ? 'on' : '', q.t);
+      button.dataset.mod = String(q.id);
+      tabs.append(button);
+    }
+    const close = el('button', 'x', '×');
+    close.id = 'lesMenuX'; close.setAttribute('aria-label', 'Close'); title.append(close);
+    d.lectures.forEach((l, a) => {
+      const section = el('section'), heading = el('h3'), topics = el('div');
+      heading.append(el('i', '', a + 1), document.createTextNode(String(l.t)));
+      l.topics.forEach((q, b) => {
+        const button = el('button', cur && cur.m === m && cur.l === a && cur.i === b ? 'on' : '', q.t);
+        button.dataset.go = `${m}|${a}|${b}`;
+        topics.append(button);
+      });
+      section.append(heading, topics); list.append(section);
+    });
+    panel.append(title, list); $('#lesMenu').replaceChildren(panel);
     $('#lesMenu').hidden = false; $('#lesMenu .ll button.on')?.scrollIntoView({ block: 'center' });
   } catch (e) { C.error(e); }
 }
@@ -112,22 +139,35 @@ let picK = -1;
 function pic(k) {
   const el = $('#lesPic'), x = k >= 0 ? cur?.q.px?.[k] : null; picK = x ? k : -1; el.hidden = !x; document.body.classList.toggle('xray', !!x); if (!x) { el.innerHTML = ''; return; }
   const A = C.area(), W = innerWidth, H = innerHeight, phone = W <= 760, card = cardOn && !phone ? $('#lesCard').getBoundingClientRect().right + 8 : 8, top = $('#lesBar').getBoundingClientRect().bottom + 8, bot = phone && cardOn ? $('#lesCard').getBoundingClientRect().top - 6 : H - 8;
-  const sw = W - card - (phone ? 8 : 64), sh = bot - top - 20, show = C.namesOn(), fs = phone ? 9.5 : 13, col = show ? (phone ? 92 : 190) : 0, k1 = Math.min(sh / x.h, (sw - 2 * col) / x.w), w = x.w * k1, h = x.h * k1, l = (sw - w) / 2, L = [[], []];
+  const sw = W - card - (phone ? 8 : 64), sh = bot - top - 20, show = true, clean = nm.hover(), fs = phone ? 9.5 : 13, col = clean ? 0 : phone ? 92 : 190, k1 = Math.min(sh / x.h, (sw - 2 * col) / x.w), w = x.w * k1, h = x.h * k1, l = (sw - w) / 2, L = [[], []];
   if (show) for (const [n, a, b] of x.l) L[a < 50 ? 0 : 1].push({ n, x: l + w * a / 100, y: h * b / 100 });
-  const out = []; if (Math.abs(L[0].length - L[1].length) > 3) { const [a, b] = L[0].length > L[1].length ? [0, 1] : [1, 0]; L[a].sort((p, q) => a ? p.x - q.x : q.x - p.x); while (L[a].length > L[b].length + 1) L[b].push(L[a].shift()); }
-  L.forEach((g, s) => { g.sort((a, b) => a.y - b.y); const st = Math.min(fs * 1.75, h / Math.max(1, g.length)); let y = 0; g.forEach((q, i) => { q.t = Math.max(q.y, i ? y + st : fs); y = q.t; }); const over = y - (h - 3); if (over > 0) for (let i = g.length - 1, m = h - 3; i >= 0; i--) { g[i].t = Math.min(g[i].t, m); m = g[i].t - st; }
-    const e = s ? l + w + 14 : l - 14; for (const q of g) { const f = Math.min(fs, (col - 16) / (q.n.length * 0.55)); out.push(`<path d="M${e.toFixed(1)} ${(q.t - 4).toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${phone ? 2 : 3}"/><text x="${(s ? e + 5 : e - 5).toFixed(1)}" y="${q.t.toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${s ? 'start' : 'end'}">${esc(q.n)}</text>`); } });
+  spots = [...L[0], ...L[1]].map(q => ({ n: q.n, x: q.x + card, y: q.y + top })); picNames = [];
+  const out = []; if (clean) for (const q of spots) out.push(`<circle class="sp" cx="${(q.x - card).toFixed(1)}" cy="${(q.y - top).toFixed(1)}" r="${phone ? 3 : 4}"/>`);
+  else if (Math.abs(L[0].length - L[1].length) > 3) { const [a, b] = L[0].length > L[1].length ? [0, 1] : [1, 0]; L[a].sort((p, q) => a ? p.x - q.x : q.x - p.x); while (L[a].length > L[b].length + 1) L[b].push(L[a].shift()); }
+  if (!clean) L.forEach((g, s) => { g.sort((a, b) => a.y - b.y); const st = Math.min(fs * 1.75, h / Math.max(1, g.length)); let y = 0; g.forEach((q, i) => { q.t = Math.max(q.y, i ? y + st : fs); y = q.t; }); const over = y - (h - 3); if (over > 0) for (let i = g.length - 1, m = h - 3; i >= 0; i--) { g[i].t = Math.min(g[i].t, m); m = g[i].t - st; }
+    const e = s ? l + w + 14 : l - 14; for (const q of g) { const f = Math.min(fs, (col - 16) / (q.n.length * 0.55)); picNames.push(q.n); const cv = nm.covered(q.n); out.push(`<path d="M${e.toFixed(1)} ${(q.t - 4).toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${phone ? 2 : 3}"/><text x="${(s ? e + 5 : e - 5).toFixed(1)}" y="${q.t.toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${s ? 'start' : 'end'}"${cv ? ` class="tq" data-q="${esc(q.n)}"` : ''}>${cv ? '? ? ?' : esc(q.n)}</text>`); } }); if (nm.test()) nm.count(picNames);
   el.style.cssText = `left:${card}px;top:${top}px;width:${sw}px;height:${bot - top}px`;
   el.innerHTML = `<img src="${x.f}?v=${C.ver}" alt="${esc(x.t)}" style="left:${l}px;width:${w}px;height:${h}px"><svg style="width:${sw}px;height:${h}px" viewBox="0 0 ${sw} ${h}">${out.join('')}</svg><p>${esc(x.t)} · <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.c)}</a></p>`;
 }
 addEventListener('resize', () => { if (picK >= 0) pic(picK); });
+let spots = [], picNames = [];                                          // the clean picture: a point gives its name under the pointer
+export const names = () => picK >= 0 ? picNames : null;
+function picName(x, y) { if (!nm.hover()) return C.tip(null); let b = null, e = 20; for (const q of spots) { const d = Math.hypot(q.x - x, q.y - y); if (d < e) { e = d; b = q; } } C.tip(b && b.n, x, y); }
+export function renames() { $('#lesNames').classList.toggle('on', nm.all()); $('#lesTest').classList.toggle('on', nm.test()); if (picK >= 0) pic(picK); }
+/* the topics in which a structure is one of the main parts: the most special ones first */
+let ALL = null;
+export async function topicsFor(p) {
+  ALL ||= (async () => { const out = []; for (const x of await index()) { const d = await mod(x.id); d.lectures.forEach((L, l) => L.topics.forEach((q, i) => { if (!q.s) return; const T = []; for (const g of q.s) if (g.k === 3) for (const raw of g.x) { const tok = raw.split('#')[0]; if (tok !== '*') T.push([g.y, tok, rx(tok), g.no]); } if (T.length) out.push({ m: x.id, l, i, t: q.t, T }); })); } return out; })();
+  const n = /^skeletal/.test(p.s) ? boneName(p.n) : bare(p.n), hit = (y, tok, r, no) => S2[y]?.includes(p.s) && n && r.test(tok[0] === '%' ? p.id : tok[0] === '@' ? p.n : n) && !(no || []).some(z => rx(z).test(z[0] === '%' ? p.id : z[0] === '@' ? p.n : n));
+  return (await ALL).filter(x => x.T.some(a => hit(...a))).sort((a, b) => a.T.length - b.T.length).filter((x, i, L) => L.findIndex(y => y.t === x.t) === i).slice(0, 4);
+}
 
 /* ---------------------------------------------------------------- bar and card */
 function bar() {
   const { L, q, i, l, d } = cur; $('#lesPick').innerHTML = `<small>${esc(d.t)} · ${l + 1}</small><b>${esc(L.t)}</b>`;
   $('#lesTopic').innerHTML = L.topics.map((x, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${k + 1}. ${esc(x.t)}</option>`).join('');
   const D = [...new Set([...(q.d || ['ant']), ...(q.dx || ['ant', 'post', 'lat', 'med'])])]; $('#lesDirs').innerHTML = (q.px || []).map((x, k) => `<button data-d="x${k}">${esc(x.b)}</button>`).join('') + (q.px ? D.slice(0, 2) : D).map(k => `<button data-d="${k}">${DIR[k][0]}</button>`).join('');
-  $('#lesNames').classList.toggle('on', C.namesOn());
+  renames();
 }
 function musOf(p) { let n = bare(p.n).replace(/ muscles?$/, ''); for (const k of [n, n.replace(/^.*? (?:head|part|belly) of /, ''), n.replace(/^(?:first|second|third|fourth) /, '')]) if (MUS[k]) return [k, MUS[k]]; return null; }
 function paintCard() {

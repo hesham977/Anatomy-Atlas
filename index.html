@@ -9,7 +9,7 @@
 <script src="guard.js?v=1"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui81">
+<link rel="stylesheet" href="style.css?v=ui82">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -68,11 +68,12 @@
   <div class="scn"><small data-i18n="scene">Scene</small><b id="sceneName"></b></div>
   <div id="sceneChips"></div>
   <button id="sliceBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="6" y="4" width="12" height="16" rx="3"/></svg><span data-i18n="slice_view">Slice view</span></button>
-  <button id="nameBtn" class="cmpBtn on"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><path d="M6.500 15.500 12 8h8M12 13h8"/></svg><span data-i18n="names_b">Names</span></button>
+  <button id="nameBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><path d="M6.500 15.500 12 8h8M12 13h8"/></svg><span data-i18n="names_b">Names</span></button>
+  <button id="testBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.600 2.600 0 1 1 3.700 2.400c-.8.4-1.200.9-1.200 1.800M12 16.800v.1"/></svg><span data-i18n="nm_test">Test me</span></button>
   <button id="cmpBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span data-i18n="compare">Compare</span></button>
 </div>
 
-<div id="lesBar" hidden><button id="lesPick" class="pk"></button><button id="lesPrev" class="ar" aria-label="Previous">‹</button><select id="lesTopic" aria-label="Topic"></select><button id="lesNext" class="ar" aria-label="Next">›</button><div id="lesDirs"></div><button id="lesNames" data-i18n="names_b">Names</button><button id="lesFacts">Notes</button><button id="lesX" class="x" aria-label="Close">×</button></div>
+<div id="lesBar" hidden><button id="lesPick" class="pk"></button><button id="lesPrev" class="ar" aria-label="Previous">‹</button><select id="lesTopic" aria-label="Topic"></select><button id="lesNext" class="ar" aria-label="Next">›</button><div id="lesDirs"></div><button id="lesNames" data-i18n="names_b">Names</button><button id="lesTest" data-i18n="nm_test">Test me</button><button id="lesFacts">Notes</button><button id="lesX" class="x" aria-label="Close">×</button></div>
 <aside id="lesCard" hidden></aside>
 <div id="lesPic" hidden></div>
 <div id="lesMenu" hidden></div>
@@ -97,6 +98,7 @@
       <button data-p="inside" data-i18n="p_inside">Inside the body</button>
       <button data-p="skeleton" data-i18n="p_skeleton">Skeleton</button>
       <button data-p="muscles" data-i18n="p_muscles">Muscles</button>
+      <button data-p="attach" data-i18n="p_attach">Muscle attachments</button>
       <button data-p="joints" data-i18n="p_joints">Joints and ligaments</button>
       <button data-p="vessels" data-i18n="p_vessels">Heart and vessels</button>
       <button data-p="nerves" data-i18n="p_nerves">Nervous system</button>
@@ -234,7 +236,7 @@
     <p>Added muscles (abdominal wall, face, mastication, back): <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, fitted to this body.</p>
     <p>Dissection photos: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
     <p>Detailed brain regions (male and female): <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> brain, built from the Allen Human Reference Atlas &ndash; 3D, 2020 (Ding SL, et al. 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to this body; region names checked against the Allen annotation volume.</p>
-    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free to use on this website; program code: MIT, see <a href="LICENSE">LICENSE</a>. Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
+    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free to use on this website; program code: GNU AGPL 3.0, see <a href="LICENSE">LICENSE</a>. Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is <a href="LICENSE">GNU AGPL 3.0</a> and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
   </footer>
 </aside>
@@ -341,7 +343,7 @@
   <div class="seg" id="viewSeg"><button data-v="front" data-i18n="d_front">Anterior</button><button data-v="q34">3/4</button><button data-v="side" data-i18n="v_side">Side</button><button data-v="back" data-i18n="d_back">Posterior</button></div>
   <label class="split"><span data-i18n="split">Split</span><input id="splitK" type="range" min="0" max="100" value="0"><output id="splitOut">0%</output></label>
 </div>
-<div id="hints"><span><kbd data-i18n="h_drag">drag</kbd> <span data-i18n="h_rotate">rotate</span></span><span><kbd data-i18n="h_scroll">scroll</kbd> <span data-i18n="h_zoom">zoom</span></span><span><kbd data-i18n="h_right">right-click</kbd> <span data-i18n="h_pan">pan</span></span><span><kbd data-i18n="h_click">click</kbd> <span data-i18n="h_select">select</span></span></div>
+<div id="hints"><span class="hv"><kbd data-i18n="h_point">point</kbd> <span data-i18n="h_name">name</span></span><span><kbd data-i18n="h_drag">drag</kbd> <span data-i18n="h_rotate">rotate</span></span><span><kbd data-i18n="h_scroll">scroll</kbd> <span data-i18n="h_zoom">zoom</span></span><span><kbd data-i18n="h_right">right-click</kbd> <span data-i18n="h_pan">pan</span></span><span><kbd data-i18n="h_click">click</kbd> <span data-i18n="h_select">select</span></span></div>
 
 <div id="authDlg" hidden>
   <div class="card">
@@ -364,8 +366,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui81"></script>
-<script type="module" src="account.js?v=ui81"></script>
+<script type="module" src="app.js?v=ui82"></script>
+<script type="module" src="account.js?v=ui82"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

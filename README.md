@@ -10,6 +10,8 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Search across all structures (2,319 male, 1,686 female), also by former or alternative names; focus, isolate or hide any structure
 - Full-resolution BodyParts3D 4.0 geometry (about 10 million triangles in the male body), with depth shading (ambient occlusion) once the view is still
 - Optional "Prostate zones & ducts" layer (Human Reference Atlas, Visible Human Male)
+- Clean picture by default: the name of a structure appears under the pointer (or the finger); **Names** shows every name beside the picture, **Test me** covers the names so the student uncovers them one by one. The same in the 3D body, the lectures, the brain views and the X-ray pictures
+- Study card: bones list their bony landmarks (each one can be shown on the bone); muscles give origin, insertion, nerve and action, with origin (red) and insertion (blue) marked on the bones; links to the lectures about the structure
 - Pinned labels and "Save image": a PNG at up to 4x screen resolution with your labels, optionally on a white background for print
 - Names checked against FMA and Terminologia Anatomica (TA2); every left/right label checked against the mesh position
 - Region and direction shortcuts; sagittal / coronal / transverse section plane
