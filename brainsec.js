@@ -2,7 +2,7 @@
    1. Section: the cut face of the brain is drawn from a 0.5 mm label volume (Allen Human Reference Atlas 3D, 2020, CC BY 4.0), so every nucleus, capsule and gyrus
       has its own clean area with a name and a leader line. The three planes are the brain's own axial, coronal and sagittal planes.
    2. Names: on the whole brain, the structures that are visible from the current side are named the same way. */
-import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui77';
+import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui78';
 let C = null;                                         // three.js objects and helpers handed over by app.js
 let D = null, vol = null, loading = null;             // description, label volume
 let hiL = 0, quads = [], tex = null, cv = null, cur = null;    // cut face

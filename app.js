@@ -5,15 +5,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui77';
-import * as sec from './brainsec.js?v=ui77';
-import { TRACTS, card } from './tracts.js?v=ui77';
-import * as xsec from './cordsec.js?v=ui77';
-import * as figs from './neurofig.js?v=ui77';
-import * as net from './net.js?v=ui77';
-import * as names3 from './names3d.js?v=ui77';
-import * as les from './lessons.js?v=ui77';
-import { unpack } from './meshz.js?v=ui77';
+import { LANGS, t, dn, latinOf, allNames, loadNames, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui78';
+import * as sec from './brainsec.js?v=ui78';
+import { TRACTS, card } from './tracts.js?v=ui78';
+import * as xsec from './cordsec.js?v=ui78';
+import * as figs from './neurofig.js?v=ui78';
+import * as net from './net.js?v=ui78';
+import * as names3 from './names3d.js?v=ui78';
+import * as les from './lessons.js?v=ui78';
+import { unpack } from './meshz.js?v=ui78';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -109,7 +109,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261225ui77';
+const DATA_VER = '20261225ui78';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -883,7 +883,7 @@ controls.addEventListener('change', () => names3.invalidate());
 function brainArea() {
   const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', open = wide && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10, sl = cutAxis !== 'off' ? (wide ? 112 : 62) : 12;
   const pd = document.body.classList.contains('bigView') && wide ? $('#pad').getBoundingClientRect() : null, L = Math.max(rtl ? sl : big0() ? 10 : pad, pd?.width && pd.left < w / 2 ? pd.right + 8 : 0), Rr = Math.min(w - (rtl ? (big0() ? 10 : pad) : sl), pd?.width && pd.left > w / 2 ? pd.left - 8 : w);
-  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: L, r: tc ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : Math.max(150, h * 0.27)) };
+  const tc = w > 1000 && document.getElementById('trCard')?.offsetWidth; return { l: tc && rtl ? L + tc + 14 : L, r: tc && !rtl ? Rr - tc - 14 : Rr, t: $('#brainBar').getBoundingClientRect().bottom + 16, b: wide ? h - (tc ? 16 : 34) : h - (document.getElementById('trCard') ? h * 0.36 : Math.max(150, h * 0.27)) };
 }
 function brainExtent() {
   const e = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1192,7 +1192,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui77').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui78').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1243,8 +1243,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.remove('closed'); resize();
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui77').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui77').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui78').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui78').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
