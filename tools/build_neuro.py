@@ -270,6 +270,10 @@ def build_n(body):
     Cc_=SP[body]['C']; mk=json.load(open('/home/claude/Anatomy-Atlas/data/brain_vol.json'))['cord'][body]; ja,jb=[int(np.linalg.norm(Cc_-np.array(mk[q]),axis=1).argmin()) for q in('tip','dural')]; I=np.linspace(ja-4,jb,60).astype(int); t_=np.linspace(0,1,60)
     v,f=tube(nd.gaussian_filter1d(Cc_[I],2,axis=0,mode='nearest'),np.interp(t_,[0,.04,.1,.6,.9,1],[.0062,.0074,.0076,.0070,.0045,.0012]),18,(1.,.84)); add('NV_f_lum','Lumbar cistern (L2 to S2)',v,f,'#5aa9ff')
     both('f_6','cerebral hemisphere: flow of cerebrospinal fluid through the subarachnoid space',join([W([(-4,-3,-20),(-16,4,-19),(-32,4,-14),(-52,-8,8),(-60,-22,28),(-46,-26,58),(-20,-30,80),(-7,-32,86)],gap=17),W([(-2.4,8,-20),(-2.4,38,-4),(-2.4,44,18),(-2.4,16,38),(-2.4,8,60),(-4,8,77)],gap=17)]),'#36c5f0')
+    # ============================================================ tractology: one pathway at a time, neuron by neuron
+    from build_tract import add_tracts
+    cp_={q[0]:np.asarray(q[2]) for q in pickle.load(open('cord_parts.pkl','rb'))[body]}; DG={l:cp_[f'CORD_dg_{l}_L'].mean(0) for l in('C4','C6','C7','C8','T1','L3','L4')}; DG['g5']=cp_['CORD_g5_L'].mean(0)
+    global EXTRA; EXTRA=add_tracts(add,tb,mid,kt,ki,ur,segy,K,hd,tube,curve,join,blob,DG,body)
     return parts
 def write_n(body,parts):
     buf=bytearray(); E=[]

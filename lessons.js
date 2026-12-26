@@ -1,7 +1,7 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui75';
+import { t } from './i18n.js?v=ui76';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -57,7 +57,7 @@ function step(d) { const L = MOD.get(cur.m).lectures; let { l, i } = cur; i += d
 function rx(tok) { if (tok[0] === '%') return new RegExp('^(?:' + tok.slice(1) + ')'); if (tok[0] === '@') tok = tok.slice(1); return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
 function resolve(q) {
   map = new Map(); side = q.side || 'r'; const P = C.manifest().parts, bones = new Set();
-  const by = {}; for (const p of P) (by[p.s] ||= []).push(p);
+  const by = {}; for (const p of P) if (!/^NV_y_/.test(p.id)) (by[p.s] ||= []).push(p);
   for (const g of q.s) {                                                 // g: { y: 'B', k: 3|2|1, x: [tokens], c: colour }
     let i = -1;
     for (const raw of g.x) {

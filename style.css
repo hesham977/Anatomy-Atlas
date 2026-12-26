@@ -709,3 +709,15 @@ body.bigView.hasInfo #viewCtl{top:auto;bottom:18px}
 @media (min-width:761px){ body:not(.bigView):not(.lesson):not(.brainView) #zBig{position:absolute;right:0;bottom:44px;height:34px} [dir=rtl] body:not(.bigView):not(.lesson):not(.brainView) #zBig{right:auto;left:0} }
 @media (max-height:620px){ #pad{bottom:58px;gap:5px} #pad .px{grid-template:repeat(3,28px)/repeat(3,28px);gap:2px} #pad .pd button{height:25px} #padR{height:28px} }
 body.bigView.hasInfo #pad{right:auto;left:18px} [dir=rtl] body.bigView.hasInfo #pad{left:auto;right:18px}
+
+/* tractology: list of the pathways, text card, numbered cell bodies */
+#bbViews select{font:600 12.5px/1 inherit;font-family:inherit;color:var(--txt);background:var(--bg2,#1b1e24);border:1px solid var(--gold,#d9b26a);border-radius:999px;padding:4px 10px;max-width:300px;pointer-events:auto}
+#bbViews select option,#bbViews select optgroup{background:#1b1e24;color:#fff}
+#trCard{position:fixed;z-index:12;right:12px;top:calc(var(--bbT,170px));width:292px;max-height:calc(100vh - var(--bbT,170px) - 64px);overflow:auto;padding:10px 12px;border-radius:14px;background:rgba(18,20,25,.9);border:1px solid rgba(255,255,255,.14);color:#f1f1f1;font-size:12.5px;line-height:1.34;direction:ltr;text-align:left}
+[dir=rtl] #trCard{right:auto;left:12px} #trCard h3{margin:0 0 2px;font-size:15px;color:#f3d28f} #trCard p{margin:3px 0} #trCard .f{color:#cfd3da;margin-bottom:6px} #trCard .o{display:flex;gap:8px;margin:5px 0;align-items:flex-start}
+#trCard .o i{flex:none;min-width:32px;height:21px;border-radius:11px;color:#000;font:700 12px/21px inherit;font-family:inherit;font-style:normal;text-align:center} #trCard .x{border-top:1px solid rgba(255,255,255,.14);padding-top:5px} #trCard .l{color:#ffd0c8}
+#brainBar #trCard{position:static;width:auto;max-width:860px;max-height:30vh;font-size:11.5px;pointer-events:auto}
+#secLabels circle.cb{stroke:#fff;stroke-width:1.6} #secLabels text.cbn{font-size:12px;font-weight:800;fill:#000;stroke:none} #secLabels text.cr{font-weight:800}
+body.tract #bbNote{display:none} body.lesson #trCard{display:none}
+@media (max-height:620px){ #trCard{font-size:11.3px;line-height:1.26;padding:7px 10px;max-height:calc(100vh - var(--bbT,170px) - 52px)} #trCard h3{font-size:13.5px} #trCard .o{margin:3px 0} #trCard .o i{height:18px;line-height:18px} }
+@media (max-width:760px){ #trCard{left:8px!important;right:8px!important;top:auto;bottom:8px;width:auto;max-height:33vh;font-size:11.5px;padding:7px 10px} #trCard h3{font-size:13.5px} #trCard .o{margin:3px 0} }

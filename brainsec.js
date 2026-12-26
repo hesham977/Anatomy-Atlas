@@ -2,6 +2,7 @@
    1. Section: the cut face of the brain is drawn from a 0.5 mm label volume (Allen Human Reference Atlas 3D, 2020, CC BY 4.0), so every nucleus, capsule and gyrus
       has its own clean area with a name and a leader line. The three planes are the brain's own axial, coronal and sagittal planes.
    2. Names: on the whole brain, the structures that are visible from the current side are named the same way. */
+import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui76';
 let C = null;                                         // three.js objects and helpers handed over by app.js
 let D = null, vol = null, loading = null;             // description, label volume
 let hiL = 0, quads = [], tex = null, cv = null, cur = null;    // cut face
@@ -216,7 +217,7 @@ function sectionItems() {
 let mode = 'gyri', medial = false, kind = 'brain';
 export const GROUPS = [['Cerebrum', [['gyri', 'Gyri & sulci'], ['lobes', 'Lobes'], ['func', 'Functional areas'], ['wm', 'White matter fibres']]], ['Deep brain', [['bg', 'Basal nuclei'], ['thal', 'Thalamus'], ['hypo', 'Hypothalamus & pituitary'], ['limb', 'Limbic system']]], ['Ventricles & CSF', [['vent', 'Ventricles'], ['csf', 'CSF & cisterns']]],
   ['Brain stem', [['stem', 'Parts'], ['nerves', 'Cranial nerves'], ['nuc', 'CN nuclei'], ['ret', 'Reticular formation']]], ['Cerebellum', [['cbl', 'Parts'], ['cbt', 'Connections']]], ['Spinal cord', [['cord', 'Cord & roots']]],
-  ['Pathways', [['motor', 'Corticospinal'], ['desc', 'Other descending'], ['sens', 'Ascending'], ['vis', 'Visual'], ['aud', 'Auditory'], ['olf', 'Olfactory']]], ['Vessels & meninges', [['art', 'Arteries'], ['dura', 'Dura & sinuses']]], ['Sections', [['sec', 'Sections']]]];
+  ['Tractology', [['tr', 'One pathway at a time']]], ['Pathways', [['motor', 'Corticospinal'], ['desc', 'Other descending'], ['sens', 'Ascending'], ['vis', 'Visual'], ['aud', 'Auditory'], ['olf', 'Olfactory']]], ['Vessels & dura', [['art', 'Arteries'], ['dura', 'Dura & sinuses']]], ['Sections', [['sec', 'Sections']]]];
 export const MODES = GROUPS.flatMap(g => g[1]);
 export const getMode = () => mode;
 /* the same study view for the reproductive system: sections and dissections of the 'repro_s' layer */
@@ -297,6 +298,14 @@ const NM = {
   aud: [['all', 'Whole pathway', /^NV_s_(coc|spg|cnc|cnu|sol|tz|ips|ll|ic|bic|mg|acr)/, null, (n) => /^Transverse temporal/.test(n) ? ['#e35fa0', 1] : GL(0.05)(n), 'brain'], ['bs', 'Brain stem part', /^NV_s_(coc|spg|cnc|cnu|sol|tz|ips|ll|ic|bic|mg)/, null, STEMG(0.1), 'bs']],
   olf: [['all', 'Pathway', /^NV_s_(onv|ob|los|mos|pir|ent)|^NV_w_ac2/, null, only(/^Amygdaloid/, GL(0.06)), 'olf']],
 };
+// tractology: one pathway at a time, on one side, every neuron in the colour of its order
+NM.tr = TRACTS.map(q => [q.k, q.t, new RegExp(`^NV_y_${q.k}_`), q.z === 'brain' ? null : /^CORD_ghost/, (n) => q.h?.test(n) ? ['#d8b8ff', 0.3] : STEMG(0.12)(n) || GL(0.03)(n), 'tr']);
+const trMat = (c) => { const k = 'tr' + c; if (!mix.has(k)) { const m = C.mkMat(c, { transparent: true, opacity: 0.999, emissive: new C.THREE.Color(c), emissiveIntensity: 0.45, roughness: 0.55 }, { fat: 1.5 }); mix.set(k, m); } return mix.get(k); };
+let trZ = 'bn'; export const TRZ = [['bn', 'Brain & neck'], ['brain', 'Brain'], ['bs', 'Close-up'], ['all', 'Whole length']];
+const trCord = (k) => tractOf(k).z !== 'brain' && !/^(ttl|cbt|aud|gus|vsn)$/.test(k); const trLeg = (k) => /^(dcml|lstt|astt|psc|asc|lcst|ves|prs|mrs)$/.test(k);
+export const trZones = () => TRZ.filter(e => e[0] === 'bn' ? trCord(zoomK) : e[0] === 'all' ? trLeg(zoomK) : e[0] === 'bs' ? !/^(vis|olf)$/.test(zoomK) : true);
+export const getTrZ = () => trZ; export const setTrZ = (z) => { trZ = z; items = []; draw(); invalidate(); };
+export const trView = (k) => tractOf(k).v || 'post';
 const NMK = Object.keys(NM);
 export const NEURO = new Set(NMK);
 const isN = (p) => p.s === 'neuro';
@@ -329,6 +338,7 @@ function byPlace(m, p, k) {                          // colours per corner of th
 }
 function restoreFa(m) { if (m.userData.colFor) { m.geometry.deleteAttribute('color'); if (m.userData.fa0) m.geometry.setAttribute('fa', m.userData.fa0); else m.geometry.deleteAttribute('fa'); m.userData.colFor = null; } }
 function neuroMaterial(m, p) {
+  m.renderOrder = 0; if (/^NV_y_/.test(p.id)) { m.renderOrder = 9; return trMat(p.col); }   // drawn after the glass brain, so the colour of the neuron stays strong
   if (/^NV_b_/.test(p.id)) { const k = lobuleOf(p), e = LOBULE[k]; if (!e) return null; if (zoomK === 'zone' && k !== 'flo' && k !== 'pfl') { byPlace(m, p, 'zone'); return get('terr', '#ffffff', { vertexColors: true }, m); } const c = zoomK === 'zone' ? '#8f86c9' : zoomK === 'lobe' ? TCOL[e[0]] : zoomK === 'sag' ? '#cfa892' : p.col; return get('n' + c, c, {}, m); }
   if (p.id === 'NV_f_lum') return glassMat(p.col, 0.4);
   if (isN(p)) return p.id.startsWith('NV_h_la') ? glassMat(p.col, 0.28) : /^NV_d_/.test(p.id) ? glassMat(p.col, zoomK === 'all' ? 0.3 : 0.62, true) : /^NV_s_eye/.test(p.id) ? glassMat(p.col, 0.22) : null;
@@ -343,6 +353,11 @@ function neuroHides(p) {
 }
 const NBOX = { deep: [[-46, -52, -26], [46, 34, 32]], thal: [[-27, -36, -14], [27, 2, 20]], hypo: [[-15, -18, -36], [15, 9, 0]], cb: [[-58, -106, -64], [58, -22, 2]], cbs: [[-20, -84, -66], [20, -14, 4]], ven: [[-40, -80, -62], [40, 32, 32]], cis: [[-56, -70, -72], [56, 40, 40]], cbn: [[-46, -96, -70], [46, -12, -4]], olf: [[-34, -24, -48], [34, 52, 0]], bs: [[-24, -52, -72], [24, -2, 8]] };
 export function neuroBox(boxOf) {                    // corners to fill the screen with
+  if (nsub()[5] === 'tr') {
+    if (trZ === 'brain') return null; const b = new C.THREE.Box3(); if (trZ === 'bs') { for (const x of [-34, 34]) for (const y of [-56, 2]) for (const z of [-76, 6]) b.expandByPoint(toBody(x, y, z)); return b; }
+    for (const p of C.partById.values()) if (nsub()[2].test(p.id)) b.union(boxOf(p)); for (const y of [-90, 40]) for (const z of [-60, 78]) b.expandByPoint(toBody(-46, y, z)).expandByPoint(toBody(46, y, z));
+    if (trZ === 'bn') { const g = C.partById.get('CORD_dg_C8_L'); if (g) b.min.y = Math.max(b.min.y, g.b[1] - 0.012); } return b;
+  }
   const e = nsub()[5]; if (e === 'brain') return null; const b = new C.THREE.Box3();
   if (NBOX[e]) for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) b.expandByPoint(toBody(NBOX[e][x][0], NBOX[e][y][1], NBOX[e][z][2])); else for (const p of C.partById.values()) if (isN(p) && e.test(p.id)) b.union(boxOf(p));
   return b;
@@ -352,7 +367,7 @@ const NNAME = [[/^NV_s_unc/, 'Uncrossed fibres (temporal half of retina)'], [/^N
   [/^NV_t_rub/, 'Rubrospinal tract'], [/^NV_t_tec/, 'Tectospinal tract'], [/^NV_t_ves/, 'Vestibulospinal tract (lateral)'], [/^NV_t_prs/, 'Pontine (medial) reticulospinal tract'], [/^NV_t_mrs/, 'Medullary (lateral) reticulospinal tract'], [/^NV_t_ttl/, 'Trigeminal lemniscus'], [/^NV_w_tr/, 'Fibres of the trunk (body)'], [/^NV_w_fmin/, 'Forceps minor (genu)'], [/^NV_w_fmaj/, 'Forceps major (splenium)'], [/^NV_w_ros/, 'Fibres of the rostrum'], [/^NV_w_tap/, 'Tapetum'], [/^NV_w_cr/, 'Corona radiata'], [/^NV_w_ac2/, 'Anterior commissure: anterior bundle'], [/^NV_w_ac/, 'Anterior commissure'],
   [/^NV_l_fx/, 'Fornix (fimbria, crus, body, column)'], [/^NV_l_atr/, 'Thalamocingulate fibres'], [/^NV_l_sm/, 'Stria medullaris thalami & habenula'], [/^NV_r_ara/, 'Ascending reticular activating system'], [/^NV_r_mdl/, 'Medial column (large neurons)'], [/^NV_r_lat/, 'Lateral column (small neurons)'], [/^NV_r_med/, 'Median column (raphe nuclei)'], [/^NV_a_p_c_/, 'Thalamoperforating & posterior choroidal arteries'], [/^NV_a_a_fr/, 'ACA: orbital & frontopolar branches'], [/^NV_a_a_ip/, 'ACA: internal parietal branches'], [/^NV_a_adam/, 'Artery of Adamkiewicz (great radicular)'], [/^NV_a_rad/, 'Radicular arteries'], [/^NV_a_a1_/, 'Anterior cerebral artery'], [/^NV_a_m1/, 'Middle cerebral artery (M1)'], [/^NV_a_m2/, 'Middle cerebral artery, insular part (M2)'], [/^NV_a_p_cal/, 'PCA: calcarine branch'], [/^NV_a_p_po/, 'PCA: parieto-occipital branch'], [/^NV_a_p_t/, 'PCA: temporal branches'], [/^NV_h_sht/, 'Hypothalamohypophysial tract'], [/^NV_h_tm/, 'Tuberomammillary & lateral tuberal nuclei'], [/^NV_t_mlf/, 'Medial longitudinal fasciculus (MLF)'], [/^NV_t_ste/, 'Spinotectal & spinoreticular fibres']];
 const FLOWN = { 1: '1. Lateral ventricles → interventricular foramina', 2: '2. Third ventricle → cerebral aqueduct', 3: '3. Fourth ventricle → median aperture', 4: '4. Lateral apertures → pontine cistern', 5: '5. Down around the spinal cord', 6: '6. Over the hemispheres → arachnoid granulations' };
-const neuroLabel = (p) => { const lb = lobuleOf(p); if (lb) {
+const neuroLabel = (p) => { if (/^NV_y_/.test(p.id)) return null; const lb = lobuleOf(p); if (lb) {
     if (/^NV_b_/.test(p.id) && zoomK === 'sag' && !/mv$/.test(lb)) return null; const L = LOBULE[lb]; if (/^NV_b_/.test(p.id) && zoomK === 'lobe') return L ? [TNAME[L[0]], TCOL[L[0]]] : null; if (zoomK === 'zone') return L?.[0] === 'FN' && /fl/.test(lb) ? ['Flocculus (vestibular; eye movements, balance)', '#8f86c9'] : null; if (lb === 'wm' && zoomK !== 'sag') return ['White matter of cerebellum (cut)', '#f3e6cf'];
     const t = core(p).replace(/^Half of the |^Midsagittal section: |, midsagittal section$/g, ''); return [t[0].toUpperCase() + t.slice(1) + (L?.[1] ? ` (${L[1]})` : ''), p.col]; }
   if (/^NV_f_[1-6]/.test(p.id)) return [FLOWN[p.id[5]], p.col];
@@ -376,7 +391,7 @@ export const inner = (p) => p.s === 'neuro' || p.s === 'cord' && (/^(nuc|motor|s
 export const modeOf = (p) => ({ nuc: 'nuc', motor: 'motor', sens: 'sens', cn: 'nerves' })[kindC(p)] || 'cord';
 let bones = false, zoomK = 'all';
 export const getBones = () => bones; export const setBones = (b) => { bones = b; };
-export const getZoom = () => NM[mode] ? nsub()[0] : zoomK; export const setZoom = (z) => { zoomK = z; items = []; draw(); invalidate(); };
+export const getZoom = () => NM[mode] ? nsub()[0] : zoomK; export const setZoom = (z) => { if (mode === 'tr') trZ = tractOf(z).z || 'bn'; zoomK = z; items = []; draw(); invalidate(); };
 export const ZOOMS = { ...Object.fromEntries(NMK.map(k => [k, NM[k].length > 1 ? NM[k].map(e => [e[0], e[1]]) : []])), cord: [['all', 'Whole cord'], ['cerv', 'Cervical'], ['thor', 'Thoracic'], ['lum', 'Lumbosacral enlargement'], ['cauda', 'Cauda equina']], motor: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Decussation'], ['cerv', 'Cervical cord']], sens: [['all', 'Whole pathway'], ['brain', 'Brain'], ['bs', 'Lemnisci'], ['cerv', 'Cervical cord']], nerves: [], nuc: [] };
 const ZR = { cerv: ['C1', 'T1'], thor: ['T2', 'T12'], lum: ['T12', 'S5'], cauda: ['S1', 'zz'] };
 const segName = (p) => p.id.startsWith('CORD_seg_') ? p.id.slice(9) : (/^[CTLS]\d/.exec(p.n)?.[0] || (() => { const w = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eigh?th', 'ninth', 'tenth', 'eleventh', 'twelfth'].findIndex(q => new RegExp('^' + q, 'i').test(p.n)); return (/thoracic/i.test(p.n) ? 'T' : /lumbar/i.test(p.n) ? 'L' : 'S') + (w + 1); })());
@@ -527,6 +542,9 @@ function surfaceItems() {
   }
   if (mode === 'csf' && zoomK === 'lum') { const c = D.cord[C.sex()], q = C.partById.get('NV_f_lum'), y = (q.b[1] + q.b[4]) / 2, mk = (t, p) => items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: _p().set(...p), s: 0 });
     mk('Tip of conus medullaris (L1–L2 vertebral level)', c.tip); mk('Lumbar cistern', [(c.tip[0] + c.dural[0]) / 2, y, (q.b[2] + q.b[5]) / 2]); mk('Lower end of dural sac (S2 vertebral level)', c.dural); }
+  if (mode === 'tr') { const box = neuroBox(p => p._bx ||= new C.THREE.Box3(new C.THREE.Vector3(...p.b.slice(0, 3)), new C.THREE.Vector3(...p.b.slice(3)))), seen = new Set(); if (trZ !== 'bn' && trZ !== 'all' || !box) box?.expandByScalar(0.004);
+    for (const p of C.partById.values()) if (nsub()[2].test(p.id)) for (const [t, x, y, z, n] of p.cb || []) { const q = _p().set(x, y, z); if (box && (trZ === 'bs' ? !box.containsPoint(q) : y < box.min.y)) continue; const k = t.replace(/ \((C|T|L)\d\)$/, '') + n + (trZ === 'all' ? y > box.max.y - 0.3 : ''); if (seen.has(k) && !n) continue; if (seen.has(k)) { items.push({ text: '', col: ORDC[n], num: n, area: 1, rank: -1e6, p: q, s: 0 }); continue; } seen.add(k);
+      items.push({ text: n ? `${ORDN[n]} order: ${t}` : t, col: n ? ORDC[n] : /CROSSING/.test(t) ? '#ffffff' : p.col, num: n, sul: !n && !/CROSSING/.test(t), cross: /CROSSING/.test(t), area: 1, rank: n ? -3e6 : -2e6, p: q, s: 0 }); } }
   if (MARK[mode] && (zoomK === 'all' || zoomK === 'brain' || zoomK === 'bs')) for (const [t, ...q] of MARK[mode]) items.push({ text: t, col: '#ffffff', sul: true, area: 1, rank: -2e6, p: toBody(...q), s: 0 });
   if (mode === 'cord') { const c = D.cord[C.sex()], at = (s) => { for (const p of C.partById.values()) if (isCord(p) && kindC(p) === 'seg' && segName(p) === s) return _p().set((p.b[0] + p.b[3]) / 2, (p.b[1] + p.b[4]) / 2, (p.b[2] + p.b[5]) / 2); };
     if (zoomK === 'all') items.push({ text: 'Cervical enlargement (C5–T1)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('C6'), s: 0 }, { text: 'Lumbosacral enlargement (L1–S3)', col: '#ffffff', sul: true, area: 1, rank: -2e6, p: at('L3'), s: 0 });
@@ -535,10 +553,10 @@ function surfaceItems() {
   draw(); C.markDirty();
 }
 const sideShown = () => (C.camera.position.x - C.controls.target.x > 0.02 ? 1 : -1);
-export function setMode(m, med = medial) { if (m !== mode) zoomK = NM[m] ? NM[m][0][0] : m === 'motor' || m === 'sens' ? 'brain' : 'all'; mode = m; medial = med; items = []; draw(); invalidate(); }
+export function setMode(m, med = medial) { if (m !== mode) zoomK = NM[m] ? (m === 'tr' && (trZ = 'bn'), NM[m][0][0]) : m === 'motor' || m === 'sens' ? 'brain' : 'all'; mode = m; medial = med; items = []; draw(); invalidate(); }
 
 /* ---------------------------------------------------------------- drawing: names in two columns beside the brain, straight leader lines */
-let lay = [];
+let lay = [], dots = [];
 const css = (c) => Array.isArray(c) ? `rgb(${c.join(',')})` : c;
 export function draw() {
   if (!svg) return;
@@ -546,6 +564,10 @@ export function draw() {
   const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), v = _p(); let RH = w < 1100 ? 20 : 23, fs = w < 1100 ? 11.5 : 13;
   let P = items.map(e => { v.copy(e.p).project(C.camera); return { e, x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h }; }).filter(q => q.x > box.l && q.x < box.r && q.y > box.t - 10 && q.y < box.b + 10);
   if (!P.length) { svg.replaceChildren(); lay = []; return; }
+  dots = P.filter(q => q.e.num).map(q => ({ x: q.x, y: q.y, n: q.e.num, c: q.e.col })); P = P.filter(q => q.e.text);
+  for (let it = 0; it < 12; it++) for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy); if (d >= 18) continue; if (d < 0.5) { dx = 0; dy = 1; d = 1; } const k = (18 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
+  const DOT = () => dots.map(d => `<circle class="cb" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="8.5" style="fill:${d.c}"/><text class="cbn" x="${d.x.toFixed(1)}" y="${(d.y + 4).toFixed(1)}" text-anchor="middle">${d.n}</text>`).join('');
+  if (w <= 760 && mode === 'tr') { lay = []; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = DOT(); return; }
   if (w <= 760) return phone(P, w, h, box);
   const ext = C.extent(), cx = (ext.l + ext.r) / 2, one = P.filter(q => q.e.s).length > P.length / 2;
   let dR = 1; if (one) { const a = P.filter(q => q.e.s < 0), m = a.reduce((s, q) => s + q.x, 0) / Math.max(1, a.length); dR = m > cx ? 1 : -1; }
@@ -564,12 +586,12 @@ export function draw() {
     for (let it = 0; it < 40; it++) { let ch = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < Math.min(L.length, i + 9); j++) if (cr(i, j)) { [L[i], L[j]] = [L[j], L[i]]; ch = true; } if (!ch) break; }
     const free = (s > 0 ? box.r - ext.r : ext.l - box.l) - 26, fit = (t) => Math.max(fs * 0.74, Math.min(fs, (free - 22) / (t.length * 0.56))), maxW = Math.max(...L.map(q => q.e.text.length * fit(q.e.text))) * 0.56 + 22;
     const X = s > 0 ? Math.min(ext.r + 26, box.r - maxW) : Math.max(ext.l - 26, box.l + maxW);
-    L.forEach((q, i) => lay.push({ t: q.e.text, f: fit(q.e.text), c: q.e.col, u: q.e.sul, x: q.x, y: q.y, X, Y: y[i], s }));
+    L.forEach((q, i) => lay.push({ t: q.e.text, f: fit(q.e.text), c: q.e.col, u: q.e.sul, k: q.e.cross, x: q.x, y: q.y, X, Y: y[i], s }));
   }
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/><rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('')
-    + (cur ? marks(w, h) : '');
+  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/><rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : l.k ? ' class="cr"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(l.t)}</text>`).join('')
+    + DOT() + (cur ? marks(w, h) : '');
 }
 // phones: numbers on the picture and the names in a list below it
 function phone(P, w, h, box) {
@@ -585,6 +607,7 @@ function marks(w, h) {   // orientation letters around the section
 export function drawOn(g, k, white) {                  // the same names on the saved image
   g.save(); g.font = `600 ${13 * k}px system-ui,sans-serif`; g.textBaseline = 'middle';
   for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = css(l.c); g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(l.t, (l.X + l.s * 14) * k, l.Y * k); }
+  for (const d of dots) { g.fillStyle = d.c; g.strokeStyle = '#fff'; g.lineWidth = 1.5 * k; g.beginPath(); g.arc(d.x * k, d.y * k, 8.5 * k, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#000'; g.textAlign = 'center'; g.fillText(d.n, d.x * k, d.y * k); }
   g.restore();
 }
 export function setNames(on) { namesOn = on; if (cur) draw(); else { items = []; invalidate(); draw(); } }
