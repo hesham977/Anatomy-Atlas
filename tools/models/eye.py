@@ -45,6 +45,6 @@ def rec(sg):
 nv=nerve
 parts=[('cornea',D(corn),(-13.2,1.2,0)),('sclera',D(scl,40000),(11.5*np.cos(.75),11.5*np.sin(.75),0)),('choroid',D(cho,40000),(10.85*np.cos(1.25),10.85*np.sin(1.25),0)),('retina',D(ret,40000),(10.55*np.cos(-1.3),10.55*np.sin(-1.3),0)),('macula',D(mac,8000),(10.33,.95,0)),('disc',D(disc,8000),(10.25,-3.35,0)),('conj',D(conj,20000),(-9.4,7.75,0)),
  ('iris',D(ir,30000),(-8.2,3.9,0)),('cmus',D(cmus,24000),(-8.15,7.6,0)),('cproc',D(cproc,60000),(-7.7,-6.05,0)),('zon',join(zon),(-7.1,5.0,-.35)),('lcap',D(lcap,20000),(lx+2.27*.86,-2.2,0)),('lcor',D(lcor,20000),(lx-.1,3.55,0)),('lnuc',D(lnuc,16000),(lx+.1,.4,0)),('trab',D(trab,9000),(-9.72,-5.55,0)),('schl',sch,(-9.78,-5.98,-.05)),
- ('aq',D(aq,16000),(-10.6,-1.4,-.1)),('pch',D(post,12000),(-7.55,-3.6,-.1)),('vit',D(vit,40000),(2.4,3.0,-.16)),('nerve',D(nerve,16000),al(5.2,.85,.0)),('dura',D(dura,16000),al(5.8,-2.0,0)),('cra',join(art),al(4.2,-.17,.14)),('crv',join(ven),al(3.0,.2,.17)),('lr',rec(1),(3.2,13.1,-.2)),('mr',rec(-1),(3.2,-13.1,-.2))]
+ ('aq',D(aq,16000),(-10.6,-1.4,-.1)),('pch',D(post,12000),(-7.55,-3.6,-.1)),('vit',D(vit,40000),(2.4,3.0,-.16)),('nerve',D(nerve,16000),al(2.2,.85,.0)),('dura',D(dura,16000),al(2.2,-2.0,0)),('cra',join(art),al(4.2,-.17,.14)),('crv',join(ven),al(3.0,.2,.17)),('lr',rec(1),(3.2,13.1,-.2)),('mr',rec(-1),(3.2,-13.1,-.2))]
 print('empty:',[i for i,m,_ in parts if m is None])
 if __name__=='__main__': pack('eye',parts); [print(i,len(m.faces),m.bounds.round(1).tolist()) for i,m,_ in parts]

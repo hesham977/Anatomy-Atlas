@@ -1,8 +1,9 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui98';
-import * as nm from './namemode.js?v=ui98';
+import { t } from './i18n.js?v=ui100';
+import * as nm from './namemode.js?v=ui100';
+import * as ext from './ext.js?v=ui100';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -41,7 +42,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui98`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui100`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
@@ -69,7 +70,7 @@ async function menu(m) {
       heading.append(el('i', '', a + 1), document.createTextNode(String(l.t)));
       l.topics.forEach((q, b) => {
         const button = el('button', cur && cur.m === m && cur.l === a && cur.i === b ? 'on' : '', q.t);
-        button.dataset.go = `${m}|${a}|${b}`;
+        button.dataset.go = `${m}|${a}|${b}`; const out = ext.topic(m, a, b); if (out) { button.classList.add('out'); button.title = t(ext.mark(out)); button.append(el('small', '', ` ${t(ext.mark(out))} ↗`)); }
         topics.append(button);
       });
       section.append(heading, topics); list.append(section);
@@ -78,7 +79,7 @@ async function menu(m) {
     $('#lesMenu').hidden = false; $('#lesMenu .ll button.on')?.scrollIntoView({ block: 'center' });
   } catch (e) { C.error(e); }
 }
-function step(d) { const L = MOD.get(cur.m).lectures; let { l, i } = cur; i += d; if (i < 0) { l--; if (l < 0) return menu(); i = L[l].topics.length - 1; } else if (i >= L[l].topics.length) { l++; i = 0; if (l >= L.length) return menu(); } go(cur.m, l, i); }
+function step(d) { const L = MOD.get(cur.m).lectures; let { l, i } = cur; i += d; if (i < 0) { l--; if (l < 0) return menu(); i = L[l].topics.length - 1; } else if (i >= L[l].topics.length) { l++; i = 0; if (l >= L.length) return menu(); } while (ext.topic(cur.m, l, i)) { i += d; if (i < 0) { l--; if (l < 0) return menu(); i = L[l].topics.length - 1; } else if (i >= L[l].topics.length) { l++; i = 0; if (l >= L.length) return menu(); } } go(cur.m, l, i); }   // topics of the other atlases are passed over
 
 /* ---------------------------------------------------------------- one topic */
 function rx(tok) { if (tok[0] === '%') return new RegExp('^(?:' + tok.slice(1) + ')'); if (tok[0] === '@') tok = tok.slice(1); return new RegExp(tok.startsWith('=') ? `^(?:${tok.slice(1)})$` : tok === '*' ? '' : `\\b(?:${tok})`, 'i'); }
@@ -111,6 +112,7 @@ export function material(id, base) {                                     // the 
   mats.set(key, m); return m;
 }
 export async function go(m, l, i, keep, stay) {                       // stay: the reader chose this body himself
+  if (ext.go(ext.topic(m, l, i))) return;
   if (!C.manifest()) { early = [m, l, i]; return; }                      // a link to a topic was opened before the model arrived
   const my = ++tr;
   try {

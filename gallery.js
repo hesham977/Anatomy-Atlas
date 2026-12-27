@@ -1,8 +1,9 @@
 /* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend.
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py.
    data-gal/keys.json: where every number stands on each key drawing [W, H, then number, x, y, half width, side (0 left, 1 right, 2 top, 3 bottom)], so the names can be written beside the numbers. The drawing itself is unchanged. */
-import { json } from './net.js?v=ui98';
-import { t } from './i18n.js?v=ui98';
+import { json } from './net.js?v=ui100';
+import { t } from './i18n.js?v=ui100';
+import * as nm from './namemode.js?v=ui100';
 const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g3', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, KEYS = null, list = [], shown = 0, cur = -1, hide = false;
@@ -59,7 +60,7 @@ function show(i) {
   nt.hidden = hide || !((x.n && x.n.length) || x.k);
   if (!nt.hidden && x.k) nt.append(el('p', '', t('gal_latin')));
   if (!nt.hidden && x.n && x.n.length) { nt.append(el('b', '', t('gal_terms'))); const ul = el('ul'); for (const [o, n] of x.n) { const li = el('li'); li.append(el('i', '', o), ' → ', el('span', '', n)); ul.append(li); } nt.append(ul); }
-  $('#goHide').textContent = t(hide ? 'gal_show' : 'gal_hide'); $('#goHide').classList.toggle('on', hide);
+  $('#goNames').classList.toggle('on', nm.all() && !hide); $('#goHide').textContent = t(hide ? 'gal_show' : 'gal_hide'); $('#goHide').classList.toggle('on', hide);
   $('#goSrc').textContent = `Bassett Collection, ${x.b}${x.m ? ` (= ${x.m})` : ''}`; $('#goSrc').href = `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
   o.scrollTop = 0; for (const n of [i + 1, i - 1]) if (list[n]) new Image().src = img(list[n]);
 }
@@ -78,7 +79,9 @@ function wrap(s, max, lines) {
 function keySvg(x) {
   const K = KEYS[x.q || x.b], [W, H] = K || [500, 500], g = sv('g', { 'font-family': 'system-ui,Segoe UI,Roboto,Arial,sans-serif', 'font-size': FS });
   let x0 = 0, x1 = W, y0 = 0, y1 = H;
-  if (K && !hide) {
+  // names hidden: the number tells its name under the pointer or the finger
+  if (K && (hide || !nm.all())) for (let i = 2; i < K.length; i += 5) { const [v, cx, cy, hw] = K.slice(i, i + 5); if (x.l[v - 1]) g.append(sv('rect', { x: cx - hw - 4, y: cy - 9, width: hw * 2 + 8, height: 18, rx: 6, class: 'gkh', 'data-n': `${v} ${x.l[v - 1]}` })); }
+  if (K && !hide && nm.all()) {
     const S = [[], [], [], []];
     for (let i = 2; i < K.length; i += 5) {
       const [v, cx, cy, hw, d] = K.slice(i, i + 5); if (!x.l[v - 1]) continue;
@@ -115,6 +118,9 @@ function keySvg(x) {
 function bind() {
   let tm; $('#galQ').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { F.q = norm(e.target.value.trim()); filters(); apply(); }, 200); };
   $('#galMore').onclick = more; $('#goBack').onclick = galClose; $('#goPrev').onclick = () => show(cur - 1); $('#goNext').onclick = () => show(cur + 1);
+  $('#goNames').onclick = () => { nm.set(nm.all() && !hide ? 'hover' : 'all'); hide = false; show(cur); };
+  const tip = el('div', 'gkt'); tip.hidden = true; document.body.append(tip); const say = (e) => { const q = e.target.closest?.('.gkh'); tip.hidden = !q; if (!q) return false; tip.textContent = q.dataset.n; const r = q.getBoundingClientRect(); tip.style.left = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, r.x + r.width / 2 - tip.offsetWidth / 2)) + 'px'; tip.style.top = (r.y > tip.offsetHeight + 12 ? r.y - tip.offsetHeight - 6 : r.bottom + 6) + 'px'; return true; };
+  addEventListener('pointerover', say); addEventListener('scroll', () => { tip.hidden = true; }, true); addEventListener('click', (e) => { if (e.target.closest?.('.gkh')) { say(e); e.stopPropagation(); } else tip.hidden = true; }, true);
   $('#goHide').onclick = () => { hide = !hide; show(cur); };
   const z = $('#galZoom'); document.body.append(z); $('#goP').onclick = (e) => { const im = el('img'); im.alt = ''; im.src = e.target.src; z.replaceChildren(im); z.classList.remove('key'); z.hidden = false; };
   $('#goK').onclick = () => { z.replaceChildren($('#goK').firstElementChild.cloneNode(true)); z.classList.add('key'); z.hidden = false; };

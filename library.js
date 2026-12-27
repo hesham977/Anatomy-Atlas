@@ -1,9 +1,11 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui98';
-import { MODELS } from './models3d.js?v=ui98';
-import { FILMS } from './xray.js?v=ui98';
+import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui100';
+import { MODELS } from './models3d.js?v=ui100';
+import { FILMS } from './xray.js?v=ui100';
+import { BONES } from './attach.js?v=ui100';
+import { here, model, WEB } from './ext.js?v=ui100';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, back = [];
 export function init(ctx) { C = ctx; }
@@ -13,6 +15,9 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // one key for the same structure under slightly different names
 const keyOf = (n) => bare(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, ' ').replace(/oesoph/g, 'esoph').replace(/coeliac/g, 'celiac').replace(/caec/g, 'cec').replace(/haem/g, 'hem').replace(/peroneal/g, 'fibular').replace(/\bmuscles?\b|\bthe\b|\bbones?\b/g, ' ').replace(/\b(1st|2nd|3rd|4th|5th)\b/g, (x) => ({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth', '5th': 'fifth' }[x])).replace(/[^a-z0-9]+/g, ' ').replace(/\b(\w{4,})s\b/g, '$1').trim();
 const GROUP = { skeletal: 'bones', connective: 'joints', joints_z: 'joints', muscular: 'muscles', muscular_z: 'muscles', attach_z: '', fascia_z: 'fascia', arterial: 'arteries', arterial_z: 'arteries', venous: 'veins', venous_z: 'veins', nervous: 'nerves', nerves_z: 'nerves', cord: 'brain', brain_hra: 'brain', neuro: 'brain', cardiac: 'heart', respiratory: 'resp', digestive: 'dig', urinary: 'uro', reproductive: 'uro', repro_s: 'uro', prostate_hra: 'uro', endocrine: 'endo', endocrine_z: 'endo', lymphatic: 'lymph', nodes_z: 'lymph', sensory: 'sense', organs_z: 'organs', integumentary: 'skin', variants_z: 'variants' };
+// the page with the muscle attachments of a bone
+const BN = [[/^(occipital|frontal|sphenoid|parietal|temporal|zygomatic|nasal) bone$|^(maxilla|skull)$/, 'skull'], [/^mandible$/, 'mandible'], [/^hyoid bone$/, 'hyoid'], [/^atlas$/, 'atlas'], [/^axis$/, 'axis'], [/(third|fourth|fifth|sixth|seventh) cervical vertebra/, 'cerv'], [/^\w+ thoracic vertebra$/, 'thor'], [/^\w+ lumbar vertebra$/, 'lumb'], [/^sacrum/, 'sacrum'], [/^(body of sternum|manubrium of sternum|xiphoid process|sternum)$/, 'sternum'], [/^\w+ rib$/, 'ribs'], [/^clavicle$/, 'clavicle'], [/^scapula$/, 'scapula'], [/^humerus$/, 'humerus'], [/^(radius|ulna)$/, 'forearm'], [/^(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate|\w+ metacarpal bone)$|phalanx.*(finger|thumb)/, 'hand'], [/^hip bone$/, 'hip'], [/^femur$/, 'femur'], [/^(tibia|fibula|patella)$/, 'leg'], [/^(calcaneus|talus|cuboid bone|navicular bone.*|\w+ cuneiform bone|\w+ metatarsal bone)$|phalanx.*toe/, 'foot']];
+const boneOf = (n) => BN.find(([r]) => r.test(n.toLowerCase()))?.[1];
 const groups = ['bones', 'marks', 'joints', 'muscles', 'fascia', 'arteries', 'veins', 'nerves', 'brain', 'heart', 'resp', 'dig', 'uro', 'endo', 'lymph', 'sense', 'organs', 'skin', 'micro', 'variants', 'photo'];
 const colour = { bones: '#e6dcc6', marks: '#c9b27a', joints: '#bccfdc', muscles: '#c0504d', fascia: '#cfc4b2', arteries: '#e0463e', veins: '#4a6cc0', nerves: '#f2cf4a', brain: '#e8b3a8', heart: '#d9534f', resp: '#7fc4d8', dig: '#d99a5b', uro: '#c78fd0', endo: '#8d5fd0', lymph: '#58bb77', sense: '#4aa3e2', organs: '#d7a58c', skin: '#e3b9a6', micro: '#f0803c', variants: '#a9cb5f', photo: '#9aa3b2' };
 
@@ -26,7 +31,7 @@ async function data() {
   const pn = new Map([...M.parts, ...Fm.parts].map((p) => [p.id, p])), seen = new Set();
   for (const [A, s] of [[lm, 'm'], [lf, 'f']]) for (const x of A) { const b = pn.get(x.b); if (!b) continue; if (!/^skeletal/.test(b.s)) { const e = put(x.t, GROUP[b.s] || 'organs'); if (e) e.marks.push({ s, b, t: x.t }); continue; } const own = keyOf(b.n), on = cap(bare(b.n)), k = `${keyOf(x.t)}@${own}`; let e = E.get(k); if (!e) { E.set(k, e = { k, n: x.t, g: 'marks', of: on, ofk: own, m: [], f: [], marks: [], sec: {}, ph: [], mod: [] }); } e.marks.push({ s, b, t: x.t }); if (!seen.has(k)) { seen.add(k); const o = E.get(own); if (o) (o.pts ||= []).push(k); } }
   for (const [I, s] of [[sm, 'm'], [sf, 'f']]) if (I) for (const x of I.labels) if (x) { const e = put(x.n, 'organs'); if (e) (e.sec[s] ||= []).push({ n: x.n, r: x.r, P: I.planes }); }
-  for (const id in MODELS) for (const p in MODELS[id].parts) { const q = MODELS[id].parts[p], e = put(q[0], 'micro'); if (e) { e.mod.push({ id, part: p }); e.d ||= q[2]; } }
+  for (const id in MODELS) if (here(id) || model(id)) for (const p in MODELS[id].parts) { const q = MODELS[id].parts[p], e = put(q[0], 'micro'); if (e) { e.mod.push({ id, part: p }); e.d ||= q[2]; } }
   for (const id in FILMS) for (const p in FILMS[id].parts) { const q = FILMS[id].parts[p], k = keyOf(q[0]), e = E.get(k) || put(q[0], 'organs'); if (e) (e.xr ||= []).push(id); }
   const marksBy = new Map(); for (const e of E.values()) if (e.g === 'marks') { const k = keyOf(e.n); (marksBy.get(k) || marksBy.set(k, []).get(k)).push(e); }
   GAL.forEach((x, i) => { for (const l of x.l) { const n = l.replace(/\s*\([^)]*(?:cut|reflected|section|divid|open|contin|elevat|pointer|indicat|approx|remov|displac|retract|expos|seen|view)[^)]*\)/gi, '').replace(/^\((\w+)\)\s*/, '$1 '); if (n.length > 80 || !/[a-z]{3}/i.test(n)) continue; const k = keyOf(n), mk = marksBy.get(k), hits = E.has(k) ? [E.get(k)] : mk && mk.length < 4 ? mk : [put(n, 'photo')]; for (const e of hits) if (e && e.ph.at(-1) !== i) { e.ph.push(i); e.rg ||= x.r[0]; } } });
@@ -62,8 +67,9 @@ function pick(e, quiet) {
   for (const [q, s] of [['m', 'male'], ['f', 'female']]) { const S = sides(e[q]); for (const k of ['r', 'l', 'x']) if (S[k]) acts.push(chip(`3D · ${t(s)}`, () => s === sx ? C.show(C.parts().find((p) => p.id === S[k].id) || S[k]) : C.showBody(s, S[k].n), k === 'x' ? '' : t(k === 'r' ? 'right_side' : 'left_side'))); }
   { const did = new Set(); for (const m of e.marks) { const k = m.s + m.b.n; if (did.has(k)) continue; did.add(k); acts.push(chip(`3D · ${t(m.s === 'm' ? 'male' : 'female')}`, () => C.showBody(m.s === 'm' ? 'male' : 'female', m.b.n), dn(m.b.n))); } }
   for (const s of ['m', 'f']) if (e.sec[s]) for (const x of e.sec[s].slice(0, 2)) { const n = planeKey(x.P, x, 'a'); if (n) acts.push(chip(`${t('sec')} · ${t(s === 'm' ? 'male' : 'female')}`, () => C.section(`#section=${s}.a.${n}`), /\b(left|right)\b/i.test(x.n) ? t(/\bleft\b/i.test(x.n) ? 'left_side' : 'right_side') : '')); }
-  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(`${t('models')}`, () => C.stage('#model=' + id), t(MODELS[id].key)));
-  for (const id of new Set(e.xr || [])) acts.push(chip(t('xr_title'), () => C.stage('#xray=' + id), t(FILMS[id].key)));
+  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(`${model(id) ? t('histo') + ' ↗' : t('models')}`, () => C.stage('#model=' + id), t(MODELS[id].key)));
+  const bone = boneOf(e.n); if (bone) acts.push(chip(t('at_title'), () => C.stage('#attach=' + bone), t(BONES[bone])));
+  for (const id of new Set(e.xr || [])) acts.push(chip(WEB ? t('rad_nav') + ' ↗' : t('xr_title'), () => C.stage('#xray=' + id), t(FILMS[id].key)));
   const la = latinOf(e.m[0]?.n || e.n), fa = e.g === 'muscles' && musFacts(e), box = [], sec = (ti, n, ...k) => box.push(h('section', {}, h('h4', {}, ti, n ? h('small', {}, String(n)) : null), ...k));
   if (e.d) box.push(h('p', { cls: 'libD', dir: 'auto' }, tx(e.d)));
   if (fa) box.push(h('dl', {}, ...['m_origin', 'm_insertion', 'm_nerve', 'm_action'].flatMap((k, i) => [h('dt', {}, t(k)), h('dd', { dir: 'auto' }, fa[i])])));

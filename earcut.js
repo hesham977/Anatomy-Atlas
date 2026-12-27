@@ -1,14 +1,16 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The knife of the real ear: a plane that cuts the bone and shows the photograph of the real slice, with colours and names from a label volume (data-sec/ear, tools/ear). */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui98';
-import { t } from './i18n.js?v=ui98';
+import { bytes } from './net.js?v=ui100';
+import { t } from './i18n.js?v=ui100';
 const BASE = 'data-sec/ear/', VER = 'r3', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac', 'iam'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
 export async function addCut(m, colours) {
   const I = await (await fetch(`${BASE}index.json?v=${VER}`)).json(); let raw = await bytes(`${BASE}labels.bin.gz?v=${VER}`); if (raw[0] === 0x1f && raw[1] === 0x8b) raw = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const { o, n, h, names } = I.l, idOf = (x, y, z) => { const i = Math.round((x - o[0]) / h), j = Math.round((y - o[1]) / h), k = Math.round((z - o[2]) / h); return i < 0 || j < 0 || k < 0 || i >= n[0] || j >= n[1] || k >= n[2] ? '' : names[raw[(k * n[1] + j) * n[0] + i]] || ''; };
   const geo = new THREE.PlaneGeometry(1, 1), film = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .5, side: THREE.DoubleSide, toneMapped: false })), cv = document.createElement('canvas'), g = cv.getContext('2d'); let tint = null;
   const over = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); over.renderOrder = 3; film.visible = over.visible = false; film.renderOrder = 1; over.raycast = () => {}; m.root.add(film, over);
+  // at the start the bone is a thin glass around the ear, so that the parts are seen in their place
+  let ghost = null; m.root.traverse((x) => { if (x.userData.k === 'bone' && !ghost) ghost = x; }); if (ghost) { const g0 = ghost.geometry, dep = new THREE.Mesh(g0, new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide })); dep.raycast = () => {}; dep.renderOrder = 4; ghost = new THREE.Mesh(g0, new THREE.MeshPhysicalMaterial({ color: '#e9dcc0', roughness: .7, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide })); ghost.raycast = () => {}; ghost.renderOrder = 5; dep.material.transparent = true; ghost.add(dep); m.root.add(ghost); }
   const S = { on: '', i: { ax: 0, co: 0, sa: 0 }, col: true, front: true }, plane = new THREE.Plane(), tex = new Map(); let A = null, job = 0, dirty = false, shown = new Set(m.start || []); const own = new Map(m.parts.map((p) => [p.id, p.at]));
   for (const k in I.p) S.i[k] = Math.round((0.6 - I.p[k].a) / I.step);
   const load = (k, i) => { const u = `${BASE}${k}/${String(i).padStart(3, '0')}.webp?v=${VER}`; if (!tex.has(u)) { tex.set(u, new THREE.TextureLoader().loadAsync(u).then((x) => { x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; })); if (tex.size > 90) { const f = tex.keys().next().value; tex.get(f).then((x) => { if (x !== film.material.map) x.dispose(); }).catch(() => {}); tex.delete(f); } } return tex.get(u); };
@@ -37,7 +39,7 @@ export async function addCut(m, colours) {
   }
   const hit0 = m.hit; m.hit = (k) => k.object === film ? idOf(k.point.x, k.point.y, k.point.z) : hit0(k);
   m.attach = (api) => { A = api; build(); S.on = ''; draw(); return bar; };
-  let cover = null; const tk = m.tick; m.tick = (now) => { const c = !S.on && !!A && (!A.off().has('bone') || !A.off().has('dura')); if (c !== cover && !S.on) { cover = c; for (const p of m.parts) p._a = c && !['bone', 'dura', 'ica', 'eac', 'iam'].includes(p.id) ? [] : null; dirty = true; } if (S.on) cover = null; const r = dirty; dirty = false; return tk?.(now) || r; };
+  let cover = null; const tk = m.tick; m.tick = (now) => { if (ghost) { const g = !S.on && !!A && A.off().has('bone'); if (g !== ghost.visible) { ghost.visible = g; dirty = true; } } const c = !S.on && !!A && (!A.off().has('bone') || !A.off().has('dura')); if (c !== cover && !S.on) { cover = c; for (const p of m.parts) p._a = c && !['bone', 'dura', 'ica', 'eac', 'iam'].includes(p.id) ? [] : null; dirty = true; } if (S.on) cover = null; const r = dirty; dirty = false; return tk?.(now) || r; };
   m.cut = (k, i) => { if (k in I.p && i != null) S.i[k] = Math.max(0, Math.min(I.p[k].n - 1, Math.round((i - I.p[k].a) / I.step))); set(k); };
   return m;
 }
