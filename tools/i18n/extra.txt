@@ -1,0 +1,32 @@
+Caecum|Caecum|Blinddarm (Caecum)|Çekum|Cieco|Cæcum|Ciego|Ceco|الأعور|盲肠|盲腸|막창자|अंधांत्र|Manh tràng
+Ascending colon|Colon ascendens|Colon ascendens|Çıkan kolon|Colon ascendente|Côlon ascendant|Colon ascendente|Colo ascendente|القولون الصاعد|升结肠|上行結腸|오름잘록창자|आरोही बृहदान्त्र|Đại tràng lên
+Transverse colon|Colon transversum|Colon transversum|Transvers kolon|Colon trasverso|Côlon transverse|Colon transverso|Colo transverso|القولون المستعرض|横结肠|横行結腸|가로잘록창자|अनुप्रस्थ बृहदान्त्र|Đại tràng ngang
+Descending colon|Colon descendens|Colon descendens|İnen kolon|Colon discendente|Côlon descendant|Colon descendente|Colo descendente|القولون النازل|降结肠|下行結腸|내림잘록창자|अवरोही बृहदान्त्र|Đại tràng xuống
+Sigmoid colon|Colon sigmoideum|Colon sigmoideum|Sigmoid kolon|Colon sigmoideo|Côlon sigmoïde|Colon sigmoide|Colo sigmoide|القولون السيني|乙状结肠|S状結腸|구불잘록창자|अवग्रह बृहदान्त्र|Đại tràng xích-ma
+Right colic flexure|Flexura coli dextra|Flexura coli dextra|Sağ kolon fleksurası|Flessura colica destra|Angle droit du côlon|Flexura cólica derecha|Flexura direita do colo|الثنية القولونية اليمنى|结肠右曲|右結腸曲|오른잘록창자굽이|दायाँ बृहदान्त्र वंक|Góc đại tràng phải
+Left colic flexure|Flexura coli sinistra|Flexura coli sinistra|Sol kolon fleksurası|Flessura colica sinistra|Angle gauche du côlon|Flexura cólica izquierda|Flexura esquerda do colo|الثنية القولونية اليسرى|结肠左曲|左結腸曲|왼잘록창자굽이|बायाँ बृहदान्त्र वंक|Góc đại tràng trái
+infrahyoid muscles|Musculi infrahyoidei|Infrahyoidale Muskulatur|İnfrahiyoid kaslar|Muscoli sottoioidei|Muscles infrahyoïdiens|Músculos infrahioideos|Músculos infra-hióideos|العضلات تحت اللامي|舌骨下肌群|舌骨下筋群|목뿔아래근육|अधोकंठिका पेशियाँ|Các cơ dưới móng
+biceps femoris, long head|Caput longum musculi bicipitis femoris|||Capo lungo del bicipite femorale|Chef long du biceps fémoral|Cabeza larga del bíceps femoral|Cabeça longa do bíceps femoral||||||
+biceps femoris, short head|Caput breve musculi bicipitis femoris|||Capo breve del bicipite femorale|Chef court du biceps fémoral|Cabeza corta del bíceps femoral|Cabeça curta do bíceps femoral||||||
+gastrocnemius, lateral head|Caput laterale musculi gastrocnemii|||Capo laterale del gastrocnemio|Chef latéral du gastrocnémien|Cabeza lateral del gastrocnemio|Cabeça lateral do gastrocnêmio||||||
+gastrocnemius, medial head|Caput mediale musculi gastrocnemii|||Capo mediale del gastrocnemio|Chef médial du gastrocnémien|Cabeza medial del gastrocnemio|Cabeça medial do gastrocnêmio||||||
+inferior gemellus|Musculus gemellus inferior|||Muscolo gemello inferiore|Muscle jumeau inférieur|Músculo gemelo inferior|Músculo gêmeo inferior||||||
+superior gemellus|Musculus gemellus superior|||Muscolo gemello superiore|Muscle jumeau supérieur|Músculo gemelo superior|Músculo gêmeo superior||||||
+biceps brachii|Musculus biceps brachii|||Muscolo bicipite brachiale|Muscle biceps brachial|Músculo bíceps braquial|Músculo bíceps braquial||||||
+short head of biceps brachii|Caput breve musculi bicipitis brachii|||Capo breve del bicipite brachiale|Chef court du biceps brachial|Cabeza corta del bíceps braquial|Cabeça curta do bíceps braquial||||||
+long head of triceps brachii|Caput longum musculi tricipitis brachii|||Capo lungo del tricipite brachiale|Chef long du triceps brachial|Cabeza larga del tríceps braquial|Cabeça longa do tríceps braquial||||||
+lateral head of triceps brachii|Caput laterale musculi tricipitis brachii|||Capo laterale del tricipite brachiale|Chef latéral du triceps brachial|Cabeza lateral del tríceps braquial|Cabeça lateral do tríceps braquial||||||
+medial head of triceps brachii|Caput mediale musculi tricipitis brachii|||Capo mediale del tricipite brachiale|Chef médial du triceps brachial|Cabeza medial del tríceps braquial|Cabeça medial do tríceps braquial||||||
+deltoid|Musculus deltoideus|||Muscolo deltoide|Muscle deltoïde|Músculo deltoides|Músculo deltoide||||||
+pronator teres|Musculus pronator teres|||Muscolo pronatore rotondo|Muscle rond pronateur|Músculo pronador redondo|Músculo pronador redondo||||||
+flexor carpi ulnaris|Musculus flexor carpi ulnaris|||Muscolo flessore ulnare del carpo|Muscle fléchisseur ulnaire du carpe|Músculo flexor ulnar del carpo|Músculo flexor ulnar do carpo||||||
+pectoralis major|Musculus pectoralis major|||Muscolo grande pettorale|Muscle grand pectoral|Músculo pectoral mayor|Músculo peitoral maior||||||
+rhomboids|Musculi rhomboidei|||Muscoli romboidi|Muscles rhomboïdes|Músculos romboides|Músculos romboides||||||
+trapezius|Musculus trapezius|||Muscolo trapezio|Muscle trapèze|Músculo trapecio|Músculo trapézio||||||
+anterior scalene|Musculus scalenus anterior|||Muscolo scaleno anteriore|Muscle scalène antérieur|Músculo escaleno anterior|Músculo escaleno anterior||||||
+middle scalene|Musculus scalenus medius|||Muscolo scaleno medio|Muscle scalène moyen|Músculo escaleno medio|Músculo escaleno médio||||||
+posterior scalene|Musculus scalenus posterior|||Muscolo scaleno posteriore|Muscle scalène postérieur|Músculo escaleno posterior|Músculo escaleno posterior||||||
+masseter|Musculus masseter|||Muscolo massetere|Muscle masséter|Músculo masetero|Músculo masseter||||||
+lateral pterygoid|Musculus pterygoideus lateralis|||Muscolo pterigoideo laterale|Muscle ptérygoïdien latéral|Músculo pterigoideo lateral|Músculo pterigóideo lateral||||||
+external oblique|Musculus obliquus externus abdominis|||Muscolo obliquo esterno dell'addome|Muscle oblique externe de l'abdomen|Músculo oblicuo externo del abdomen|Músculo oblíquo externo do abdome||||||
+ischiocavernosus|Musculus ischiocavernosus|||Muscolo ischiocavernoso|Muscle ischio-caverneux|Músculo isquiocavernoso|Músculo isquiocavernoso||||||

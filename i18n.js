@@ -3,7 +3,7 @@
    Structure names in Latin, French, Spanish and Portuguese: Terminologia Anatomica (TA2, FIPAT) as published
    by the Z-Anatomy project, and TA98 Latin matched by FMA ID. Names with no TA match stay in English. */
 
-import { MORE } from './i18n-more.js?v=ui90';
+import { MORE } from './i18n-more.js?v=ui91';
 
 export const LANGS = [
   { id: 'en', name: 'English' },
@@ -236,7 +236,7 @@ const D = {
   theme: ['Light / dark', 'Clair / sombre', 'Claro / oscuro', 'Claro / escuro', 'Hell / dunkel', 'فاتح / داكن', '浅色 / 深色', 'ライト / ダーク', '밝게 / 어둡게', 'हल्का / गहरा'],
   language: ['Language', 'Langue', 'Idioma', 'Idioma', 'Sprache', 'اللغة', '语言', '言語', '언어', 'भाषा'],
   panel: ['Panel', 'Panneau', 'Panel', 'Painel', 'Seitenleiste', 'اللوحة', '面板', 'パネル', '패널', 'पैनल'],
-  names_note: ['Structure names: English (Terminologia Anatomica). Latin, French, Spanish and Portuguese names come from TA2 where a match exists.', 'Noms des structures : TA2 en français lorsqu\'une correspondance existe, sinon en anglais.', 'Nombres de estructuras: TA2 en español cuando existe correspondencia; si no, en inglés.', 'Nomes das estruturas: TA2 em português quando há correspondência; caso contrário, em inglês.', 'Strukturnamen bleiben Englisch (Terminologia Anatomica); der lateinische TA-Name steht im Infofeld.', 'أسماء التراكيب بالإنجليزية (المصطلحات التشريحية الدولية)، والاسم اللاتيني يظهر في بطاقة المعلومات.', '结构名称为英文（国际解剖学术语），拉丁名显示在信息面板中。', '構造名は英語（国際解剖学用語）で、ラテン名は情報パネルに表示されます。', '구조 이름은 영어(국제해부학용어)이며, 라틴어 이름은 정보 패널에 표시됩니다.', 'संरचनाओं के नाम अंग्रेज़ी में (अंतरराष्ट्रीय शरीर-रचना शब्दावली) हैं; लैटिन नाम सूचना पैनल में दिखता है।'],
+  names_note: ["Structure names: English (Terminologia Anatomica). Latin, French, Spanish, Portuguese and Italian names come from TA2 where a match exists. The main structures, all names on the real sections, the skin maps and the enlarged models are translated in every language; the rest is shown in Latin or English.","Noms des structures : anglais (Terminologia Anatomica). Les noms latins, français, espagnols, portugais et italiens viennent de la TA2 lorsqu'il existe un équivalent. Les structures principales et tous les noms des coupes réelles, des cartes de la peau et des modèles agrandis sont traduits dans chaque langue ; le reste est en latin ou en anglais.","Nombres de las estructuras: inglés (Terminologia Anatomica). Los nombres en latín, francés, español, portugués e italiano proceden de la TA2 cuando hay equivalencia. Las estructuras principales y todos los nombres de los cortes reales, los mapas de la piel y los modelos ampliados están traducidos a todos los idiomas; el resto aparece en latín o inglés.","Nomes das estruturas: inglês (Terminologia Anatomica). Os nomes em latim, francês, espanhol, português e italiano vêm da TA2 quando há correspondência. As estruturas principais e todos os nomes dos cortes reais, dos mapas da pele e dos modelos ampliados estão traduzidos em todos os idiomas; o resto aparece em latim ou inglês.","Strukturnamen: Englisch (Terminologia Anatomica). Lateinische, französische, spanische, portugiesische und italienische Namen stammen aus der TA2, soweit vorhanden. Die Hauptstrukturen und alle Namen der echten Schnitte, der Hautkarten und der vergrößerten Modelle sind in jede Sprache übersetzt; der Rest erscheint lateinisch oder englisch.","أسماء التراكيب: بالإنجليزية (Terminologia Anatomica). الأسماء اللاتينية والفرنسية والإسبانية والبرتغالية والإيطالية من TA2 متى وُجد مقابل. التراكيب الرئيسية وكل أسماء المقاطع الحقيقية وخرائط الجلد والنماذج المكبرة مترجمة إلى كل اللغات، والباقي يظهر باللاتينية أو الإنجليزية.","结构名称：英文（Terminologia Anatomica）。拉丁文、法文、西班牙文、葡萄牙文和意大利文名称在有对应条目时取自 TA2。主要结构，以及真实断面、皮肤图和放大模型上的全部名称已译成各种语言；其余显示为拉丁文或英文。","構造名：英語（Terminologia Anatomica）。ラテン語、フランス語、スペイン語、ポルトガル語、イタリア語の名称は、対応がある場合TA2による。主要な構造と、実際の断面・皮膚図・拡大模型のすべての名称は各言語に翻訳済み。その他はラテン語または英語で表示。","구조물 이름: 영어(Terminologia Anatomica). 라틴어, 프랑스어, 스페인어, 포르투갈어, 이탈리아어 이름은 대응 항목이 있으면 TA2에서 가져왔다. 주요 구조물과 실제 단면, 피부 지도, 확대 모형의 모든 이름은 각 언어로 번역되어 있으며, 나머지는 라틴어나 영어로 나온다.","संरचनाओं के नाम: अंग्रेज़ी (Terminologia Anatomica)। लैटिन, फ़्रेंच, स्पेनिश, पुर्तगाली और इतालवी नाम, जहाँ मेल मिलता है, TA2 से हैं। मुख्य संरचनाएँ तथा वास्तविक काटों, त्वचा मानचित्रों और बड़े मॉडलों के सभी नाम हर भाषा में अनूदित हैं; बाकी लैटिन या अंग्रेज़ी में दिखते हैं।"],
   // imaging section
   rad: ["Imaging", "Imagerie", "Imagen", "Imagem", "Bildgebung", "الأشعة", "影像", "画像", "영상", "इमेजिंग"],
   rad_mod: ["Modality", "Modalité", "Modalidad", "Modalidade", "Modalität", "نوع التصوير", "检查方式", "モダリティ", "검사 방식", "पद्धति"],
@@ -498,9 +498,11 @@ const D = {
 };
 
 let cur = 'en';
+let TXT = {};                         // English text or name -> the current language (data/txt/, made by tools/i18n/)
 let NAMES = {};                       // English name -> [la, fr, es, pt, side]
 const NAME_COL = { la: 0, fr: 1, es: 2, pt: 3 };
-const SIDE_WORD = { la: ['dexter', 'sinister'], fr: ['droit', 'gauche'], es: ['derecho', 'izquierdo'], pt: ['direito', 'esquerdo'] };
+const LATIN = { de: 0, tr: 0 };         // where a German or Turkish name is missing the Latin term is shown, as in their textbooks
+const SIDE_WORD = { de: ['rechts', 'links'], tr: ['sağ', 'sol'], la: ['dexter', 'sinister'], fr: ['droit', 'gauche'], es: ['derecho', 'izquierdo'], pt: ['direito', 'esquerdo'] };
 
 function storeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } }
@@ -512,6 +514,13 @@ export function initialLang() {
 }
 export const lang = () => cur;
 export function setLangCode(id) { cur = id; storeSet('atlas.lang', id); }
+/* Names and longer texts of one language; English needs no file. */
+const kept = { en: {} };
+export async function loadTexts(id = cur) {
+  if (!kept[id]) try { const r = await fetch(`data/txt/${id}.json${new URL(import.meta.url).search}`); if (r.ok) kept[id] = await r.json(); } catch { /* the English stays */ }
+  if (id === cur) TXT = kept[id] || {};
+}
+export const tx = (s) => TXT[s] || s;
 export function t(key, a, b) {
   const row = D[key]; if (!row) return key;
   const i = ORDER.indexOf(cur === 'la' ? 'en' : cur);
@@ -526,12 +535,14 @@ export async function loadNames(url) {
 export function latinOf(n) { const e = NAMES[n]; if (!e || !e[0]) return ''; return e[4] ? `${e[0]} (${SIDE_WORD.la[e[4] === 'r' ? 0 : 1]})` : e[0]; }
 /* Display name of a structure in the current language (TA2 term when one exists, otherwise the English name). */
 export function dn(n) {
-  const c = NAME_COL[cur]; if (c === undefined) return n;
-  const e = NAMES[n]; if (!e || !e[c]) return n;
-  return e[4] ? `${e[c]} (${SIDE_WORD[cur][e[4] === 'r' ? 0 : 1]})` : e[c];
+  if (cur === 'en') return n;
+  const e = NAMES[n], c = NAME_COL[cur] ?? (TXT[n] ? undefined : LATIN[cur]);
+  if (c === undefined || !e || !e[c]) return TXT[n] || n;
+  const w = LATIN[cur] === undefined ? e[c] : e[c].replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ');
+  return e[4] ? `${w} (${SIDE_WORD[cur][e[4] === 'r' ? 0 : 1]})` : w;
 }
 /* Every translated form of a name, for search in any language. */
-export function allNames(n) { const e = NAMES[n]; return e ? e.slice(0, 4).filter(Boolean).join(' ') : ''; }
+export function allNames(n) { const e = NAMES[n]; return (e ? e.slice(0, 4).filter(Boolean).join(' ') : '') + ' ' + (TXT[n] || ''); }
 
 export function applyStatic(root = document) {
   const L = LANGS.find(l => l.id === cur);

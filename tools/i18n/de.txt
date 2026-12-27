@@ -1,0 +1,305 @@
+#0
+Test: Stirn
+Nervus ophthalmicus (V1), kein spinales Dermatom: Stirn und Kopfhaut bis zum Scheitel, Oberlid und Nasenrücken bis zur Spitze.
+Test: Wange
+Nervus maxillaris (V2): Unterlid, Wange, Seite und Flügel der Nase, Oberlippe und ein kleines Feld vorn über der Schläfe.
+Test: Kinn
+Nervus mandibularis (V3): Unterlippe, Kinn, Haut über dem Unterkiefer außer dem Kieferwinkel, Vorderseite der Ohrmuschel und Schläfe.
+Test: Hinterkopf
+Hintere Kopfhaut, Bereich hinter dem Ohr und über dem Kieferwinkel. C1 hat kein Hautareal.
+Test: Seite des Halses
+Der Hals, wie ein Kragen.
+#10
+Test: Schulterhöhe
+Basis des Halses bis knapp unter das Schlüsselbein und Schulterhöhe. Vorn grenzt es an T2, weil C5 bis T1 in die Extremität gewandert sind.
+Test: Außenseite des Oberarms
+Außenseite des Oberarms bis zum Ellenbogen.
+Test: Daumenkuppe
+Radialseite des Unterarms und Daumen.
+Test: Kuppe des Zeige- oder Mittelfingers
+Mitte der Hand mit Zeige- und Mittelfinger, vorn und hinten.
+Test: Kuppe des Kleinfingers
+Ring- und Kleinfinger sowie Ulnarseite von Hand und Handgelenk.
+#20
+Test: Innenseite von Ellenbogen und Unterarm
+Innenseite des Unterarms und des unteren Oberarms.
+Test: Achselhöhle
+Innenseite des oberen Oberarms, Achselhöhle und der Streifen in Höhe des Angulus sterni.
+Orientierung: Brustwarze
+Streifen mit der Brustwarze.
+Orientierung: Höhe des Processus xiphoideus
+Streifen in Höhe des Processus xiphoideus.
+Orientierung: Nabel
+Streifen mit dem Nabel.
+#30
+Orientierung: knapp oberhalb der Schamgegend
+Unterster Streifen der vorderen Rumpfwand; hinten beginnt er am letzten Brustwirbel.
+Test: über dem Leistenband
+Leiste: Haut über dem Leistenband und knapp oberhalb der Symphyse.
+Test: Vorder- und Außenseite des Oberschenkels
+Vorder- und Außenseite des oberen Oberschenkels.
+Test: Innenseite des unteren Oberschenkels
+Vorder- und Innenseite des unteren Oberschenkels sowie Knie.
+Test: Innenseite der Großzehe
+Innenseite von Unterschenkel und Fuß bis zur Innenseite der Großzehe.
+#40
+Test: Innenseite der zweiten Zehe
+Außen- und Vorderseite des Unterschenkels, Fußrücken und mittlere Zehen.
+Test: Kleinzehe
+Außenseite des Fußes, Kleinzehe, Ferse und der größte Teil der äußeren Fußsohle.
+Test: Rückseite des Oberschenkels
+Streifen an der Rückseite des Oberschenkels und der oberen Wade.
+Test: Haut über der Gesäßfalte
+Innerer Teil des Gesäßes und ein Teil des äußeren Genitales.
+Test: um den After
+Hautring um den After und Damm.
+#50
+Test: Haut neben dem After
+Kleines Feld neben dem After und über der Spitze des Steißbeins.
+Nervus ophthalmicus (V1)
+Nervus trigeminus
+Stirn, Kopfhaut bis zum Scheitel, Oberlid und Nasenrücken: Nn. supraorbitalis, supratrochlearis, lacrimalis, infratrochlearis und nasalis externus.
+Nervus maxillaris (V2)
+Unterlid, Wange, Seite der Nase, Oberlippe und vordere Schläfe: N. infraorbitalis, Rr. zygomaticofacialis und zygomaticotemporalis.
+Nervus mandibularis (V3)
+Unterlippe, Kinn, Haut über dem Unterkiefer außer dem Kieferwinkel, Vorderseite der Ohrmuschel und Schläfe: Nn. mentalis, buccalis und auriculotemporalis.
+Nervus occipitalis major
+#60
+C2, Ramus posterior
+Hintere Kopfhaut bis zum Scheitel. Der Nervus occipitalis tertius (C3) versorgt den oberen Nacken darunter.
+Nervus occipitalis minor
+C2, C3; Plexus cervicalis
+Kopfhaut hinter der Ohrmuschel.
+Nervus auricularis magnus
+Haut über der Ohrspeicheldrüse und dem Kieferwinkel, Mastoidregion und untere Ohrmuschel.
+Nervus transversus colli
+Vorder- und Seitenfläche des Halses.
+Nervi supraclaviculares
+#70
+C3, C4; Plexus cervicalis
+Basis des Halses, Bereich über dem Schlüsselbein, obere Brust und Schulterhöhe.
+Rami posteriores der Zervikalnerven
+Vor allem C3 bis C5, Rami posteriores
+Nacken nahe der Mittellinie.
+Rami posteriores der Thorakalnerven
+T1 bis T12, Rami posteriores
+Rückenhaut beiderseits der Mittellinie.
+Rami cutanei anteriores der Interkostalnerven
+T2 bis T11 und T12 (subcostalis)
+#80
+Vorderseite von Brust und Bauch.
+Rami cutanei laterales der Interkostalnerven
+Seite von Brust und Bauch; hinten reichen sie bis zum Gebiet der Rami posteriores.
+Rami cutanei laterales von T12 und des Nervus iliohypogastricus
+T12, L1
+Oberer äußerer Teil des Gesäßes und Hüfte unterhalb des Beckenkamms.
+Nervus iliohypogastricus, Ramus cutaneus anterior
+L1; Plexus lumbalis
+Haut oberhalb des Schambeins.
+Nervus ilioinguinalis
+#90
+Obere Innenseite des Oberschenkels, Peniswurzel und vorderes Skrotum bzw. Mons pubis und vordere große Schamlippe.
+Nervus genitofemoralis, Ramus femoralis
+L1, L2; Plexus lumbalis
+Kleines Feld über dem Schenkeldreieck knapp unterhalb des Leistenbands.
+Nervi clunium superiores
+L1 bis L3, Rami posteriores
+Oberes und mittleres Gesäß.
+Nervi clunium medii
+S1 bis S3, Rami posteriores
+Inneres Gesäß und Haut über dem Kreuzbein.
+#100
+Nervus pudendus
+S2 bis S4; Plexus sacralis
+Damm: Haut um den After (Nn. anales inferiores) und äußeres Genitale (Nn. perineales und N. dorsalis penis bzw. clitoridis).
+Nervus cutaneus brachii lateralis superior
+C5, C6; Nervus axillaris
+Haut über dem unteren Teil des Musculus deltoideus. Gefühlsverlust hier weist auf eine Verletzung des Nervus axillaris hin.
+Nervus cutaneus brachii lateralis inferior
+C5, C6; Nervus radialis
+Untere Außenseite des Oberarms.
+Nervus cutaneus brachii posterior
+#110
+C5 bis C8; Nervus radialis
+Rückseite des Oberarms bis zum Olekranon.
+Nervus intercostobrachialis
+T2; zweiter Interkostalnerv
+Achselhöhle und Innenseite des oberen Oberarms. Er leitet den Herzschmerz, der im Arm empfunden wird.
+Nervus cutaneus brachii medialis
+C8 bis T2; Fasciculus medialis
+Untere Innenseite des Oberarms.
+Nervus cutaneus antebrachii lateralis
+C6, C7; Nervus musculocutaneus
+#120
+Radialseite des Unterarms bis zum Handgelenk.
+Nervus cutaneus antebrachii medialis
+C8, T1; Fasciculus medialis
+Ulnarseite des Unterarms bis zum Handgelenk.
+Nervus cutaneus antebrachii posterior
+Mitte der Unterarmrückseite bis zum Handgelenk.
+Nervus radialis, Ramus superficialis
+C6 bis C8
+Radialer Teil des Handrückens und Rückseite der dreieinhalb radialen Finger bis zu den Mittelgliedern. Am besten über dem ersten dorsalen Zwischenfingerraum zu prüfen.
+Nervus medianus
+#130
+Radialer Teil der Hohlhand und Palmarseite der dreieinhalb radialen Finger mit der Rückseite ihrer Kuppen. Am besten an der Zeigefingerkuppe zu prüfen.
+Nervus ulnaris
+C8, T1
+Ulnarer Teil der Hand vorn und hinten mit Kleinfinger und ulnarer Hälfte des Ringfingers. Am besten an der Kleinfingerkuppe zu prüfen.
+Nervus cutaneus femoris lateralis
+L2, L3; Plexus lumbalis
+Außenseite des Oberschenkels. Druck auf den Nerv am Leistenband verursacht die Meralgia paraesthetica.
+Rami cutanei anteriores des Nervus femoralis
+L2 bis L4; Nervus femoralis
+Vorder- und Innenseite des Oberschenkels bis zum Knie.
+#140
+Ramus cutaneus des Nervus obturatorius
+L2 bis L4; Nervus obturatorius
+Mittlerer Teil der Oberschenkelinnenseite.
+Nervus cutaneus femoris posterior
+S1 bis S3; Plexus sacralis
+Rückseite des Oberschenkels und Kniekehle; seine Nn. clunium inferiores versorgen das untere Gesäß.
+Nervus saphenus
+L3, L4; Nervus femoralis
+Innenseite des Unterschenkels und des Fußes bis zum Kopf des ersten Mittelfußknochens.
+Nervus cutaneus surae lateralis
+#150
+L5 bis S2; Nervus fibularis communis
+Obere Außenseite des Unterschenkels.
+Nervus cutaneus surae medialis
+S1, S2; Nervus tibialis
+Rückseite der Wade; er vereinigt sich mit einem Ast des Nervus fibularis communis zum Nervus suralis.
+Nervus suralis
+S1, S2; Nervi tibialis und fibularis communis
+Untere Außenseite des Unterschenkels, äußerer Knöchel, Teil der Ferse und Außenseite des Fußes.
+Nervus fibularis superficialis
+L4 bis S1; Nervus fibularis communis
+#160
+Untere Vorderseite des Unterschenkels, Rücken von Fuß und Zehen außer dem ersten Zwischenzehenraum.
+Nervus fibularis profundus
+L5; Nervus fibularis communis
+Nur der Zwischenraum zwischen Großzehe und zweiter Zehe.
+Nervus plantaris medialis
+L4, L5; Nervus tibialis
+Innere Fußsohle und Plantarseite der dreieinhalb inneren Zehen.
+Nervus plantaris lateralis
+Äußere Fußsohle und Plantarseite der eineinhalb äußeren Zehen.
+Rami calcanei mediales
+#170
+Ferse und hinterer Teil der Fußsohle.
+Unterer Molar in seiner Alveole, längs durch mesiale und distale Wurzel geschnitten. Parodontalligament, Zement und Gefäße sind dicker gezeichnet als in Wirklichkeit.
+Schmelz
+Härtestes Gewebe des Körpers, zu etwa 96 % mineralisch. Er bedeckt die Krone und ist über den Höckern am dicksten. Ohne Zellen und Nerven kann er sich nicht reparieren.
+Dentin
+Bildet den größten Teil des Zahns. Seine feinen Kanälchen enthalten Fortsätze der Odontoblasten, deshalb ist es empfindlich. Neues Dentin kann lebenslang entstehen.
+Pulpakammer
+Lockeres Bindegewebe mit Gefäßen, Nerven und am Rand den Odontoblasten. Eine Schwellung innerhalb der starren Wände verursacht Zahnschmerzen.
+Wurzelkanal
+Pulpa der Wurzel. Gefäße und Nerven treten durch das Foramen apicale an der Spitze ein.
+#180
+Zement
+Dünne knochenähnliche Schicht auf der Wurzel. Er verankert die Fasern des Parodontalligaments und ist nahe der Wurzelspitze am dicksten.
+Parodontalligament
+Kollagenfasern, die den Zahn in der Alveole aufhängen (Gomphosis). Es dämpft den Biss und spürt den Druck auf den Zahn.
+Kompakter Knochen des Alveolarfortsatzes
+Kompakte Platten außen und als Auskleidung der Alveole. Diese Auskleidung erscheint im Röntgenbild als Lamina dura.
+Spongiöser Knochen des Alveolarfortsatzes
+Bälkchen zwischen den kompakten Platten. Der Alveolarfortsatz wird abgebaut, wenn der Zahn verloren geht.
+Zahnfleisch
+Schleimhaut, die am Knochen und am Zahnhals befestigt ist. Der flache Sulcus gingivalis liegt zwischen freiem Rand und Krone.
+#190
+Unterkieferkanal
+Kanal des Unterkiefers für Gefäße und Nerv alveolaris inferior. Er verläuft dicht unter den Wurzeln der Molaren.
+Arteria alveolaris inferior und Rami dentales
+Ast der Arteria maxillaris. Ihre Rami dentales treten durch die Foramina apicalia ein.
+Vena alveolaris inferior und Zahnäste
+Fließt in den Plexus venosus pterygoideus ab.
+Nervus alveolaris inferior und Rami dentales
+Ast des Nervus mandibularis (V3). Er versorgt alle unteren Zähne seiner Seite und wird für Zahnbehandlungen am Foramen mandibulae betäubt.
+Ein terminaler Bronchiolus mit dem von ihm versorgten Azinus. Die rechte Hälfte ist aufgeschnitten. Kapillaren bedecken fast die ganze Alveole; hier sind sie als offenes Netz gezeichnet.
+Wand der terminalen und respiratorischen Bronchiolen
+#200
+Der terminale Bronchiolus ist der letzte Atemweg, der nur Luft leitet. Er teilt sich in respiratorische Bronchiolen, die schon einzelne Alveolen tragen. In diesen Wänden gibt es weder Knorpel noch Drüsen.
+Bronchiolenepithel
+Niedrige Flimmerzellen mit Club-Zellen. Becherzellen kommen hier nicht mehr vor.
+Glatte Muskulatur der Bronchiolen
+Spiralige Bündel. Bei Asthma ziehen sie sich zusammen und verengen den Atemweg, weil kein Knorpel ihn offen hält.
+Alveolargänge, Alveolarsäcke und Alveolen
+Alveolargänge enden in Säcken, und ihre Wände bestehen nur aus Öffnungen von Alveolen. Die sehr dünne Wand lässt Sauerstoff und Kohlendioxid zwischen Luft und Blut hindurch.
+Lungenkapillaren
+Netz um die Alveolen zwischen den Ästen der Arteria pulmonalis und den Lungenvenen. Hier nimmt das Blut Sauerstoff auf.
+Ast der Arteria pulmonalis
+#210
+Bringt sauerstoffarmes Blut. Er verläuft und teilt sich zusammen mit dem Atemweg.
+Zufluss einer Lungenvene
+Führt sauerstoffreiches Blut. Er verläuft am Rand des Läppchens, entfernt vom Atemweg.
+Pleura visceralis
+Seröser Überzug der Lunge.
+Subpleurales Bindegewebe
+Enthält oberflächliche Lymphgefäße und geht in die Septen zwischen den Läppchen über.
+Lymphgefäße
+Ein oberflächlicher Plexus liegt unter der Pleura, ein tiefer folgt den Atemwegen. In den Alveolarwänden gibt es keine.
+Alveolarmakrophage
+#220
+Wandert über die Oberfläche der Alveole und nimmt Staub und Bakterien auf.
+Alveolarepithelzelle Typ II
+Rundliche Zelle, die Surfactant bildet; es verhindert das Kollabieren der Alveolen. Sie ersetzt auch die flachen Typ-I-Zellen, die den größten Teil der Oberfläche bilden.
+Ein klassisches Läppchen: sechsseitige Säule um ihre Zentralvene. Der vordere Teil ist abgesenkt, um das Innere zu zeigen. Beim Menschen sind die Septen zwischen den Läppchen viel dünner als hier.
+Hepatozyten
+Platten aus Leberzellen, eine Zelle dick, die von der Zentralvene wie Speichen ausgehen. Sie bilden Galle und Plasmaproteine, speichern Glykogen und bauen Arzneimittel und Gifte ab.
+Zentralvene
+Sammelt das Blut aller Sinusoide und gibt es an die Lebervenen weiter. Die Zellen um sie erhalten am wenigsten Sauerstoff und leiden bei Herzinsuffizienz zuerst.
+Lebersinusoide
+Weite, durchlässige Kapillaren zwischen den Platten. Sie mischen das Blut von Pfortader und Leberarterie und führen es zur Zentralvene.
+#230
+Gallenkanälchen
+Feine Kanäle zwischen benachbarten Hepatozyten. Die Galle fließt darin nach außen, dem Blutstrom entgegen.
+Sternförmige Makrophagen (Kupffer-Zellen)
+Makrophagen in der Wand des Sinusoids. Sie entfernen Bakterien und alte rote Blutzellen.
+Bindegewebe der Portalfelder und Septen
+Führt die Gefäße und Gänge an den Ecken des Läppchens. Bei Zirrhose nimmt es stark zu.
+Interlobulärer Ast der Pfortader
+Größtes Gefäß der Portaltrias. Er bringt etwa drei Viertel des Leberbluts, reich an aufgenommenen Nährstoffen.
+Interlobulärer Ast der Leberarterie
+Kleines dickwandiges Gefäß der Portaltrias mit sauerstoffreichem Blut.
+#240
+Interlobulärer Gallengang
+Drittes Glied der Portaltrias. Er nimmt die Galle der Kanälchen auf und führt zu den Lebergängen.
+Lymphgefäß
+Leitet die Lymphe ab, die im Raum um die Sinusoide entsteht.
+Block aus der Wand des Jejunums. Die Vorderseite ist durch alle Schichten und die erste Zottenreihe geschnitten. Zellen, Gefäße und Nervenzellen sind größer gezeichnet als in Wirklichkeit.
+Epithel der Zotten
+Einschichtige hohe Saumzellen mit Mikrovilli (Bürstensaum).
+Becherzellen
+Bilden den Schleim, der die Oberfläche schützt. Ihre Zahl steigt zum Dickdarm hin.
+Lamina propria
+#250
+Lockeres Bindegewebe, das den Kern der Zotten bildet, mit Gefäßen, Lymphozyten und Plasmazellen.
+Darmdrüsen (Krypten)
+Einfache Schläuche zwischen den Zottenbasen. Stammzellen nahe ihrer Basis erneuern das ganze Epithel in wenigen Tagen.
+Paneth-Zellen
+Am Grund der Krypten. Sie setzen Lysozym und Defensine gegen Bakterien frei.
+Zentrales Chylusgefäß und Lymphgefäße
+Blind beginnendes Lymphgefäß in der Mitte jeder Zotte. Es nimmt resorbiertes Fett als Chylomikronen auf.
+Arterien
+Äste der Arteria mesenterica superior. Sie bilden einen Plexus in der Submukosa und geben jeder Zotte eine Arteriole.
+Venen
+#260
+Bringen resorbierten Zucker und Aminosäuren zur Pfortader und Leber.
+Kapillaren der Zotte
+Dichtes Netz direkt unter dem Epithel.
+Muscularis mucosae
+Dünne Schicht glatter Muskulatur, tiefe Grenze der Schleimhaut. Sie bewegt die Zotten.
+Submukosa
+Festes Bindegewebe mit den größeren Gefäßen und dem Plexus submucosus. Im Duodenum enthält sie auch die Brunner-Drüsen.
+Plexus submucosus (Meissner)
+Nervenzellen, die Drüsen und Durchblutung der Schleimhaut steuern.
+Ringmuskelschicht
+#270
+Innere Schicht der Muskelwand. Ihre Kontraktion verengt das Lumen.
+Plexus myentericus (Auerbach)
+Zwischen den beiden Muskelschichten; er steuert die Peristaltik. Im engen Abschnitt bei Morbus Hirschsprung (im Dickdarm) fehlt er.
+Längsmuskelschicht
+Äußere Schicht der Muskelwand. Ihre Kontraktion verkürzt den Darm.
+Serosa
+Viszerales Peritoneum: flaches Mesothel auf wenig Bindegewebe.

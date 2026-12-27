@@ -1,0 +1,2 @@
+# Names and texts in 12 languages (data/txt/)
+`gen.py` writes `data/txt/<language>.json` from the lists in this folder: `org`, `mus`, `extra`, `add` (names) and one file per language with the sentences of `src.json` in the same order (`#10`, `#20` … only count the lines). Italian names of other structures come from the TA2 table that ships with Z-Anatomy (CC BY-SA 4.0). The texts were not read by a native speaker of every language.

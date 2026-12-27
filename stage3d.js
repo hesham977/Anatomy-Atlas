@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn } from './i18n.js?v=ui90';
+import { t, dn, tx } from './i18n.js?v=ui91';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -41,7 +41,7 @@ async function use(id) {
   const it = menu.items.find((i) => i.id === id), my = ++job; const late = setTimeout(() => { if (my === job) U.wait.hidden = false; }, 150);
   try {
     const m = await it.load(); if (my !== job || !open) return; const keep = M && M.kin && M.kin === m.kin; if (M) scene.remove(M.root); M = m; cur = id; M.byId = new Map(M.parts.map((p) => [p.id, p])); scene.add(M.root); blocked = new Set(); rest = performance.now(); off = new Set(M.start || []); hot = pick = null; seen.clear(); quiz = null; U.ask.hidden = true;
-    U.note.textContent = M.note || ''; U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); if (!keep) go(Object.values(M.views)[0], true); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
+    U.note.textContent = tx(M.note || ''); U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); if (!keep) go(Object.values(M.views)[0], true); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
 // a view is [azimuth, height, distance, target]
@@ -57,7 +57,7 @@ function list() {
 }
 function paintList() { for (const li of U.list.children) { li.classList.toggle('on', li.dataset.id === pick); li.classList.toggle('off', off.has(li.dataset.id)); } }
 function choose(id, turn) { if (quiz) return; pick = id && id !== pick ? id : turn ? id : null; if (pick) off.delete(pick); card(); paintList(); light(); if (turn && pick) { const a = best(P(pick), true); if (a && a.n) { const T = ctl.target, d = cam.position.distanceTo(T), y = cam.position.y - T.y, q = Math.atan2(a.n[0], a.n[2]); fly = { p0: cam.position.clone(), t0: T.clone(), p1: new THREE.Vector3(Math.sin(q) * Math.sqrt(Math.max(.01, d * d - y * y)), y, Math.cos(q) * Math.sqrt(Math.max(.01, d * d - y * y))).add(T), t1: T.clone(), s: performance.now() }; } } const li = [...U.list.children].find((q) => q.dataset.id === pick); li?.scrollIntoView({ block: 'nearest' }); }
-function card() { const c = U.card; c.hidden = !pick || !!quiz || test; if (c.hidden) return; const p = P(pick); c.replaceChildren(h('b', {}, dn(p.n)), ...(p.s ? [h('em', {}, p.s)] : []), ...[].concat(p.d || []).map((x) => h('span', { dir: 'ltr' }, x)), ...(p.f ? [h('button', { type: 'button', cls: 'gold', onclick: () => { close(); C.showIn(p.f.sex || C.sex(), p.f.n); } }, t('sec_3d'))] : [])); }
+function card() { const c = U.card; c.hidden = !pick || !!quiz || test; if (c.hidden) return; const p = P(pick); c.replaceChildren(h('b', { dir: 'auto' }, dn(p.n)), ...(p.s ? [h('em', { dir: 'auto' }, tx(p.s))] : []), ...[].concat(p.d || []).map((x) => h('span', { dir: 'auto' }, tx(x))), ...(p.f ? [h('button', { type: 'button', cls: 'gold', onclick: () => { close(); C.showIn(p.f.sex || C.sex(), p.f.n); } }, t('sec_3d'))] : [])); }
 
 /* ------------------------------------------------------------------ names */
 // a name whose point is behind another part of the body is left out: checked with a ray once the camera rests
@@ -66,7 +66,7 @@ function occl() { const b = new Set(); for (const p of M.parts) { const a = best
 const anchors = (p) => (p._a ||= (typeof p.at[0] === 'number' ? [p.at] : p.at).map((a) => ({ p: new THREE.Vector3(a[0], a[1], a[2]), n: a.length > 3 ? [a[3], a[4], a[5]] : null })));
 function best(p, any) { let b = null, bs = -9; for (const a of anchors(p)) { let s = 0; if (a.n) { v3.copy(cam.position).sub(a.p).normalize(); s = v3.x * a.n[0] + v3.y * a.n[1] + v3.z * a.n[2]; if (s < .12 && !any) continue; } if (s > bs) { bs = s; b = a; } } return b; }
 function tags(W, H) {
-  hits = []; g.clearRect(0, 0, W, H); if (!names || quiz) return; const A = [[], []], small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle';
+  hits = []; g.clearRect(0, 0, W, H); if (!names || quiz) return; const A = [[], []], small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
   for (const p of M.parts) { if (off.has(p.id) || blocked.has(p.id)) continue; const a = best(p); if (!a) continue; v4.copy(a.p).applyMatrix4(M.root.matrixWorld).project(cam); if (v4.z > 1) continue; const x = (v4.x + 1) / 2 * W, y = (1 - v4.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) continue; A[x < W / 2 ? 0 : 1].push({ id: p.id, x, y, c: p.c }); }
   const gap = Math.abs(A[0].length - A[1].length); if (gap > 6) { const [f, to] = A[0].length > A[1].length ? [A[0], A[1]] : [A[1], A[0]]; f.sort((a, b) => Math.abs(a.x - W / 2) - Math.abs(b.x - W / 2)); to.push(...f.splice(0, gap >> 1)); }
   A.forEach((q, r) => {

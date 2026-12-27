@@ -1,0 +1,305 @@
+#0
+Test: alın
+Oftalmik sinir (V1); spinal dermatom değildir: alın, tepeye kadar saçlı deri, üst göz kapağı ve ucuna kadar burun sırtı.
+Test: yanak
+Maksiller sinir (V2): alt göz kapağı, yanak, burnun yanı ve kanadı, üst dudak ve şakağın ön kısmında küçük bir alan.
+Test: çene ucu
+Mandibular sinir (V3): alt dudak, çene ucu, köşesi hariç alt çene üzerindeki deri, kulak kepçesinin önü ve şakak.
+Test: başın arkası
+Saçlı derinin arkası, kulağın arkası ve alt çene köşesinin üstü. C1'in deri alanı yoktur.
+Test: boynun yanı
+Boyun, yaka gibi.
+#10
+Test: omuzun üstü
+Boyun tabanından klavikulanın hemen altına kadar olan alan ve omuzun üstü. Önde T2'ye komşudur, çünkü C5-T1 uzva kaymıştır.
+Test: kolun dış yanı
+Dirseğe kadar kolun dış yanı.
+Test: başparmak ucu
+Ön kolun dış yanı ve başparmak.
+Test: işaret veya orta parmak ucu
+Önde ve arkada, işaret ve orta parmakla birlikte elin ortası.
+Test: serçe parmak ucu
+Yüzük ve serçe parmaklar ile el ve el bileğinin iç yanı.
+#20
+Test: dirseğin ve ön kolun iç yanı
+Ön kolun ve kolun alt kısmının iç yanı.
+Test: koltuk altı
+Kolun üst kısmının iç yanı, koltuk altı ve sternal açı düzeyindeki bant.
+İşaret noktası: meme başı
+Meme başını içeren bant.
+İşaret noktası: ksifoid çıkıntı düzeyi
+Ksifoid çıkıntı düzeyindeki bant.
+İşaret noktası: göbek
+Göbeği içeren bant.
+#30
+İşaret noktası: pubik bölgenin hemen üstü
+Gövde önünün en alt bandı; arkada son torakal vertebradan başlar.
+Test: inguinal ligamentin üstü
+Kasık: inguinal ligamentin üstündeki ve simfizis pubisin hemen üstündeki deri.
+Test: uyluğun ön ve dış yanı
+Uyluğun üst kısmının ön ve dış yanı.
+Test: uyluğun alt kısmının iç yanı
+Uyluğun alt kısmının ön ve iç yanı ile diz.
+Test: ayak başparmağının iç yanı
+Ayak başparmağının iç yanına kadar bacağın ve ayağın iç yanı.
+#40
+Test: ikinci ayak parmağının iç yanı
+Bacağın dış yanı ve önü, ayak sırtı ve orta parmaklar.
+Test: ayak serçe parmağı
+Ayağın dış yanı, serçe parmak, topuk ve dış tabanın büyük kısmı.
+Test: uyluğun arkası
+Uyluğun ve baldırın üst kısmının arkasından inen şerit.
+Test: gluteal kıvrım üzerindeki deri
+Kalçanın iç kısmı ve dış genital organların bir bölümü.
+Test: anüs çevresi
+Anüs çevresindeki deri halkası ve perine.
+#50
+Test: anüsün yanındaki deri
+Anüsün yanında ve koksiks ucunun üstünde küçük alan.
+Oftalmik sinir (V1)
+Trigeminal sinir
+Alın, tepeye kadar saçlı deri, üst göz kapağı ve burun sırtı: supraorbital, supratroklear, lakrimal, infratroklear ve eksternal nazal sinirler.
+Maksiller sinir (V2)
+Alt göz kapağı, yanak, burnun yanı, üst dudak ve şakağın önü: infraorbital, zigomatikofasiyal ve zigomatikotemporal sinirler.
+Mandibular sinir (V3)
+Alt dudak, çene ucu, köşesi hariç alt çene üzerindeki deri, kulak kepçesinin önü ve şakak: mental, bukkal ve aurikulotemporal sinirler.
+Büyük oksipital sinir
+#60
+C2, arka dal
+Tepeye kadar saçlı derinin arkası. Üçüncü oksipital sinir (C3) bunun altındaki üst boynu innerve eder.
+Küçük oksipital sinir
+C2, C3; servikal pleksus
+Kulak kepçesinin arkasındaki saçlı deri.
+Büyük aurikular sinir
+Parotis bezi ve alt çene köşesi üzerindeki deri, mastoid bölge ve kulak kepçesinin alt kısmı.
+Transvers servikal sinir
+Boynun ön ve yan tarafı.
+Supraklaviküler sinirler
+#70
+C3, C4; servikal pleksus
+Boyun tabanı, klavikula üstü, göğsün üst kısmı ve omuzun üstü.
+Servikal sinirlerin arka dalları
+Başlıca C3-C5, arka dallar
+Orta hatta yakın ense.
+Torakal sinirlerin arka dalları
+T1-T12, arka dallar
+Orta hattın iki yanında sırt derisi.
+İnterkostal sinirlerin ön deri dalları
+T2-T11 ve T12 (subkostal)
+#80
+Göğüs ve karnın önü.
+İnterkostal sinirlerin yan deri dalları
+Göğüs ve karnın yanı; arkada, arka dalların alanına ulaşırlar.
+T12'nin ve iliohipogastrik sinirin yan deri dalları
+T12, L1
+Kalçanın üst dış kısmı ve iliak kristanın altı.
+İliohipogastrik sinir, ön deri dalı
+L1; lumbal pleksus
+Pubisin üstündeki deri.
+İlioinguinal sinir
+#90
+Uyluğun üst iç kısmı, penis kökü ve skrotumun önü veya mons pubis ve labium majusun önü.
+Genitofemoral sinir, femoral dal
+L1, L2; lumbal pleksus
+İnguinal ligamentin hemen altında, femoral üçgen üzerinde küçük alan.
+Üst kluneal sinirler
+L1-L3, arka dallar
+Kalçanın üst ve orta kısmı.
+Orta kluneal sinirler
+S1-S3, arka dallar
+Kalçanın iç kısmı ve sakrum üzerindeki deri.
+#100
+Pudendal sinir
+S2-S4; sakral pleksus
+Perine: anüs çevresindeki deri (alt rektal sinirler) ve dış genital organlar (perineal sinirler ve penis veya klitorisin dorsal siniri).
+Kolun üst lateral deri siniri
+C5, C6; aksiller sinir
+Deltoid kasın alt kısmı üzerindeki deri. Burada duyu kaybı aksiller sinir yaralanmasını düşündürür.
+Kolun alt lateral deri siniri
+C5, C6; radial sinir
+Kolun alt dış yanı.
+Kolun posterior deri siniri
+#110
+C5-C8; radial sinir
+Olekranona kadar kolun arkası.
+İnterkostobrakiyal sinir
+T2; ikinci interkostal sinir
+Koltuk altı ve kolun üst kısmının iç yanı. Kolda hissedilen kalp ağrısını taşır.
+Kolun medial deri siniri
+C8-T2; medial kord
+Kolun alt kısmının iç yanı.
+Ön kolun lateral deri siniri
+C6, C7; muskulokutanöz sinir
+#120
+El bileğine kadar ön kolun dış yanı.
+Ön kolun medial deri siniri
+C8, T1; medial kord
+El bileğine kadar ön kolun iç yanı.
+Ön kolun posterior deri siniri
+El bileğine kadar ön kol arkasının ortası.
+Radial sinir, yüzeyel dal
+C6-C8
+El sırtının dış yanı ve dıştaki üç buçuk parmağın orta falankslara kadar sırtı. En iyi birinci dorsal parmak aralığında test edilir.
+Median sinir
+#130
+Avucun dış yanı ve dıştaki üç buçuk parmağın avuç yüzü ile uçlarının sırtı. En iyi işaret parmağı ucunda test edilir.
+Ulnar sinir
+C8, T1
+Önde ve arkada elin iç yanı, serçe parmak ve yüzük parmağının iç yarısı. En iyi serçe parmak ucunda test edilir.
+Uyluğun lateral deri siniri
+L2, L3; lumbal pleksus
+Uyluğun dış yanı. İnguinal ligamentte sıkışması meraljia parestetikaya yol açar.
+Femoral sinirin ön deri dalları
+L2-L4; femoral sinir
+Dize kadar uyluğun ön ve iç yanı.
+#140
+Obturator sinirin deri dalı
+L2-L4; obturator sinir
+Uyluk iç yanının orta kısmı.
+Uyluğun posterior deri siniri
+S1-S3; sakral pleksus
+Uyluğun arkası ve popliteal çukur; alt kluneal dalları kalçanın alt kısmını innerve eder.
+Safen sinir
+L3, L4; femoral sinir
+Bacağın ve birinci metatars başına kadar ayağın iç yanı.
+Lateral sural deri siniri
+#150
+L5-S2; ortak fibular sinir
+Bacağın üst dış yanı.
+Medial sural deri siniri
+S1, S2; tibial sinir
+Baldırın arkası; ortak fibular sinirin bir dalıyla birleşerek sural siniri oluşturur.
+Sural sinir
+S1, S2; tibial ve ortak fibular sinirler
+Bacağın alt dış yanı, dış ayak bileği, topuğun bir kısmı ve ayağın dış yanı.
+Yüzeyel fibular sinir
+L4-S1; ortak fibular sinir
+#160
+Birinci parmak aralığı hariç, bacak önünün alt kısmı ile ayak ve parmakların sırtı.
+Derin fibular sinir
+L5; ortak fibular sinir
+Yalnızca başparmak ile ikinci parmak arası.
+Medial plantar sinir
+L4, L5; tibial sinir
+Tabanın iç yanı ve içteki üç buçuk parmağın taban yüzü.
+Lateral plantar sinir
+Tabanın dış yanı ve dıştaki bir buçuk parmağın taban yüzü.
+Medial kalkaneal dallar
+#170
+Topuk ve tabanın arka kısmı.
+Yuvasında alt azı dişi; mezial ve distal kökler boyunca uzunlamasına kesilmiş. Periodontal ligament, sement ve damarlar gerçekte olduklarından kalın çizilmiştir.
+Mine
+Vücudun en sert dokusu, yaklaşık %96'sı mineral. Kronu örter ve tüberküllerde en kalındır. Hücresi ve siniri olmadığından kendini onaramaz.
+Dentin
+Dişin büyük kısmını oluşturur. İnce tübüllerinde odontoblast uzantıları bulunur, bu yüzden duyarlıdır. Yaşam boyu yeni dentin oluşabilir.
+Pulpa odası
+Damarlar, sinirler ve kenarında odontoblastlar içeren gevşek bağ dokusu. Sert duvarları içinde şişme diş ağrısına yol açar.
+Kök kanalı
+Kökün pulpası. Damar ve sinirler ucundaki apikal foramenden girer.
+#180
+Sement
+Kök üzerinde kemik benzeri ince tabaka. Periodontal ligament liflerini tutturur ve apekse yakın en kalındır.
+Periodontal ligament
+Dişi yuvasına asan kollajen lifler (gomfoz). Isırmayı yumuşatır ve diş üzerindeki basıncı algılar.
+Alveolar çıkıntının kompakt kemiği
+Dışta ve yuvayı döşeyen kompakt plaklar. Döşeme, radyografide lamina dura olarak görünür.
+Alveolar çıkıntının süngerimsi kemiği
+Kompakt plaklar arasındaki trabeküller. Diş kaybedilince alveolar çıkıntı rezorbe olur.
+Diş eti
+Kemiğe ve diş boynuna tutunan mukoza. Sığ diş eti oluğu serbest kenarı ile kron arasındadır.
+#190
+Mandibular kanal
+Mandibulada alt alveolar damar ve sinirin kanalı. Azı dişi köklerinin hemen altından geçer.
+Alt alveolar arter ve dental dalları
+Maksiller arterin dalı. Dental dalları apikal foramenlerden girer.
+Alt alveolar ven ve dental dalları
+Pterigoid venöz pleksusa dökülür.
+Alt alveolar sinir ve dental dalları
+Mandibular sinirin (V3) dalı. Kendi tarafındaki tüm alt dişleri innerve eder; diş tedavisi için mandibular foramende uyuşturulur.
+Bir terminal bronşiyol ve havalandırdığı asinus. Sağ yarısı açılmıştır. Kapillerler alveolün neredeyse tamamını kaplar; burada açık bir ağ olarak çizilmiştir.
+Terminal ve respiratuvar bronşiyollerin duvarı
+#200
+Terminal bronşiyol yalnızca hava ileten son yoldur. Birkaç alveol taşıyan respiratuvar bronşiyollere ayrılır. Bu duvarlarda kıkırdak ve bez yoktur.
+Bronşiyol epiteli
+Club hücreleriyle birlikte alçak silli hücreler. Goblet hücreleri burada artık yoktur.
+Bronşiyollerin düz kası
+Spiral demetler. Astımda kasılıp hava yolunu daraltırlar, çünkü onu açık tutan kıkırdak yoktur.
+Alveol kanalları, keseleri ve alveoller
+Alveol kanalları keselerde sonlanır; duvarları yalnızca alveol ağızlarından oluşur. Çok ince duvar, hava ile kan arasında oksijen ve karbondioksit geçişine izin verir.
+Akciğer kapillerleri
+Pulmoner arter dalları ile pulmoner venler arasında, alveollerin çevresindeki ağ. Kan oksijeni burada alır.
+Pulmoner arter dalı
+#210
+Oksijenden fakir kan getirir. Hava yoluyla birlikte ilerler ve dallanır.
+Pulmoner venin bir kolu
+Oksijenden zengin kan taşır. Lobülün kenarında, hava yolundan uzakta seyreder.
+Visseral plevra
+Akciğerin seröz örtüsü.
+Subplevral bağ dokusu
+Yüzeyel lenf damarlarını içerir ve lobüller arası septumlarla devam eder.
+Lenf damarları
+Plevra altında yüzeyel, hava yolları boyunca derin bir pleksus vardır. Alveol duvarlarında yoktur.
+Alveol makrofajı
+#220
+Alveol yüzeyinde dolaşır, toz ve bakterileri alır.
+Tip II alveol hücresi
+Alveollerin sönmesini önleyen sürfaktanı yapan yuvarlak hücre. Yüzeyin çoğunu oluşturan yassı tip I hücrelerin yerini de doldurur.
+Klasik bir lobül: santral veninin çevresinde altı kenarlı sütun. İçini göstermek için ön kısmı alçaltılmıştır. İnsanda lobüller arası septumlar buradakinden çok daha incedir.
+Hepatositler
+Santral venden ışınsal yayılan, bir hücre kalınlığında karaciğer hücresi plakları. Safra ve plazma proteinleri yapar, glikojen depolar, ilaç ve toksinleri yıkar.
+Santral ven
+Tüm sinüzoidlerin kanını toplayıp hepatik venlere verir. Çevresindeki hücreler en az oksijeni alır ve kalp yetmezliğinde ilk zarar görenlerdir.
+Karaciğer sinüzoidleri
+Plaklar arasında geniş, geçirgen kapillerler. Portal ven ile hepatik arterin kanını karıştırıp santral vene taşır.
+#230
+Safra kanalikülleri
+Komşu hepatositler arasındaki ince kanallar. Safra içlerinde dışa doğru, kanın ters yönünde akar.
+Yıldızsı makrofajlar (Kupffer hücreleri)
+Sinüzoid duvarındaki makrofajlar. Bakterileri ve yaşlı alyuvarları temizler.
+Portal alanların ve septumların bağ dokusu
+Lobülün köşelerindeki damar ve kanalları taşır. Sirozda çok artar.
+Portal venin interlobüler dalı
+Portal triadın en büyük damarı. Karaciğer kanının yaklaşık dörtte üçünü getirir; emilmiş besinlerden zengindir.
+Hepatik arterin interlobüler dalı
+Portal triadın kalın duvarlı küçük damarı; kanı oksijenden zengindir.
+#240
+İnterlobüler safra kanalı
+Portal triadın üçüncü üyesi. Kanaliküllerin safrasını alır ve hepatik kanallara götürür.
+Lenf damarı
+Sinüzoidlerin çevresindeki aralıkta oluşan lenfi boşaltır.
+Jejunum duvarından bir blok. Ön yüz tüm katmanlardan ve ilk villus sırasından kesilmiştir. Hücreler, damarlar ve sinir hücreleri gerçekte olduklarından büyük çizilmiştir.
+Villus epiteli
+Mikrovilluslu (fırçamsı kenarlı) tek katlı uzun emilim hücreleri.
+Goblet hücreleri
+Yüzeyi koruyan mukusu yapar. Sayıları kalın bağırsağa doğru artar.
+Lamina propria
+#250
+Villusların özünü oluşturan gevşek bağ dokusu; damarlar, lenfositler ve plazma hücreleri içerir.
+Bağırsak bezleri (kriptalar)
+Villus tabanları arasındaki basit tüpler. Tabanlarına yakın kök hücreler tüm epiteli birkaç günde yeniler.
+Paneth hücreleri
+Kriptaların dibindedir. Bakterilere karşı lizozim ve defensin salgılar.
+Lakteal ve lenf damarları
+Her villusun ortasında kör başlayan lenf damarı. Emilen yağı şilomikron olarak alır.
+Arterler
+Üst mezenterik arterin dalları. Submukozada pleksus yapar ve her villusa bir arteriyol gönderir.
+Venler
+#260
+Emilen şeker ve amino asitleri portal vene ve karaciğere taşır.
+Villus kapillerleri
+Epitelin hemen altında yoğun ağ.
+Muskularis mukoza
+Mukozanın derin sınırı olan ince düz kas tabakası. Villusları hareket ettirir.
+Submukoza
+Büyük damarları ve submukozal pleksusu içeren sağlam bağ dokusu. Duodenumda duodenal bezleri de içerir.
+Submukozal (Meissner) pleksus
+Mukozanın bezlerini ve kan akımını denetleyen sinir hücreleri.
+Sirküler kas tabakası
+#270
+Kas katının iç tabakası. Kasılması lümeni daraltır.
+Miyenterik (Auerbach) pleksus
+İki kas tabakasının arasındadır; peristaltizmi yönetir. Hirschsprung hastalığının dar bölümünde (kalın bağırsakta) yoktur.
+Longitudinal kas tabakası
+Kas katının dış tabakası. Kasılması bağırsağı kısaltır.
+Seroza
+Visseral periton: az miktarda bağ dokusu üzerinde yassı mezotel.

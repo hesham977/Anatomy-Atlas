@@ -1,0 +1,305 @@
+#0
+Teste: testa
+Nervo oftálmico (V1), que não é um dermátomo espinal: testa e couro cabeludo até o vértice, pálpebra superior e dorso do nariz até a ponta.
+Teste: bochecha
+Nervo maxilar (V2): pálpebra inferior, bochecha, lado e asa do nariz, lábio superior e uma pequena área na parte anterior da têmpora.
+Teste: queixo
+Nervo mandibular (V3): lábio inferior, queixo, pele sobre a mandíbula exceto seu ângulo, parte anterior da orelha e têmpora.
+Teste: parte de trás da cabeça
+Parte posterior do couro cabeludo, área atrás da orelha e sobre o ângulo da mandíbula. C1 não tem área cutânea.
+Teste: lado do pescoço
+O pescoço, como um colar.
+#10
+Teste: topo do ombro
+Base do pescoço até logo abaixo da clavícula, e topo do ombro. Na frente fica junto a T2, porque C5 a T1 se deslocaram para o membro.
+Teste: face lateral do braço
+Face lateral do braço até o cotovelo.
+Teste: polpa do polegar
+Face lateral do antebraço, e polegar.
+Teste: polpa do indicador ou do dedo médio
+Meio da mão com os dedos indicador e médio, na frente e atrás.
+Teste: polpa do dedo mínimo
+Dedos anular e mínimo, e lado medial da mão e do punho.
+#20
+Teste: face medial do cotovelo e do antebraço
+Face medial do antebraço e da parte inferior do braço.
+Teste: axila
+Face medial da parte superior do braço, axila e faixa no nível do ângulo do esterno.
+Referência: mamilo
+Faixa que inclui o mamilo.
+Referência: nível do processo xifoide
+Faixa no nível do processo xifoide.
+Referência: umbigo
+Faixa que inclui o umbigo.
+#30
+Referência: logo acima da região púbica
+Faixa mais baixa da frente do tronco; atrás, começa na última vértebra torácica.
+Teste: sobre o ligamento inguinal
+Virilha: pele sobre o ligamento inguinal e logo acima da sínfise púbica.
+Teste: faces anterior e lateral da coxa
+Faces anterior e lateral da parte superior da coxa.
+Teste: face medial da parte inferior da coxa
+Faces anterior e medial da parte inferior da coxa, e joelho.
+Teste: lado medial do hálux
+Face medial da perna e do pé até o lado medial do hálux.
+#40
+Teste: lado medial do segundo dedo do pé
+Faces lateral e anterior da perna, dorso do pé e dedos do meio.
+Teste: dedo mínimo do pé
+Lado lateral do pé, dedo mínimo, calcanhar e a maior parte da planta lateral.
+Teste: face posterior da coxa
+Faixa na face posterior da coxa e na parte superior da panturrilha.
+Teste: pele sobre a prega glútea
+Parte medial da nádega e parte dos órgãos genitais externos.
+Teste: ao redor do ânus
+Anel de pele ao redor do ânus, e períneo.
+#50
+Teste: pele ao lado do ânus
+Pequena área ao lado do ânus e sobre a ponta do cóccix.
+Nervo oftálmico (V1)
+Nervo trigêmeo
+Testa, couro cabeludo até o vértice, pálpebra superior e dorso do nariz: nervos supraorbital, supratroclear, lacrimal, infratroclear e nasal externo.
+Nervo maxilar (V2)
+Pálpebra inferior, bochecha, lado do nariz, lábio superior e parte anterior da têmpora: nervos infraorbital, zigomaticofacial e zigomaticotemporal.
+Nervo mandibular (V3)
+Lábio inferior, queixo, pele sobre a mandíbula exceto seu ângulo, parte anterior da orelha e têmpora: nervos mentual, bucal e auriculotemporal.
+Nervo occipital maior
+#60
+C2, ramo posterior
+Parte posterior do couro cabeludo até o vértice. O terceiro nervo occipital (C3) inerva a parte superior do pescoço abaixo dele.
+Nervo occipital menor
+C2, C3; plexo cervical
+Couro cabeludo atrás da orelha.
+Nervo auricular magno
+Pele sobre a glândula parótida e o ângulo da mandíbula, região mastóidea e parte inferior da orelha.
+Nervo cervical transverso
+Frente e lado do pescoço.
+Nervos supraclaviculares
+#70
+C3, C4; plexo cervical
+Base do pescoço, sobre a clavícula, parte superior do tórax e topo do ombro.
+Ramos posteriores dos nervos cervicais
+Principalmente C3 a C5, ramos posteriores
+Parte posterior do pescoço perto da linha mediana.
+Ramos posteriores dos nervos torácicos
+T1 a T12, ramos posteriores
+Pele das costas dos dois lados da linha mediana.
+Ramos cutâneos anteriores dos nervos intercostais
+T2 a T11, e T12 (subcostal)
+#80
+Frente do tórax e do abdome.
+Ramos cutâneos laterais dos nervos intercostais
+Lado do tórax e do abdome; atrás, alcançam a área dos ramos posteriores.
+Ramos cutâneos laterais de T12 e do nervo ílio-hipogástrico
+T12, L1
+Parte superolateral da nádega e quadril abaixo da crista ilíaca.
+Nervo ílio-hipogástrico, ramo cutâneo anterior
+L1; plexo lombar
+Pele acima do púbis.
+Nervo ilioinguinal
+#90
+Parte superior e medial da coxa, raiz do pênis e frente do escroto, ou monte do púbis e frente do lábio maior.
+Nervo genitofemoral, ramo femoral
+L1, L2; plexo lombar
+Pequena área sobre o trígono femoral logo abaixo do ligamento inguinal.
+Nervos clúnios superiores
+L1 a L3, ramos posteriores
+Partes superior e central da nádega.
+Nervos clúnios médios
+S1 a S3, ramos posteriores
+Parte medial da nádega e pele sobre o sacro.
+#100
+Nervo pudendo
+S2 a S4; plexo sacral
+Períneo: pele ao redor do ânus (nervos anais inferiores) e órgãos genitais externos (nervos perineais e nervo dorsal do pênis ou do clitóris).
+Nervo cutâneo lateral superior do braço
+C5, C6; nervo axilar
+Pele sobre a parte inferior do músculo deltoide. A perda de sensibilidade aqui indica lesão do nervo axilar.
+Nervo cutâneo lateral inferior do braço
+C5, C6; nervo radial
+Parte inferior da face lateral do braço.
+Nervo cutâneo posterior do braço
+#110
+C5 a C8; nervo radial
+Face posterior do braço até o olécrano.
+Nervo intercostobraquial
+T2; segundo nervo intercostal
+Axila e face medial da parte superior do braço. Transmite a dor cardíaca sentida no braço.
+Nervo cutâneo medial do braço
+C8 a T2; fascículo medial
+Face medial da parte inferior do braço.
+Nervo cutâneo lateral do antebraço
+C6, C7; nervo musculocutâneo
+#120
+Face lateral do antebraço até o punho.
+Nervo cutâneo medial do antebraço
+C8, T1; fascículo medial
+Face medial do antebraço até o punho.
+Nervo cutâneo posterior do antebraço
+Meio da face posterior do antebraço até o punho.
+Nervo radial, ramo superficial
+C6 a C8
+Lado lateral do dorso da mão e dorso dos três dedos e meio laterais até as falanges médias. Testa-se melhor no primeiro espaço interdigital dorsal.
+Nervo mediano
+#130
+Lado lateral da palma e face palmar dos três dedos e meio laterais, com o dorso de suas pontas. Testa-se melhor na ponta do indicador.
+Nervo ulnar
+C8, T1
+Lado medial da mão, na frente e atrás, com o dedo mínimo e a metade medial do anular. Testa-se melhor na ponta do dedo mínimo.
+Nervo cutâneo lateral da coxa
+L2, L3; plexo lombar
+Face lateral da coxa. Sua compressão no ligamento inguinal causa a meralgia parestésica.
+Ramos cutâneos anteriores do nervo femoral
+L2 a L4; nervo femoral
+Faces anterior e medial da coxa até o joelho.
+#140
+Ramo cutâneo do nervo obturatório
+L2 a L4; nervo obturatório
+Parte média da face medial da coxa.
+Nervo cutâneo posterior da coxa
+S1 a S3; plexo sacral
+Face posterior da coxa e fossa poplítea; seus ramos clúnios inferiores inervam a parte inferior da nádega.
+Nervo safeno
+L3, L4; nervo femoral
+Face medial da perna, e do pé até a cabeça do primeiro metatarsal.
+Nervo cutâneo sural lateral
+#150
+L5 a S2; nervo fibular comum
+Parte superior da face lateral da perna.
+Nervo cutâneo sural medial
+S1, S2; nervo tibial
+Parte posterior da panturrilha; une-se a um ramo do nervo fibular comum para formar o nervo sural.
+Nervo sural
+S1, S2; nervos tibial e fibular comum
+Parte inferior da face lateral da perna, tornozelo lateral, parte do calcanhar e lado lateral do pé.
+Nervo fibular superficial
+L4 a S1; nervo fibular comum
+#160
+Parte inferior da frente da perna e dorso do pé e dos dedos, exceto o primeiro espaço interdigital.
+Nervo fibular profundo
+L5; nervo fibular comum
+Só o espaço entre o hálux e o segundo dedo.
+Nervo plantar medial
+L4, L5; nervo tibial
+Lado medial da planta e face plantar dos três dedos e meio mediais.
+Nervo plantar lateral
+Lado lateral da planta e face plantar do um dedo e meio laterais.
+Ramos calcâneos mediais
+#170
+Calcanhar e parte posterior da planta.
+Molar inferior em seu alvéolo, cortado no comprimento através das raízes mesial e distal. O ligamento periodontal, o cemento e os vasos estão desenhados mais espessos do que são.
+Esmalte
+Tecido mais duro do corpo, cerca de 96 % mineral. Cobre a coroa e é mais espesso sobre as cúspides. Não tem células nem nervos, por isso não se repara.
+Dentina
+Forma a maior parte do dente. Seus finos túbulos contêm os prolongamentos dos odontoblastos, por isso é sensível. Dentina nova pode se formar por toda a vida.
+Câmara pulpar
+Tecido conjuntivo frouxo com vasos, nervos e, na borda, os odontoblastos. O inchaço dentro de suas paredes rígidas causa dor de dente.
+Canal da raiz
+Polpa da raiz. Vasos e nervos entram pelo forame apical, na ponta.
+#180
+Cemento
+Camada fina semelhante ao osso sobre a raiz. Ancora as fibras do ligamento periodontal e é mais espessa perto do ápice.
+Ligamento periodontal
+Fibras de colágeno que suspendem o dente no alvéolo (uma gonfose). Amortece a mordida e percebe a pressão sobre o dente.
+Osso compacto do processo alveolar
+Lâminas compactas por fora e revestindo o alvéolo. O revestimento aparece na radiografia como a lâmina dura.
+Osso esponjoso do processo alveolar
+Trabéculas entre as lâminas compactas. O processo alveolar é reabsorvido quando o dente é perdido.
+Gengiva
+Mucosa fixada ao osso e ao colo do dente. O sulco gengival, raso, fica entre sua margem livre e a coroa.
+#190
+Canal mandibular
+Canal da mandíbula para os vasos e o nervo alveolares inferiores. Passa bem perto, abaixo das raízes dos molares.
+Artéria alveolar inferior e ramos dentais
+Ramo da artéria maxilar. Seus ramos dentais entram pelos forames apicais.
+Veia alveolar inferior e ramos dentais
+Drena para o plexo venoso pterigóideo.
+Nervo alveolar inferior e ramos dentais
+Ramo do nervo mandibular (V3). Inerva todos os dentes inferiores do seu lado e é anestesiado no forame da mandíbula para tratamentos dentários.
+Um bronquíolo terminal com o ácino que ele ventila. A metade direita está aberta. Os capilares cobrem quase todo o alvéolo; aqui estão desenhados como uma rede aberta.
+Parede dos bronquíolos terminais e respiratórios
+#200
+O bronquíolo terminal é a última via que só conduz ar. Divide-se em bronquíolos respiratórios, que já têm alguns alvéolos. Não há cartilagem nem glândulas nessas paredes.
+Epitélio bronquiolar
+Células ciliadas baixas com células club. Aqui já não há células caliciformes.
+Músculo liso dos bronquíolos
+Feixes em espiral. Na asma contraem-se e estreitam a via aérea, porque nenhuma cartilagem a mantém aberta.
+Ductos e sacos alveolares e alvéolos
+Os ductos alveolares terminam em sacos, e suas paredes são apenas aberturas de alvéolos. A parede muito fina deixa passar oxigênio e dióxido de carbono entre o ar e o sangue.
+Capilares pulmonares
+Rede ao redor dos alvéolos, entre os ramos da artéria pulmonar e as veias pulmonares. Aqui o sangue capta oxigênio.
+Ramo da artéria pulmonar
+#210
+Traz sangue pobre em oxigênio. Segue e se divide junto com a via aérea.
+Tributária de uma veia pulmonar
+Leva sangue rico em oxigênio. Segue pela borda do lóbulo, longe da via aérea.
+Pleura visceral
+Cobertura serosa do pulmão.
+Tecido conjuntivo subpleural
+Contém vasos linfáticos superficiais e é contínuo com os septos entre os lóbulos.
+Vasos linfáticos
+Um plexo superficial fica sob a pleura e um plexo profundo acompanha as vias aéreas. Não existem nas paredes dos alvéolos.
+Macrófago alveolar
+#220
+Move-se sobre a superfície do alvéolo e recolhe poeira e bactérias.
+Célula alveolar tipo II
+Célula arredondada que produz o surfactante, que impede o colapso dos alvéolos. Também repõe as células planas tipo I, que formam a maior parte da superfície.
+Um lóbulo clássico: coluna de seis lados ao redor de sua veia central. A parte da frente foi rebaixada para mostrar o interior. No ser humano os septos entre lóbulos são muito mais finos do que aqui.
+Hepatócitos
+Placas de células do fígado, com uma célula de espessura, que se irradiam da veia central. Produzem bile e proteínas do plasma, armazenam glicogênio e degradam fármacos e toxinas.
+Veia central
+Recolhe o sangue de todos os sinusoides e o leva às veias hepáticas. As células ao redor recebem menos oxigênio e são as primeiras a sofrer na insuficiência cardíaca.
+Sinusoides hepáticos
+Capilares largos e permeáveis entre as placas. Misturam o sangue da veia porta e da artéria hepática e o levam para a veia central.
+#230
+Canalículos biliares
+Canais finos entre hepatócitos vizinhos. A bile corre neles para fora, no sentido contrário ao do sangue.
+Macrófagos estrelados (células de Kupffer)
+Macrófagos da parede do sinusoide. Removem bactérias e hemácias velhas.
+Tecido conjuntivo dos espaços porta e dos septos
+Leva os vasos e ductos nos cantos do lóbulo. Aumenta muito na cirrose.
+Ramo interlobular da veia porta
+Maior vaso da tríade portal. Traz cerca de três quartos do sangue do fígado, rico em nutrientes absorvidos.
+Ramo interlobular da artéria hepática
+Vaso pequeno de parede espessa da tríade portal, com sangue rico em oxigênio.
+#240
+Ducto biliar interlobular
+Terceiro membro da tríade portal. Recebe a bile dos canalículos e segue para os ductos hepáticos.
+Vaso linfático
+Drena a linfa que se forma no espaço ao redor dos sinusoides.
+Bloco da parede do jejuno. A face anterior está cortada através de todas as camadas e da primeira fileira de vilosidades. Células, vasos e células nervosas estão desenhados maiores do que são.
+Epitélio das vilosidades
+Camada única de células absortivas altas com microvilosidades (a borda em escova).
+Células caliciformes
+Produzem o muco que protege a superfície. Seu número aumenta em direção ao intestino grosso.
+Lâmina própria
+#250
+Tecido conjuntivo frouxo que forma o eixo das vilosidades, com vasos, linfócitos e plasmócitos.
+Glândulas intestinais (criptas)
+Tubos simples entre as bases das vilosidades. Células-tronco perto da base renovam todo o epitélio em poucos dias.
+Células de Paneth
+No fundo das criptas. Liberam lisozima e defensinas contra bactérias.
+Lactífero central e vasos linfáticos
+Vaso linfático cego no meio de cada vilosidade. Recolhe a gordura absorvida como quilomícrons.
+Artérias
+Ramos da artéria mesentérica superior. Formam um plexo na submucosa e enviam uma arteríola a cada vilosidade.
+Veias
+#260
+Levam açúcares e aminoácidos absorvidos à veia porta e ao fígado.
+Capilares da vilosidade
+Rede densa logo abaixo do epitélio.
+Muscular da mucosa
+Camada fina de músculo liso, limite profundo da mucosa. Move as vilosidades.
+Submucosa
+Tecido conjuntivo resistente com os vasos maiores e o plexo submucoso. No duodeno contém também as glândulas duodenais.
+Plexo submucoso (de Meissner)
+Células nervosas que controlam as glândulas e o fluxo de sangue da mucosa.
+Camada muscular circular
+#270
+Camada interna da túnica muscular. Sua contração estreita a luz.
+Plexo mioentérico (de Auerbach)
+Entre as duas camadas musculares; comanda o peristaltismo. Falta no segmento estreito da doença de Hirschsprung (no intestino grosso).
+Camada muscular longitudinal
+Camada externa da túnica muscular. Sua contração encurta o intestino.
+Serosa
+Peritônio visceral: um mesotélio plano sobre um pouco de tecido conjuntivo.

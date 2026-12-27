@@ -1,0 +1,33 @@
+extensor digitorum longus|it|Muscolo estensore lungo delle dita (del piede)
+extensor hallucis longus|it|Muscolo estensore lungo dell'alluce
+flexor hallucis longus|it|Muscolo flessore lungo dell'alluce
+extensor carpi radialis longus|it|Muscolo estensore radiale lungo del carpo
+extensor carpi radialis brevis|it|Muscolo estensore radiale breve del carpo
+extensor carpi ulnaris|it|Muscolo estensore ulnare del carpo
+flexor carpi radialis|it|Muscolo flessore radiale del carpo
+flexor digitorum superficialis|it|Muscolo flessore superficiale delle dita
+flexor digitorum profundus|it|Muscolo flessore profondo delle dita
+flexor pollicis longus|it|Muscolo flessore lungo del pollice
+abductor pollicis longus|it|Muscolo abduttore lungo del pollice
+extensor pollicis brevis|it|Muscolo estensore breve del pollice
+extensor pollicis longus|it|Muscolo estensore lungo del pollice
+sternothyroid|it|Muscolo sternotiroideo
+thyrohyoid|it|Muscolo tiroioideo
+triquetrum|la|Os triquetrum
+Skull|la|Cranium
+Portal and splenic veins|la|Vena portae hepatis et vena splenica
+deep back muscles|la|Musculi dorsi proprii
+Descending thoracic aorta|la|Aorta thoracica descendens
+atrium|la|Atrium cordis
+ventricle|la|Ventriculus cordis
+cerebral white matter|la|Substantia alba cerebri
+half of cerebellum|la|Hemispherium cerebelli
+ventral diencephalon|la|Diencephalon ventrale
+common origin of the superficial flexors|la|Caput commune musculorum flexorum
+prevertebral muscles|la|Musculi prevertebrales
+Seminal glands|la|Glandulae vesiculosae
+Testes|la|Testes
+Corpora cavernosa of penis|la|Corpora cavernosa penis
+Brachiocephalic veins|la|Venae brachiocephalicae
+renal vein|la|Vena renalis
+Intervertebral discs|la|Disci intervertebrales

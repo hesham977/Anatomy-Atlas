@@ -1,0 +1,305 @@
+#0
+Test : front
+Nerf ophtalmique (V1), qui n'est pas un dermatome spinal : front et cuir chevelu jusqu'au vertex, paupière supérieure et dos du nez jusqu'à sa pointe.
+Test : joue
+Nerf maxillaire (V2) : paupière inférieure, joue, côté et aile du nez, lèvre supérieure et une petite zone à l'avant de la tempe.
+Test : menton
+Nerf mandibulaire (V3) : lèvre inférieure, menton, peau de la mandibule sauf son angle, avant du pavillon de l'oreille et tempe.
+Test : arrière de la tête
+Arrière du cuir chevelu, région derrière l'oreille et angle de la mandibule. C1 n'a pas de territoire cutané.
+Test : côté du cou
+Le cou, comme un collier.
+#10
+Test : sommet de l'épaule
+Base du cou jusque sous la clavicule, et sommet de l'épaule. En avant, il touche T2, car C5 à T1 se sont déplacés dans le membre.
+Test : face latérale du bras
+Face latérale du bras jusqu'au coude.
+Test : pulpe du pouce
+Face latérale de l'avant-bras, et pouce.
+Test : pulpe de l'index ou du majeur
+Milieu de la main avec l'index et le majeur, devant et derrière.
+Test : pulpe de l'auriculaire
+Annulaire et auriculaire, et bord médial de la main et du poignet.
+#20
+Test : face médiale du coude et de l'avant-bras
+Face médiale de l'avant-bras et du bas du bras.
+Test : aisselle
+Face médiale du haut du bras, aisselle et bande au niveau de l'angle sternal.
+Repère : mamelon
+Bande qui comprend le mamelon.
+Repère : niveau du processus xiphoïde
+Bande au niveau du processus xiphoïde.
+Repère : ombilic
+Bande qui comprend l'ombilic.
+#30
+Repère : juste au-dessus de la région pubienne
+Bande la plus basse de l'avant du tronc ; en arrière, elle part de la dernière vertèbre thoracique.
+Test : sur le ligament inguinal
+Aine : peau du ligament inguinal et juste au-dessus de la symphyse pubienne.
+Test : avant et face latérale de la cuisse
+Avant et face latérale du haut de la cuisse.
+Test : face médiale du bas de la cuisse
+Avant et face médiale du bas de la cuisse, et genou.
+Test : bord médial du gros orteil
+Face médiale de la jambe et du pied jusqu'au bord médial du gros orteil.
+#40
+Test : bord médial du deuxième orteil
+Face latérale et avant de la jambe, dos du pied et orteils du milieu.
+Test : petit orteil
+Bord latéral du pied, petit orteil, talon et la plus grande partie de la plante latérale.
+Test : arrière de la cuisse
+Bande à l'arrière de la cuisse et du haut du mollet.
+Test : peau du pli glutéal
+Partie médiale de la fesse et une partie des organes génitaux externes.
+Test : autour de l'anus
+Anneau de peau autour de l'anus, et périnée.
+#50
+Test : peau à côté de l'anus
+Petite zone à côté de l'anus et sur la pointe du coccyx.
+Nerf ophtalmique (V1)
+Nerf trijumeau
+Front, cuir chevelu jusqu'au vertex, paupière supérieure et dos du nez : nerfs supra-orbitaire, supratrochléaire, lacrymal, infratrochléaire et nasal externe.
+Nerf maxillaire (V2)
+Paupière inférieure, joue, côté du nez, lèvre supérieure et avant de la tempe : nerfs infra-orbitaire, zygomatico-facial et zygomatico-temporal.
+Nerf mandibulaire (V3)
+Lèvre inférieure, menton, peau de la mandibule sauf son angle, avant du pavillon et tempe : nerfs mentonnier, buccal et auriculo-temporal.
+Nerf grand occipital
+#60
+C2, rameau postérieur
+Arrière du cuir chevelu jusqu'au vertex. Le troisième nerf occipital (C3) innerve le haut du cou en dessous.
+Nerf petit occipital
+C2, C3 ; plexus cervical
+Cuir chevelu derrière le pavillon.
+Nerf grand auriculaire
+Peau de la glande parotide et de l'angle de la mandibule, région mastoïdienne et bas du pavillon.
+Nerf transverse du cou
+Avant et côté du cou.
+Nerfs supraclaviculaires
+#70
+C3, C4 ; plexus cervical
+Base du cou, région de la clavicule, haut du thorax et sommet de l'épaule.
+Rameaux postérieurs des nerfs cervicaux
+Surtout C3 à C5, rameaux postérieurs
+Arrière du cou près de la ligne médiane.
+Rameaux postérieurs des nerfs thoraciques
+T1 à T12, rameaux postérieurs
+Peau du dos de chaque côté de la ligne médiane.
+Rameaux cutanés antérieurs des nerfs intercostaux
+T2 à T11, et T12 (subcostal)
+#80
+Avant du thorax et de l'abdomen.
+Rameaux cutanés latéraux des nerfs intercostaux
+Côté du thorax et de l'abdomen ; en arrière, ils atteignent le territoire des rameaux postérieurs.
+Rameaux cutanés latéraux de T12 et du nerf ilio-hypogastrique
+T12, L1
+Partie supéro-latérale de la fesse et hanche sous la crête iliaque.
+Nerf ilio-hypogastrique, rameau cutané antérieur
+L1 ; plexus lombal
+Peau au-dessus du pubis.
+Nerf ilio-inguinal
+#90
+Haut de la face médiale de la cuisse, racine du pénis et avant du scrotum, ou mont du pubis et avant de la grande lèvre.
+Nerf génito-fémoral, rameau fémoral
+L1, L2 ; plexus lombal
+Petite zone du triangle fémoral juste sous le ligament inguinal.
+Nerfs cluniaux supérieurs
+L1 à L3, rameaux postérieurs
+Haut et centre de la fesse.
+Nerfs cluniaux moyens
+S1 à S3, rameaux postérieurs
+Partie médiale de la fesse et peau du sacrum.
+#100
+Nerf pudendal
+S2 à S4 ; plexus sacral
+Périnée : peau autour de l'anus (nerfs rectaux inférieurs) et organes génitaux externes (nerfs périnéaux et nerf dorsal du pénis ou du clitoris).
+Nerf cutané latéral supérieur du bras
+C5, C6 ; nerf axillaire
+Peau du bas du muscle deltoïde. Une perte de sensibilité ici évoque une lésion du nerf axillaire.
+Nerf cutané latéral inférieur du bras
+C5, C6 ; nerf radial
+Bas de la face latérale du bras.
+Nerf cutané postérieur du bras
+#110
+C5 à C8 ; nerf radial
+Arrière du bras jusqu'à l'olécrâne.
+Nerf intercosto-brachial
+T2 ; deuxième nerf intercostal
+Aisselle et face médiale du haut du bras. Il transmet la douleur cardiaque ressentie dans le bras.
+Nerf cutané médial du bras
+C8 à T2 ; faisceau médial
+Bas de la face médiale du bras.
+Nerf cutané latéral de l'avant-bras
+C6, C7 ; nerf musculo-cutané
+#120
+Face latérale de l'avant-bras jusqu'au poignet.
+Nerf cutané médial de l'avant-bras
+C8, T1 ; faisceau médial
+Face médiale de l'avant-bras jusqu'au poignet.
+Nerf cutané postérieur de l'avant-bras
+Milieu de la face postérieure de l'avant-bras jusqu'au poignet.
+Nerf radial, rameau superficiel
+C6 à C8
+Partie latérale du dos de la main et dos des trois doigts et demi latéraux jusqu'aux phalanges moyennes. À tester surtout sur le premier espace interdigital dorsal.
+Nerf médian
+#130
+Partie latérale de la paume et face palmaire des trois doigts et demi latéraux, avec le dos de leur extrémité. À tester surtout au bout de l'index.
+Nerf ulnaire
+C8, T1
+Partie médiale de la main, devant et derrière, avec l'auriculaire et la moitié médiale de l'annulaire. À tester surtout au bout de l'auriculaire.
+Nerf cutané latéral de la cuisse
+L2, L3 ; plexus lombal
+Face latérale de la cuisse. Sa compression au ligament inguinal provoque la méralgie paresthésique.
+Rameaux cutanés antérieurs du nerf fémoral
+L2 à L4 ; nerf fémoral
+Avant et face médiale de la cuisse jusqu'au genou.
+#140
+Rameau cutané du nerf obturateur
+L2 à L4 ; nerf obturateur
+Partie moyenne de la face médiale de la cuisse.
+Nerf cutané postérieur de la cuisse
+S1 à S3 ; plexus sacral
+Arrière de la cuisse et fosse poplitée ; ses rameaux cluniaux inférieurs innervent le bas de la fesse.
+Nerf saphène
+L3, L4 ; nerf fémoral
+Face médiale de la jambe, et du pied jusqu'à la tête du premier métatarsien.
+Nerf cutané sural latéral
+#150
+L5 à S2 ; nerf fibulaire commun
+Haut de la face latérale de la jambe.
+Nerf cutané sural médial
+S1, S2 ; nerf tibial
+Arrière du mollet ; il rejoint une branche du nerf fibulaire commun pour former le nerf sural.
+Nerf sural
+S1, S2 ; nerfs tibial et fibulaire commun
+Bas de la face latérale de la jambe, cheville latérale, une partie du talon et bord latéral du pied.
+Nerf fibulaire superficiel
+L4 à S1 ; nerf fibulaire commun
+#160
+Bas de l'avant de la jambe, dos du pied et des orteils, sauf le premier espace interdigital.
+Nerf fibulaire profond
+L5 ; nerf fibulaire commun
+Seulement l'espace entre le gros orteil et le deuxième.
+Nerf plantaire médial
+L4, L5 ; nerf tibial
+Partie médiale de la plante et face plantaire des trois orteils et demi médiaux.
+Nerf plantaire latéral
+Partie latérale de la plante et face plantaire d'un orteil et demi latéral.
+Rameaux calcanéens médiaux
+#170
+Talon et arrière de la plante.
+Molaire inférieure dans son alvéole, coupée en long à travers les racines mésiale et distale. Le ligament parodontal, le cément et les vaisseaux sont dessinés plus épais que dans la réalité.
+Émail
+Tissu le plus dur du corps, à environ 96 % minéral. Il couvre la couronne et est plus épais sur les cuspides. Sans cellules ni nerfs, il ne peut pas se réparer.
+Dentine
+Forme la plus grande partie de la dent. Ses fins tubules contiennent les prolongements des odontoblastes : elle est donc sensible. De la dentine nouvelle peut se former toute la vie.
+Chambre pulpaire
+Tissu conjonctif lâche avec des vaisseaux, des nerfs et, sur son bord, les odontoblastes. Un gonflement entre ses parois rigides provoque le mal de dents.
+Canal radiculaire
+Pulpe de la racine. Vaisseaux et nerfs entrent par le foramen apical, à son extrémité.
+#180
+Cément
+Mince couche proche de l'os sur la racine. Il ancre les fibres du ligament parodontal et est plus épais près de l'apex.
+Ligament parodontal
+Fibres de collagène qui suspendent la dent dans son alvéole (une gomphose). Il amortit la morsure et perçoit la pression sur la dent.
+Os compact du processus alvéolaire
+Lames compactes à l'extérieur et tapissant l'alvéole. Ce revêtement apparaît sur une radiographie comme la lamina dura.
+Os spongieux du processus alvéolaire
+Travées entre les lames compactes. Le processus alvéolaire se résorbe quand la dent est perdue.
+Gencive
+Muqueuse fixée à l'os et au col de la dent. Le sillon gingival, peu profond, est entre son bord libre et la couronne.
+#190
+Canal mandibulaire
+Canal de la mandibule pour les vaisseaux et le nerf alvéolaires inférieurs. Il passe tout près, sous les racines des molaires.
+Artère alvéolaire inférieure et rameaux dentaires
+Branche de l'artère maxillaire. Ses rameaux dentaires entrent par les foramens apicaux.
+Veine alvéolaire inférieure et rameaux dentaires
+Se draine vers le plexus veineux ptérygoïdien.
+Nerf alvéolaire inférieur et rameaux dentaires
+Branche du nerf mandibulaire (V3). Il innerve toutes les dents inférieures de son côté et est anesthésié au foramen mandibulaire pour les soins dentaires.
+Une bronchiole terminale avec l'acinus qu'elle ventile. La moitié droite est ouverte. Les capillaires couvrent presque toute l'alvéole ; ils sont dessinés ici en réseau ouvert.
+Paroi des bronchioles terminales et respiratoires
+#200
+La bronchiole terminale est la dernière voie qui ne fait que conduire l'air. Elle se divise en bronchioles respiratoires, qui portent déjà quelques alvéoles. Ces parois n'ont ni cartilage ni glandes.
+Épithélium bronchiolaire
+Cellules ciliées basses avec des cellules club. Il n'y a plus de cellules caliciformes ici.
+Muscle lisse des bronchioles
+Faisceaux en spirale. Dans l'asthme, ils se contractent et rétrécissent la voie aérienne, car aucun cartilage ne la maintient ouverte.
+Conduits, sacs alvéolaires et alvéoles
+Les conduits alvéolaires se terminent en sacs, et leurs parois ne sont que des ouvertures d'alvéoles. La paroi très mince laisse passer l'oxygène et le dioxyde de carbone entre l'air et le sang.
+Capillaires pulmonaires
+Réseau autour des alvéoles, entre les branches de l'artère pulmonaire et les veines pulmonaires. Le sang y prend l'oxygène.
+Branche de l'artère pulmonaire
+#210
+Apporte un sang pauvre en oxygène. Elle chemine et se divise avec la voie aérienne.
+Affluent d'une veine pulmonaire
+Transporte un sang riche en oxygène. Il chemine au bord du lobule, loin de la voie aérienne.
+Plèvre viscérale
+Enveloppe séreuse du poumon.
+Tissu conjonctif sous-pleural
+Contient les vaisseaux lymphatiques superficiels et se continue avec les cloisons entre les lobules.
+Vaisseaux lymphatiques
+Un plexus superficiel est sous la plèvre et un plexus profond suit les voies aériennes. Il n'y en a pas dans la paroi des alvéoles.
+Macrophage alvéolaire
+#220
+Se déplace à la surface de l'alvéole et capte poussières et bactéries.
+Cellule alvéolaire de type II
+Cellule arrondie qui produit le surfactant, lequel empêche l'affaissement des alvéoles. Elle remplace aussi les cellules plates de type I qui forment la plus grande partie de la surface.
+Un lobule classique : une colonne à six côtés autour de sa veine centrale. L'avant est abaissé pour montrer l'intérieur. Chez l'homme, les cloisons entre lobules sont bien plus minces qu'ici.
+Hépatocytes
+Travées de cellules hépatiques, d'une cellule d'épaisseur, rayonnant depuis la veine centrale. Elles produisent la bile et les protéines du plasma, stockent le glycogène et dégradent médicaments et toxines.
+Veine centrale
+Recueille le sang de tous les sinusoïdes et le conduit aux veines hépatiques. Les cellules qui l'entourent reçoivent le moins d'oxygène et souffrent les premières dans l'insuffisance cardiaque.
+Sinusoïdes hépatiques
+Capillaires larges et perméables entre les travées. Ils mêlent le sang de la veine porte et de l'artère hépatique et le mènent vers la veine centrale.
+#230
+Canalicules biliaires
+Fins canaux entre hépatocytes voisins. La bile y coule vers l'extérieur, en sens inverse du sang.
+Macrophages étoilés (cellules de Kupffer)
+Macrophages de la paroi du sinusoïde. Ils éliminent les bactéries et les vieux globules rouges.
+Tissu conjonctif des espaces portes et des cloisons
+Porte les vaisseaux et les conduits aux angles du lobule. Il augmente beaucoup dans la cirrhose.
+Branche interlobulaire de la veine porte
+Plus gros vaisseau de la triade portale. Elle apporte environ les trois quarts du sang du foie, riche en nutriments absorbés.
+Branche interlobulaire de l'artère hépatique
+Petit vaisseau à paroi épaisse de la triade portale, au sang riche en oxygène.
+#240
+Conduit biliaire interlobulaire
+Troisième élément de la triade portale. Il reçoit la bile des canalicules et mène vers les conduits hépatiques.
+Vaisseau lymphatique
+Draine la lymphe formée dans l'espace autour des sinusoïdes.
+Bloc de paroi du jéjunum. La face avant est coupée à travers toutes les couches et la première rangée de villosités. Cellules, vaisseaux et cellules nerveuses sont dessinés plus grands que dans la réalité.
+Épithélium des villosités
+Une seule couche de hautes cellules absorbantes à microvillosités (la bordure en brosse).
+Cellules caliciformes
+Produisent le mucus qui protège la surface. Leur nombre augmente vers le gros intestin.
+Lamina propria
+#250
+Tissu conjonctif lâche formant l'axe des villosités, avec vaisseaux, lymphocytes et plasmocytes.
+Glandes intestinales (cryptes)
+Tubes simples entre les bases des villosités. Des cellules souches près de leur base renouvellent tout l'épithélium en quelques jours.
+Cellules de Paneth
+Au fond des cryptes. Elles libèrent du lysozyme et des défensines contre les bactéries.
+Chylifère et vaisseaux lymphatiques
+Vaisseau lymphatique borgne au centre de chaque villosité. Il recueille les graisses absorbées sous forme de chylomicrons.
+Artères
+Branches de l'artère mésentérique supérieure. Elles forment un plexus dans la sous-muqueuse et envoient une artériole à chaque villosité.
+Veines
+#260
+Transportent les sucres et les acides aminés absorbés vers la veine porte et le foie.
+Capillaires de la villosité
+Réseau dense juste sous l'épithélium.
+Musculaire de la muqueuse
+Mince couche de muscle lisse, limite profonde de la muqueuse. Elle fait bouger les villosités.
+Sous-muqueuse
+Tissu conjonctif solide avec les plus gros vaisseaux et le plexus sous-muqueux. Dans le duodénum, elle contient aussi les glandes duodénales.
+Plexus sous-muqueux (de Meissner)
+Cellules nerveuses qui règlent les glandes et le débit sanguin de la muqueuse.
+Couche musculaire circulaire
+#270
+Couche interne de la musculeuse. Sa contraction rétrécit la lumière.
+Plexus myentérique (d'Auerbach)
+Entre les deux couches musculaires ; il commande le péristaltisme. Il manque dans le segment étroit de la maladie de Hirschsprung (dans le gros intestin).
+Couche musculaire longitudinale
+Couche externe de la musculeuse. Sa contraction raccourcit l'intestin.
+Séreuse
+Péritoine viscéral : un mésothélium plat sur un peu de tissu conjonctif.

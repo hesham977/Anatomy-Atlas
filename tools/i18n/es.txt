@@ -1,0 +1,305 @@
+#0
+Prueba: frente
+Nervio oftálmico (V1), que no es un dermatoma espinal: frente y cuero cabelludo hasta el vértex, párpado superior y dorso de la nariz hasta la punta.
+Prueba: mejilla
+Nervio maxilar (V2): párpado inferior, mejilla, lado y ala de la nariz, labio superior y una pequeña zona en la parte anterior de la sien.
+Prueba: mentón
+Nervio mandibular (V3): labio inferior, mentón, piel sobre la mandíbula salvo su ángulo, parte anterior de la oreja y sien.
+Prueba: parte posterior de la cabeza
+Parte posterior del cuero cabelludo, zona detrás de la oreja y sobre el ángulo de la mandíbula. C1 no tiene área cutánea.
+Prueba: lado del cuello
+El cuello, como un collar.
+#10
+Prueba: parte alta del hombro
+Base del cuello hasta justo debajo de la clavícula, y parte alta del hombro. Por delante limita con T2, porque C5 a T1 se han desplazado al miembro.
+Prueba: cara lateral del brazo
+Cara lateral del brazo hasta el codo.
+Prueba: yema del pulgar
+Cara lateral del antebrazo, y pulgar.
+Prueba: yema del índice o del dedo medio
+Centro de la mano con los dedos índice y medio, por delante y por detrás.
+Prueba: yema del meñique
+Dedos anular y meñique, y lado medial de la mano y la muñeca.
+#20
+Prueba: cara medial del codo y del antebrazo
+Cara medial del antebrazo y de la parte baja del brazo.
+Prueba: axila
+Cara medial de la parte alta del brazo, axila y banda a nivel del ángulo esternal.
+Referencia: pezón
+Banda que incluye el pezón.
+Referencia: nivel de la apófisis xifoides
+Banda a nivel de la apófisis xifoides.
+Referencia: ombligo
+Banda que incluye el ombligo.
+#30
+Referencia: justo por encima de la región púbica
+Banda más baja de la parte anterior del tronco; por detrás comienza en la última vértebra torácica.
+Prueba: sobre el ligamento inguinal
+Ingle: piel sobre el ligamento inguinal y justo por encima de la sínfisis del pubis.
+Prueba: cara anterior y lateral del muslo
+Cara anterior y lateral de la parte alta del muslo.
+Prueba: cara medial de la parte baja del muslo
+Cara anterior y medial de la parte baja del muslo, y rodilla.
+Prueba: lado medial del dedo gordo
+Cara medial de la pierna y del pie hasta el lado medial del dedo gordo.
+#40
+Prueba: lado medial del segundo dedo del pie
+Cara lateral y anterior de la pierna, dorso del pie y dedos centrales.
+Prueba: dedo pequeño del pie
+Lado lateral del pie, dedo pequeño, talón y la mayor parte de la planta lateral.
+Prueba: cara posterior del muslo
+Franja por la cara posterior del muslo y la parte alta de la pantorrilla.
+Prueba: piel sobre el pliegue glúteo
+Parte medial de la nalga y parte de los genitales externos.
+Prueba: alrededor del ano
+Anillo de piel alrededor del ano, y periné.
+#50
+Prueba: piel junto al ano
+Pequeña zona junto al ano y sobre la punta del cóccix.
+Nervio oftálmico (V1)
+Nervio trigémino
+Frente, cuero cabelludo hasta el vértex, párpado superior y dorso de la nariz: nervios supraorbitario, supratroclear, lagrimal, infratroclear y nasal externo.
+Nervio maxilar (V2)
+Párpado inferior, mejilla, lado de la nariz, labio superior y parte anterior de la sien: nervios infraorbitario, cigomaticofacial y cigomaticotemporal.
+Nervio mandibular (V3)
+Labio inferior, mentón, piel sobre la mandíbula salvo su ángulo, parte anterior de la oreja y sien: nervios mentoniano, bucal y auriculotemporal.
+Nervio occipital mayor
+#60
+C2, ramo posterior
+Parte posterior del cuero cabelludo hasta el vértex. El tercer nervio occipital (C3) inerva la parte alta del cuello por debajo.
+Nervio occipital menor
+C2, C3; plexo cervical
+Cuero cabelludo detrás de la oreja.
+Nervio auricular mayor
+Piel sobre la glándula parótida y el ángulo de la mandíbula, región mastoidea y parte baja de la oreja.
+Nervio transverso del cuello
+Cara anterior y lateral del cuello.
+Nervios supraclaviculares
+#70
+C3, C4; plexo cervical
+Base del cuello, sobre la clavícula, parte alta del tórax y del hombro.
+Ramos posteriores de los nervios cervicales
+Sobre todo C3 a C5, ramos posteriores
+Parte posterior del cuello cerca de la línea media.
+Ramos posteriores de los nervios torácicos
+T1 a T12, ramos posteriores
+Piel de la espalda a ambos lados de la línea media.
+Ramos cutáneos anteriores de los nervios intercostales
+T2 a T11, y T12 (subcostal)
+#80
+Cara anterior del tórax y del abdomen.
+Ramos cutáneos laterales de los nervios intercostales
+Lado del tórax y del abdomen; por detrás llegan al área de los ramos posteriores.
+Ramos cutáneos laterales de T12 y del nervio iliohipogástrico
+T12, L1
+Parte superolateral de la nalga y cadera por debajo de la cresta ilíaca.
+Nervio iliohipogástrico, ramo cutáneo anterior
+L1; plexo lumbar
+Piel por encima del pubis.
+Nervio ilioinguinal
+#90
+Parte alta y medial del muslo, raíz del pene y parte anterior del escroto, o monte del pubis y parte anterior del labio mayor.
+Nervio genitofemoral, ramo femoral
+L1, L2; plexo lumbar
+Pequeña zona sobre el triángulo femoral justo debajo del ligamento inguinal.
+Nervios cluneales superiores
+L1 a L3, ramos posteriores
+Parte superior y central de la nalga.
+Nervios cluneales medios
+S1 a S3, ramos posteriores
+Parte medial de la nalga y piel sobre el sacro.
+#100
+Nervio pudendo
+S2 a S4; plexo sacro
+Periné: piel alrededor del ano (nervios rectales inferiores) y genitales externos (nervios perineales y nervio dorsal del pene o del clítoris).
+Nervio cutáneo lateral superior del brazo
+C5, C6; nervio axilar
+Piel sobre la parte baja del músculo deltoides. La pérdida de sensibilidad aquí indica una lesión del nervio axilar.
+Nervio cutáneo lateral inferior del brazo
+C5, C6; nervio radial
+Parte baja de la cara lateral del brazo.
+Nervio cutáneo posterior del brazo
+#110
+C5 a C8; nervio radial
+Cara posterior del brazo hasta el olécranon.
+Nervio intercostobraquial
+T2; segundo nervio intercostal
+Axila y cara medial de la parte alta del brazo. Transmite el dolor cardíaco que se siente en el brazo.
+Nervio cutáneo medial del brazo
+C8 a T2; fascículo medial
+Cara medial de la parte baja del brazo.
+Nervio cutáneo lateral del antebrazo
+C6, C7; nervio musculocutáneo
+#120
+Cara lateral del antebrazo hasta la muñeca.
+Nervio cutáneo medial del antebrazo
+C8, T1; fascículo medial
+Cara medial del antebrazo hasta la muñeca.
+Nervio cutáneo posterior del antebrazo
+Centro de la cara posterior del antebrazo hasta la muñeca.
+Nervio radial, ramo superficial
+C6 a C8
+Lado lateral del dorso de la mano y dorso de los tres dedos y medio laterales hasta las falanges medias. Se explora mejor en el primer espacio interdigital dorsal.
+Nervio mediano
+#130
+Lado lateral de la palma y cara palmar de los tres dedos y medio laterales, con el dorso de sus puntas. Se explora mejor en la punta del índice.
+Nervio cubital
+C8, T1
+Lado medial de la mano, por delante y por detrás, con el meñique y la mitad medial del anular. Se explora mejor en la punta del meñique.
+Nervio cutáneo lateral del muslo
+L2, L3; plexo lumbar
+Cara lateral del muslo. Su compresión en el ligamento inguinal causa la meralgia parestésica.
+Ramos cutáneos anteriores del nervio femoral
+L2 a L4; nervio femoral
+Cara anterior y medial del muslo hasta la rodilla.
+#140
+Ramo cutáneo del nervio obturador
+L2 a L4; nervio obturador
+Parte media de la cara medial del muslo.
+Nervio cutáneo posterior del muslo
+S1 a S3; plexo sacro
+Cara posterior del muslo y fosa poplítea; sus ramos cluneales inferiores inervan la parte baja de la nalga.
+Nervio safeno
+L3, L4; nervio femoral
+Cara medial de la pierna, y del pie hasta la cabeza del primer metatarsiano.
+Nervio cutáneo sural lateral
+#150
+L5 a S2; nervio peroneo común
+Parte alta de la cara lateral de la pierna.
+Nervio cutáneo sural medial
+S1, S2; nervio tibial
+Parte posterior de la pantorrilla; se une a un ramo del nervio peroneo común para formar el nervio sural.
+Nervio sural
+S1, S2; nervios tibial y peroneo común
+Parte baja de la cara lateral de la pierna, tobillo lateral, parte del talón y lado lateral del pie.
+Nervio peroneo superficial
+L4 a S1; nervio peroneo común
+#160
+Parte baja de la cara anterior de la pierna y dorso del pie y de los dedos, salvo el primer espacio interdigital.
+Nervio peroneo profundo
+L5; nervio peroneo común
+Solo el espacio entre el dedo gordo y el segundo.
+Nervio plantar medial
+L4, L5; nervio tibial
+Lado medial de la planta y cara plantar de los tres dedos y medio mediales.
+Nervio plantar lateral
+Lado lateral de la planta y cara plantar del dedo y medio laterales.
+Ramos calcáneos mediales
+#170
+Talón y parte posterior de la planta.
+Molar inferior en su alvéolo, cortado a lo largo por las raíces mesial y distal. El ligamento periodontal, el cemento y los vasos se dibujan más gruesos de lo que son.
+Esmalte
+Tejido más duro del cuerpo, mineral en un 96 % aproximadamente. Cubre la corona y es más grueso sobre las cúspides. No tiene células ni nervios, por lo que no puede repararse.
+Dentina
+Forma la mayor parte del diente. Sus finos túbulos contienen las prolongaciones de los odontoblastos, por eso es sensible. Puede formarse dentina nueva toda la vida.
+Cámara pulpar
+Tejido conjuntivo laxo con vasos, nervios y, en su borde, los odontoblastos. La hinchazón dentro de sus paredes rígidas causa dolor de muelas.
+Conducto radicular
+Pulpa de la raíz. Vasos y nervios entran por el agujero apical, en su punta.
+#180
+Cemento
+Capa fina parecida al hueso sobre la raíz. Ancla las fibras del ligamento periodontal y es más gruesa cerca del ápice.
+Ligamento periodontal
+Fibras de colágeno que suspenden el diente en su alvéolo (una gonfosis). Amortigua la mordida y percibe la presión sobre el diente.
+Hueso compacto de la apófisis alveolar
+Láminas compactas por fuera y revistiendo el alvéolo. El revestimiento aparece en la radiografía como la lámina dura.
+Hueso esponjoso de la apófisis alveolar
+Trabéculas entre las láminas compactas. La apófisis alveolar se reabsorbe cuando se pierde el diente.
+Encía
+Mucosa fijada al hueso y al cuello del diente. El surco gingival, poco profundo, está entre su borde libre y la corona.
+#190
+Conducto mandibular
+Conducto de la mandíbula para los vasos y el nervio alveolares inferiores. Pasa muy cerca, por debajo de las raíces de los molares.
+Arteria alveolar inferior y ramas dentales
+Rama de la arteria maxilar. Sus ramas dentales entran por los agujeros apicales.
+Vena alveolar inferior y ramas dentales
+Drena en el plexo venoso pterigoideo.
+Nervio alveolar inferior y ramos dentales
+Ramo del nervio mandibular (V3). Inerva todos los dientes inferiores de su lado y se anestesia en el agujero mandibular para los tratamientos dentales.
+Un bronquiolo terminal con el acino que ventila. La mitad derecha está abierta. Los capilares cubren casi todo el alvéolo; aquí se dibujan como una red abierta.
+Pared de los bronquiolos terminales y respiratorios
+#200
+El bronquiolo terminal es la última vía que solo conduce aire. Se divide en bronquiolos respiratorios, que ya llevan algunos alvéolos. En estas paredes no hay cartílago ni glándulas.
+Epitelio bronquiolar
+Células ciliadas bajas con células club. Aquí ya no hay células caliciformes.
+Músculo liso de los bronquiolos
+Haces en espiral. En el asma se contraen y estrechan la vía aérea, porque ningún cartílago la mantiene abierta.
+Conductos y sacos alveolares y alvéolos
+Los conductos alveolares terminan en sacos, y sus paredes no son más que aberturas de alvéolos. La pared, muy fina, deja pasar oxígeno y dióxido de carbono entre el aire y la sangre.
+Capilares pulmonares
+Red alrededor de los alvéolos, entre las ramas de la arteria pulmonar y las venas pulmonares. Aquí la sangre toma oxígeno.
+Rama de la arteria pulmonar
+#210
+Trae sangre pobre en oxígeno. Discurre y se divide junto con la vía aérea.
+Afluente de una vena pulmonar
+Lleva sangre rica en oxígeno. Discurre por el borde del lobulillo, lejos de la vía aérea.
+Pleura visceral
+Cubierta serosa del pulmón.
+Tejido conjuntivo subpleural
+Contiene los vasos linfáticos superficiales y se continúa con los tabiques entre los lobulillos.
+Vasos linfáticos
+Un plexo superficial está bajo la pleura y uno profundo sigue las vías aéreas. No los hay en las paredes de los alvéolos.
+Macrófago alveolar
+#220
+Se mueve sobre la superficie del alvéolo y recoge polvo y bacterias.
+Célula alveolar de tipo II
+Célula redondeada que produce el surfactante, que evita el colapso de los alvéolos. También repone las células planas de tipo I, que forman la mayor parte de la superficie.
+Un lobulillo clásico: columna de seis lados alrededor de su vena central. La parte anterior está rebajada para mostrar el interior. En el ser humano los tabiques entre lobulillos son mucho más finos que aquí.
+Hepatocitos
+Láminas de células hepáticas, de una célula de grosor, que irradian desde la vena central. Producen bilis y proteínas del plasma, almacenan glucógeno y degradan fármacos y toxinas.
+Vena central
+Recoge la sangre de todos los sinusoides y la lleva a las venas hepáticas. Las células que la rodean reciben menos oxígeno y son las primeras en sufrir en la insuficiencia cardíaca.
+Sinusoides hepáticos
+Capilares anchos y permeables entre las láminas. Mezclan la sangre de la vena porta y de la arteria hepática y la llevan hacia la vena central.
+#230
+Canalículos biliares
+Canales finos entre hepatocitos vecinos. La bilis fluye en ellos hacia fuera, en sentido contrario a la sangre.
+Macrófagos estrellados (células de Kupffer)
+Macrófagos de la pared del sinusoide. Eliminan bacterias y glóbulos rojos viejos.
+Tejido conjuntivo de los espacios porta y los tabiques
+Lleva los vasos y conductos en las esquinas del lobulillo. Aumenta mucho en la cirrosis.
+Rama interlobulillar de la vena porta
+Vaso mayor de la tríada portal. Aporta unas tres cuartas partes de la sangre del hígado, rica en nutrientes absorbidos.
+Rama interlobulillar de la arteria hepática
+Vaso pequeño de pared gruesa de la tríada portal, con sangre rica en oxígeno.
+#240
+Conducto biliar interlobulillar
+Tercer miembro de la tríada portal. Recibe la bilis de los canalículos y conduce hacia los conductos hepáticos.
+Vaso linfático
+Drena la linfa que se forma en el espacio que rodea los sinusoides.
+Bloque de la pared del yeyuno. La cara anterior está cortada a través de todas las capas y de la primera fila de vellosidades. Células, vasos y células nerviosas se dibujan más grandes de lo que son.
+Epitelio de las vellosidades
+Una sola capa de células absorbentes altas con microvellosidades (el borde en cepillo).
+Células caliciformes
+Producen el moco que protege la superficie. Su número aumenta hacia el intestino grueso.
+Lámina propia
+#250
+Tejido conjuntivo laxo que forma el eje de las vellosidades, con vasos, linfocitos y células plasmáticas.
+Glándulas intestinales (criptas)
+Tubos simples entre las bases de las vellosidades. Las células madre cerca de su base renuevan todo el epitelio en pocos días.
+Células de Paneth
+En el fondo de las criptas. Liberan lisozima y defensinas contra las bacterias.
+Vaso quilífero y vasos linfáticos
+Vaso linfático ciego en el centro de cada vellosidad. Recoge la grasa absorbida en forma de quilomicrones.
+Arterias
+Ramas de la arteria mesentérica superior. Forman un plexo en la submucosa y envían una arteriola a cada vellosidad.
+Venas
+#260
+Llevan azúcares y aminoácidos absorbidos a la vena porta y al hígado.
+Capilares de la vellosidad
+Red densa justo debajo del epitelio.
+Muscular de la mucosa
+Capa fina de músculo liso, límite profundo de la mucosa. Mueve las vellosidades.
+Submucosa
+Tejido conjuntivo resistente con los vasos mayores y el plexo submucoso. En el duodeno contiene además las glándulas duodenales.
+Plexo submucoso (de Meissner)
+Células nerviosas que controlan las glándulas y el flujo sanguíneo de la mucosa.
+Capa muscular circular
+#270
+Capa interna de la túnica muscular. Su contracción estrecha la luz.
+Plexo mientérico (de Auerbach)
+Entre las dos capas musculares; dirige el peristaltismo. Falta en el segmento estrecho de la enfermedad de Hirschsprung (en el intestino grueso).
+Capa muscular longitudinal
+Capa externa de la túnica muscular. Su contracción acorta el intestino.
+Serosa
+Peritoneo visceral: un mesotelio plano sobre un poco de tejido conjuntivo.

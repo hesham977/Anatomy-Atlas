@@ -1,0 +1,305 @@
+#0
+Test: fronte
+Nervo oftalmico (V1), che non è un dermatomero spinale: fronte e cuoio capelluto fino al vertice, palpebra superiore e dorso del naso fino alla punta.
+Test: guancia
+Nervo mascellare (V2): palpebra inferiore, guancia, lato e ala del naso, labbro superiore e una piccola area sulla parte anteriore della tempia.
+Test: mento
+Nervo mandibolare (V3): labbro inferiore, mento, cute sulla mandibola tranne l'angolo, parte anteriore del padiglione auricolare e tempia.
+Test: parte posteriore della testa
+Parte posteriore del cuoio capelluto, area dietro l'orecchio e sull'angolo della mandibola. C1 non ha un'area cutanea.
+Test: lato del collo
+Il collo, come un colletto.
+#10
+Test: sommità della spalla
+Base del collo fin sotto la clavicola, e sommità della spalla. Davanti confina con T2, perché C5-T1 si sono spostati nell'arto.
+Test: faccia laterale del braccio
+Faccia laterale del braccio fino al gomito.
+Test: polpastrello del pollice
+Faccia laterale dell'avambraccio, e pollice.
+Test: polpastrello dell'indice o del medio
+Centro della mano con indice e medio, davanti e dietro.
+Test: polpastrello del mignolo
+Anulare e mignolo, e lato mediale della mano e del polso.
+#20
+Test: faccia mediale del gomito e dell'avambraccio
+Faccia mediale dell'avambraccio e della parte inferiore del braccio.
+Test: ascella
+Faccia mediale della parte superiore del braccio, ascella e fascia a livello dell'angolo sternale.
+Riferimento: capezzolo
+Fascia che comprende il capezzolo.
+Riferimento: livello del processo xifoideo
+Fascia a livello del processo xifoideo.
+Riferimento: ombelico
+Fascia che comprende l'ombelico.
+#30
+Riferimento: appena sopra la regione pubica
+Fascia più bassa della parte anteriore del tronco; dietro inizia dall'ultima vertebra toracica.
+Test: sopra il legamento inguinale
+Inguine: cute sopra il legamento inguinale e appena sopra la sinfisi pubica.
+Test: faccia anteriore e laterale della coscia
+Faccia anteriore e laterale della parte superiore della coscia.
+Test: faccia mediale della parte inferiore della coscia
+Faccia anteriore e mediale della parte inferiore della coscia, e ginocchio.
+Test: lato mediale dell'alluce
+Faccia mediale della gamba e del piede fino al lato mediale dell'alluce.
+#40
+Test: lato mediale del secondo dito del piede
+Faccia laterale e anteriore della gamba, dorso del piede e dita centrali.
+Test: mignolo del piede
+Lato laterale del piede, quinto dito, tallone e gran parte della pianta laterale.
+Test: faccia posteriore della coscia
+Striscia sulla faccia posteriore della coscia e della parte alta del polpaccio.
+Test: cute sopra la piega glutea
+Parte mediale del gluteo e parte dei genitali esterni.
+Test: attorno all'ano
+Anello di cute attorno all'ano, e perineo.
+#50
+Test: cute accanto all'ano
+Piccola area accanto all'ano e sulla punta del coccige.
+Nervo oftalmico (V1)
+Nervo trigemino
+Fronte, cuoio capelluto fino al vertice, palpebra superiore e dorso del naso: nervi sovraorbitario, sovratrocleare, lacrimale, infratrocleare e nasale esterno.
+Nervo mascellare (V2)
+Palpebra inferiore, guancia, lato del naso, labbro superiore e parte anteriore della tempia: nervi infraorbitario, zigomaticofacciale e zigomaticotemporale.
+Nervo mandibolare (V3)
+Labbro inferiore, mento, cute sulla mandibola tranne l'angolo, parte anteriore del padiglione e tempia: nervi mentoniero, buccale e auricolotemporale.
+Nervo grande occipitale
+#60
+C2, ramo posteriore
+Parte posteriore del cuoio capelluto fino al vertice. Il terzo nervo occipitale (C3) innerva la parte alta del collo sottostante.
+Nervo piccolo occipitale
+C2, C3; plesso cervicale
+Cuoio capelluto dietro il padiglione auricolare.
+Nervo grande auricolare
+Cute sulla ghiandola parotide e sull'angolo della mandibola, regione mastoidea e parte inferiore del padiglione.
+Nervo trasverso del collo
+Parte anteriore e laterale del collo.
+Nervi sopraclavicolari
+#70
+C3, C4; plesso cervicale
+Base del collo, sopra la clavicola, parte alta del torace e sommità della spalla.
+Rami posteriori dei nervi cervicali
+Soprattutto da C3 a C5, rami posteriori
+Parte posteriore del collo vicino alla linea mediana.
+Rami posteriori dei nervi toracici
+Da T1 a T12, rami posteriori
+Cute del dorso ai due lati della linea mediana.
+Rami cutanei anteriori dei nervi intercostali
+Da T2 a T11, e T12 (sottocostale)
+#80
+Parte anteriore del torace e dell'addome.
+Rami cutanei laterali dei nervi intercostali
+Lato del torace e dell'addome; dietro raggiungono l'area dei rami posteriori.
+Rami cutanei laterali di T12 e del nervo ileoipogastrico
+T12, L1
+Parte superolaterale del gluteo e anca sotto la cresta iliaca.
+Nervo ileoipogastrico, ramo cutaneo anteriore
+L1; plesso lombare
+Cute sopra il pube.
+Nervo ileoinguinale
+#90
+Parte alta e mediale della coscia, radice del pene e parte anteriore dello scroto, oppure monte di Venere e parte anteriore del grande labbro.
+Nervo genitofemorale, ramo femorale
+L1, L2; plesso lombare
+Piccola area sul triangolo femorale appena sotto il legamento inguinale.
+Nervi superiori delle natiche
+Da L1 a L3, rami posteriori
+Parte superiore e centrale del gluteo.
+Nervi medi delle natiche
+Da S1 a S3, rami posteriori
+Parte mediale del gluteo e cute sul sacro.
+#100
+Nervo pudendo
+Da S2 a S4; plesso sacrale
+Perineo: cute attorno all'ano (nervi rettali inferiori) e genitali esterni (nervi perineali e nervo dorsale del pene o del clitoride).
+Nervo cutaneo laterale superiore del braccio
+C5, C6; nervo ascellare
+Cute sulla parte inferiore del muscolo deltoide. La perdita di sensibilità qui indica una lesione del nervo ascellare.
+Nervo cutaneo laterale inferiore del braccio
+C5, C6; nervo radiale
+Parte inferiore della faccia laterale del braccio.
+Nervo cutaneo posteriore del braccio
+#110
+Da C5 a C8; nervo radiale
+Faccia posteriore del braccio fino all'olecrano.
+Nervo intercostobrachiale
+T2; secondo nervo intercostale
+Ascella e faccia mediale della parte alta del braccio. Trasmette il dolore cardiaco avvertito al braccio.
+Nervo cutaneo mediale del braccio
+Da C8 a T2; corda mediale
+Faccia mediale della parte inferiore del braccio.
+Nervo cutaneo laterale dell'avambraccio
+C6, C7; nervo muscolocutaneo
+#120
+Faccia laterale dell'avambraccio fino al polso.
+Nervo cutaneo mediale dell'avambraccio
+C8, T1; corda mediale
+Faccia mediale dell'avambraccio fino al polso.
+Nervo cutaneo posteriore dell'avambraccio
+Centro della faccia posteriore dell'avambraccio fino al polso.
+Nervo radiale, ramo superficiale
+Da C6 a C8
+Lato laterale del dorso della mano e dorso delle tre dita e mezzo laterali fino alle falangi medie. Si esamina meglio sul primo spazio interdigitale dorsale.
+Nervo mediano
+#130
+Lato laterale del palmo e faccia palmare delle tre dita e mezzo laterali, con il dorso delle loro punte. Si esamina meglio sulla punta dell'indice.
+Nervo ulnare
+C8, T1
+Lato mediale della mano, davanti e dietro, con il mignolo e la metà mediale dell'anulare. Si esamina meglio sulla punta del mignolo.
+Nervo cutaneo laterale della coscia
+L2, L3; plesso lombare
+Faccia laterale della coscia. La sua compressione al legamento inguinale causa la meralgia parestesica.
+Rami cutanei anteriori del nervo femorale
+Da L2 a L4; nervo femorale
+Faccia anteriore e mediale della coscia fino al ginocchio.
+#140
+Ramo cutaneo del nervo otturatorio
+Da L2 a L4; nervo otturatorio
+Parte media della faccia mediale della coscia.
+Nervo cutaneo posteriore della coscia
+Da S1 a S3; plesso sacrale
+Faccia posteriore della coscia e fossa poplitea; i suoi rami inferiori delle natiche innervano la parte bassa del gluteo.
+Nervo safeno
+L3, L4; nervo femorale
+Faccia mediale della gamba, e del piede fino alla testa del primo metatarsale.
+Nervo cutaneo laterale del polpaccio
+#150
+Da L5 a S2; nervo peroneo comune
+Parte alta della faccia laterale della gamba.
+Nervo cutaneo mediale del polpaccio
+S1, S2; nervo tibiale
+Parte posteriore del polpaccio; si unisce a un ramo del nervo peroneo comune per formare il nervo surale.
+Nervo surale
+S1, S2; nervi tibiale e peroneo comune
+Parte bassa della faccia laterale della gamba, caviglia laterale, parte del tallone e lato laterale del piede.
+Nervo peroneo superficiale
+Da L4 a S1; nervo peroneo comune
+#160
+Parte bassa della faccia anteriore della gamba e dorso del piede e delle dita, tranne il primo spazio interdigitale.
+Nervo peroneo profondo
+L5; nervo peroneo comune
+Solo lo spazio tra l'alluce e il secondo dito.
+Nervo plantare mediale
+L4, L5; nervo tibiale
+Lato mediale della pianta e faccia plantare delle tre dita e mezzo mediali.
+Nervo plantare laterale
+Lato laterale della pianta e faccia plantare del dito e mezzo laterali.
+Rami calcaneari mediali
+#170
+Tallone e parte posteriore della pianta.
+Molare inferiore nel suo alveolo, tagliato per il lungo attraverso le radici mesiale e distale. Il legamento parodontale, il cemento e i vasi sono disegnati più spessi del vero.
+Smalto
+Tessuto più duro del corpo, minerale per circa il 96 %. Ricopre la corona ed è più spesso sulle cuspidi. Non ha cellule né nervi, quindi non può ripararsi.
+Dentina
+Forma la maggior parte del dente. I suoi sottili tubuli contengono i prolungamenti degli odontoblasti, perciò è sensibile. Nuova dentina può formarsi per tutta la vita.
+Camera pulpare
+Tessuto connettivo lasso con vasi, nervi e, sul bordo, gli odontoblasti. Il gonfiore entro le pareti rigide provoca il mal di denti.
+Canale radicolare
+Polpa della radice. Vasi e nervi entrano dal forame apicale, alla punta.
+#180
+Cemento
+Sottile strato simile all'osso sulla radice. Ancora le fibre del legamento parodontale ed è più spesso vicino all'apice.
+Legamento parodontale
+Fibre di collagene che sospendono il dente nell'alveolo (una gonfosi). Ammortizza il morso e percepisce la pressione sul dente.
+Osso compatto del processo alveolare
+Lamine compatte all'esterno e a rivestimento dell'alveolo. Il rivestimento appare in radiografia come lamina dura.
+Osso spugnoso del processo alveolare
+Trabecole tra le lamine compatte. Il processo alveolare si riassorbe quando si perde il dente.
+Gengiva
+Mucosa fissata all'osso e al colletto del dente. Il solco gengivale, poco profondo, sta tra il margine libero e la corona.
+#190
+Canale mandibolare
+Canale della mandibola per i vasi e il nervo alveolari inferiori. Decorre appena sotto le radici dei molari.
+Arteria alveolare inferiore e rami dentali
+Ramo dell'arteria mascellare. I suoi rami dentali entrano dai forami apicali.
+Vena alveolare inferiore e rami dentali
+Drena nel plesso venoso pterigoideo.
+Nervo alveolare inferiore e rami dentali
+Ramo del nervo mandibolare (V3). Innerva tutti i denti inferiori del suo lato e si anestetizza al forame mandibolare per le cure dentali.
+Un bronchiolo terminale con l'acino che ventila. La metà destra è aperta. I capillari coprono quasi tutto l'alveolo; qui sono disegnati come una rete aperta.
+Parete dei bronchioli terminali e respiratori
+#200
+Il bronchiolo terminale è l'ultima via che conduce soltanto aria. Si divide in bronchioli respiratori, che portano già alcuni alveoli. In queste pareti non ci sono cartilagine né ghiandole.
+Epitelio bronchiolare
+Cellule ciliate basse con cellule club. Qui non ci sono più cellule caliciformi.
+Muscolo liscio dei bronchioli
+Fasci a spirale. Nell'asma si contraggono e restringono la via aerea, perché nessuna cartilagine la tiene aperta.
+Dotti e sacchi alveolari e alveoli
+I dotti alveolari terminano in sacchi, e le loro pareti sono soltanto aperture di alveoli. La parete sottilissima lascia passare ossigeno e anidride carbonica tra aria e sangue.
+Capillari polmonari
+Rete attorno agli alveoli, tra i rami dell'arteria polmonare e le vene polmonari. Qui il sangue prende ossigeno.
+Ramo dell'arteria polmonare
+#210
+Porta sangue povero di ossigeno. Decorre e si divide insieme alla via aerea.
+Affluente di una vena polmonare
+Porta sangue ricco di ossigeno. Decorre al margine del lobulo, lontano dalla via aerea.
+Pleura viscerale
+Rivestimento sieroso del polmone.
+Tessuto connettivo sottopleurico
+Contiene i vasi linfatici superficiali e continua nei setti tra i lobuli.
+Vasi linfatici
+Un plesso superficiale sta sotto la pleura e uno profondo segue le vie aeree. Non ce ne sono nelle pareti degli alveoli.
+Macrofago alveolare
+#220
+Si muove sulla superficie dell'alveolo e cattura polvere e batteri.
+Cellula alveolare di tipo II
+Cellula rotondeggiante che produce il surfattante, che impedisce il collasso degli alveoli. Sostituisce anche le cellule piatte di tipo I, che formano la maggior parte della superficie.
+Un lobulo classico: colonna a sei lati attorno alla vena centrale. La parte anteriore è abbassata per mostrare l'interno. Nell'uomo i setti tra i lobuli sono molto più sottili di così.
+Epatociti
+Lamine di cellule epatiche, spesse una cellula, che si irradiano dalla vena centrale. Producono bile e proteine plasmatiche, accumulano glicogeno e degradano farmaci e tossine.
+Vena centrale
+Raccoglie il sangue di tutti i sinusoidi e lo passa alle vene epatiche. Le cellule attorno ricevono meno ossigeno e soffrono per prime nell'insufficienza cardiaca.
+Sinusoidi epatici
+Capillari ampi e permeabili tra le lamine. Mescolano il sangue della vena porta e dell'arteria epatica e lo portano verso la vena centrale.
+#230
+Canalicoli biliari
+Sottili canali tra epatociti vicini. La bile vi scorre verso l'esterno, in senso opposto al sangue.
+Macrofagi stellati (cellule di Kupffer)
+Macrofagi nella parete del sinusoide. Eliminano batteri e globuli rossi vecchi.
+Tessuto connettivo degli spazi portali e dei setti
+Porta vasi e dotti agli angoli del lobulo. Aumenta molto nella cirrosi.
+Ramo interlobulare della vena porta
+Vaso più grande della triade portale. Porta circa tre quarti del sangue del fegato, ricco di nutrienti assorbiti.
+Ramo interlobulare dell'arteria epatica
+Piccolo vaso a parete spessa della triade portale, con sangue ricco di ossigeno.
+#240
+Dotto biliare interlobulare
+Terzo elemento della triade portale. Riceve la bile dei canalicoli e porta verso i dotti epatici.
+Vaso linfatico
+Drena la linfa che si forma nello spazio attorno ai sinusoidi.
+Blocco della parete del digiuno. La faccia anteriore è tagliata attraverso tutti gli strati e la prima fila di villi. Cellule, vasi e cellule nervose sono disegnati più grandi del vero.
+Epitelio dei villi
+Un solo strato di alte cellule assorbenti con microvilli (l'orletto a spazzola).
+Cellule caliciformi
+Producono il muco che protegge la superficie. Il loro numero aumenta verso l'intestino crasso.
+Lamina propria
+#250
+Tessuto connettivo lasso che forma l'asse dei villi, con vasi, linfociti e plasmacellule.
+Ghiandole intestinali (cripte)
+Tubuli semplici tra le basi dei villi. Le cellule staminali vicino alla base rinnovano tutto l'epitelio in pochi giorni.
+Cellule di Paneth
+Sul fondo delle cripte. Rilasciano lisozima e defensine contro i batteri.
+Vaso chilifero e vasi linfatici
+Vaso linfatico a fondo cieco al centro di ogni villo. Raccoglie i grassi assorbiti come chilomicroni.
+Arterie
+Rami dell'arteria mesenterica superiore. Formano un plesso nella sottomucosa e mandano un'arteriola a ogni villo.
+Vene
+#260
+Portano zuccheri e amminoacidi assorbiti alla vena porta e al fegato.
+Capillari del villo
+Rete fitta appena sotto l'epitelio.
+Muscularis mucosae
+Sottile strato di muscolo liscio, limite profondo della mucosa. Muove i villi.
+Sottomucosa
+Connettivo robusto con i vasi maggiori e il plesso sottomucoso. Nel duodeno contiene anche le ghiandole duodenali.
+Plesso sottomucoso (di Meissner)
+Cellule nervose che regolano le ghiandole e il flusso di sangue della mucosa.
+Strato muscolare circolare
+#270
+Strato interno della tonaca muscolare. La sua contrazione restringe il lume.
+Plesso mienterico (di Auerbach)
+Tra i due strati muscolari; comanda la peristalsi. Manca nel tratto ristretto della malattia di Hirschsprung (nell'intestino crasso).
+Strato muscolare longitudinale
+Strato esterno della tonaca muscolare. La sua contrazione accorcia l'intestino.
+Sierosa
+Peritoneo viscerale: un mesotelio piatto su poco tessuto connettivo.

@@ -1,7 +1,7 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-import * as nm from './namemode.js?v=ui90';
+import * as nm from './namemode.js?v=ui91';
 const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
 let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); }
@@ -143,7 +143,7 @@ export function draw() {
   if (nm.test()) nm.count(names());
 }
 export function drawOn(g, k, white) {                  // the same names on the saved image
-  g.save(); g.textBaseline = 'middle'; g.direction = 'ltr';
+  g.save(); g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
   for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; g.beginPath(); g.arc(l.x * k, l.y * k, 2.6 * k, 0, 7); g.fill(); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; g.fillText(nm.covered(l.t0) ? '?' : l.t, (l.X + l.s * 14) * k, l.Y * k); }
   g.restore();
 }

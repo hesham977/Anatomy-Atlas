@@ -1,10 +1,10 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui90';
-import { t, dn } from './i18n.js?v=ui90';
+import { json, bytes } from './net.js?v=ui91';
+import { t, dn } from './i18n.js?v=ui91';
 
-let body = 'm', DIR = 'data-sec/m/'; const VER = 's3', PACK = 16, NS = 'http://www.w3.org/2000/svg';
+let body = 'm', DIR = 'data-sec/m/'; const VER = 's4', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
 const ICON = { x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6' };
 const IDX = {}, CRED = { m: 'Visible Human Male. Leg muscles', f: 'Visible Human Female. Leg muscles' };
@@ -51,7 +51,7 @@ function build() {
   el = h('section', { id: 'secView', hidden: '' },
     h('header', {}, h('h2', {}, t('sec')), U.body, U.planes, U.reg, U.modes, U.mix, U.wins, h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
     h('div', { cls: 'sbody' }, U.stage, h('div', { cls: 'sslide' }, ib('up', 'prev_s', () => go(at[P] - 1)), U.sl, ib('down', 'next_s', () => go(at[P] + 1)), U.pos)),
-    h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs and CT: courtesy of the U.S. National Library of Medicine. Organs and brain: automatic outlines (TotalSegmentator, SynthSeg) completed by hand and checked by eye; edges are approximate.`));
+    h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs and CT: courtesy of the U.S. National Library of Medicine. ${body === 'm' ? 'Organs and abdominal wall: Höhne et al., VOXEL-MAN, CC BY 4.0, changed. ' : ''}${body === 'm' ? 'Arm and shoulder muscles' : 'Arm, shoulder and abdominal wall muscles'}: outlined by hand for this atlas. The rest: automatic outlines (TotalSegmentator, SynthSeg) drawn to the borders seen on the photographs and checked by eye.`));
   document.body.append(el); names = names || !!store('names'); events(); sync();
 }
 function sync() {
@@ -136,7 +136,7 @@ function paint() {
 function side(v, D) { g.font = '700 14px system-ui,sans-serif'; g.fillStyle = 'rgba(255,255,255,.72)'; g.textAlign = 'center'; g.textBaseline = 'middle'; const m = names && v.W > 700 ? 226 : 16, [l, r, u, d] = { a: ['R', 'L', 'A', 'P'], c: ['R', 'L', 'S', 'I'], s: ['A', 'P', 'S', 'I'] }[P]; g.fillText(l, m, v.H / 2); g.fillText(r, v.W - m, v.H / 2); g.fillText(u, v.W / 2, 13); g.fillText(d, v.W / 2, v.H - 12); }
 let hits = [];
 function tags(v, S, k) {
-  hits = []; const A = [[], []], small = v.W < 700, fs = small ? 11 : 12.5; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle';
+  hits = []; const A = [[], []], small = v.W < 700, fs = small ? 11 : 12.5; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
   for (const [id, o] of S) { const x = v.x + o.x * k, y = v.y + o.y * k; if (o.a * k * k < 30 || x < 0 || y < 0 || x > v.W || y > v.H) continue; A[x < v.W / 2 ? 0 : 1].push({ id, x, y, a: o.a }); }
   A.forEach((q, r) => {
     const lh = fs + 5, room = Math.floor((v.H - 40 - (r ? 0 : U.loc.offsetHeight + 10)) / lh); if (q.length > room) { q.sort((a, b) => b.a - a.a); q.length = room; } q.sort((a, b) => a.y - b.y);
@@ -146,7 +146,7 @@ function tags(v, S, k) {
     }
     let y = 20; if (!q.set) for (const z of q) { z.t = Math.max(y, z.y); y = z.t + lh; } let lim = r ? v.H - 16 : v.H - U.loc.offsetHeight - 26; if (!q.set) for (const z of [...q].reverse()) { z.t = Math.min(z.t, lim); lim = z.t - lh; }
     for (const z of q) {
-      const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? v.W - 8 : 8, max = small ? v.W * .4 : 212; let s = txt; while (g.measureText(s).width > max && s.length > 5) s = s.slice(0, -2); if (s !== txt) s += '…'; const w = g.measureText(s).width;
+      const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? v.W - 8 : 8, max = small ? v.W * .4 : Math.max(212, Math.min(330, v.W * .23)); let s = txt; if (g.measureText(s).width > max) { const e2 = /\s*[(（][^()（）]{1,16}[)）]$/.exec(txt)?.[0] || '', m2 = max - g.measureText('…' + e2).width; s = txt.slice(0, txt.length - e2.length); while (g.measureText(s).width > m2 && s.length > 5) s = s.slice(0, -1); s += '…' + e2; } const w = g.measureText(s).width;
       const e = r ? x - w - 6 : x + w + 6; g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.5)'; g.lineWidth = on ? 1.6 : .9; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -12 : 12), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = L()[z.id].c; g.beginPath(); g.arc(z.x, z.y, on ? 4 : 2.8, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = .8; g.stroke();
       g.textAlign = r ? 'right' : 'left'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, z.t); g.fillStyle = cov ? '#e4c07e' : on ? '#ffe9a8' : '#fff'; g.fillText(s, x, z.t); hits.push({ id: z.id, x0: Math.min(x, e), x1: Math.max(x, e), y0: z.t - lh / 2, y1: z.t + lh / 2 });
     }

@@ -1,0 +1,305 @@
+#0
+Vị trí khám: trán
+Thần kinh mắt (V1), không phải khoanh da tủy sống: trán và da đầu đến đỉnh đầu, mi trên, và sống mũi đến chóp mũi.
+Vị trí khám: má
+Thần kinh hàm trên (V2): mi dưới, má, mặt bên và cánh mũi, môi trên và một vùng nhỏ ở phần trước thái dương.
+Vị trí khám: cằm
+Thần kinh hàm dưới (V3): môi dưới, cằm, da trên xương hàm dưới trừ góc hàm, phần trước loa tai và thái dương.
+Vị trí khám: phía sau đầu
+Phần sau da đầu, vùng sau tai và trên góc hàm dưới. C1 không có vùng da chi phối.
+Vị trí khám: mặt bên cổ
+Vùng cổ, giống như cổ áo.
+#10
+Vị trí khám: đỉnh vai
+Nền cổ đến ngay dưới xương đòn, và đỉnh vai. Ở phía trước, vùng này giáp với T2 vì C5 đến T1 đã di chuyển ra chi trên.
+Vị trí khám: mặt ngoài cánh tay
+Mặt ngoài cánh tay đến khuỷu.
+Vị trí khám: đầu búp ngón cái
+Mặt ngoài cẳng tay và ngón cái.
+Vị trí khám: đầu búp ngón trỏ hoặc ngón giữa
+Phần giữa bàn tay cùng ngón trỏ và ngón giữa, cả mặt trước và mặt sau.
+Vị trí khám: đầu búp ngón út
+Ngón nhẫn và ngón út, cùng bờ trong bàn tay và cổ tay.
+#20
+Vị trí khám: mặt trong khuỷu và cẳng tay
+Mặt trong cẳng tay và phần dưới cánh tay.
+Vị trí khám: nách
+Mặt trong phần trên cánh tay, nách, và dải da ngang mức góc ức.
+Mốc: núm vú
+Dải da chứa núm vú.
+Mốc: mức mỏm mũi kiếm
+Dải da ngang mức mỏm mũi kiếm.
+Mốc: rốn
+Dải da chứa rốn.
+#30
+Mốc: ngay trên vùng mu
+Dải thấp nhất ở mặt trước thân mình; phía sau bắt đầu từ đốt sống ngực cuối cùng.
+Vị trí khám: trên dây chằng bẹn
+Bẹn: da trên dây chằng bẹn và ngay trên khớp mu.
+Vị trí khám: mặt trước và mặt ngoài đùi
+Mặt trước và mặt ngoài phần trên đùi.
+Vị trí khám: mặt trong phần dưới đùi
+Mặt trước và mặt trong phần dưới đùi, và gối.
+Vị trí khám: bờ trong ngón chân cái
+Mặt trong cẳng chân và bàn chân đến bờ trong ngón chân cái.
+#40
+Vị trí khám: bờ trong ngón chân thứ hai
+Mặt ngoài và mặt trước cẳng chân, mu bàn chân và các ngón chân giữa.
+Vị trí khám: ngón chân út
+Bờ ngoài bàn chân, ngón chân út, gót và phần lớn phía ngoài gan chân.
+Vị trí khám: mặt sau đùi
+Dải da dọc mặt sau đùi và phần trên bắp chân.
+Vị trí khám: da trên nếp lằn mông
+Phần trong của mông và một phần cơ quan sinh dục ngoài.
+Vị trí khám: quanh hậu môn
+Vòng da quanh hậu môn, và đáy chậu.
+#50
+Vị trí khám: da cạnh hậu môn
+Vùng nhỏ cạnh hậu môn và trên đỉnh xương cụt.
+Thần kinh mắt (V1)
+Thần kinh sinh ba
+Trán, da đầu đến đỉnh đầu, mi trên và sống mũi: các thần kinh trên ổ mắt, trên ròng rọc, lệ, dưới ròng rọc và mũi ngoài.
+Thần kinh hàm trên (V2)
+Mi dưới, má, mặt bên mũi, môi trên và phần trước thái dương: các thần kinh dưới ổ mắt, gò má mặt và gò má thái dương.
+Thần kinh hàm dưới (V3)
+Môi dưới, cằm, da trên xương hàm dưới trừ góc hàm, phần trước loa tai và thái dương: các thần kinh cằm, miệng và tai thái dương.
+Thần kinh chẩm lớn
+#60
+C2, nhánh sau
+Phần sau da đầu đến đỉnh đầu. Thần kinh chẩm thứ ba (C3) chi phối phần trên của gáy ở bên dưới.
+Thần kinh chẩm nhỏ
+C2, C3; đám rối cổ
+Da đầu sau loa tai.
+Thần kinh tai lớn
+Da trên tuyến mang tai và góc hàm dưới, vùng chũm và phần dưới loa tai.
+Thần kinh ngang cổ
+Mặt trước và mặt bên cổ.
+Các thần kinh trên đòn
+#70
+C3, C4; đám rối cổ
+Nền cổ, vùng trên xương đòn, phần trên ngực và đỉnh vai.
+Nhánh sau của các thần kinh cổ
+Chủ yếu C3 đến C5, nhánh sau
+Vùng gáy gần đường giữa.
+Nhánh sau của các thần kinh ngực
+T1 đến T12, nhánh sau
+Da lưng ở hai bên đường giữa.
+Nhánh bì trước của các thần kinh gian sườn
+T2 đến T11, và T12 (dưới sườn)
+#80
+Mặt trước ngực và bụng.
+Nhánh bì ngoài của các thần kinh gian sườn
+Mặt bên ngực và bụng; phía sau, chúng đến tận vùng của các nhánh sau.
+Nhánh bì ngoài của T12 và của thần kinh chậu hạ vị
+T12, L1
+Phần trên ngoài của mông và vùng hông dưới mào chậu.
+Thần kinh chậu hạ vị, nhánh bì trước
+L1; đám rối thắt lưng
+Da phía trên xương mu.
+Thần kinh chậu bẹn
+#90
+Phần trên trong đùi, gốc dương vật và mặt trước bìu, hoặc gò mu và phần trước môi lớn.
+Thần kinh sinh dục đùi, nhánh đùi
+L1, L2; đám rối thắt lưng
+Vùng nhỏ trên tam giác đùi ngay dưới dây chằng bẹn.
+Các thần kinh mông bì trên
+L1 đến L3, nhánh sau
+Phần trên và giữa của mông.
+Các thần kinh mông bì giữa
+S1 đến S3, nhánh sau
+Phần trong của mông và da trên xương cùng.
+#100
+Thần kinh thẹn
+S2 đến S4; đám rối cùng
+Đáy chậu: da quanh hậu môn (các thần kinh trực tràng dưới) và cơ quan sinh dục ngoài (các thần kinh đáy chậu và thần kinh mu dương vật hoặc âm vật).
+Thần kinh bì cánh tay ngoài trên
+C5, C6; thần kinh nách
+Da trên phần dưới cơ delta. Mất cảm giác ở đây gợi ý tổn thương thần kinh nách.
+Thần kinh bì cánh tay ngoài dưới
+C5, C6; thần kinh quay
+Phần dưới mặt ngoài cánh tay.
+Thần kinh bì cánh tay sau
+#110
+C5 đến C8; thần kinh quay
+Mặt sau cánh tay đến mỏm khuỷu.
+Thần kinh gian sườn cánh tay
+T2; thần kinh gian sườn thứ hai
+Nách và mặt trong phần trên cánh tay. Nó dẫn truyền cơn đau do bệnh tim được cảm nhận ở cánh tay.
+Thần kinh bì cánh tay trong
+C8 đến T2; bó trong
+Mặt trong phần dưới cánh tay.
+Thần kinh bì cẳng tay ngoài
+C6, C7; thần kinh cơ bì
+#120
+Mặt ngoài cẳng tay đến cổ tay.
+Thần kinh bì cẳng tay trong
+C8, T1; bó trong
+Mặt trong cẳng tay đến cổ tay.
+Thần kinh bì cẳng tay sau
+Phần giữa mặt sau cẳng tay đến cổ tay.
+Thần kinh quay, nhánh nông
+C6 đến C8
+Phía ngoài mu bàn tay và mặt mu của ba ngón rưỡi phía ngoài đến đốt giữa. Khám tốt nhất ở kẽ ngón mu tay thứ nhất.
+Thần kinh giữa
+#130
+Phía ngoài gan tay và mặt gan của ba ngón rưỡi phía ngoài, cùng mặt mu của đầu các ngón đó. Khám tốt nhất ở đầu ngón trỏ.
+Thần kinh trụ
+C8, T1
+Phía trong bàn tay, cả mặt trước và mặt sau, với ngón út và nửa trong ngón nhẫn. Khám tốt nhất ở đầu ngón út.
+Thần kinh bì đùi ngoài
+L2, L3; đám rối thắt lưng
+Mặt ngoài đùi. Thần kinh bị chèn ép ở dây chằng bẹn gây chứng đau dị cảm đùi.
+Các nhánh bì trước của thần kinh đùi
+L2 đến L4; thần kinh đùi
+Mặt trước và mặt trong đùi đến gối.
+#140
+Nhánh bì của thần kinh bịt
+L2 đến L4; thần kinh bịt
+Phần giữa mặt trong đùi.
+Thần kinh bì đùi sau
+S1 đến S3; đám rối cùng
+Mặt sau đùi và hố khoeo; các nhánh mông bì dưới của nó chi phối phần dưới mông.
+Thần kinh hiển
+L3, L4; thần kinh đùi
+Mặt trong cẳng chân, và bờ trong bàn chân đến chỏm xương đốt bàn chân I.
+Thần kinh bì bắp chân ngoài
+#150
+L5 đến S2; thần kinh mác chung
+Phần trên mặt ngoài cẳng chân.
+Thần kinh bì bắp chân trong
+S1, S2; thần kinh chày
+Mặt sau bắp chân; nó hợp với một nhánh của thần kinh mác chung tạo thành thần kinh bắp chân.
+Thần kinh bắp chân
+S1, S2; thần kinh chày và thần kinh mác chung
+Phần dưới mặt ngoài cẳng chân, mắt cá ngoài, một phần gót và bờ ngoài bàn chân.
+Thần kinh mác nông
+L4 đến S1; thần kinh mác chung
+#160
+Phần dưới mặt trước cẳng chân, mu bàn chân và mu các ngón chân, trừ kẽ ngón thứ nhất.
+Thần kinh mác sâu
+L5; thần kinh mác chung
+Chỉ kẽ giữa ngón chân cái và ngón thứ hai.
+Thần kinh gan chân trong
+L4, L5; thần kinh chày
+Phía trong gan chân và mặt gan của ba ngón chân rưỡi phía trong.
+Thần kinh gan chân ngoài
+Phía ngoài gan chân và mặt gan của một ngón chân rưỡi phía ngoài.
+Các nhánh gót trong
+#170
+Gót và phần sau gan chân.
+Răng cối lớn hàm dưới trong ổ răng, cắt dọc qua chân gần và chân xa. Dây chằng nha chu, xê măng và mạch máu được vẽ dày hơn thực tế.
+Men răng
+Mô cứng nhất cơ thể, khoảng 96 % là khoáng chất. Men phủ thân răng và dày nhất ở các núm răng. Không có tế bào và thần kinh nên không thể tự sửa chữa.
+Ngà răng
+Tạo nên phần lớn răng. Các ống ngà nhỏ chứa nhánh bào tương của nguyên bào ngà nên ngà có cảm giác. Ngà mới có thể được tạo ra suốt đời.
+Buồng tủy
+Mô liên kết thưa có mạch máu, thần kinh và ở rìa là nguyên bào ngà. Sưng nề bên trong thành cứng gây đau răng.
+Ống tủy chân răng
+Tủy của chân răng. Mạch máu và thần kinh đi vào qua lỗ chóp răng.
+#180
+Xê măng
+Lớp mỏng giống xương phủ chân răng. Xê măng neo các sợi của dây chằng nha chu và dày nhất gần chóp răng.
+Dây chằng nha chu
+Các sợi collagen treo răng trong ổ răng (khớp cắm). Dây chằng giảm chấn khi cắn và nhận biết áp lực lên răng.
+Xương đặc của mỏm huyệt răng
+Các bản xương đặc ở mặt ngoài và lót ổ răng. Lớp lót này hiện trên phim X quang là lá cứng (lamina dura).
+Xương xốp của mỏm huyệt răng
+Các bè xương nằm giữa các bản xương đặc. Mỏm huyệt răng bị tiêu khi mất răng.
+Nướu răng
+Niêm mạc dính vào xương và cổ răng. Rãnh nướu nông nằm giữa bờ tự do của nướu và thân răng.
+#190
+Ống hàm dưới
+Ống trong xương hàm dưới chứa mạch và thần kinh huyệt răng dưới. Ống chạy sát ngay dưới chân các răng cối lớn.
+Động mạch huyệt răng dưới và các nhánh răng
+Nhánh của động mạch hàm trên. Các nhánh răng đi vào lỗ chóp răng.
+Tĩnh mạch huyệt răng dưới và các nhánh răng
+Đổ vào đám rối tĩnh mạch chân bướm.
+Thần kinh huyệt răng dưới và các nhánh răng
+Nhánh của thần kinh hàm dưới (V3). Nó chi phối mọi răng dưới cùng bên và được gây tê tại lỗ hàm dưới khi làm răng.
+Một tiểu phế quản tận cùng với chùm phế nang mà nó thông khí. Nửa bên phải được cắt mở. Mao mạch phủ gần như toàn bộ mỗi phế nang; ở đây chúng được vẽ thành lưới thưa.
+Thành tiểu phế quản tận và tiểu phế quản hô hấp
+#200
+Tiểu phế quản tận là đường dẫn khí đơn thuần cuối cùng. Nó chia thành các tiểu phế quản hô hấp đã có vài phế nang. Thành của chúng không có sụn và không có tuyến.
+Biểu mô tiểu phế quản
+Các tế bào thấp có lông chuyển cùng tế bào club. Ở đây không còn tế bào đài.
+Cơ trơn của tiểu phế quản
+Các bó xoắn ốc. Trong hen phế quản chúng co lại và làm hẹp đường thở vì không có sụn giữ cho mở.
+Ống phế nang, túi phế nang và phế nang
+Ống phế nang tận cùng bằng các túi, và thành của chúng chỉ gồm các lỗ mở vào phế nang. Thành rất mỏng cho oxy và carbon dioxide đi qua giữa không khí và máu.
+Mao mạch phổi
+Lưới quanh phế nang, nằm giữa các nhánh động mạch phổi và các tĩnh mạch phổi. Máu nhận oxy tại đây.
+Nhánh của động mạch phổi
+#210
+Mang máu nghèo oxy đến. Nó chạy và phân chia cùng đường dẫn khí.
+Nhánh đổ vào tĩnh mạch phổi
+Mang máu giàu oxy. Nó chạy ở rìa tiểu thùy, xa đường dẫn khí.
+Màng phổi tạng
+Lớp thanh mạc bọc phổi.
+Mô liên kết dưới màng phổi
+Chứa các mạch bạch huyết nông và liên tục với các vách giữa các tiểu thùy.
+Mạch bạch huyết
+Đám rối nông nằm dưới màng phổi, đám rối sâu đi theo đường dẫn khí. Không có mạch bạch huyết trong thành phế nang.
+Đại thực bào phế nang
+#220
+Di chuyển trên bề mặt phế nang và bắt giữ bụi cùng vi khuẩn.
+Tế bào phế nang típ II
+Tế bào tròn tạo surfactant, chất giữ cho phế nang không xẹp. Nó cũng thay thế các tế bào dẹt típ I tạo nên phần lớn bề mặt.
+Một tiểu thùy cổ điển: cột sáu cạnh quanh tĩnh mạch trung tâm. Phần trước được hạ thấp để thấy bên trong. Ở người, các vách giữa tiểu thùy mỏng hơn nhiều so với ở đây.
+Tế bào gan
+Các bè tế bào gan dày một tế bào, tỏa ra từ tĩnh mạch trung tâm như nan hoa. Chúng tạo mật và protein huyết tương, dự trữ glycogen, phân giải thuốc và độc chất.
+Tĩnh mạch trung tâm
+Thu máu của mọi mao mạch dạng xoang rồi đưa vào các tĩnh mạch gan. Tế bào quanh nó nhận ít oxy nhất và bị ảnh hưởng đầu tiên trong suy tim.
+Mao mạch dạng xoang của gan
+Các mao mạch rộng, dễ thấm giữa các bè. Chúng trộn máu tĩnh mạch cửa với động mạch gan và đưa về tĩnh mạch trung tâm.
+#230
+Vi quản mật
+Các kênh nhỏ giữa những tế bào gan kề nhau. Mật chảy trong đó ra phía ngoài, ngược chiều với máu.
+Đại thực bào hình sao (tế bào Kupffer)
+Đại thực bào ở thành mao mạch dạng xoang. Chúng loại bỏ vi khuẩn và hồng cầu già.
+Mô liên kết của khoảng cửa và các vách
+Mang mạch máu và ống mật ở các góc tiểu thùy. Mô này tăng nhiều trong xơ gan.
+Nhánh gian tiểu thùy của tĩnh mạch cửa
+Mạch lớn nhất của bộ ba cửa. Nó mang khoảng ba phần tư lượng máu của gan, giàu chất dinh dưỡng đã hấp thu.
+Nhánh gian tiểu thùy của động mạch gan
+Mạch nhỏ thành dày của bộ ba cửa, chứa máu giàu oxy.
+#240
+Ống mật gian tiểu thùy
+Thành phần thứ ba của bộ ba cửa. Nó nhận mật từ các vi quản và dẫn về các ống gan.
+Mạch bạch huyết
+Dẫn lưu bạch huyết hình thành trong khoang quanh mao mạch dạng xoang.
+Khối thành hỗng tràng. Mặt trước được cắt qua mọi lớp và qua hàng nhung mao đầu tiên. Tế bào, mạch máu và tế bào thần kinh được vẽ lớn hơn thực tế.
+Biểu mô nhung mao
+Một lớp tế bào hấp thu cao có vi nhung mao (bờ bàn chải).
+Tế bào đài
+Tạo chất nhầy bảo vệ bề mặt. Số lượng tăng dần về phía ruột già.
+Lớp đệm niêm mạc
+#250
+Mô liên kết thưa tạo lõi nhung mao, có mạch máu, lympho bào và tương bào.
+Tuyến ruột (hốc Lieberkühn)
+Các ống đơn giản giữa chân các nhung mao. Tế bào gốc gần đáy tuyến đổi mới toàn bộ biểu mô trong vài ngày.
+Tế bào Paneth
+Ở đáy các tuyến ruột. Chúng tiết lysozyme và defensin chống vi khuẩn.
+Mạch dưỡng chấp và mạch bạch huyết
+Mạch bạch huyết bịt đầu ở giữa mỗi nhung mao. Nó thu nhận mỡ hấp thu dưới dạng chylomicron.
+Động mạch
+Các nhánh của động mạch mạc treo tràng trên. Chúng tạo đám rối ở lớp dưới niêm mạc và cho một tiểu động mạch vào mỗi nhung mao.
+Tĩnh mạch
+#260
+Mang đường và acid amin đã hấp thu về tĩnh mạch cửa và gan.
+Mao mạch của nhung mao
+Lưới dày đặc ngay dưới biểu mô.
+Lớp cơ niêm
+Lớp cơ trơn mỏng, giới hạn sâu của niêm mạc. Nó làm nhung mao chuyển động.
+Lớp dưới niêm mạc
+Mô liên kết chắc có các mạch lớn hơn và đám rối dưới niêm mạc. Ở tá tràng còn chứa các tuyến tá tràng.
+Đám rối dưới niêm mạc (Meissner)
+Tế bào thần kinh điều khiển các tuyến và lưu lượng máu của niêm mạc.
+Lớp cơ vòng
+#270
+Lớp trong của tầng cơ. Khi co, nó làm hẹp lòng ruột.
+Đám rối cơ ruột (Auerbach)
+Nằm giữa hai lớp cơ; điều khiển nhu động. Nó không có ở đoạn hẹp trong bệnh Hirschsprung (ở ruột già).
+Lớp cơ dọc
+Lớp ngoài của tầng cơ. Khi co, nó làm ngắn ruột.
+Thanh mạc
+Phúc mạc tạng: trung biểu mô dẹt trên một ít mô liên kết.

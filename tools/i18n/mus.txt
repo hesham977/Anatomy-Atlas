@@ -1,0 +1,99 @@
+adductor brevis|المقربة القصيرة|短收肌|短内転筋|짧은모음근|लघु अभिवर्तनी पेशी|Cơ khép ngắn
+adductor longus|المقربة الطويلة|长收肌|長内転筋|긴모음근|दीर्घ अभिवर्तनी पेशी|Cơ khép dài
+adductor magnus|المقربة الكبيرة|大收肌|大内転筋|큰모음근|बृहत् अभिवर्तनी पेशी|Cơ khép lớn
+biceps femoris, long head|الرأس الطويل للعضلة ذات الرأسين الفخذية|股二头肌长头|大腿二頭筋長頭|넙다리두갈래근 긴갈래|बाइसेप्स फेमोरिस, दीर्घ शीर्ष|Cơ nhị đầu đùi, đầu dài
+biceps femoris, short head|الرأس القصير للعضلة ذات الرأسين الفخذية|股二头肌短头|大腿二頭筋短頭|넙다리두갈래근 짧은갈래|बाइसेप्स फेमोरिस, लघु शीर्ष|Cơ nhị đầu đùi, đầu ngắn
+extensor digitorum longus|باسطة الأصابع الطويلة|趾长伸肌|長趾伸筋|긴발가락폄근|एक्सटेंसर डिजिटोरम लॉन्गस|Cơ duỗi các ngón chân dài
+extensor hallucis longus|باسطة إبهام القدم الطويلة|𧿹长伸肌|長母趾伸筋|긴엄지폄근|एक्सटेंसर हैलुसिस लॉन्गस|Cơ duỗi ngón chân cái dài
+fibularis longus|الشظوية الطويلة|腓骨长肌|長腓骨筋|긴종아리근|फिब्युलेरिस लॉन्गस|Cơ mác dài
+fibularis brevis|الشظوية القصيرة|腓骨短肌|短腓骨筋|짧은종아리근|फिब्युलेरिस ब्रेविस|Cơ mác ngắn
+flexor digitorum longus|قابضة الأصابع الطويلة|趾长屈肌|長趾屈筋|긴발가락굽힘근|फ्लेक्सर डिजिटोरम लॉन्गस|Cơ gấp các ngón chân dài
+flexor hallucis longus|قابضة إبهام القدم الطويلة|𧿹长屈肌|長母趾屈筋|긴엄지굽힘근|फ्लेक्सर हैलुसिस लॉन्गस|Cơ gấp ngón chân cái dài
+gastrocnemius, lateral head|الرأس الوحشي لعضلة الساق (التوأمية)|腓肠肌外侧头|腓腹筋外側頭|장딴지근 가쪽갈래|गैस्ट्रोक्नेमियस, पार्श्व शीर्ष|Cơ bụng chân, đầu ngoài
+gastrocnemius, medial head|الرأس الإنسي لعضلة الساق (التوأمية)|腓肠肌内侧头|腓腹筋内側頭|장딴지근 안쪽갈래|गैस्ट्रोक्नेमियस, मध्य शीर्ष|Cơ bụng chân, đầu trong
+gluteus maximus|الألوية العظمى|臀大肌|大殿筋|큰볼기근|ग्लूटियस मैक्सिमस|Cơ mông lớn
+gluteus medius|الألوية الوسطى|臀中肌|中殿筋|중간볼기근|ग्लूटियस मीडियस|Cơ mông nhỡ
+gluteus minimus|الألوية الصغرى|臀小肌|小殿筋|작은볼기근|ग्लूटियस मिनिमस|Cơ mông bé
+gracilis|الرشيقة|股薄肌|薄筋|두덩정강근|ग्रेसिलिस|Cơ thon
+iliacus|الحرقفية|髂肌|腸骨筋|엉덩근|इलियाकस|Cơ chậu
+inferior gemellus|التوأمية السفلية|下孖肌|下双子筋|아래쌍동이근|अधो जेमेलस|Cơ sinh đôi dưới
+superior gemellus|التوأمية العلوية|上孖肌|上双子筋|위쌍동이근|ऊर्ध्व जेमेलस|Cơ sinh đôi trên
+obturator externus|السدادية الظاهرة|闭孔外肌|外閉鎖筋|바깥폐쇄근|बाह्य ऑब्ट्यूरेटर|Cơ bịt ngoài
+obturator internus|السدادية الباطنة|闭孔内肌|内閉鎖筋|속폐쇄근|आंतरिक ऑब्ट्यूरेटर|Cơ bịt trong
+pectineus|العانية (المشطية)|耻骨肌|恥骨筋|두덩근|पेक्टिनियस|Cơ lược
+piriformis|الكمثرية|梨状肌|梨状筋|궁둥구멍근|पिरिफॉर्मिस|Cơ hình lê
+plantaris|الأخمصية|跖肌|足底筋|장딴지빗근|प्लान्टेरिस|Cơ gan chân
+popliteus|المأبضية|腘肌|膝窩筋|오금근|पॉप्लिटियस|Cơ khoeo
+psoas major|القطنية (الأبسواس) الكبيرة|腰大肌|大腰筋|큰허리근|सोआस मेजर|Cơ thắt lưng lớn
+quadratus femoris|المربعة الفخذية|股方肌|大腿方形筋|넙다리네모근|क्वाड्रेटस फेमोरिस|Cơ vuông đùi
+rectus femoris|المستقيمة الفخذية|股直肌|大腿直筋|넙다리곧은근|रेक्टस फेमोरिस|Cơ thẳng đùi
+sartorius|الخياطية|缝匠肌|縫工筋|넙다리빗근|सार्टोरियस|Cơ may
+semimembranosus|نصف الغشائية|半膜肌|半膜様筋|반막근|सेमीमेम्ब्रेनोसस|Cơ bán màng
+semitendinosus|نصف الوترية|半腱肌|半腱様筋|반힘줄근|सेमीटेन्डिनोसस|Cơ bán gân
+soleus|النعلية|比目鱼肌|ヒラメ筋|가자미근|सोलियस|Cơ dép
+tensor fasciae latae|الموترة للفافة العريضة|阔筋膜张肌|大腿筋膜張筋|넙다리근막긴장근|टेंसर फैसिया लेटी|Cơ căng mạc đùi
+tibialis anterior|الظنبوبية الأمامية|胫骨前肌|前脛骨筋|앞정강근|अग्र टिबियालिस|Cơ chày trước
+tibialis posterior|الظنبوبية الخلفية|胫骨后肌|後脛骨筋|뒤정강근|पश्च टिबियालिस|Cơ chày sau
+vastus intermedius|المتسعة المتوسطة|股中间肌|中間広筋|중간넓은근|वास्टस इंटरमीडियस|Cơ rộng giữa
+vastus lateralis|المتسعة الوحشية|股外侧肌|外側広筋|가쪽넓은근|वास्टस लेटरलिस|Cơ rộng ngoài
+vastus medialis|المتسعة الإنسية|股内侧肌|内側広筋|안쪽넓은근|वास्टस मीडियालिस|Cơ rộng trong
+biceps brachii|ذات الرأسين العضدية|肱二头肌|上腕二頭筋|위팔두갈래근|बाइसेप्स ब्रैकाई|Cơ nhị đầu cánh tay
+short head of biceps brachii|الرأس القصير لذات الرأسين العضدية|肱二头肌短头|上腕二頭筋短頭|위팔두갈래근 짧은갈래|बाइसेप्स ब्रैकाई का लघु शीर्ष|Đầu ngắn cơ nhị đầu cánh tay
+coracobrachialis|الغرابية العضدية|喙肱肌|烏口腕筋|부리위팔근|कोराकोब्रैकियालिस|Cơ quạ cánh tay
+brachialis|العضدية|肱肌|上腕筋|위팔근|ब्रैकियालिस|Cơ cánh tay
+long head of triceps brachii|الرأس الطويل لثلاثية الرؤوس العضدية|肱三头肌长头|上腕三頭筋長頭|위팔세갈래근 긴갈래|ट्राइसेप्स ब्रैकाई का दीर्घ शीर्ष|Đầu dài cơ tam đầu cánh tay
+lateral head of triceps brachii|الرأس الوحشي لثلاثية الرؤوس العضدية|肱三头肌外侧头|上腕三頭筋外側頭|위팔세갈래근 가쪽갈래|ट्राइसेप्स ब्रैकाई का पार्श्व शीर्ष|Đầu ngoài cơ tam đầu cánh tay
+medial head of triceps brachii|الرأس الإنسي لثلاثية الرؤوس العضدية|肱三头肌内侧头|上腕三頭筋内側頭|위팔세갈래근 안쪽갈래|ट्राइसेप्स ब्रैकाई का मध्य शीर्ष|Đầu trong cơ tam đầu cánh tay
+deltoid|الدالية|三角肌|三角筋|어깨세모근|डेल्टॉइड|Cơ delta
+anconeus|المرفقية|肘肌|肘筋|팔꿈치근|एन्कोनियस|Cơ khuỷu
+brachioradialis|العضدية الكعبرية|肱桡肌|腕橈骨筋|위팔노근|ब्रैकियोरेडियालिस|Cơ cánh tay quay
+extensor carpi radialis longus|باسطة الرسغ الكعبرية الطويلة|桡侧腕长伸肌|長橈側手根伸筋|긴노쪽손목폄근|एक्सटेंसर कार्पी रेडियालिस लॉन्गस|Cơ duỗi cổ tay quay dài
+extensor carpi radialis brevis|باسطة الرسغ الكعبرية القصيرة|桡侧腕短伸肌|短橈側手根伸筋|짧은노쪽손목폄근|एक्सटेंसर कार्पी रेडियालिस ब्रेविस|Cơ duỗi cổ tay quay ngắn
+extensor digitorum|باسطة الأصابع|指伸肌|指伸筋|손가락폄근|एक्सटेंसर डिजिटोरम|Cơ duỗi các ngón tay
+extensor digiti minimi|باسطة الخنصر|小指伸肌|小指伸筋|새끼폄근|एक्सटेंसर डिजिटी मिनिमी|Cơ duỗi ngón tay út
+extensor carpi ulnaris|باسطة الرسغ الزندية|尺侧腕伸肌|尺側手根伸筋|자쪽손목폄근|एक्सटेंसर कार्पी अल्नारिस|Cơ duỗi cổ tay trụ
+supinator|الاستلقائية|旋后肌|回外筋|손뒤침근|सुपिनेटर|Cơ ngửa
+pronator teres|الكابة المدورة|旋前圆肌|円回内筋|원엎침근|प्रोनेटर टेरीज़|Cơ sấp tròn
+pronator quadratus|الكابة المربعة|旋前方肌|方形回内筋|네모엎침근|प्रोनेटर क्वाड्रेटस|Cơ sấp vuông
+flexor carpi radialis|قابضة الرسغ الكعبرية|桡侧腕屈肌|橈側手根屈筋|노쪽손목굽힘근|फ्लेक्सर कार्पी रेडियालिस|Cơ gấp cổ tay quay
+palmaris longus|الراحية الطويلة|掌长肌|長掌筋|긴손바닥근|पामेरिस लॉन्गस|Cơ gan tay dài
+flexor digitorum superficialis|قابضة الأصابع السطحية|指浅屈肌|浅指屈筋|얕은손가락굽힘근|फ्लेक्सर डिजिटोरम सुपरफिशियलिस|Cơ gấp các ngón tay nông
+flexor digitorum profundus|قابضة الأصابع العميقة|指深屈肌|深指屈筋|깊은손가락굽힘근|फ्लेक्सर डिजिटोरम प्रोफंडस|Cơ gấp các ngón tay sâu
+flexor carpi ulnaris|قابضة الرسغ الزندية|尺侧腕屈肌|尺側手根屈筋|자쪽손목굽힘근|फ्लेक्सर कार्पी अल्नारिस|Cơ gấp cổ tay trụ
+flexor pollicis longus|قابضة الإبهام الطويلة|拇长屈肌|長母指屈筋|긴엄지굽힘근(손)|फ्लेक्सर पोलिसिस लॉन्गस|Cơ gấp ngón tay cái dài
+abductor pollicis longus|مبعدة الإبهام الطويلة|拇长展肌|長母指外転筋|긴엄지벌림근|एब्डक्टर पोलिसिस लॉन्गस|Cơ dạng ngón tay cái dài
+extensor pollicis brevis|باسطة الإبهام القصيرة|拇短伸肌|短母指伸筋|짧은엄지폄근|एक्सटेंसर पोलिसिस ब्रेविस|Cơ duỗi ngón tay cái ngắn
+extensor pollicis longus|باسطة الإبهام الطويلة|拇长伸肌|長母指伸筋|긴엄지폄근(손)|एक्सटेंसर पोलिसिस लॉन्गस|Cơ duỗi ngón tay cái dài
+extensor indicis|باسطة السبابة|示指伸肌|示指伸筋|집게폄근|एक्सटेंसर इंडिसिस|Cơ duỗi ngón trỏ
+supraspinatus|فوق الشوكة|冈上肌|棘上筋|가시위근|सुप्रास्पाइनेटस|Cơ trên gai
+infraspinatus|تحت الشوكة|冈下肌|棘下筋|가시아래근|इन्फ्रास्पाइनेटस|Cơ dưới gai
+teres minor|المدورة الصغيرة|小圆肌|小円筋|작은원근|टेरीज़ माइनर|Cơ tròn bé
+teres major|المدورة الكبيرة|大圆肌|大円筋|큰원근|टेरीज़ मेजर|Cơ tròn lớn
+subscapularis|تحت الكتف|肩胛下肌|肩甲下筋|어깨밑근|सबस्कैपुलैरिस|Cơ dưới vai
+latissimus dorsi|العريضة الظهرية|背阔肌|広背筋|넓은등근|लैटिसिमस डोर्साई|Cơ lưng rộng
+pectoralis major|الصدرية الكبيرة|胸大肌|大胸筋|큰가슴근|पेक्टोरलिस मेजर|Cơ ngực lớn
+pectoralis minor|الصدرية الصغيرة|胸小肌|小胸筋|작은가슴근|पेक्टोरलिस माइनर|Cơ ngực bé
+serratus anterior|المنشارية الأمامية|前锯肌|前鋸筋|앞톱니근|सेराटस एंटीरियर|Cơ răng trước
+rhomboids|المعينيتان|菱形肌|菱形筋|마름근|रॉम्बॉइड पेशियाँ|Cơ trám
+trapezius|شبه المنحرفة|斜方肌|僧帽筋|등세모근|ट्रैपीज़ियस|Cơ thang
+levator scapulae|رافعة الكتف|肩胛提肌|肩甲挙筋|어깨올림근|लेवेटर स्कैपुली|Cơ nâng vai
+sternocleidomastoid|القصية الترقوية الخشائية|胸锁乳突肌|胸鎖乳突筋|목빗근|स्टर्नोक्लाइडोमास्टॉइड|Cơ ức đòn chũm
+anterior scalene|الأخمعية الأمامية|前斜角肌|前斜角筋|앞목갈비근|अग्र स्केलीन|Cơ bậc thang trước
+middle scalene|الأخمعية الوسطى|中斜角肌|中斜角筋|중간목갈비근|मध्य स्केलीन|Cơ bậc thang giữa
+posterior scalene|الأخمعية الخلفية|后斜角肌|後斜角筋|뒤목갈비근|पश्च स्केलीन|Cơ bậc thang sau
+sternothyroid|القصية الدرقية|胸骨甲状肌|胸骨甲状筋|복장방패근|स्टर्नोथायरॉइड|Cơ ức giáp
+thyrohyoid|الدرقية اللامية|甲状舌骨肌|甲状舌骨筋|방패목뿔근|थायरोहायॉइड|Cơ giáp móng
+masseter|الماضغة|咬肌|咬筋|깨물근|मैसेटर|Cơ cắn
+temporalis|الصدغية|颞肌|側頭筋|관자근|टेम्पोरलिस|Cơ thái dương
+lateral pterygoid|الجناحية الوحشية|翼外肌|外側翼突筋|가쪽날개근|पार्श्व टेरिगॉइड|Cơ chân bướm ngoài
+medial pterygoid|الجناحية الإنسية|翼内肌|内側翼突筋|안쪽날개근|मध्य टेरिगॉइड|Cơ chân bướm trong
+digastric|ذات البطنين|二腹肌|顎二腹筋|두힘살근|डाइगैस्ट्रिक|Cơ hai bụng
+superior pharyngeal constrictor|المضيقة البلعومية العلوية|咽上缩肌|上咽頭収縮筋|위인두수축근|ऊर्ध्व ग्रसनी संकोचक|Cơ khít hầu trên
+middle pharyngeal constrictor|المضيقة البلعومية الوسطى|咽中缩肌|中咽頭収縮筋|중간인두수축근|मध्य ग्रसनी संकोचक|Cơ khít hầu giữa
+inferior pharyngeal constrictor|المضيقة البلعومية السفلية|咽下缩肌|下咽頭収縮筋|아래인두수축근|अधो ग्रसनी संकोचक|Cơ khít hầu dưới
+rectus abdominis|المستقيمة البطنية|腹直肌|腹直筋|배곧은근|रेक्टस एब्डोमिनिस|Cơ thẳng bụng
+external oblique|المائلة البطنية الظاهرة|腹外斜肌|外腹斜筋|배바깥빗근|बाह्य तिर्यक पेशी|Cơ chéo bụng ngoài
+internal oblique|المائلة البطنية الباطنة|腹内斜肌|内腹斜筋|배속빗근|आंतरिक तिर्यक पेशी|Cơ chéo bụng trong
+transversus abdominis|المستعرضة البطنية|腹横肌|腹横筋|배가로근|ट्रांसवर्सस एब्डोमिनिस|Cơ ngang bụng
+quadratus lumborum|المربعة القطنية|腰方肌|腰方形筋|허리네모근|क्वाड्रेटस लम्बोरम|Cơ vuông thắt lưng
+ischiocavernosus|الإسكية الكهفية|坐骨海绵体肌|坐骨海綿体筋|궁둥해면체근|इस्कियोकैवर्नोसस|Cơ ngồi hang

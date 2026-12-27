@@ -1,0 +1,108 @@
+Abdominal aorta|Bauchaorta|Abdominal aort|Aorta addominale|Aorte abdominale|Aorta abdominal|Aorta abdominal|الأبهر البطني|腹主动脉|腹大動脈|배대동맥|उदर महाधमनी|Động mạch chủ bụng
+Anal canal|Analkanal|Anal kanal|Canale anale|Canal anal|Conducto anal|Canal anal|القناة الشرجية|肛管|肛門管|항문관|गुदा नाल|Ống hậu môn
+Arch of aorta|Aortenbogen|Aort kavsi|Arco aortico|Arc aortique|Arco aórtico|Arco da aorta|قوس الأبهر|主动脉弓|大動脈弓|대동맥활|महाधमनी चाप|Cung động mạch chủ
+Ascending aorta|Aufsteigende Aorta|Çıkan aort|Aorta ascendente|Aorte ascendante|Aorta ascendente|Aorta ascendente|الأبهر الصاعد|升主动脉|上行大動脈|오름대동맥|आरोही महाधमनी|Động mạch chủ lên
+Descending thoracic aorta|Absteigende Brustaorta|İnen torasik aort|Aorta toracica discendente|Aorte thoracique descendante|Aorta torácica descendente|Aorta torácica descendente|الأبهر الصدري النازل|胸主动脉降部|胸部下行大動脈|내림가슴대동맥|अवरोही वक्ष महाधमनी|Động mạch chủ ngực xuống
+Atlas (C1)|Atlas (C1)|Atlas (C1)|Atlante (C1)|Atlas (C1)|Atlas (C1)|Atlas (C1)|الفهقة (C1)|寰椎 (C1)|環椎 (C1)|고리뼈 (C1)|एटलस (C1)|Đốt đội (C1)
+Axis (C2)|Axis (C2)|Aksis (C2)|Epistrofeo (C2)|Axis (C2)|Axis (C2)|Áxis (C2)|المحورية (C2)|枢椎 (C2)|軸椎 (C2)|중쇠뼈 (C2)|एक्सिस (C2)|Đốt trục (C2)
+Azygos vein|Vena azygos|Azigos veni|Vena azygos|Veine azygos|Vena ácigos|Veia ázigo|الوريد الفرد|奇静脉|奇静脈|홀정맥|एज़ाइगस शिरा|Tĩnh mạch đơn
+Cauda equina|Cauda equina|Kauda ekuina|Cauda equina|Queue de cheval|Cola de caballo|Cauda equina|ذيل الفرس|马尾|馬尾|말총|कॉडा इक्वाइना|Chùm đuôi ngựa
+Colon|Kolon|Kolon|Colon|Côlon|Colon|Cólon|القولون|结肠|結腸|잘록창자|बृहदान्त्र (कोलन)|Đại tràng
+Corpus callosum|Balken (Corpus callosum)|Korpus kallozum|Corpo calloso|Corps calleux|Cuerpo calloso|Corpo caloso|الجسم الثفني|胼胝体|脳梁|뇌들보|कॉर्पस कैलोसम|Thể chai
+Duodenum|Duodenum|Duodenum|Duodeno|Duodénum|Duodeno|Duodeno|الاثنا عشري|十二指肠|十二指腸|샘창자|ग्रहणी|Tá tràng
+Esophagus|Speiseröhre|Özofagus|Esofago|Œsophage|Esófago|Esôfago|المريء|食管|食道|식도|ग्रासनली|Thực quản
+Female urethra|Weibliche Harnröhre|Kadın üretrası|Uretra femminile|Urètre féminin|Uretra femenina|Uretra feminina|إحليل الأنثى|女性尿道|女性尿道|여자요도|स्त्री मूत्रमार्ग|Niệu đạo nữ
+Fourth ventricle|Vierter Ventrikel|Dördüncü ventrikül|Quarto ventricolo|Quatrième ventricule|Cuarto ventrículo|Quarto ventrículo|البطين الرابع|第四脑室|第四脳室|넷째뇌실|चतुर्थ निलय|Não thất bốn
+Third ventricle|Dritter Ventrikel|Üçüncü ventrikül|Terzo ventricolo|Troisième ventricule|Tercer ventrículo|Terceiro ventrículo|البطين الثالث|第三脑室|第三脳室|셋째뇌실|तृतीय निलय|Não thất ba
+Gallbladder|Gallenblase|Safra kesesi|Colecisti|Vésicule biliaire|Vesícula biliar|Vesícula biliar|المرارة|胆囊|胆嚢|쓸개|पित्ताशय|Túi mật
+Inferior vena cava|Untere Hohlvene|İnferior vena kava|Vena cava inferiore|Veine cave inférieure|Vena cava inferior|Veia cava inferior|الوريد الأجوف السفلي|下腔静脉|下大静脈|아래대정맥|अधो महाशिरा|Tĩnh mạch chủ dưới
+Superior vena cava|Obere Hohlvene|Süperior vena kava|Vena cava superiore|Veine cave supérieure|Vena cava superior|Veia cava superior|الوريد الأجوف العلوي|上腔静脉|上大静脈|위대정맥|ऊर्ध्व महाशिरा|Tĩnh mạch chủ trên
+Liver|Leber|Karaciğer|Fegato|Foie|Hígado|Fígado|الكبد|肝|肝臓|간|यकृत|Gan
+Mandible|Unterkiefer|Mandibula|Mandibola|Mandibule|Mandíbula|Mandíbula|الفك السفلي|下颌骨|下顎骨|아래턱뼈|अधोहनु|Xương hàm dưới
+Medulla oblongata|Verlängertes Mark|Medulla oblongata|Midollo allungato|Moelle allongée|Bulbo raquídeo|Bulbo|النخاع المستطيل|延髓|延髄|숨뇌|मेडुला ऑब्लॉन्गाटा|Hành não
+Midbrain|Mittelhirn|Orta beyin|Mesencefalo|Mésencéphale|Mesencéfalo|Mesencéfalo|الدماغ المتوسط|中脑|中脳|중간뇌|मध्यमस्तिष्क|Trung não
+Pons|Brücke (Pons)|Pons|Ponte|Pont|Puente|Ponte|الجسر|脑桥|橋|다리뇌|पोंस|Cầu não
+Pancreas|Bauchspeicheldrüse|Pankreas|Pancreas|Pancréas|Páncreas|Pâncreas|البنكرياس|胰|膵臓|이자|अग्न्याशय|Tụy
+Portal and splenic veins|Pfortader und Milzvene|Portal ve splenik venler|Vene porta e splenica|Veines porte et splénique|Venas porta y esplénica|Veias porta e esplênica|الوريدان البابي والطحالي|门静脉和脾静脉|門脈と脾静脈|문맥과 지라정맥|पोर्टल एवं प्लीहा शिराएँ|Tĩnh mạch cửa và tĩnh mạch lách
+Prostate|Prostata|Prostat|Prostata|Prostate|Próstata|Próstata|البروستاتة|前列腺|前立腺|전립샘|प्रोस्टेट|Tuyến tiền liệt
+Pulmonary trunk|Truncus pulmonalis|Pulmoner trunkus|Tronco polmonare|Tronc pulmonaire|Tronco pulmonar|Tronco pulmonar|الجذع الرئوي|肺动脉干|肺動脈幹|허파동맥줄기|फुफ्फुस स्तंभ|Thân động mạch phổi
+Rectum|Rektum|Rektum|Retto|Rectum|Recto|Reto|المستقيم|直肠|直腸|곧창자|मलाशय|Trực tràng
+Sacrum and coccyx|Kreuzbein und Steißbein|Sakrum ve koksiks|Sacro e coccige|Sacrum et coccyx|Sacro y cóccix|Sacro e cóccix|العجز والعصعص|骶骨和尾骨|仙骨と尾骨|엉치뼈와 꼬리뼈|त्रिकास्थि एवं अनुत्रिक|Xương cùng và xương cụt
+Skull|Schädel|Kafatası|Cranio|Crâne|Cráneo|Crânio|الجمجمة|颅骨|頭蓋骨|머리뼈|कपाल|Xương sọ
+Small intestine|Dünndarm|İnce bağırsak|Intestino tenue|Intestin grêle|Intestino delgado|Intestino delgado|الأمعاء الدقيقة|小肠|小腸|작은창자|छोटी आँत|Ruột non
+Spinal cord|Rückenmark|Omurilik|Midollo spinale|Moelle spinale|Médula espinal|Medula espinal|النخاع الشوكي|脊髓|脊髄|척수|मेरुरज्जु|Tủy sống
+Spleen|Milz|Dalak|Milza|Rate|Bazo|Baço|الطحال|脾|脾臓|지라|प्लीहा|Lách
+Sternum|Brustbein|Sternum|Sterno|Sternum|Esternón|Esterno|القص|胸骨|胸骨|복장뼈|उरोस्थि|Xương ức
+Stomach|Magen|Mide|Stomaco|Estomac|Estómago|Estômago|المعدة|胃|胃|위|आमाशय|Dạ dày
+Thyroid gland|Schilddrüse|Tiroid bezi|Ghiandola tiroide|Glande thyroïde|Glándula tiroides|Glândula tireoide|الغدة الدرقية|甲状腺|甲状腺|갑상샘|थायरॉइड ग्रंथि|Tuyến giáp
+Trachea|Luftröhre|Trakea|Trachea|Trachée|Tráquea|Traqueia|الرغامى|气管|気管|기관|श्वासनली|Khí quản
+Urinary bladder|Harnblase|Mesane|Vescica urinaria|Vessie|Vejiga urinaria|Bexiga urinária|المثانة|膀胱|膀胱|방광|मूत्राशय|Bàng quang
+Uterus|Gebärmutter|Uterus|Utero|Utérus|Útero|Útero|الرحم|子宫|子宮|자궁|गर्भाशय|Tử cung
+Vagina|Vagina|Vajina|Vagina|Vagin|Vagina|Vagina|المهبل|阴道|腟|질|योनि|Âm đạo
+ovary|Eierstock|Over|Ovaio|Ovaire|Ovario|Ovário|المبيض|卵巢|卵巣|난소|अंडाशय|Buồng trứng
+amygdaloid body|Mandelkern|Amigdala|Amigdala|Corps amygdaloïde|Cuerpo amigdalino|Corpo amigdaloide|اللوزة الدماغية|杏仁体|扁桃体|편도체|एमिग्डाला|Thể hạnh nhân
+anterior cruciate ligament|Vorderes Kreuzband|Ön çapraz bağ|Legamento crociato anteriore|Ligament croisé antérieur|Ligamento cruzado anterior|Ligamento cruzado anterior|الرباط المتصالب الأمامي|前交叉韧带|前十字靱帯|앞십자인대|अग्र क्रूसिएट स्नायु|Dây chằng chéo trước
+posterior cruciate ligament|Hinteres Kreuzband|Arka çapraz bağ|Legamento crociato posteriore|Ligament croisé postérieur|Ligamento cruzado posterior|Ligamento cruzado posterior|الرباط المتصالب الخلفي|后交叉韧带|後十字靱帯|뒤십자인대|पश्च क्रूसिएट स्नायु|Dây chằng chéo sau
+fibular collateral ligament|Außenband des Knies|Fibular kollateral bağ|Legamento collaterale fibulare|Ligament collatéral fibulaire|Ligamento colateral fibular|Ligamento colateral fibular|الرباط الجانبي الشظوي|腓侧副韧带|外側側副靱帯|종아리쪽곁인대|फिब्युलर कोलैटरल स्नायु|Dây chằng bên mác
+tibial collateral ligament|Innenband des Knies|Tibial kollateral bağ|Legamento collaterale tibiale|Ligament collatéral tibial|Ligamento colateral tibial|Ligamento colateral tibial|الرباط الجانبي الظنبوبي|胫侧副韧带|内側側副靱帯|정강쪽곁인대|टिबियल कोलैटरल स्नायु|Dây chằng bên chày
+atrium|Vorhof|Atriyum|Atrio|Atrium|Aurícula|Átrio|الأذين|心房|心房|심방|अलिंद|Tâm nhĩ
+ventricle|Herzkammer|Ventrikül|Ventricolo|Ventricule|Ventrículo|Ventrículo|بطين القلب|心室|心室|심실|निलय (हृदय)|Tâm thất
+lateral ventricle|Seitenventrikel|Lateral ventrikül|Ventricolo laterale|Ventricule latéral|Ventrículo lateral|Ventrículo lateral|البطين الجانبي|侧脑室|側脳室|가쪽뇌실|पार्श्व निलय|Não thất bên
+calcaneus|Fersenbein|Kalkaneus|Calcagno|Calcanéus|Calcáneo|Calcâneo|العقب|跟骨|踵骨|발꿈치뼈|कैल्केनियस|Xương gót
+capitate|Kopfbein|Kapitat kemik|Capitato|Capitatum|Hueso grande|Capitato|العظم الكبير|头状骨|有頭骨|알머리뼈|कैपिटेट|Xương cả
+hamate|Hakenbein|Hamat kemik|Uncinato|Hamatum|Hueso ganchoso|Hamato|العظم الكلابي|钩骨|有鈎骨|갈고리뼈|हैमेट|Xương móc
+lunate|Mondbein|Lunat kemik|Semilunare|Lunatum|Hueso semilunar|Semilunar|العظم الهلالي|月骨|月状骨|반달뼈|ल्यूनेट|Xương nguyệt
+pisiform|Erbsenbein|Pisiform kemik|Pisiforme|Pisiforme|Hueso pisiforme|Pisiforme|العظم الحمصي|豌豆骨|豆状骨|콩알뼈|पिसिफॉर्म|Xương đậu
+scaphoid|Kahnbein der Hand|Skafoid kemik|Scafoide|Scaphoïde|Hueso escafoides|Escafoide|العظم الزورقي لليد|手舟骨|舟状骨(手)|손배뼈|स्कैफॉइड|Xương thuyền
+trapezium|Großes Vieleckbein|Trapezium|Trapezio (osso)|Trapèze (os)|Hueso trapecio|Trapézio (osso)|العظم المربعي|大多角骨|大菱形骨|큰마름뼈|ट्रैपीज़ियम|Xương thang
+trapezoid|Kleines Vieleckbein|Trapezoid kemik|Trapezoide|Trapézoïde|Hueso trapezoide|Trapezoide|العظم المنحرفي|小多角骨|小菱形骨|작은마름뼈|ट्रैपेज़ॉइड|Xương thê
+triquetrum|Dreiecksbein|Triquetrum|Piramidale|Triquétrum|Hueso piramidal|Piramidal|العظم المثلثي|三角骨|三角骨|세모뼈|ट्राइक्वेट्रम|Xương tháp
+caudate nucleus|Nucleus caudatus|Kaudat nükleus|Nucleo caudato|Noyau caudé|Núcleo caudado|Núcleo caudado|النواة المذنبة|尾状核|尾状核|꼬리핵|कॉडेट न्यूक्लियस|Nhân đuôi
+putamen|Putamen|Putamen|Putamen|Putamen|Putamen|Putame|البطامة|壳核|被殻|조가비핵|पुटामेन|Nhân bèo sẫm
+globus pallidus|Globus pallidus|Globus pallidus|Globo pallido|Globus pallidus|Globo pálido|Globo pálido|الكرة الشاحبة|苍白球|淡蒼球|창백핵|ग्लोबस पैलिडस|Cầu nhạt
+nucleus accumbens|Nucleus accumbens|Nükleus akumbens|Nucleus accumbens|Noyau accumbens|Núcleo accumbens|Núcleo accumbens|النواة المتكئة|伏隔核|側坐核|기댐핵|न्यूक्लियस एक्यूम्बेन्स|Nhân cạp
+thalamus|Thalamus|Talamus|Talamo|Thalamus|Tálamo|Tálamo|المهاد|丘脑|視床|시상|थैलेमस|Đồi thị
+ventral diencephalon|Ventrales Zwischenhirn|Ventral diensefalon|Diencefalo ventrale|Diencéphale ventral|Diencéfalo ventral|Diencéfalo ventral|الدماغ البيني البطني|腹侧间脑|腹側間脳|배쪽사이뇌|अधर डाइएन्सेफैलॉन|Gian não bụng
+hippocampus|Hippocampus|Hipokampus|Ippocampo|Hippocampe|Hipocampo|Hipocampo|الحصين|海马|海馬|해마|हिप्पोकैम्पस|Hồi hải mã
+cerebral cortex|Großhirnrinde|Serebral korteks|Corteccia cerebrale|Cortex cérébral|Corteza cerebral|Córtex cerebral|القشرة المخية|大脑皮质|大脳皮質|대뇌겉질|प्रमस्तिष्क वल्कुट|Vỏ đại não
+cerebral white matter|Weiße Substanz des Großhirns|Serebral beyaz madde|Sostanza bianca cerebrale|Substance blanche cérébrale|Sustancia blanca cerebral|Substância branca cerebral|المادة البيضاء المخية|大脑白质|大脳白質|대뇌백색질|प्रमस्तिष्क श्वेत पदार्थ|Chất trắng đại não
+half of cerebellum|Kleinhirnhälfte|Serebellum yarısı|Metà del cervelletto|Moitié du cervelet|Mitad del cerebelo|Metade do cerebelo|نصف المخيخ|小脑半侧|小脳(半側)|소뇌 반쪽|अनुमस्तिष्क का आधा भाग|Nửa tiểu não
+clavicle|Schlüsselbein|Klavikula|Clavicola|Clavicule|Clavícula|Clavícula|الترقوة|锁骨|鎖骨|빗장뼈|हँसली|Xương đòn
+scapula|Schulterblatt|Skapula|Scapola|Scapula|Escápula|Escápula|لوح الكتف|肩胛骨|肩甲骨|어깨뼈|स्कंधास्थि|Xương vai
+humerus|Oberarmknochen|Humerus|Omero|Humérus|Húmero|Úmero|العضد|肱骨|上腕骨|위팔뼈|ह्यूमरस|Xương cánh tay
+radius|Speiche|Radius|Radio|Radius|Radio|Rádio|الكعبرة|桡骨|橈骨|노뼈|रेडियस|Xương quay
+ulna|Elle|Ulna|Ulna|Ulna|Cúbito|Ulna|الزند|尺骨|尺骨|자뼈|अल्ना|Xương trụ
+hip bone|Hüftbein|Kalça kemiği|Osso dell'anca|Os coxal|Hueso coxal|Osso do quadril|عظم الورك|髋骨|寛骨|볼기뼈|नितंबास्थि|Xương chậu
+femur|Oberschenkelknochen|Femur|Femore|Fémur|Fémur|Fêmur|الفخذ (عظم)|股骨|大腿骨|넙다리뼈|फीमर|Xương đùi
+patella|Kniescheibe|Patella|Rotula|Patella|Rótula|Patela|الرضفة|髌骨|膝蓋骨|무릎뼈|पटेला|Xương bánh chè
+tibia|Schienbein|Tibia|Tibia|Tibia|Tibia|Tíbia|الظنبوب|胫骨|脛骨|정강뼈|टिबिया|Xương chày
+fibula|Wadenbein|Fibula|Fibula|Fibula|Peroné|Fíbula|الشظية|腓骨|腓骨|종아리뼈|फिब्युला|Xương mác
+talus|Sprungbein|Talus|Talo|Talus|Astrágalo|Tálus|الكاحل|距骨|距骨|목말뼈|टैलस|Xương sên
+navicular bone|Kahnbein des Fußes|Naviküler kemik|Osso navicolare|Os naviculaire|Hueso navicular|Osso navicular|العظم الزورقي للقدم|足舟骨|舟状骨(足)|발배뼈|नैविक्युलर अस्थि|Xương ghe
+cuboid bone|Würfelbein|Küboid kemik|Osso cuboide|Os cuboïde|Hueso cuboides|Osso cuboide|العظم النردي|骰骨|立方骨|입방뼈|क्यूबॉइड अस्थि|Xương hộp
+medial cuneiform bone|Mediales Keilbein|Medial küneiform kemik|Osso cuneiforme mediale|Os cunéiforme médial|Hueso cuneiforme medial|Osso cuneiforme medial|العظم الإسفيني الإنسي|内侧楔骨|内側楔状骨|안쪽쐐기뼈|मध्य क्यूनिफॉर्म|Xương chêm trong
+intermediate cuneiform bone|Mittleres Keilbein|İntermediyer küneiform kemik|Osso cuneiforme intermedio|Os cunéiforme intermédiaire|Hueso cuneiforme intermedio|Osso cuneiforme intermédio|العظم الإسفيني المتوسط|中间楔骨|中間楔状骨|중간쐐기뼈|मध्यवर्ती क्यूनिफॉर्म|Xương chêm giữa
+lateral cuneiform bone|Laterales Keilbein|Lateral küneiform kemik|Osso cuneiforme laterale|Os cunéiforme latéral|Hueso cuneiforme lateral|Osso cuneiforme lateral|العظم الإسفيني الوحشي|外侧楔骨|外側楔状骨|가쪽쐐기뼈|पार्श्व क्यूनिफॉर्म|Xương chêm ngoài
+kidney|Niere|Böbrek|Rene|Rein|Riñón|Rim|الكلية|肾|腎臓|콩팥|वृक्क|Thận
+pulmonary artery|Lungenarterie|Pulmoner arter|Arteria polmonare|Artère pulmonaire|Arteria pulmonar|Artéria pulmonar|الشريان الرئوي|肺动脉|肺動脈|허파동맥|फुफ्फुस धमनी|Động mạch phổi
+deep back muscles|Tiefe Rückenmuskeln|Derin sırt kasları|Muscoli profondi del dorso|Muscles profonds du dos|Músculos profundos de la espalda|Músculos profundos do dorso|عضلات الظهر العميقة|背深层肌|固有背筋|깊은등근육|गहरी पृष्ठ पेशियाँ|Các cơ sâu của lưng
+prevertebral muscles|Prävertebrale Muskeln|Prevertebral kaslar|Muscoli prevertebrali|Muscles prévertébraux|Músculos prevertebrales|Músculos pré-vertebrais|العضلات أمام الفقرات|椎前肌|椎前筋|척추앞근육|प्रीवर्टिब्रल पेशियाँ|Các cơ trước sống
+Tongue|Zunge|Dil|Lingua|Langue|Lengua|Língua|اللسان|舌|舌|혀|जीभ|Lưỡi
+Diaphragm|Zwerchfell|Diyafram|Diaframma|Diaphragme|Diafragma|Diafragma|الحجاب الحاجز|膈|横隔膜|가로막|मध्यपट (डायाफ्राम)|Cơ hoành
+common origin of the superficial flexors|Gemeinsamer Ursprung der oberflächlichen Beuger|Yüzeyel fleksörlerin ortak başlangıcı|Origine comune dei flessori superficiali|Origine commune des fléchisseurs superficiels|Origen común de los flexores superficiales|Origem comum dos flexores superficiais|المنشأ المشترك للقابضات السطحية|浅层屈肌总起点|浅層屈筋の共同起始|얕은굽힘근 공통이는곳|सतही फ्लेक्सर का साझा उद्गम|Nguyên ủy chung các cơ gấp nông
+Pericardium|Herzbeutel|Perikard|Pericardio|Péricarde|Pericardio|Pericárdio|التامور|心包|心膜|심장막|पेरिकार्डियम|Màng ngoài tim
+Larynx|Kehlkopf|Larinks|Laringe|Larynx|Laringe|Laringe|الحنجرة|喉|喉頭|후두|स्वरयंत्र|Thanh quản
+Bronchi|Bronchien|Bronşlar|Bronchi|Bronches|Bronquios|Brônquios|القصبات|支气管|気管支|기관지|श्वसनी|Phế quản
+Pulmonary veins|Lungenvenen|Pulmoner venler|Vene polmonari|Veines pulmonaires|Venas pulmonares|Veias pulmonares|الأوردة الرئوية|肺静脉|肺静脈|허파정맥|फुफ्फुस शिराएँ|Các tĩnh mạch phổi
+Brachiocephalic veins|Venae brachiocephalicae|Brakiyosefalik venler|Vene brachiocefaliche|Veines brachiocéphaliques|Venas braquiocefálicas|Veias braquiocefálicas|الوريدان العضديان الرأسيان|头臂静脉|腕頭静脈|팔머리정맥|ब्रैकियोसेफेलिक शिराएँ|Tĩnh mạch cánh tay đầu
+Superior mesenteric vein|Vena mesenterica superior|Süperior mezenterik ven|Vena mesenterica superiore|Veine mésentérique supérieure|Vena mesentérica superior|Veia mesentérica superior|الوريد المساريقي العلوي|肠系膜上静脉|上腸間膜静脈|위창자간막정맥|ऊर्ध्व मेसेन्टेरिक शिरा|Tĩnh mạch mạc treo tràng trên
+renal vein|Nierenvene|Renal ven|Vena renale|Veine rénale|Vena renal|Veia renal|الوريد الكلوي|肾静脉|腎静脈|콩팥정맥|वृक्क शिरा|Tĩnh mạch thận
+subclavian vein|Vena subclavia|Subklavyen ven|Vena succlavia|Veine subclavière|Vena subclavia|Veia subclávia|الوريد تحت الترقوة|锁骨下静脉|鎖骨下静脈|빗장밑정맥|सबक्लेवियन शिरा|Tĩnh mạch dưới đòn
+internal jugular vein|Vena jugularis interna|İnternal juguler ven|Vena giugulare interna|Veine jugulaire interne|Vena yugular interna|Veia jugular interna|الوريد الوداجي الباطن|颈内静脉|内頸静脈|속목정맥|आंतरिक जुगुलर शिरा|Tĩnh mạch cảnh trong
+costal cartilages|Rippenknorpel|Kosta kıkırdakları|Cartilagini costali|Cartilages costaux|Cartílagos costales|Cartilagens costais|الغضاريف الضلعية|肋软骨|肋軟骨|갈비연골|पर्शुका उपास्थि|Các sụn sườn
+Intervertebral discs|Bandscheiben|İntervertebral diskler|Dischi intervertebrali|Disques intervertébraux|Discos intervertebrales|Discos intervertebrais|الأقراص بين الفقرات|椎间盘|椎間板|척추사이원반|अंतराकशेरुक डिस्क|Các đĩa gian đốt sống
+Seminal glands|Bläschendrüsen|Seminal bezler|Vescicole seminali|Glandes séminales|Glándulas seminales|Glândulas seminais|الحويصلتان المنويتان|精囊|精嚢|정낭|शुक्राशय|Túi tinh
+Testes|Hoden|Testisler|Testicoli|Testicules|Testículos|Testículos|الخصيتان|睾丸|精巣|고환|वृषण|Tinh hoàn
+Corpora cavernosa of penis|Schwellkörper des Penis|Penis korpus kavernozumları|Corpi cavernosi del pene|Corps caverneux du pénis|Cuerpos cavernosos del pene|Corpos cavernosos do pênis|الجسمان الكهفيان للقضيب|阴茎海绵体|陰茎海綿体|음경해면체|लिंग के कॉर्पोरा कैवर्नोसा|Vật hang dương vật
+Corpus spongiosum of penis|Harnröhrenschwellkörper|Penis korpus spongiozumu|Corpo spongioso del pene|Corps spongieux du pénis|Cuerpo esponjoso del pene|Corpo esponjoso do pênis|الجسم الإسفنجي للقضيب|尿道海绵体|尿道海綿体|요도해면체|लिंग का कॉर्पस स्पॉन्जियोसम|Vật xốp dương vật
+Pelvic diaphragm|Beckenboden (Diaphragma pelvis)|Pelvik diyafram|Diaframma pelvico|Diaphragme pelvien|Diafragma pélvico|Diafragma da pelve|الحجاب الحوضي|盆膈|骨盤隔膜|골반가로막|श्रोणि डायाफ्राम|Hoành chậu hông
