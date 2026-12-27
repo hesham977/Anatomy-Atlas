@@ -1,8 +1,8 @@
 /* The study card and the names under the pointer.
    Bones: the named bony points light up on the bone under the pointer and give their names; the card lists them.
    Muscles: origin, insertion, nerve and action, and the places of origin and insertion marked on the bones. */
-import { t } from './i18n.js?v=ui92';
-import * as nm from './namemode.js?v=ui92';
+import { t } from './i18n.js?v=ui93';
+import * as nm from './namemode.js?v=ui93';
 let C, svg, MUS = null, LMK = {}, loading = null, bone = null, pts = [], due = 0, queue = null, hot = null, pin = null, lmOn = null, ov = null, card = 0;
 const $ = (s) => document.querySelector(s), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bare = (n) => n.toLowerCase().replace(/ \((left|right|half)\)/g, '').replace(/\b(left|right)\b\s*/g, '').replace(/\s+/g, ' ').trim();

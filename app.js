@@ -5,17 +5,17 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui92';
-import * as sec from './brainsec.js?v=ui92';
-import { TRACTS, card } from './tracts.js?v=ui92';
-import * as xsec from './cordsec.js?v=ui92';
-import * as figs from './neurofig.js?v=ui92';
-import * as net from './net.js?v=ui92';
-import * as names3 from './names3d.js?v=ui92';
-import * as les from './lessons.js?v=ui92';
-import * as nm from './namemode.js?v=ui92';
-import * as study from './study.js?v=ui92';
-import { unpack } from './meshz.js?v=ui92';
+import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui93';
+import * as sec from './brainsec.js?v=ui93';
+import { TRACTS, card } from './tracts.js?v=ui93';
+import * as xsec from './cordsec.js?v=ui93';
+import * as figs from './neurofig.js?v=ui93';
+import * as net from './net.js?v=ui93';
+import * as names3 from './names3d.js?v=ui93';
+import * as les from './lessons.js?v=ui93';
+import * as nm from './namemode.js?v=ui93';
+import * as study from './study.js?v=ui93';
+import { unpack } from './meshz.js?v=ui93';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -1239,7 +1239,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
 $('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui92').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui93').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1295,8 +1295,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui92').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui92').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui93').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui93').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1309,10 +1309,10 @@ $('#tabRad').onclick = () => { const u = 'https://hesham977.github.io/Virtual-Ra
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 // Real body sections (Visible Human Male photographs with CT), loaded on first use
-let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui92').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui93').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
 $('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
 // skin maps and enlarged models share one small stage
-let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui92'), import('./skinmap.js?v=ui92'), import('./models3d.js?v=ui92')]).then(([st, sk, md]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui93'), import('./skinmap.js?v=ui93'), import('./models3d.js?v=ui93')]).then(([st, sk, md]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
 $('#skinBtn').onclick = () => stLoad().then((m) => m.skin()).catch(showError); $('#modBtn').onclick = () => stLoad().then((m) => m.model()).catch(showError);
 const stHash = () => { const m = /^#(skin|model)=([a-z0-9]+)$/.exec(location.hash); if (m) stLoad().then((x) => x[m[1]](m[2])).catch(showError); }; addEventListener('hashchange', stHash); stHash();
 if (location.protocol === 'app:') $('#secBtn').remove(); else { const secHash = () => { if (/^#section=/.test(location.hash)) secLoad().catch(showError); }; addEventListener('hashchange', secHash); secHash(); }

@@ -1,8 +1,8 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui92';
-import { t, dn } from './i18n.js?v=ui92';
+import { json, bytes } from './net.js?v=ui93';
+import { t, dn } from './i18n.js?v=ui93';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
@@ -135,14 +135,16 @@ function paint() {
 }
 function side(v, D) { g.font = '700 14px system-ui,sans-serif'; g.fillStyle = 'rgba(255,255,255,.72)'; g.textAlign = 'center'; g.textBaseline = 'middle'; const m = names && v.W > 700 ? 226 : 16, [l, r, u, d] = { a: ['R', 'L', 'A', 'P'], c: ['R', 'L', 'S', 'I'], s: ['A', 'P', 'S', 'I'] }[P]; g.fillText(l, m, v.H / 2); g.fillText(r, v.W - m, v.H / 2); g.fillText(u, v.W / 2, 13); g.fillText(d, v.W / 2, v.H - 12); }
 let hits = [];
+// when there is no room for every name, organs and vessels keep theirs before muscles and bones: a small organ (the ovary) must not lose its name to a large muscle
+const ORG = /ovary|uter|vagina|urethra|test[ei]s|seminal|prostate|penis|bladder|kidney|suprarenal|adrenal|liver|stomach|pancreas|spleen|duoden|intestine|colon|flexure|caecum|append|rectum|anal canal|esophagus|trachea|larynx|thyroid|gland|thymus|lung|bronch|heart|atrium|ventricle|aort|vena cava|vein|arter|pulmonary|spinal cord|cauda|tongue|eye|nerve|midbrain|pons|medulla|callosum|thalam|caudate|putamen|pallid|hippocamp|amygdal|accumbens|cerebell/i, organ = (id) => ORG.test(L()[id].n) ? 1 : 0;
 function tags(v, S, k) {
   hits = []; const A = [[], []], small = v.W < 700, fs = small ? 11 : 12.5; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
-  for (const [id, o] of S) { const x = v.x + o.x * k, y = v.y + o.y * k; if (o.a * k * k < 30 || x < 0 || y < 0 || x > v.W || y > v.H) continue; A[x < v.W / 2 ? 0 : 1].push({ id, x, y, a: o.a }); }
+  for (const [id, o] of S) { const x = v.x + o.x * k, y = v.y + o.y * k; if (o.a * k * k < (organ(id) ? 9 : 30) || x < 0 || y < 0 || x > v.W || y > v.H) continue; A[x < v.W / 2 ? 0 : 1].push({ id, x, y, a: o.a }); }
   A.forEach((q, r) => {
-    const lh = fs + 5, room = Math.floor((v.H - 40 - (r ? 0 : U.loc.offsetHeight + 10)) / lh); if (q.length > room) { q.sort((a, b) => b.a - a.a); q.length = room; } q.sort((a, b) => a.y - b.y);
+    const lh = fs + 5, room = Math.floor((v.H - 40 - (r ? 0 : U.loc.offsetHeight + 10)) / lh); if (q.length > room) { q.sort((a, b) => organ(b.id) - organ(a.id) || b.a - a.a); q.length = room; } q.sort((a, b) => a.y - b.y);
     if (small && P === 'a' && zoom === 1) {   // phone: the names stand above and below the section, not on it
       const bx = pl().box?.[at[P]], y0 = bx ? v.y + bx[1] * v.s : v.H * .35, y1 = bx ? v.y + bx[3] * v.s : v.H * .65, up = Math.max(0, Math.floor((y0 - 30) / lh)), dw = Math.max(0, Math.floor((v.H - 14 - y1 - (r ? 0 : U.loc.offsetHeight + 10)) / lh));
-      if (up + dw >= 4) { if (q.length > up + dw) { q.sort((a, b) => b.a - a.a); q.length = up + dw; q.sort((a, b) => a.y - b.y); } const c = Math.min(up, Math.max(q.length - dw, q.filter(z => z.y < (y0 + y1) / 2).length)); q.forEach((z, i) => { z.t = i < c ? y0 - 8 - (c - i - .5) * lh : y1 + 8 + (i - c + .5) * lh; }); q.set = true; }
+      if (up + dw >= 4) { if (q.length > up + dw) { q.sort((a, b) => organ(b.id) - organ(a.id) || b.a - a.a); q.length = up + dw; q.sort((a, b) => a.y - b.y); } const c = Math.min(up, Math.max(q.length - dw, q.filter(z => z.y < (y0 + y1) / 2).length)); q.forEach((z, i) => { z.t = i < c ? y0 - 8 - (c - i - .5) * lh : y1 + 8 + (i - c + .5) * lh; }); q.set = true; }
     }
     let y = 20; if (!q.set) for (const z of q) { z.t = Math.max(y, z.y); y = z.t + lh; } let lim = r ? v.H - 16 : v.H - U.loc.offsetHeight - 26; if (!q.set) for (const z of [...q].reverse()) { z.t = Math.min(z.t, lim); lim = z.t - lh; }
     for (const z of q) {
