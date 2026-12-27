@@ -1,8 +1,8 @@
 /* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend.
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py.
    data-gal/keys.json: where every number stands on each key drawing [W, H, then number, x, y, half width, side (0 left, 1 right, 2 top, 3 bottom)], so the names can be written beside the numbers. The drawing itself is unchanged. */
-import { json } from './net.js?v=ui93';
-import { t } from './i18n.js?v=ui93';
+import { json } from './net.js?v=ui95';
+import { t } from './i18n.js?v=ui95';
 const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g3', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, KEYS = null, list = [], shown = 0, cur = -1, hide = false;
@@ -126,3 +126,5 @@ function bind() {
     if (e.key === 'ArrowRight') show(cur + d); else if (e.key === 'ArrowLeft') show(cur - d);
   });
 }
+// opens one photograph by its number (used by the library)
+export async function openPhoto(b) { await openGal(); F.r = F.s = F.q = ''; $('#galQ').value = ''; filters(); apply(); const i = list.findIndex((x) => x.b === b); if (i >= 0) show(i); }

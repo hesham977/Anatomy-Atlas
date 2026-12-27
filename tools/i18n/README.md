@@ -4,3 +4,5 @@
 Other 3D structures: `fam` (patterns such as nerve roots, discs, phalanges), `wd` (published names from Wikidata, CC0, matched by FMA number or English name; its input `wd.json` is a query result and is not kept here) and `comp` with `lex.txt` (names put together word by word). About 3,700 of the 5,192 names have an Arabic form this way, about 2,400 a German one; the rest is shown in Latin or English.
 
 `fix.json`: names corrected by hand after the automatic step. Write them over `data/txt/` last, every time these files are made again.
+
+`md_names.json`: names of the parts of the enlarged models added in ui94.

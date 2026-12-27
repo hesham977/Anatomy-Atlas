@@ -4,12 +4,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui93';
+import { t, dn, tx } from './i18n.js?v=ui95';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
 const svg = (d) => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('d', d); s.append(p); return s; };
-let C, el = null, U = {}, R, scene, cam, ctl, cv, ov, g, M = null, menu = null, cur = '', open = false, raf = 0, dirty = true, hot = null, pick = null, names = true, test = false, quiz = null, seen = new Set(), off = new Set(), job = 0, hits = [], fly = null;
+let C, el = null, U = {}, R, scene, cam, ctl, cv, ov, g, M = null, menu = null, cur = '', open = false, raf = 0, dirty = true, hot = null, pick = null, names = true, wasFlat = false, test = false, quiz = null, seen = new Set(), off = new Set(), job = 0, hits = [], fly = null;
 const ray = new THREE.Raycaster(), P = (id) => M.byId.get(id), nameOf = (id) => dn(P(id).n), v3 = new THREE.Vector3(), v4 = new THREE.Vector3();
 export const isOpen = () => open;
 export function init(api) { C = api; }
@@ -21,12 +21,12 @@ export async function show(m, id) {
   menu = m; open = true; document.body.classList.add('sec'); if (!el || el.dataset.menu !== m.key) { if (el) { el.remove(); R.dispose(); } build(); } el.hidden = false; cancelAnimationFrame(raf); loop();
   await use(m.items.some((i) => i.id === id) ? id : m.items[0].id);
 }
-export function close() { open = false; quiz = null; cancelAnimationFrame(raf); raf = 0; document.body.classList.remove('sec'); if (el) el.hidden = true; if (/^#(skin|model)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
+export function close() { open = false; quiz = null; cancelAnimationFrame(raf); raf = 0; document.body.classList.remove('sec'); if (el) el.hidden = true; if (/^#(skin|model|xray)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
 
 function build() {
   U = { segs: [] }; cv = h('canvas', { tabindex: 0, 'aria-label': menu.title() }); ov = h('canvas', { cls: 'st3o', 'aria-hidden': 'true' }); g = ov.getContext('2d');
   const btn = (x, on) => h('button', { type: 'button', onclick: on }, x);
-  U.menu = h('div', {}); for (const grp of new Set(tabs().map((i) => i.group || ''))) { const box = h('div', { cls: 'sseg', role: 'group' }); for (const i of tabs().filter((q) => (q.group || '') === grp)) box.append(h('button', { type: 'button', 'data-v': i.id, onclick: () => use(i.pick ? i.pick(cur) : i.id) }, i.label())); U.menu.append(box); }
+  U.menu = h('div', {}); if (tabs().length > 6) U.menu.append(h('select', { cls: 'st3s', 'aria-label': menu.title(), onchange: (e) => use(e.target.value) }, ...tabs().map((i) => h('option', { value: i.id }, i.label())))); else for (const grp of new Set(tabs().map((i) => i.group || ''))) { const box = h('div', { cls: 'sseg', role: 'group' }); for (const i of tabs().filter((q) => (q.group || '') === grp)) box.append(h('button', { type: 'button', 'data-v': i.id, onclick: () => use(i.pick ? i.pick(cur) : i.id) }, i.label())); U.menu.append(box); }
   U.menu.className = 'st3m'; U.views = h('div', { cls: 'sseg', role: 'group' }); U.bN = btn(t('sec_names'), () => { names = !names; test = false; sync(); }); U.bT = btn(t('sec_test'), () => { test = !test; names = true; seen.clear(); quiz = null; U.ask.hidden = true; sync(); }); U.bQ = btn(t('sec_quiz'), () => quiz ? stopQuiz() : startQuiz());
   U.tip = h('div', { cls: 'stip', hidden: '' }); U.card = h('div', { cls: 'scard st3c', hidden: '' }); U.ask = h('div', { cls: 'sask', hidden: '' }); U.wait = h('i', { cls: 'swait', hidden: '' }); U.list = h('ul', { cls: 'st3l' }); U.note = h('p', { cls: 'st3n' }); U.stage = h('div', { cls: 'sstage' }, cv, ov, U.tip, U.card, U.ask, U.wait); U.foot = h('footer', { dir: 'ltr' });
   el = h('section', { id: 'stView', cls: 'st3', hidden: '', 'data-menu': menu.key }, h('header', {}, h('h2', {}, menu.title()), U.menu, U.views, h('span', { cls: 'sgap' }), U.bN, U.bT, U.bQ, h('button', { type: 'button', cls: 'icon tiny', title: t('close'), 'aria-label': t('close'), onclick: close }, svg(ICON.x))),
@@ -40,13 +40,14 @@ function build() {
 async function use(id) {
   const it = menu.items.find((i) => i.id === id), my = ++job; const late = setTimeout(() => { if (my === job) U.wait.hidden = false; }, 150);
   try {
-    const m = await it.load(); if (my !== job || !open) return; const keep = M && M.kin && M.kin === m.kin; if (M) scene.remove(M.root); M = m; cur = id; M.byId = new Map(M.parts.map((p) => [p.id, p])); scene.add(M.root); blocked = new Set(); rest = performance.now(); off = new Set(M.start || []); hot = pick = null; seen.clear(); quiz = null; U.ask.hidden = true;
-    U.note.textContent = tx(M.note || ''); U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); if (!keep) go(Object.values(M.views)[0], true); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
+    const m = await it.load(); if (my !== job || !open) return; const keep = M && M.kin && M.kin === m.kin; if (M) scene.remove(M.root); M = m; cur = id; M.byId = new Map(M.parts.map((p) => [p.id, p])); scene.add(M.root); ctl.enableRotate = !M.flat; ctl.zoomToCursor = !!M.flat; ctl.screenSpacePanning = true; ctl.mouseButtons.LEFT = M.flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; ctl.touches.ONE = M.flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; blocked = new Set(); rest = performance.now(); off = new Set(M.start || []); hot = pick = null; seen.clear(); quiz = null; U.ask.hidden = true;
+    U.note.textContent = tx(M.note || ''); U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); U.views.hidden = !!M.flat; if (!!M.flat !== wasFlat) { wasFlat = !!M.flat; names = !wasFlat || innerWidth >= 760; } if (!keep) go(Object.values(M.views)[0], true); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
 // a view is [azimuth, height, distance, target]
-function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0] = v, a = az * Math.PI / 180, b = up * Math.PI / 180, asp = cam.aspect || 1.4, k = d * Math.max(1, 1.12 / asp), T = new THREE.Vector3(tx, ty, tz), Q = new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(k).add(T); ctl.minDistance = d * .12; ctl.maxDistance = Math.max(k * 1.2, d * 2.6); if (now) { cam.position.copy(Q); ctl.target.copy(T); ctl.update(); fly = null; } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: Q, t1: T, s: performance.now() }; dirty = true; }
+function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0] = v, a = az * Math.PI / 180, b = up * Math.PI / 180, asp = cv.clientHeight ? cv.clientWidth / cv.clientHeight : cam.aspect || 1.4, k = M?.flat ? Math.max(d, 1.05 * M.flat / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : d * Math.max(1, 1.12 / asp), T = new THREE.Vector3(tx, ty, tz), Q = new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(k).add(T); ctl.minDistance = d * .12; ctl.maxDistance = Math.max(k * 1.2, d * 2.6); if (now) { cam.position.copy(Q); ctl.target.copy(T); ctl.update(); fly = null; } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: Q, t1: T, s: performance.now() }; dirty = true; }
 function sync() {
+  const sl = U.menu.querySelector('select'); if (sl) sl.value = cur;
   for (const b of U.menu.querySelectorAll('button')) { const i = tabs().find((q) => q.id === b.dataset.v); b.classList.toggle('on', i.on ? i.on(cur) : i.id === cur); }
   U.bN.classList.toggle('on', names && !test); U.bT.classList.toggle('on', test); U.bQ.classList.toggle('on', !!quiz); el.classList.toggle('hush', !!quiz || test); paintList(); light();
 }

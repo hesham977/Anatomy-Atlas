@@ -9,7 +9,13 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Dissection photos: real cadaver dissections from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its numbered key drawing (names written beside the numbers), legend and a hide-names self-test
 - **Real body sections**: photographs of a real male and a real female body (Visible Human Male and Female, U.S. National Library of Medicine). Male: 927 transverse, 110 coronal and 187 sagittal sections, 440 named structures; female: 853, 102 and 179 sections, 416 named structures. CT of the same body on its own or blended in; names under the pointer or beside the picture, outlines, self-test, find-it quiz, and a link from a structure to its 3D model; muscles of the arms, hands, shoulders, neck and abdominal wall named in both bodies
 - **Dermatomes and skin nerves**: 32 dermatome and trigeminal areas and 43 skin-nerve areas painted on the male and female body, each with its roots, area and test point
-- **Enlarged models**: tooth in its socket, end of the airway with alveoli, hepatic lobule, wall of the small intestine; 51 named parts with a short text for each
+- **Enlarged models** (11): tooth in its socket, end of the airway with alveoli, hepatic lobule, wall of the small intestine, kidney, nephron, ear, cochlea with the organ of Corti, eyeball, cavernous sinus, intervertebral disc; 209 named parts with a short text for each
+- **Movements**: shoulder, elbow and forearm, wrist, hip, knee, ankle and foot, jaw, eye, walking and six exercises; bones turn about their joints, the muscles bend with them, and the chief and helping muscles are coloured with their nerves (male body)
+- **Chest X-ray**: two real normal radiographs (front and side) with 56 named points, drawn borders, self-test and find-it quiz
+- **Library**: every named structure from A to Z with all the places where it is shown
+- **Learning path**: 31 units with 307 short lessons on the 3D body, a quiz of the day and a 60-second round; progress is kept in the reader's own browser
+- **Body in cubes**: the real male and female body as blocks of 2 or 4 mm that can be dug, cut and peeled
+- **Myotomes**: C5 to T1 and L2 to S2, each with its muscles, movement to test, reflex and skin point (lecture 22 of Neuroanatomy)
 - **13 interface languages** plus Latin structure names: English, French, Spanish, Portuguese, German, Arabic, Chinese, Japanese, Korean, Hindi, Italian, Turkish, Vietnamese
 - **Dissect**: click structures away one by one and put them back
 - Search across all structures (2,319 male, 1,686 female), also by former or alternative names; focus, isolate or hide any structure

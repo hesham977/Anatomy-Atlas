@@ -5,17 +5,17 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui93';
-import * as sec from './brainsec.js?v=ui93';
-import { TRACTS, card } from './tracts.js?v=ui93';
-import * as xsec from './cordsec.js?v=ui93';
-import * as figs from './neurofig.js?v=ui93';
-import * as net from './net.js?v=ui93';
-import * as names3 from './names3d.js?v=ui93';
-import * as les from './lessons.js?v=ui93';
-import * as nm from './namemode.js?v=ui93';
-import * as study from './study.js?v=ui93';
-import { unpack } from './meshz.js?v=ui93';
+import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui95';
+import * as sec from './brainsec.js?v=ui95';
+import { TRACTS, card } from './tracts.js?v=ui95';
+import * as xsec from './cordsec.js?v=ui95';
+import * as figs from './neurofig.js?v=ui95';
+import * as net from './net.js?v=ui95';
+import * as names3 from './names3d.js?v=ui95';
+import * as les from './lessons.js?v=ui95';
+import * as nm from './namemode.js?v=ui95';
+import * as study from './study.js?v=ui95';
+import { unpack } from './meshz.js?v=ui95';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -114,7 +114,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261227ui92';
+const DATA_VER = '20261227ui95';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -156,6 +156,7 @@ controls.minDistance = 0.04; controls.maxDistance = 8; controls.zoomToCursor = f
 controls.update();
 
 const body = new THREE.Group(); scene.add(body);
+let mot = null, motOwn = false;                                       // movements (motion.js), loaded on first use
 const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4);
 const clipPlanes = [plane];
 gtao.normalMaterial.clippingPlanes = clipPlanes;
@@ -484,7 +485,7 @@ function stateMat(m) {
   const id = m.userData.id, o = plainMat(m); return id === hoverId && !quiz.active && id !== selected && !m.userData.base.userData.glass && !cmpIds.a?.has(id) && !cmpIds.b?.has(id) ? glow(o) : o;   // the skin stays see-through under the pointer
 }
 function plainMat(m) {
-  const id = m.userData.id;
+  const id = m.userData.id; if (mot?.active()) return mot.look(m, partById.get(id));
   if (quiz.active && quiz.fb && quiz.fb.has(id)) return quiz.fb.get(id) === 'ok' ? MAT.ok : MAT.bad;
   if (quiz.active && quiz.hi && quiz.hi.has(id)) return MAT.sel;
   if (quiz.active && quiz.mode === 'name' && quiz.hi) return m.userData.ghost;   // everything else fades so the target is visible
@@ -505,7 +506,7 @@ const big0 = () => document.body.classList.contains('bigView');
 let brainOn = false;                                                  // the brain study view: only the detailed brain is on screen
 const studySys = () => sec.getKind() === 'repro' ? ['reproductive', 'repro_s', 'pelvis_mri'] : [sex === 'male' ? 'brain_hra' : 'nervous', 'cord', 'neuro'];
 function brainOnly() {
-  const all = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); if (quiz.active || les.active()) return false;
+  const all = SYSTEMS.filter(s => sysState[s.id]?.visible).map(s => s.id); if (quiz.active || les.active() || mot?.active()) return false;
   if (all.includes('repro_s') && all.every(s => /^(repro|pelvis_mri)/.test(s))) { sec.setKind('repro'); return true; }
   const v = all.filter(s => s !== 'cord' && s !== 'neuro' && !(s === 'skeletal' && sec.getBones())), b = v.length === 1 && v[0] === (sex === 'male' ? 'brain_hra' : 'nervous'); if (b) sec.setKind('brain'); return b;
 }
@@ -521,7 +522,7 @@ function refreshAll() {
     const st = sysState[s.id];
     for (const m of st.meshes) {
       const id = m.userData.id;
-      m.visible = ov ? /^skeletal/.test(s.id) || ov.ids.has(id) || id === ov.muscle : les.active() ? st.visible && les.level(id) > 0 && !hidden.has(id) && !(isoMode && selected && id !== selected) : st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(isoMode && selected && !quiz.active && id !== selected) && !(!quiz.active && !brainOn && study.isolates(partById.get(id))) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro' || (s.id === 'cord' && sec.inner(partById.get(id))));
+      m.visible = mot?.active() ? st.visible && mot.shows(partById.get(id)) : ov ? /^skeletal/.test(s.id) || ov.ids.has(id) || id === ov.muscle : les.active() ? st.visible && les.level(id) > 0 && !hidden.has(id) && !(isoMode && selected && id !== selected) : st.visible && !hidden.has(id) && !(repl.has(partById.get(id).n) && repl.get(partById.get(id).n) !== s.id) && !(quiz.active && quiz.only && id !== quiz.only) && !(isoMode && selected && !quiz.active && id !== selected) && !(!quiz.active && !brainOn && study.isolates(partById.get(id))) && !(brainOn ? sec.hides(partById.get(id)) : s.id === 'repro_s' || s.id === 'pelvis_mri' || s.id === 'neuro' || (s.id === 'cord' && sec.inner(partById.get(id))));
       m.material = stateMat(m);
     }
   }
@@ -539,6 +540,7 @@ async function setSystemVisible(id, on) {
 }
 let layerRun = 0;
 async function setLayers(ids) {
+  if (mot?.active() && !motOwn) mot.close(true);
   study.off(true); const run = ++layerRun, my = epoch, want = new Set(ids), now = () => run === layerRun && my === epoch, bad = [];
   const first = ids.filter(i => /^(skeletal|integ)/.test(i)), rest = ids.filter(i => !first.includes(i)); first.sort((a, b) => /^integ/.test(a) - /^integ/.test(b));
   const get = (i) => ensureSystem(i).catch(e => { if (net.isNet(e)) bad.push(i); else showError(e); });
@@ -566,7 +568,7 @@ const ndc = new THREE.Vector2();
 function visibleMeshes() { const o = []; for (const s of SYSTEMS) { if (quiz.active && quiz.pickSys && !quiz.pickSys.has(s.id)) continue; const st = sysState[s.id]; if (st.visible || study.view()) for (const m of st.meshes) if (m.visible && m.material !== m.userData.ghost && !m.material.userData.sg) o.push(m); } return o; }
 let secHit = null;
 function pick(cx, cy) {
-  const r = canvas.getBoundingClientRect();
+  const r = canvas.getBoundingClientRect(); if (mot?.active()) return mot.pick(cx - r.left, cy - r.top, renderer, scene, camera, SYSTEMS.flatMap((s) => sysState[s.id].visible ? sysState[s.id].meshes.filter((m) => m.visible) : []));
   ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   if (brainOn && sec.active()) { const q = sec.pick(ray); secHit = q; sec.highlight(q ? q.label : 0); return q ? q.id : null; }
@@ -677,6 +679,7 @@ const refLabel = (c) => /^FMA\d+/.test(c) ? `FMA ID: ${c}` : /^UBERON:/.test(c) 
 /* ---------------------------------------------------------------- selection + info */
 const infoEl = $('#info');
 function select(id, { zoom = false } = {}) {
+  if (id && mot?.active()) mot.close(true);
   const prev = selected; selected = id;
   focusSet = null; if (!id) { focusMode = false; isoMode = false; }
   infoEl.hidden = !id; document.body.classList.toggle('hasInfo', !!id);
@@ -750,7 +753,7 @@ $('#shotBtn').onclick = () => {
   try {
     renderer.setPixelRatio(k); renderer.setSize(w, h, false); composer.setPixelRatio(k); composer.setSize(w, h);
     renderer.shadowMap.needsUpdate = true;
-    if (aoOn && !sec.active()) drawAO(); else renderer.render(scene, camera);
+    if (aoOn && !sec.active() && !mot?.active()) drawAO(); else renderer.render(scene, camera);
     const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
     const g = c.getContext('2d'); g.fillStyle = white ? '#ffffff' : '#0f1722'; g.fillRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0);
     const sx = c.width / canvas.clientWidth; g.font = `600 ${13 * sx}px system-ui,sans-serif`; g.textBaseline = 'middle';
@@ -872,7 +875,7 @@ figs.init({ go: async (k, v) => {
 } });
 // names on all the other 3D pictures: free area beside the picture, below the bar on the right and above the study bar
 names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip: clipPlanes, partById, meshes: visibleMeshes, dn, lang, scale: () => bodyScale, selected: () => selected, fat: () => FAT.value, marks: () => les.active() ? les.getMarks() : study.namedMarks(), only: () => !les.active() && study.only(), unnamed: les.unnamed, lesson: les.active,
-  busy: () => brainOn || quiz.active || !manifest || document.body.classList.contains('rad') || document.body.classList.contains('gal') || !$('#quizPanel').hidden,
+  busy: () => brainOn || quiz.active || mot?.active() || !manifest || document.body.classList.contains('rad') || document.body.classList.contains('gal') || !$('#quizPanel').hidden,
   area: () => {
     const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
     const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, low = h < 481 && w > h, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = low ? null : R('#sliceAxis'), T2 = !low && (sb || sa) ? Math.max(T, (sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
@@ -903,7 +906,7 @@ nm.init({ area: () => names3.area(), names: () => les.names() || (brainOn ? sec.
 nm.onChange(() => { nameButtons(); names3.reset(); study.draw(); les.renames(); tipEl.hidden = true; if (brainOn) { sec.draw(); sec.invalidate(); brainBar(); } markDirty(); });
 const topicFly = new THREE.Vector3();
 study.init({ THREE, net, ver: DATA_VER, camera, controls, sex: () => sex, part: (id) => partById.get(id), parts: () => manifest?.parts || [], partBox, mesh: (id) => meshOf.get(id), selected: () => selected, lesson: les.active, lessonMarks: les.getMarks, brain: () => brainOn, topics: les.topicsFor, refresh: refreshAll, names: () => names3.invalidate(),
-  busy: () => brainOn || quiz.active || !manifest || !!document.querySelector('body.rad,body.gal,body.xray') || !$('#quizPanel').hidden,
+  busy: () => brainOn || quiz.active || mot?.active() || !manifest || !!document.querySelector('body.rad,body.gal,body.xray') || !$('#quizPanel').hidden,
   toScreen: (v) => { v.project(camera); return { x: (v.x * 0.5 + 0.5) * canvas.clientWidth, y: (-v.y * 0.5 + 0.5) * canvas.clientHeight, z: v.z }; },
   firstHit: (o, d) => { ray.set(o, d); const h = ray.intersectObjects(visibleMeshes().filter(m => !m.material.transparent), false).find(q => cutAxis === 'off' || plane.distanceToPoint(q.point) >= 0); return h ? h.distance : null; },
   layout: () => resize(), zoomTo: (P, p, ids, dir) => { resize(); const b = new THREE.Box3(); if (P?.length) { for (const q of P) b.expandByPoint(q); b.union(partBox(p)); } else { b.copy(partBox(p)); for (const i of ids || []) b.union(partBox(partById.get(i))); } fitBox(b, dir || camera.position.clone().sub(controls.target)); },
@@ -1034,8 +1037,8 @@ function sysLook() {
   fitBox(b, new THREE.Vector3(0, 0, 1));
 }
 // look at a box from a direction so that it fills the free area between the two columns of names
-function fitBox(b, dir, side) {                                       // side: room kept for the names on each side
-  const c = b.getCenter(new THREE.Vector3()), A = names3.area(), w = canvas.clientWidth, h = canvas.clientHeight, names = side ?? (w > 760 ? 230 : 96), top = Math.max(A.tl, A.tr), v = camera.view;
+function fitBox(b, dir, side, free) {                                       // side: room kept for the names on each side
+  const c = b.getCenter(new THREE.Vector3()), A = free || names3.area(), w = canvas.clientWidth, h = canvas.clientHeight, names = side ?? (w > 760 ? 230 : 96), top = Math.max(A.tl, A.tr), v = camera.view;
   const zx = dir.clone().normalize().negate(), right = new THREE.Vector3().crossVectors(zx, Math.abs(zx.y) > 0.99 ? new THREE.Vector3(0, 0, zx.y > 0 ? 1 : -1) : camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, zx), q = new THREE.Vector3();
   let hw = 0, hh = 0, hd = 0; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) { q.set(x, y, z).sub(c); hw = Math.max(hw, Math.abs(q.dot(right))); hh = Math.max(hh, Math.abs(q.dot(up))); hd = Math.max(hd, Math.abs(q.dot(zx))); }
   const ppm = Math.min(Math.max(110, A.b - top - 10) / (2 * hh), Math.max(110, A.r - A.l - 2 * names) / (2 * hw)), dist = h / (2 * Math.tan(camera.fov * Math.PI / 360) / camera.zoom * ppm) + hd;
@@ -1117,15 +1120,17 @@ canvas.addEventListener('pointerup', (e) => {
   const id = pick(e.clientX, e.clientY);
   if (quiz.active) return quizClick(id);
   if (dissecting) return disTake(id);
+  if (mot?.active()) { if (id && e.pointerType !== 'mouse') { showTip(dn(partById.get(id).n), '', '#f0cd8f', e.clientX, e.clientY - 70); clearTimeout(touchT); touchT = setTimeout(() => { tipEl.hidden = true; }, 2600); } return; }
   if (e.pointerType !== 'mouse') touchName(id, e);
   if (id) select(id === selected ? null : id); else select(null);
   if (innerWidth < 760 || innerHeight < 481) $('#side').classList.add('closed');
 });
-canvas.addEventListener('dblclick', (e) => { if (quiz.active || dissecting) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
+canvas.addEventListener('dblclick', (e) => { if (quiz.active || dissecting || mot?.active()) return; const id = pick(e.clientX, e.clientY); if (id) select(id, { zoom: true }); });
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' || e.buttons || quiz.active) { tipEl.hidden = true; return; }
   const now = performance.now(); if (now - lastMove < 70) return; lastMove = now;
   const id = pick(e.clientX, e.clientY);
+  if (mot?.active()) { if (mot.hover(id)) refreshAll(); canvas.style.cursor = id ? 'pointer' : ''; if (id) showTip(dn(partById.get(id).n), '', '#f0cd8f', e.clientX, e.clientY); else tipEl.hidden = true; return; }
   if (id !== hoverId) { const old = hoverId; hoverId = id; if (old) refreshMesh(old); if (id) refreshMesh(id); }
   study.over(id);
   const skin = id && sysState.integumentary.visible && partById.get(id).s === 'integumentary', named = nameAt(skin ? null : id, e.clientX, e.clientY); canvas.style.cursor = named ? 'pointer' : ''; if (named && !nm.test()) showTip(...named, e.clientX, e.clientY); else tipEl.hidden = true;
@@ -1173,10 +1178,32 @@ async function startQuiz(from) {
   goRegion('whole');
   nextQuestion();
 }
+// a short lesson of the learning path: find and name questions take turns; named points of a bone are marked with a red ball
+const markBall = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: '#ff3b30', depthTest: false, transparent: true, opacity: 0.95 })); markBall.renderOrder = 9; markBall.visible = false; scene.add(markBall);
+async function startLesson(L) {
+  if (quiz.active) await leaveQuiz(); setTab('explore'); if (les.active()) les.close();
+  quiz.lesson = L; quiz.mode = 'find'; quiz.topics = new Set(); quiz.list = L.items; quiz.pool = L.pool.map((x) => x.p); quiz.i = 0; quiz.score = 0; quiz.missed = []; quiz.len = L.items.length;
+  quiz.saved = { vis: SYSTEMS.map(s => [s.id, sysState[s.id].visible]), op: sysState.skeletal.opacity }; select(null); hidden.clear(); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } $('#quizEnd').hidden = true;
+  quiz.active = true; quiz.fb = new Map(); quiz.hi = null; quiz.pickSys = new Set(L.layers); const show = new Set(L.layers); quiz.context = L.ghost && !show.has('skeletal'); if (quiz.context) show.add('skeletal');
+  $('#side').classList.add('closed'); resize(); await setLayers([...show]); if (quiz.lesson !== L) return; setOpacity('skeletal', quiz.context ? 0.16 : 1); $('#quizBar').hidden = false; tipEl.hidden = true;
+  const b = new THREE.Box3(); for (const x of L.items) b.union(partBox(x.p)); quiz.box = b; fitBox(b, new THREE.Vector3(-0.35, 0.08, 1)); quiz.until = L.seconds ? performance.now() + L.seconds * 1000 : 0; clearInterval(quiz.clock); if (quiz.until) quiz.clock = setInterval(() => { if (quiz.lesson !== L || !quiz.active) return clearInterval(quiz.clock); const s = Math.max(0, Math.ceil((quiz.until - performance.now()) / 1000)); $('#qProg').textContent = `${s} s`; if (!s) { clearInterval(quiz.clock); quiz.answered = true; endQuiz(); } }, 250);
+  nextQuestion();
+}
+/* a point can lie on a wide region too (body, surface, end, part): such a name is a wrong choice only beside a region of the same kind */
+const RGN = /(^(?:body|shaft) of)|(surface)|(\bend\b)|(\bparts?\b)|(\b(?:border|margin)\b)/i;
+function lessonQuestion(q) {
+  const L = quiz.lesson, n = quiz.i, naming = !!q.mark || n % 2 === 1 || !!L.seconds; quiz.mode = naming ? 'name' : 'find'; markBall.visible = false; const opts = $('#qOpts'); opts.innerHTML = '';
+  if (!quiz.until) $('#qProg').textContent = t('question_n', n + 1, quiz.list.length); $('#qScore').textContent = t('score', quiz.score); $('#qFeedback').textContent = ''; $('#qFeedback').className = ''; $('#qNext').hidden = true;
+  if (!naming) { $('#qPrompt').textContent = t('find_x', dn(q.n)); opts.hidden = true; refreshAll(); if (quiz.box) fitBox(quiz.box, camera.position.clone().sub(controls.target)); return; }
+  $('#qPrompt').textContent = t(q.mark ? 'pa_mark' : 'what_is'); opts.hidden = false; let names;
+  if (q.mark) { const m = q.mark; markBall.position.set(...m.p); quiz.hi = null; quiz.only = q.p.id; const s = partBox(q.p).getSize(new THREE.Vector3()).length(); markBall.scale.setScalar(Math.min(0.006, Math.max(0.0016, s * 0.014))); markBall.visible = true; const d = new THREE.Vector3(...(m.n || [0, 0.2, 1])); d.y *= 0.5; if (d.lengthSq() < 0.05) d.set(0, 0.3, 1); fitBox(new THREE.Box3().setFromCenterAndSize(markBall.position.clone(), new THREE.Vector3().setScalar(Math.min(0.42, Math.max(0.06, s * 0.6)))), d.normalize(), 20); const fair = (x) => !(RGN.test(x.n) && !RGN.exec(x.n).slice(1).some((v, i) => v && RGN.exec(q.n)?.[i + 1])), own = [...new Set(L.pool.filter((x) => x.p.id === q.p.id && fair(x) && Math.hypot(...x.mark.p.map((v, i) => v - m.p[i])) > s * 0.12).map((x) => x.n))], oth = [...new Set(L.pool.filter((x) => x.p.id !== q.p.id && fair(x)).map((x) => x.n))]; names = shuffle(own.filter((x) => x !== q.n)).slice(0, 3); for (const x of shuffle(oth)) if (names.length < 3 && x !== q.n && !names.includes(x)) names.push(x); }
+  else { quiz.only = null; quiz.hi = new Set(groupIds(q.n)); frameBox(groupBox(q.p), 4.5); const st = stem(q.n), all = [...new Set(L.pool.map((x) => x.n))].filter((x) => nkey(x) !== nkey(q.n) && nkey(x) !== nkey(q.p.a || '')), near = shuffle(all.filter((x) => stem(x).split(' ').some((w) => w.length > 3 && st.includes(w)))).slice(0, 2); names = [...near, ...shuffle(all.filter((x) => !near.includes(x))).slice(0, 3 - near.length)]; }
+  refreshAll(); for (const n2 of shuffle([q.n, ...names])) { const b = document.createElement('button'); b.textContent = dn(n2); b.onclick = () => { if (quiz.answered) return; const ok = n2 === q.n; for (const x of opts.children) { x.disabled = true; if (x.textContent === dn(q.n)) x.classList.add('ok'); } if (!ok) b.classList.add('bad'); if (!q.mark) for (const i of groupIds(q.n)) quiz.fb.set(i, 'ok'); finishQuestion(ok, q, ok ? t('correct') : t('it_was', dn(q.n))); if (quiz.until) setTimeout(() => { if (quiz.active && quiz.lesson === L && quiz.answered && $('#quizEnd').hidden) { quiz.i++; nextQuestion(); } }, ok ? 450 : 1100); }; opts.appendChild(b); }
+}
 function nextQuestion() {
   quiz.answered = false; quiz.fb = new Map(); quiz.hi = null; refreshAll();
   if (quiz.i >= quiz.list.length) return endQuiz();
-  const q = quiz.list[quiz.i];
+  const q = quiz.list[quiz.i]; if (quiz.lesson) return lessonQuestion(q);
   $('#qProg').textContent = t('question_n', quiz.i + 1, quiz.list.length); $('#qScore').textContent = t('score', quiz.score);
   $('#qFeedback').textContent = ''; $('#qFeedback').className = ''; $('#qNext').hidden = true;
   const opts = $('#qOpts'); opts.innerHTML = '';
@@ -1208,7 +1235,7 @@ function quizClick(id) {
   if (!id) { const f = $('#qFeedback'); f.textContent = t('click_direct'); f.className = ''; return; }
   const ids = groupIds(q.n);
   if (ids.includes(id)) { for (const i of ids) quiz.fb.set(i, 'ok'); finishQuestion(true, q, t('correct')); }
-  else { for (const i of ids) quiz.fb.set(i, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, t('you_clicked', dn(partById.get(id).n))); frameBox(groupBox(q), 3.5); }
+  else { for (const i of ids) quiz.fb.set(i, 'ok'); quiz.fb.set(id, 'bad'); finishQuestion(false, q, t('you_clicked', dn(partById.get(id).n))); frameBox(groupBox(q.p || q), 3.5); }
 }
 function nameAnswer(btn, c, q) {
   if (quiz.answered) return;
@@ -1220,26 +1247,28 @@ function nameAnswer(btn, c, q) {
 }
 $('#qNext').onclick = () => { quiz.i++; nextQuestion(); };
 function endQuiz() {
+  markBall.visible = false; quiz.only = null; const L = quiz.lesson; clearInterval(quiz.clock); if (L?.seconds) quiz.list = quiz.list.slice(0, Math.max(1, quiz.score + quiz.missed.length)); if (L) { L.end(quiz.score, quiz.list.length); $('#endAgain').textContent = L.next && quiz.score / quiz.list.length >= 0.6 ? t('pa_nextl') : t('pa_title'); $('#endRetry').textContent = t('pa_again'); } else { $('#endAgain').textContent = t('new_quiz'); $('#endRetry').textContent = t('retry_missed'); }
   $('#quizBar').hidden = true; quiz.hi = null; quiz.fb = new Map();
   const n = quiz.list.length, pc = Math.round(100 * quiz.score / n);
   $('#endTitle').textContent = `${quiz.score} / ${n}  (${pc}%)`;
   $('#endText').textContent = quiz.missed.length ? t('to_review') : t('perfect');
   const ul = $('#endMissed'); ul.innerHTML = ''; for (const p of quiz.missed) { const li = document.createElement('li'); li.textContent = dn(p.n); ul.appendChild(li); }
-  $('#endRetry').hidden = quiz.missed.length === 0;
+  $('#endRetry').hidden = !L && quiz.missed.length === 0;
   $('#quizEnd').hidden = false; refreshAll();
 }
 async function leaveQuiz() {
+  markBall.visible = false; quiz.only = null; clearInterval(quiz.clock); quiz.lesson = null;
   quiz.active = false; quiz.fb = new Map(); quiz.hi = null;
   $('#quizBar').hidden = true; $('#quizEnd').hidden = true;
   if (quiz.saved) { for (const [id, v] of quiz.saved.vis) sysState[id].visible = v && sysState[id].loaded; setOpacity('skeletal', quiz.saved.op); quiz.saved = null; }
   refreshAll();
 }
-$('#qExit').onclick = async () => { await leaveQuiz(); setTab('explore'); };
+$('#qExit').onclick = async () => { const L = quiz.lesson; await leaveQuiz(); setTab('explore'); if (L) L.back(); };
 $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
-$('#endAgain').onclick = async () => { await leaveQuiz(); setTab('quiz'); };
-$('#endRetry').onclick = async () => { const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
+$('#endAgain').onclick = async () => { const L = quiz.lesson, go = L && L.next && quiz.score / quiz.list.length >= 0.6; await leaveQuiz(); if (L) { setTab('explore'); return go ? L.next() : L.back(); } setTab('quiz'); };
+$('#endRetry').onclick = async () => { if (quiz.lesson) { const L = quiz.lesson; await leaveQuiz(); return L.again(); } const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui93').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui95').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1285,6 +1314,7 @@ $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return
 let galMod = null;                                     // dissection photographs (gallery.js)
 let radMod = null;                                     // imaging section (rad.js), loaded on first use
 function setTab(t) {
+  if (mot?.active()) mot.close(true);
   if (t !== 'explore' && dissecting) { dissecting = false; disShow(); }
   const q = t === 'quiz', g = t === 'gal', r = t === 'rad' || g;   // the gallery and the imaging viewer both cover the 3D stage
   $('#tabExplore').classList.toggle('on', t === 'explore'); $('#tabRad').classList.toggle('on', r && !g); $('#tabGal').classList.toggle('on', g);
@@ -1295,8 +1325,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui93').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui93').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui95').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui95').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1309,12 +1339,26 @@ $('#tabRad').onclick = () => { const u = 'https://hesham977.github.io/Virtual-Ra
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 // Real body sections (Visible Human Male photographs with CT), loaded on first use
-let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui93').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui95').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
 $('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
 // skin maps and enlarged models share one small stage
-let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui93'), import('./skinmap.js?v=ui93'), import('./models3d.js?v=ui93')]).then(([st, sk, md]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui95'), import('./skinmap.js?v=ui95'), import('./models3d.js?v=ui95'), import('./xray.js?v=ui95')]).then(([st, sk, md, xr]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), xray: (id) => st.show(xr.menu(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+// movements, library, learning path and the body in cubes: each is loaded on first use
+const lazy = (load) => { let p = null; return () => (p ??= load().catch((e) => { p = null; throw e; })); };
+const motLoad = lazy(() => import('./motion.js?v=ui95').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
+  male: async () => { if (sex !== 'male') await loadBody('male'); return sex === 'male'; }, fit: (b, d, stay, side, free) => { if (!stay) fitBox(b, d, side, free); },
+  enter: () => { if (les.active()) les.close(); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } hidden.clear(); sun.castShadow = false; $('#side').classList.add('closed'); resize(); },
+  leave: (quiet) => { sun.castShadow = true; tipEl.hidden = true; canvas.style.cursor = ''; if (innerWidth > 760) $('#side').classList.remove('closed'); resize(); refreshAll(); if (!quiet) setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); } }); return (mot = m); }));
+const libLoad = lazy(() => import('./library.js?v=ui95').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; } }); return m; }));
+const pathLoad = lazy(() => import('./path.js?v=ui95').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
+const cubeLoad = lazy(() => import('./cubes.js?v=ui95').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
+const alone = async (k) => { $('#moreMenu').hidden = true; for (const [q, f, v] of [['library', libLoad, '#libView'], ['path', pathLoad, '#pathView'], ['cubes', cubeLoad, '#cubeView']]) if (q !== k && $(v) && !$(v).hidden) (await f()).close(); if (k !== 'move' && mot?.active()) mot.close(); if (stage && !/^#(skin|model|xray)=/.test(location.hash) && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
+const MORE_ITEMS = { xray: () => stLoad().then((m) => m.xray()), move: () => motLoad().then((m) => m.open('shoulder')), library: () => libLoad().then((m) => m.open()), path: () => pathLoad().then((m) => m.open()), cubes: () => cubeLoad().then((m) => m.open()) };
+$('#moreBtn').onclick = (e) => { e.stopPropagation(); const m = $('#moreMenu'); m.hidden = !m.hidden; if (!m.hidden) { const b = $('#moreBtn').getBoundingClientRect(), w = Math.min(330, innerWidth - 16); m.style.width = w + 'px'; m.style.top = b.bottom + 6 + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, document.documentElement.dir === 'rtl' ? b.right - w : b.left)) + 'px'; } };
+$('#moreMenu').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#moreMenu').hidden = true; alone(b.dataset.k).then(MORE_ITEMS[b.dataset.k]).catch(showError); } }; addEventListener('click', () => { $('#moreMenu').hidden = true; });
+const moreHash = async () => { const m = /^#(move|library|path|cubes)(?:=(.*))?$/.exec(location.hash); if (!m) { if (/^#(skin|model|xray|section|lecture)=/.test(location.hash)) alone(''); return; } while (!manifest) await new Promise((f) => setTimeout(f, 80)); try { await alone(m[1]); if (m[1] === 'move') { const [a, b] = (m[2] || '').split('.'); (await motLoad()).open(a, b); } else (await { library: libLoad, path: pathLoad, cubes: cubeLoad }[m[1]]()).open(decodeURIComponent(m[2] || '')); } catch (e) { showError(e); } }; addEventListener('hashchange', moreHash); moreHash();
 $('#skinBtn').onclick = () => stLoad().then((m) => m.skin()).catch(showError); $('#modBtn').onclick = () => stLoad().then((m) => m.model()).catch(showError);
-const stHash = () => { const m = /^#(skin|model)=([a-z0-9]+)$/.exec(location.hash); if (m) stLoad().then((x) => x[m[1]](m[2])).catch(showError); }; addEventListener('hashchange', stHash); stHash();
+const stHash = () => { const m = /^#(skin|model|xray)=([a-z0-9]+)$/.exec(location.hash); if (m) stLoad().then((x) => x[m[1]](m[2])).catch(showError); }; addEventListener('hashchange', stHash); stHash();
 if (location.protocol === 'app:') $('#secBtn').remove(); else { const secHash = () => { if (/^#section=/.test(location.hash)) secLoad().catch(showError); }; addEventListener('hashchange', secHash); secHash(); }
 if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
@@ -1351,10 +1395,10 @@ function frame(now) {
     dirty = false; aoDone = false; idleAt = now + 180;
     if (shadowStale) { renderer.shadowMap.needsUpdate = true; shadowStale = false; }
     FAT.value = Math.min(0.0021, Math.max(0, (camera.position.distanceTo(controls.target) / camera.zoom - 0.25) * 0.0011)); renderer.render(scene, camera); if (pins.size) updatePins(); if (brainOn) sec.draw(); else names3.draw(); study.draw();
-  } else if (aoOn && !aoDone && !tween && now > idleAt && !sec.active()) {
+  } else if (aoOn && !aoDone && !tween && now > idleAt && !sec.active() && !mot?.active()) {
     aoDone = true; renderer.shadowMap.needsUpdate = false; drawAO();
   }
-  sec.tick(now, brainOn && !tween); names3.tick(now, !tween); study.tick(now, !tween);
+  sec.tick(now, brainOn && !tween); if (mot?.active()) mot.tick(now); else { names3.tick(now, !tween); study.tick(now, !tween); }
   requestAnimationFrame(frame);
 }
 
@@ -1634,7 +1678,7 @@ async function changeLang(id) {
   if (radMod) radMod.radLang();
   if (galMod) galMod.galLang(); disShow();
   if (bodySec) bodySec.then((m) => m.langChanged()).catch(() => {}); if (stage) stage.then((m) => m.langChanged()).catch(() => {});
-  if (qbMod) qbMod.qbLang();
+  if (qbMod) qbMod.qbLang(); if (mot) mot.langChanged(); for (const [k, f] of [['#libView', libLoad], ['#pathView', pathLoad], ['#cubeView', cubeLoad]]) if ($(k)) f().then((m) => m.langChanged()).catch(() => {});
   $('#hints').hidden = false; resize();
 }
 $('#langBtn').onclick = (e) => { e.stopPropagation(); $('#langMenu').hidden = !$('#langMenu').hidden; };

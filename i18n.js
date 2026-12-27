@@ -3,7 +3,8 @@
    Structure names in Latin, French, Spanish and Portuguese: Terminologia Anatomica (TA2, FIPAT) as published
    by the Z-Anatomy project, and TA98 Latin matched by FMA ID. Names with no TA match stay in English. */
 
-import { MORE } from './i18n-more.js?v=ui93';
+import { MORE } from './i18n-more.js?v=ui95';
+import { ADD } from './i18n-c.js?v=ui95';
 
 export const LANGS = [
   { id: 'en', name: 'English' },
@@ -522,6 +523,7 @@ export async function loadTexts(id = cur) {
 }
 export const tx = (s) => TXT[s] || s;
 export function t(key, a, b) {
+  const add = ADD[key]; if (add) { let s = add[cur] || add.en; if (a !== undefined) s = s.replace('{a}', a); if (b !== undefined) s = s.replace('{b}', b); return s; }
   const row = D[key]; if (!row) return key;
   const i = ORDER.indexOf(cur === 'la' ? 'en' : cur);
   let s = MORE[cur]?.[key] || row[i] || row[0];
@@ -534,8 +536,15 @@ export async function loadNames(url) {
 }
 export function latinOf(n) { const e = NAMES[n]; if (!e || !e[0]) return ''; return e[4] ? `${e[0]} (${SIDE_WORD.la[e[4] === 'r' ? 0 : 1]})` : e[0]; }
 /* Display name of a structure in the current language (TA2 term when one exists, otherwise the English name). */
+const BARE = new Map();
+/* A name without its side: taken from the right and left forms by leaving out the word for the side. */
+function sideless(n) {
+  const k = cur + n; if (BARE.has(k)) return BARE.get(k); let w = n; const c = n.charAt(0).toLowerCase() + n.slice(1);
+  if (!/\b(left|right)\b/i.test(n)) for (const q of [c, n, c + ' muscle']) { const r = dn('Right ' + q), l = dn('Left ' + q); if (r !== 'Right ' + q && r !== l) { w = r.replace(/\s*[(（][^()（）]{1,14}[)）]$/, ''); if (w !== r) break; w = n; } }
+  if (Object.keys(TXT).length) BARE.set(k, w); return w;
+}
 export function dn(n) {
-  if (cur === 'en') return n;
+  if (cur === 'en') return n; if (!NAMES[n] && !TXT[n] && !/^(Right|Left) /.test(n)) return sideless(n);
   const e = NAMES[n], c = NAME_COL[cur] ?? (TXT[n] ? undefined : LATIN[cur]);
   if (c === undefined || !e || !e[c]) return TXT[n] || n;
   const w = LATIN[cur] === undefined ? e[c] : e[c].replace(/^Musculus /, 'M. ').replace(/^Musculi /, 'Mm. ');

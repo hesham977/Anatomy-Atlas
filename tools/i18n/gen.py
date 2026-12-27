@@ -122,6 +122,9 @@ if __name__=='__main__':
     BAND=dict(de='Streifen um den Rumpf, versorgt vom {n}. Thorakalnerv.',tr='Gövdeyi çevreleyen, {n}. torakal sinirin innerve ettiği bant.',it='Fascia attorno al tronco innervata dal {n}º nervo toracico.',fr='Bande autour du tronc innervée par le {n}e nerf thoracique.',es='Banda alrededor del tronco inervada por el nervio torácico T{n}.',pt='Faixa ao redor do tronco inervada pelo {n}º nervo torácico.',ar='شريط حول الجذع يغذيه العصب الصدري {a}.',zh='环绕躯干、由第{n}胸神经支配的带状区。',ja='体幹を取り巻く、第{n}胸神経支配の帯。',ko='몸통을 두르는 띠로, {k}가슴신경이 분포한다.',hi='धड़ के चारों ओर की पट्टी, जिसमें वक्षीय तंत्रिका T{n} जाती है।',vi='Dải da quanh thân mình do thần kinh ngực {n} chi phối.')
     for i in range(3,13):
         for g in LG: out[g][f'Band around the trunk supplied by the {i}th thoracic nerve.'.replace('3th','3rd')]=BAND[g].format(n=i,a=ARO[i-1],k=KOO[i-1])
+    for g,d in json.load(open('md_names.json')).items():      # parts of the enlarged models added in ui94
+        for n,v in d.items():
+            if v: out[g].setdefault(n,v)
     import os; os.makedirs(RP+'data/txt',exist_ok=True)
     for g in ALL: json.dump(out[g],open(RP+f'data/txt/{g}.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
     0 and os.system('du -b '+RP+'data/txt/*')
