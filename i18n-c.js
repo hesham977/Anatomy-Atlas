@@ -1,4 +1,4 @@
-/* Interface text added in ui96. Order: en fr es pt de ar zh ja ko hi it tr vi */
+/* Interface text added in ui98. Order: en fr es pt de ar zh ja ko hi it tr vi */
 const A = {
   m_kidney: 'Kidney|Rein|Riñón|Rim|Niere|الكلية|肾|腎臓|콩팥|वृक्क|Rene|Böbrek|Thận',
   m_nephron: 'Nephron|Néphron|Nefrona|Néfron|Nephron|النيفرون|肾单位|ネフロン|콩팥단위|नेफ्रॉन|Nefrone|Nefron|Nephron',

@@ -2,7 +2,7 @@
    hover: the picture is clean, a name appears only under the pointer (or the finger)
    all:   every name stands beside the picture
    test:  the names are covered; the reader uncovers them one by one */
-import { t } from './i18n.js?v=ui96';
+import { t } from './i18n.js?v=ui98';
 const KEY = 'atlas.names', subs = [];
 let mode = 'hover', back = 'hover', bar = null, total = 0;
 const seen = new Set();

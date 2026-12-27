@@ -1,9 +1,9 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The knife of the real ear: a plane that cuts the bone and shows the photograph of the real slice, with colours and names from a label volume (data-sec/ear, tools/ear). */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui96';
-import { t } from './i18n.js?v=ui96';
-const BASE = 'data-sec/ear/', VER = 'r1', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
+import { bytes } from './net.js?v=ui98';
+import { t } from './i18n.js?v=ui98';
+const BASE = 'data-sec/ear/', VER = 'r3', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac', 'iam'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
 export async function addCut(m, colours) {
   const I = await (await fetch(`${BASE}index.json?v=${VER}`)).json(); let raw = await bytes(`${BASE}labels.bin.gz?v=${VER}`); if (raw[0] === 0x1f && raw[1] === 0x8b) raw = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const { o, n, h, names } = I.l, idOf = (x, y, z) => { const i = Math.round((x - o[0]) / h), j = Math.round((y - o[1]) / h), k = Math.round((z - o[2]) / h); return i < 0 || j < 0 || k < 0 || i >= n[0] || j >= n[1] || k >= n[2] ? '' : names[raw[(k * n[1] + j) * n[0] + i]] || ''; };
@@ -37,7 +37,7 @@ export async function addCut(m, colours) {
   }
   const hit0 = m.hit; m.hit = (k) => k.object === film ? idOf(k.point.x, k.point.y, k.point.z) : hit0(k);
   m.attach = (api) => { A = api; build(); S.on = ''; draw(); return bar; };
-  let cover = null; const tk = m.tick; m.tick = (now) => { const c = !S.on && !!A && (!A.off().has('bone') || !A.off().has('dura')); if (c !== cover && !S.on) { cover = c; for (const p of m.parts) p._a = c && !['bone', 'dura', 'ica', 'eac', 'cvn'].includes(p.id) ? [] : null; dirty = true; } if (S.on) cover = null; const r = dirty; dirty = false; return tk?.(now) || r; };
+  let cover = null; const tk = m.tick; m.tick = (now) => { const c = !S.on && !!A && (!A.off().has('bone') || !A.off().has('dura')); if (c !== cover && !S.on) { cover = c; for (const p of m.parts) p._a = c && !['bone', 'dura', 'ica', 'eac', 'iam'].includes(p.id) ? [] : null; dirty = true; } if (S.on) cover = null; const r = dirty; dirty = false; return tk?.(now) || r; };
   m.cut = (k, i) => { if (k in I.p && i != null) S.i[k] = Math.max(0, Math.min(I.p[k].n - 1, Math.round((i - I.p[k].a) / I.step))); set(k); };
   return m;
 }

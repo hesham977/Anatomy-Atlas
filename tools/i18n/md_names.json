@@ -200,7 +200,8 @@
 "Vestibulocochlear nerve": "Nervus vestibulocochlearis",
 "Facial nerve": "Nervus facialis",
 "Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
-"Temporal bone": "Os temporale"
+"Temporal bone": "Os temporale",
+"Internal acoustic meatus": "Meatus acusticus internus"
 },
 "de": {
 "Fibrous capsule of kidney": "Capsula fibrosa renis",
@@ -403,7 +404,8 @@
 "Vestibulocochlear nerve": "Nervus vestibulocochlearis",
 "Facial nerve": "Nervus facialis",
 "Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
-"Temporal bone": "Schläfenbein"
+"Temporal bone": "Schläfenbein",
+"Internal acoustic meatus": "Meatus acusticus internus"
 },
 "tr": {
 "Fibrous capsule of kidney": "Capsula fibrosa renis",
@@ -606,7 +608,8 @@
 "Vestibulocochlear nerve": "Vestibulokohlear sinir",
 "Facial nerve": "Fasiyal sinir",
 "Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
-"Temporal bone": "Temporal kemik"
+"Temporal bone": "Temporal kemik",
+"Internal acoustic meatus": "Meatus acusticus internus"
 },
 "it": {
 "Fibrous capsule of kidney": null,
@@ -1440,7 +1443,8 @@
 "Vestibulocochlear nerve": "العصب الدهليزي القوقعي (VIII)",
 "Facial nerve": "العصب الوجهي (VII)",
 "Dura mater and sigmoid sinus": "الأم الجافية والجيب السيني",
-"Temporal bone": "العظم الصدغي"
+"Temporal bone": "العظم الصدغي",
+"Internal acoustic meatus": "الصماخ السمعي الباطن"
 },
 "zh": {
 "Fibrous capsule of kidney": null,
