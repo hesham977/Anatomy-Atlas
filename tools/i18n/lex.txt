@@ -1,0 +1,263 @@
+anterior|a|أمامي|前|前|앞|anteriore|antérieur|anterior|anterior|anterior|trước|अग्र
+posterior|a|خلفي|后|後|뒤|posteriore|postérieur|posterior|posterior|posterior|sau|पश्च
+superior|a|علوي|上|上|위|superiore|supérieur|superior|superior|superior|trên|ऊर्ध्व
+upper|a|علوي|上|上|위|superiore|supérieur|superior|superior|üst|trên|ऊपरी
+inferior|a|سفلي|下|下|아래|inferiore|inférieur|inferior|inferior|inferior|dưới|अधो
+lower|a|سفلي|下|下|아래|inferiore|inférieur|inferior|inferior|alt|dưới|निचला
+lateral|a|وحشي|外侧|外側|가쪽|laterale|latéral|lateral|lateral|lateral|ngoài|पार्श्व
+medial|a|إنسي|内侧|内側|안쪽|mediale|médial|medial|medial|medial|trong|मध्यवर्ती
+middle|a|أوسط|中|中|중간|medio|moyen|medio|médio|orta|giữa|मध्य
+intermediate|a|متوسط|中间|中間|중간|intermedio|intermédiaire|intermedio|intermédio|intermediyer|trung gian|मध्यवर्ती
+median|a|ناصف|正中|正中|정중|mediano|médian|mediano|mediano|median|giữa|मध्यस्थ
+central|a|مركزي|中央|中心|중심|centrale|central|central|central|santral|trung tâm|केंद्रीय
+deep|a|عميق|深|深|깊은|profondo|profond|profundo|profundo|derin|sâu|गहरा
+superficial|a|سطحي|浅|浅|얕은|superficiale|superficiel|superficial|superficial|yüzeyel|nông|सतही
+internal|a|باطن|内|内|속|interno|interne|interno|interno|internal|trong|आंतरिक
+external|a|ظاهر|外|外|바깥|esterno|externe|externo|externo|eksternal|ngoài|बाह्य
+proximal|a|داني|近侧|近位|몸쪽|prossimale|proximal|proximal|proximal|proksimal|gần|निकटस्थ
+distal|a|قاصي|远侧|遠位|먼쪽|distale|distal|distal|distal|distal|xa|दूरस्थ
+dorsal|a|ظهري|背侧|背側|등쪽|dorsale|dorsal|dorsal|dorsal|dorsal|mu|पृष्ठीय
+ventral|a|بطني|腹侧|腹側|배쪽|ventrale|ventral|ventral|ventral|ventral|bụng|अधर
+palmar|a|راحي|掌侧|掌側|손바닥쪽|palmare|palmaire|palmar|palmar|palmar|gan tay|हथेली
+plantar|a|أخمصي|足底|足底|발바닥쪽|plantare|plantaire|plantar|plantar|plantar|gan chân|पादतल
+common|a|مشترك|总|総|온|comune|commun|común|comum|ortak|chung|सामान्य
+proper|a|خاص|固有|固有|고유|proprio|propre|propio|próprio|özgün|riêng|विशिष्ट
+transverse|a|مستعرض|横|横|가로|trasverso|transverse|transverso|transverso|transvers|ngang|अनुप्रस्थ
+oblique|a|مائل|斜|斜|빗|obliquo|oblique|oblicuo|oblíquo|oblik|chéo|तिर्यक
+descending|a|نازل|降|下行|내림|discendente|descendant|descendente|descendente|inen|xuống|अवरोही
+ascending|a|صاعد|升|上行|오름|ascendente|ascendant|ascendente|ascendente|çıkan|lên|आरोही
+recurrent|a|راجع|返|反回|되돌이|ricorrente|récurrent|recurrente|recorrente|rekürren|quặt ngược|पुनरावर्ती
+communicating|a|موصل|交通|交通|교통|comunicante|communicant|comunicante|comunicante|komünikan|thông|संयोजी
+perforating|a|ثاقب|穿|貫通|관통|perforante|perforant|perforante|perfurante|perforan|xiên|छिद्री
+circumflex|a|منعطف|旋|回旋|휘돌이|circonflesso|circonflexe|circunflejo|circunflexo|sirkumfleks|mũ|परिवेष्टक
+collateral|a|جانبي|侧副|側副|곁|collaterale|collatéral|colateral|colateral|kollateral|bên|संपार्श्विक
+accessory|a|إضافي|副|副|덧|accessorio|accessoire|accesorio|acessório|aksesuar|phụ|सहायक
+great|a|كبير|大|大|큰|grande|grand|grande|grande|büyük|lớn|बृहत्
+greater|a|كبير|大|大|큰|grande|grand|mayor|maior|büyük|lớn|बृहत्
+lesser|a|صغير|小|小|작은|piccolo|petit|menor|menor|küçük|bé|लघु
+major|a|كبير|大|大|큰|maggiore|grand|mayor|maior|büyük|lớn|बृहत्
+minor|a|صغير|小|小|작은|minore|petit|menor|menor|küçük|bé|लघु
+long|a|طويل|长|長|긴|lungo|long|largo|longo|uzun|dài|दीर्घ
+short|a|قصير|短|短|짧은|breve|court|corto|curto|kısa|ngắn|लघु
+main|a|رئيسي|主|主|주|principale|principal|principal|principal|ana|chính|मुख्य
+subcutaneous|a|تحت الجلد|皮下|皮下|피부밑|sottocutaneo|sous-cutané|subcutáneo|subcutâneo|subkutan|dưới da|अधस्त्वचीय
+subtendinous|a|تحت الوتر|腱下|腱下|힘줄밑|sottotendineo|subtendineux|subtendinoso|subtendíneo|subtendinöz|dưới gân|अधःकंडरा
+cutaneous|a|جلدي|皮|皮|피부|cutaneo|cutané|cutáneo|cutâneo|kutanöz|bì|त्वचीय
+muscular|a|عضلي|肌|筋|근육|muscolare|musculaire|muscular|muscular|musküler|cơ|पेशीय
+articular|a|مفصلي|关节|関節|관절|articolare|articulaire|articular|articular|artiküler|khớp|संधि
+interosseous|a|بين العظام|骨间|骨間|뼈사이|interosseo|interosseux|interóseo|interósseo|interosseöz|gian cốt|अंतरास्थि
+segmental|a|قطعي|段|区域|구역|segmentale|segmentaire|segmentario|segmentar|segmental|phân thùy|खंडीय
+basal|a|قاعدي|底|底|바닥|basale|basal|basal|basal|bazal|đáy|आधारी
+apical|a|قمي|尖|尖|꼭대기|apicale|apical|apical|apical|apikal|đỉnh|शिखरीय
+lingular|a|لساني|舌|舌|혀|lingulare|lingulaire|lingular|lingular|lingular|lưỡi|जिह्विकीय
+lobar|a|فصي|叶|葉|엽|lobare|lobaire|lobar|lobar|lober|thùy|खंडकीय
+hepatic|a|كبدي|肝|肝|간|epatico|hépatique|hepático|hepático|hepatik|gan|यकृत
+renal|a|كلوي|肾|腎|콩팥|renale|rénal|renal|renal|renal|thận|वृक्कीय
+splenic|a|طحالي|脾|脾|지라|splenico|splénique|esplénico|esplênico|splenik|lách|प्लीहा
+gastric|a|معدي|胃|胃|위|gastrico|gastrique|gástrico|gástrico|gastrik|vị|जठर
+pancreatic|a|بنكرياسي|胰|膵|이자|pancreatico|pancréatique|pancreático|pancreático|pankreatik|tụy|अग्न्याशयी
+pancreaticoduodenal|a|بنكرياسي اثنا عشري|胰十二指肠|膵十二指腸|이자샘창자|pancreaticoduodenale|pancréatico-duodénal|pancreaticoduodenal|pancreaticoduodenal|pankreatikoduodenal|tá tụy|अग्न्याशय-ग्रहणी
+colic|a|قولوني|结肠|結腸|잘록창자|colico|colique|cólico|cólico|kolik|đại tràng|बृहदांत्र
+ileocolic|a|لفائفي قولوني|回结肠|回結腸|돌잘록창자|ileocolico|iléo-colique|ileocólico|ileocólico|ileokolik|hồi đại tràng|इलियोकोलिक
+ileal|a|لفائفي|回肠|回腸|돌창자|ileale|iléal|ileal|ileal|ileal|hồi tràng|इलियल
+mesenteric|a|مساريقي|肠系膜|腸間膜|창자간막|mesenterico|mésentérique|mesentérico|mesentérico|mezenterik|mạc treo|आंत्रयोजनी
+cystic|a|مراري|胆囊|胆嚢|쓸개|cistico|cystique|cístico|cístico|sistik|túi mật|पित्ताशयी
+rectal|a|مستقيمي|直肠|直腸|곧창자|rettale|rectal|rectal|retal|rektal|trực tràng|मलाशय
+portal|a|بابي|门|門脈|문맥|portale|portal|portal|portal|portal|cửa|पोर्टल
+biliary|a|صفراوي|胆|胆|쓸개|biliare|biliaire|biliar|biliar|biliyer|mật|पित्त
+esophageal|a|مريئي|食管|食道|식도|esofageo|œsophagien|esofágico|esofágico|özofageal|thực quản|ग्रासनली
+cerebral|a|مخي|大脑|大脳|대뇌|cerebrale|cérébral|cerebral|cerebral|serebral|não|प्रमस्तिष्कीय
+cerebellar|a|مخيخي|小脑|小脳|소뇌|cerebellare|cérébelleux|cerebeloso|cerebelar|serebellar|tiểu não|अनुमस्तिष्कीय
+temporal|a|صدغي|颞|側頭|관자|temporale|temporal|temporal|temporal|temporal|thái dương|शंखीय
+frontal|a|جبهي|额|前頭|이마|frontale|frontal|frontal|frontal|frontal|trán|ललाट
+parietal|a|جداري|顶|頭頂|마루|parietale|pariétal|parietal|parietal|parietal|đỉnh|पार्श्विका
+occipital|a|قذالي|枕|後頭|뒤통수|occipitale|occipital|occipital|occipital|oksipital|chẩm|पश्चकपाल
+insular|a|جزيري|岛|島|섬|insulare|insulaire|insular|insular|insular|đảo|इंसुलर
+orbital|a|حجاجي|眶|眼窩|눈확|orbitario|orbitaire|orbitario|orbital|orbital|ổ mắt|नेत्रगोलकीय
+olfactory|a|شمي|嗅|嗅|후각|olfattivo|olfactif|olfatorio|olfatório|olfaktör|khứu|घ्राण
+ophthalmic|a|عيني|眼|眼|눈|oftalmico|ophtalmique|oftálmico|oftálmico|oftalmik|mắt|नेत्र
+optic|a|بصري|视|視|시각|ottico|optique|óptico|óptico|optik|thị|दृक्
+ciliary|a|هدبي|睫状|毛様体|섬모체|ciliare|ciliaire|ciliar|ciliar|siliyer|mi|रोमक
+lacrimal|a|دمعي|泪|涙|눈물|lacrimale|lacrymal|lagrimal|lacrimal|lakrimal|lệ|अश्रु
+nasal|a|أنفي|鼻|鼻|코|nasale|nasal|nasal|nasal|nazal|mũi|नासिका
+ethmoidal|a|غربالي|筛|篩骨|벌집|etmoidale|ethmoïdal|etmoidal|etmoidal|etmoidal|sàng|एथमॉइडी
+facial|a|وجهي|面|顔面|얼굴|facciale|facial|facial|facial|fasiyal|mặt|आननी
+lingual|a|لساني|舌|舌|혀|linguale|lingual|lingual|lingual|lingual|lưỡi|जिह्वा
+palatine|a|حنكي|腭|口蓋|입천장|palatino|palatin|palatino|palatino|palatin|khẩu cái|तालु
+alveolar|a|سنخي|牙槽|歯槽|이틀|alveolare|alvéolaire|alveolar|alveolar|alveolar|huyệt răng|दंतगर्त
+labial|a|شفوي|唇|唇|입술|labiale|labial|labial|labial|labial|môi|ओष्ठ
+buccal|a|شدقي|颊|頬|볼|buccale|buccal|bucal|bucal|bukkal|má|कपोल
+mandibular|a|فكي سفلي|下颌|下顎|아래턱|mandibolare|mandibulaire|mandibular|mandibular|mandibular|hàm dưới|अधोहनु
+submental|a|تحت الذقن|颏下|オトガイ下|턱끝밑|sottomentale|submental|submentoniano|submentual|submental|dưới cằm|अधोचिबुक
+pharyngeal|a|بلعومي|咽|咽頭|인두|faringeo|pharyngien|faríngeo|faríngeo|faringeal|hầu|ग्रसनी
+laryngeal|a|حنجري|喉|喉頭|후두|laringeo|laryngé|laríngeo|laríngeo|laringeal|thanh quản|स्वरयंत्र
+thyroid|a|درقي|甲状腺|甲状腺|갑상|tiroideo|thyroïdien|tiroideo|tireóideo|tiroid|giáp|थायरॉइड
+parotid|a|نكفي|腮腺|耳下腺|귀밑샘|parotideo|parotidien|parotídeo|parotídeo|parotis|mang tai|पैरोटिड
+jugular|a|وداجي|颈|頸静脈|목정맥|giugulare|jugulaire|yugular|jugular|juguler|cảnh|जुगुलर
+carotid|a|سباتي|颈|頸動脈|목동맥|carotideo|carotidien|carotídeo|carotídeo|karotis|cảnh|कैरोटिड
+meningeal|a|سحائي|脑膜|硬膜|뇌막|meningeo|méningé|meníngeo|meníngeo|meningeal|màng não|तानिका
+cervical|a|رقبي|颈|頸|목|cervicale|cervical|cervical|cervical|servikal|cổ|ग्रीवा
+thoracic|a|صدري|胸|胸|가슴|toracico|thoracique|torácico|torácico|torasik|ngực|वक्षीय
+lumbar|a|قطني|腰|腰|허리|lombare|lombaire|lumbar|lombar|lumbar|thắt lưng|कटि
+sacral|a|عجزي|骶|仙骨|엉치|sacrale|sacral|sacro|sacral|sakral|cùng|त्रिक
+spinal|a|شوكي|脊髓|脊髄|척수|spinale|spinal|espinal|espinal|spinal|gai|मेरु
+abdominal|a|بطني|腹|腹|배|addominale|abdominal|abdominal|abdominal|abdominal|bụng|उदरीय
+epigastric|a|شرسوفي|腹壁|腹壁|배벽|epigastrico|épigastrique|epigástrico|epigástrico|epigastrik|thượng vị|अधिजठर
+diaphragmatic|a|حجابي|膈|横隔膜|가로막|diaframmatico|diaphragmatique|diafragmático|diafragmático|diyafragmatik|hoành|मध्यच्छदीय
+phrenic|a|حجابي|膈|横隔|가로막|frenico|phrénique|frénico|frênico|frenik|hoành|फ्रेनिक
+intercostal|a|وربي|肋间|肋間|갈비사이|intercostale|intercostal|intercostal|intercostal|interkostal|gian sườn|अंतरापर्शुक
+coronary|a|إكليلي|冠状|冠状|심장|coronario|coronaire|coronario|coronário|koroner|vành|हृदय
+cardiac|a|قلبي|心|心|심장|cardiaco|cardiaque|cardíaco|cardíaco|kardiyak|tim|हृदय
+interventricular|a|بين البطينين|室间|室間|심실사이|interventricolare|interventriculaire|interventricular|interventricular|interventriküler|gian thất|अंतरानिलयी
+septal|a|حاجزي|隔|中隔|중격|settale|septal|septal|septal|septal|vách|पटीय
+pulmonary|a|رئوي|肺|肺|허파|polmonare|pulmonaire|pulmonar|pulmonar|pulmoner|phổi|फुफ्फुसीय
+bronchial|a|قصبي|支气管|気管支|기관지|bronchiale|bronchique|bronquial|brônquico|bronşiyal|phế quản|श्वसनी
+bronchopulmonary|a|قصبي رئوي|支气管肺|肺|기관지허파|broncopolmonare|bronchopulmonaire|broncopulmonar|broncopulmonar|bronkopulmoner|phế quản phổi|श्वसनी-फुफ्फुसीय
+aortic|a|أبهري|主动脉|大動脈|대동맥|aortico|aortique|aórtico|aórtico|aortik|động mạch chủ|महाधमनी
+iliac|a|حرقفي|髂|腸骨|엉덩|iliaco|iliaque|ilíaco|ilíaco|iliyak|chậu|श्रोणिफलक
+iliolumbar|a|حرقفي قطني|髂腰|腸腰|엉덩허리|ileolombare|ilio-lombaire|iliolumbar|iliolombar|iliolumbal|chậu thắt lưng|इलियोलम्बर
+sacro-iliac|a|عجزي حرقفي|骶髂|仙腸|엉치엉덩|sacroiliaco|sacro-iliaque|sacroilíaco|sacroilíaco|sakroiliak|cùng chậu|त्रिक-श्रोणिफलक
+gluteal|a|ألوي|臀|殿|볼기|gluteo|glutéal|glúteo|glúteo|gluteal|mông|नितंब
+obturator|a|سدادي|闭孔|閉鎖|폐쇄|otturatorio|obturateur|obturador|obturatório|obturator|bịt|ऑब्ट्यूरेटर
+pudendal|a|فرجي|阴部|陰部|음부|pudendo|pudendal|pudendo|pudendo|pudendal|thẹn|प्यूडेंडल
+perineal|a|عجاني|会阴|会陰|샅|perineale|périnéal|perineal|perineal|perineal|đáy chậu|मूलाधार
+inguinal|a|إربي|腹股沟|鼠径|샅굴|inguinale|inguinal|inguinal|inguinal|inguinal|bẹn|वंक्षण
+uterine|a|رحمي|子宫|子宮|자궁|uterino|utérin|uterino|uterino|uterin|tử cung|गर्भाशयी
+ovarian|a|مبيضي|卵巢|卵巣|난소|ovarico|ovarien|ovárico|ovariano|ovaryan|buồng trứng|अंडाशयी
+prostatic|a|بروستاتي|前列腺|前立腺|전립샘|prostatico|prostatique|prostático|prostático|prostatik|tuyến tiền liệt|प्रोस्टेटिक
+urethral|a|إحليلي|尿道|尿道|요도|uretrale|urétral|uretral|uretral|üretral|niệu đạo|मूत्रमार्गी
+femoral|a|فخذي|股|大腿|넙다리|femorale|fémoral|femoral|femoral|femoral|đùi|ऊरु
+popliteal|a|مأبضي|腘|膝窩|오금|popliteo|poplité|poplíteo|poplíteo|popliteal|khoeo|जानुपृष्ठ
+genicular|a|ركبي|膝|膝|무릎|genicolare|géniculaire|genicular|genicular|geniküler|gối|जानु
+patellar|a|رضفي|髌|膝蓋|무릎|rotuleo|patellaire|rotuliano|patelar|patellar|bánh chè|पटेलर
+tibial|a|ظنبوبي|胫|脛骨|정강|tibiale|tibial|tibial|tibial|tibial|chày|टिबियल
+fibular|a|شظوي|腓|腓骨|종아리|fibulare|fibulaire|fibular|fibular|fibular|mác|फ़िबुलर
+tibiofibular|a|ظنبوبي شظوي|胫腓|脛腓|정강종아리|tibiofibulare|tibio-fibulaire|tibiofibular|tibiofibular|tibiofibular|chày mác|टिबियोफ़िबुलर
+saphenous|a|صافن|隐|伏在|두렁|safeno|saphène|safeno|safeno|safen|hiển|सैफ़ीनस
+sural|a|ربلي|腓肠|腓腹|장딴지|surale|sural|sural|sural|sural|bắp chân|सुरल
+calcaneal|a|عقبي|跟|踵骨|발꿈치|calcaneare|calcanéen|calcáneo|calcâneo|kalkaneal|gót|एड़ी
+metatarsal|a|مشطي|跖|中足|발허리|metatarsale|métatarsien|metatarsiano|metatarsal|metatarsal|đốt bàn chân|प्रपदीय
+metacarpal|a|سنعي|掌|中手|손허리|metacarpale|métacarpien|metacarpiano|metacarpal|metakarpal|đốt bàn tay|करभीय
+digital|a|إصبعي|指|指|손발가락|digitale|digital|digital|digital|dijital|ngón|अंगुलि
+interphalangeal|a|بين السلاميات|指间|指節間|마디사이|interfalangeo|interphalangien|interfalángico|interfalângico|interfalangeal|gian đốt|अंतरांगुलि
+brachial|a|عضدي|臂|上腕|위팔|brachiale|brachial|braquial|braquial|brakiyal|cánh tay|बाहु
+antebrachial|a|ساعدي|前臂|前腕|아래팔|antebrachiale|antébrachial|antebraquial|antebraquial|antebrakiyal|cẳng tay|अग्रबाहु
+humeral|a|عضدي|肱|上腕骨|위팔|omerale|huméral|humeral|umeral|humeral|cánh tay|प्रगंडिका
+radial|a|كعبري|桡|橈骨|노쪽|radiale|radial|radial|radial|radial|quay|रेडियल
+ulnar|a|زندي|尺|尺骨|자쪽|ulnare|ulnaire|cubital|ulnar|ulnar|trụ|अलनर
+carpal|a|رسغي|腕|手根|손목|carpale|carpien|carpiano|carpal|karpal|cổ tay|मणिबंध
+axillary|a|إبطي|腋|腋窩|겨드랑|ascellare|axillaire|axilar|axilar|aksiller|nách|कक्षीय
+scapular|a|كتفي|肩胛|肩甲|어깨|scapolare|scapulaire|escapular|escapular|skapular|vai|स्कैपुलर
+subscapular|a|تحت الكتف|肩胛下|肩甲下|어깨밑|sottoscapolare|subscapulaire|subescapular|subescapular|subskapular|dưới vai|सबस्कैपुलर
+subclavian|a|تحت الترقوة|锁骨下|鎖骨下|빗장밑|succlavio|subclavier|subclavio|subclávio|subklavyen|dưới đòn|अधोजत्रुक
+sternoclavicular|a|قصي ترقوي|胸锁|胸鎖|복장빗장|sternoclavicolare|sterno-claviculaire|esternoclavicular|esternoclavicular|sternoklaviküler|ức đòn|उरोस्थि-जत्रुक
+acromioclavicular|a|أخرمي ترقوي|肩锁|肩鎖|봉우리빗장|acromioclavicolare|acromio-claviculaire|acromioclavicular|acromioclavicular|akromiyoklaviküler|cùng đòn|एक्रोमियोक्लेविकुलर
+glenohumeral|a|حقاني عضدي|盂肱|関節上腕|오목위팔|glenomerale|gléno-huméral|glenohumeral|glenoumeral|glenohumeral|ổ chảo cánh tay|ग्लेनोह्यूमरल
+suprarenal|a|كظري|肾上腺|副腎|부신|surrenale|suprarénal|suprarrenal|suprarrenal|sürrenal|thượng thận|अधिवृक्क
+cruciate|a|متصالب|交叉|十字|십자|crociato|croisé|cruzado|cruzado|çapraz|chéo|क्रूसिएट
+vestibular|a|دهليزي|前庭|前庭|안뜰|vestibolare|vestibulaire|vestibular|vestibular|vestibüler|tiền đình|प्रघाण
+pontine|a|جسري|脑桥|橋|다리뇌|pontino|pontique|pontino|pontino|pontin|cầu não|पोंटाइन
+cingulate|a|حزامي|扣带|帯状|띠|cingolato|cingulaire|cingulado|cingulado|singulat|đai|सिंगुलेट
+marginal|a|هامشي|缘|辺縁|모서리|marginale|marginal|marginal|marginal|marjinal|bờ|सीमांत
+longitudinal|a|طولاني|纵|縦|세로|longitudinale|longitudinal|longitudinal|longitudinal|longitudinal|dọc|अनुदैर्ध्य
+papillary|a|حليمي|乳头|乳頭|꼭지|papillare|papillaire|papilar|papilar|papiller|nhú|पैपिलरी
+lymphatic|a|لمفي|淋巴|リンパ|림프|linfatico|lymphatique|linfático|linfático|lenfatik|bạch huyết|लसीका
+adipose|a|دهني|脂肪|脂肪|지방|adiposo|adipeux|adiposo|adiposo|yağ|mỡ|वसा
+venous|a|وريدي|静脉|静脈|정맥|venoso|veineux|venoso|venoso|venöz|tĩnh mạch|शिरापरक
+alar|a|جناحي|翼|翼|날개|alare|alaire|alar|alar|alar|cánh|अलार
+anterolateral|a|أمامي وحشي|前外侧|前外側|앞가쪽|anterolaterale|antérolatéral|anterolateral|anterolateral|anterolateral|trước ngoài|अग्रपार्श्व
+posteromedial|a|خلفي إنسي|后内侧|後内側|뒤안쪽|posteromediale|postéromédial|posteromedial|posteromedial|posteromedial|sau trong|पश्चमध्य
+intermuscular|a|بين العضلات|肌间|筋間|근육사이|intermuscolare|intermusculaire|intermuscular|intermuscular|intermusküler|gian cơ|अंतरापेशी
+infrapatellar|a|تحت الرضفة|髌下|膝蓋下|무릎밑|infrarotuleo|infrapatellaire|infrarrotuliano|infrapatelar|infrapatellar|dưới bánh chè|अधोपटेलर
+metatarsophalangeal|a|مشطي سلامي|跖趾|中足指節|발허리발가락|metatarsofalangeo|métatarso-phalangien|metatarsofalángico|metatarsofalângico|metatarsofalangeal|bàn ngón chân|प्रपद-अंगुलि
+metacarpophalangeal|a|سنعي سلامي|掌指|中手指節|손허리손가락|metacarpofalangeo|métacarpo-phalangien|metacarpofalángico|metacarpofalângico|metakarpofalangeal|bàn ngón tay|करभ-अंगुलि
+temporomandibular|a|صدغي فكي|颞下颌|顎|턱|temporomandibolare|temporo-mandibulaire|temporomandibular|temporomandibular|temporomandibular|thái dương hàm|शंख-अधोहनु
+radio-ulnar|a|كعبري زندي|桡尺|橈尺|노자|radioulnare|radio-ulnaire|radiocubital|radioulnar|radioulnar|quay trụ|रेडियो-अलनर
+radiocarpal|a|كعبري رسغي|桡腕|橈骨手根|손목|radiocarpale|radio-carpien|radiocarpiano|radiocarpal|radyokarpal|quay cổ tay|रेडियोकार्पल
+intertransverse|a|بين المستعرضات|横突间|横突間|가로돌기사이|intertrasversario|intertransversaire|intertransverso|intertransversário|intertransvers|gian mỏm ngang|अंतरानुप्रस्थ
+interspinous|a|بين الشوكيات|棘间|棘間|가시사이|interspinoso|interépineux|interespinoso|interespinal|interspinöz|gian gai|अंतराकंटक
+paracolic|a|بجانب القولون|结肠旁|結腸傍|잘록창자곁|paracolico|paracolique|paracólico|paracólico|parakolik|cạnh đại tràng|पैराकोलिक
+femoropatellar|a|فخذي رضفي|股髌|大腿膝蓋|넙다리무릎|femororotuleo|fémoro-patellaire|femororrotuliano|femoropatelar|femoropatellar|đùi chè|फ़ीमोरोपटेलर
+artery|n mffffff|الشريان|动脉|動脈|동맥|arteria|artère|arteria|artéria|arter|Động mạch|धमनी
+arteries|N mffffff|الشرايين|动脉|動脈|동맥들|arterie|artères|arterias|artérias|arterler|Các động mạch|धमनियाँ
+vein|n mfffffm|الوريد|静脉|静脈|정맥|vena|veine|vena|veia|ven|Tĩnh mạch|शिरा
+veins|N mfffff|الأوردة|静脉|静脈|정맥들|vene|veines|venas|veias|venler|Các tĩnh mạch|शिराएँ
+nerve|n mmmmf|العصب|神经|神経|신경|nervo|nerf|nervio|nervo|sinir|Thần kinh|तंत्रिका
+nerves|N mmmmf|الأعصاب|神经|神経|신경들|nervi|nerfs|nervios|nervos|sinirler|Các thần kinh|तंत्रिकाएँ
+branch|n mmmmf|الفرع|支|枝|가지|ramo|branche|rama|ramo|dal|Nhánh|शाखा
+branches|N mmmmf|الفروع|支|枝|가지들|rami|branches|ramas|ramos|dallar|Các nhánh|शाखाएँ
+tributary|n mmmmf|الرافد|属支|支流|지류|affluente|affluent|afluente|afluente|dal|Nhánh|सहायक शिरा
+trunk|n mmmmm|الجذع|干|幹|줄기|tronco|tronc|tronco|tronco|trunkus|Thân|स्कंध
+division|n mffffm|القسم|股|部|갈래|divisione|division|división|divisão|bölüm|Phần|विभाग
+part|n mffff|الجزء|部|部|부분|parte|partie|parte|parte|bölüm|Phần|भाग
+ligament|n mmmmm|الرباط|韧带|靱帯|인대|legamento|ligament|ligamento|ligamento|ligament|Dây chằng|स्नायु
+ligaments|N mmmmm|الأربطة|韧带|靱帯|인대들|legamenti|ligaments|ligamentos|ligamentos|ligamentler|Các dây chằng|स्नायु
+nodes|N fmmmm|العقد اللمفية|淋巴结|リンパ節|림프절|linfonodi|nœuds lymphatiques|ganglios linfáticos|linfonodos|lenf düğümleri|Các hạch bạch huyết|लसीका पर्व
+node|n fmmmm|العقدة اللمفية|淋巴结|リンパ節|림프절|linfonodo|nœud lymphatique|ganglio linfático|linfonodo|lenf düğümü|Hạch bạch huyết|लसीका पर्व
+nucleus|n fmmmm|النواة|核|核|핵|nucleo|noyau|núcleo|núcleo|çekirdek|Nhân|केंद्रक
+nuclei|N fmmmm|النوى|核|核|핵들|nuclei|noyaux|núcleos|núcleos|çekirdekler|Các nhân|केंद्रक
+bursa|n mffff|الجراب|囊|滑液包|주머니|borsa|bourse|bolsa|bolsa|bursa|Túi hoạt dịch|पुटी
+gyrus|n mmmmm|التلفيف|回|回|이랑|giro|gyrus|giro|giro|girus|Hồi|कर्णक
+head|n mfmffm|الرأس|头|頭|갈래|testa|tête|cabeza|cabeça|baş|Đầu|शीर्ष
+neck|n mmmmm|العنق|颈|頸|목|collo|col|cuello|colo|boyun|Cổ|ग्रीवा
+body|n mmmmm|الجسم|体|体|몸통|corpo|corps|cuerpo|corpo|gövde|Thân|काय
+tail|n mffff|الذيل|尾|尾|꼬리|coda|queue|cola|cauda|kuyruk|Đuôi|पुच्छ
+apex|n fmmmm|القمة|尖|尖|꼭대기|apice|apex|vértice|ápice|apeks|Đỉnh|शिखर
+base|n fffff|القاعدة|底|底|바닥|base|base|base|base|taban|Đáy|आधार
+fascia|n fmmff|اللفافة|筋膜|筋膜|근막|fascia|fascia|fascia|fáscia|fasya|Mạc|प्रावरणी
+septum|n mmmmm|الحاجز|隔|中隔|사이막|setto|septum|tabique|septo|septum|Vách|पट
+tree|n fmfmm|الشجرة|树|樹|나무|albero|arbre|árbol|árvore|ağaç|Cây|वृक्ष
+segment|n mmmmm|القطعة|段|区域|구역|segmento|segment|segmento|segmento|segment|Phân thùy|खंड
+bronchus|n fmfmm|القصبة|支气管|気管支|기관지|bronco|bronche|bronquio|brônquio|bronş|Phế quản|श्वसनी
+plexus|n fmmmf|الضفيرة|丛|叢|얼기|plesso|plexus|plexo|plexo|pleksus|Đám rối|जालिका
+tendon|n mmmmf|الوتر|腱|腱|힘줄|tendine|tendon|tendón|tendão|tendon|Gân|कंडरा
+joint|n mffff|المفصل|关节|関節|관절|articolazione|articulation|articulación|articulação|eklem|Khớp|संधि
+joints|N mffff|المفاصل|关节|関節|관절들|articolazioni|articulations|articulaciones|articulações|eklemler|Các khớp|संधियाँ
+capsule|n fffff|المحفظة|囊|包|주머니|capsula|capsule|cápsula|cápsula|kapsül|Bao|संपुट
+capsules|N fffff|المحافظ|囊|包|주머니들|capsule|capsules|cápsulas|cápsulas|kapsüller|Các bao|संपुट
+disc|n mmmmm|القرص|盘|円板|원반|disco|disque|disco|disco|disk|Đĩa|चक्र
+duct|n fmmmf|القناة|管|管|관|dotto|conduit|conducto|ducto|kanal|Ống|वाहिनी
+ducts|N fmmmf|القنوات|管|管|관들|dotti|conduits|conductos|ductos|kanallar|Các ống|वाहिनियाँ
+cartilage|n mfmff|الغضروف|软骨|軟骨|연골|cartilagine|cartilage|cartílago|cartilagem|kıkırdak|Sụn|उपास्थि
+lobe|n mmmmm|الفص|叶|葉|엽|lobo|lobe|lóbulo|lobo|lob|Thùy|खंड
+lobule|n mmmmm|الفصيص|小叶|小葉|소엽|lobulo|lobule|lobulillo|lóbulo|lobül|Tiểu thùy|खंडक
+sinus|n mmmmm|الجيب|窦|洞|굴|seno|sinus|seno|seio|sinüs|Xoang|कोटर
+arch|n ffmmm|القوس|弓|弓|활|arco|arcade|arco|arco|ark|Cung|चाप
+surface|n mffffm|السطح|面|面|면|superficie|face|cara|face|yüz|Mặt|तल
+tract|n fmmmm|السبيلة|束|路|로|tratto|tractus|tracto|trato|traktus|Bó|पथ
+area|n ffffm|المنطقة|区|野|영역|area|aire|área|área|alan|Vùng|क्षेत्र
+retinaculum|n mmmmm|القيد|支持带|支帯|지지띠|retinacolo|rétinaculum|retináculo|retináculo|retinakulum|Mạc giữ|रेटिनाकुलम
+membrane|n mffff|الغشاء|膜|膜|막|membrana|membrane|membrana|membrana|membran|Màng|झिल्ली
+triangle|n mmmmm|المثلث|三角|三角|삼각|triangolo|trigone|triángulo|trígono|üçgen|Tam giác|त्रिकोण
+sphincter|n fmmmf|المصرة|括约肌|括約筋|조임근|sfintere|sphincter|esfínter|esfíncter|sfinkter|Cơ thắt|संवरणी
+ganglion|n fmmmf|العقدة|神经节|神経節|신경절|ganglio|ganglion|ganglio|gânglio|gangliyon|Hạch|गंडिका
+cistern|n mffff|الصهريج|池|槽|수조|cisterna|citerne|cisterna|cisterna|sisterna|Bể|कुंड
+valve|n mffmfm|الصمام|瓣|弁|판막|valvola|valve|válvula|valva|kapak|Van|कपाट
+leaflet|n fmmmm|الوريقة|瓣叶|尖|첨|lembo|feuillet|velo|folheto|yaprakçık|Lá|पत्रक
+cusp|n ffffm|الشرفة|瓣|半月弁|반달판|cuspide|valvule|valva|válvula|küspis|Lá|वलक
+pole|n mmmmm|القطب|极|極|극|polo|pôle|polo|polo|pol|Cực|ध्रुव
+peduncle|n fmmmm|السويقة|脚|脚|다리|peduncolo|pédoncule|pedúnculo|pedúnculo|pedinkül|Cuống|वृंत
+colliculus|n fmmmm|الأكيمة|丘|丘|둔덕|collicolo|colliculus|colículo|colículo|kollikulus|Lồi não|कोलिकुलस
+commissure|n mffffm|الصوار|连合|交連|맞교차|commessura|commissure|comisura|comissura|komissür|Mép|संयोजिका
+fasciculus|n fmmmm|الحزمة|束|束|다발|fascicolo|faisceau|fascículo|fascículo|fasikulus|Bó|पूलिका
+isthmus|n mmmmm|البرزخ|峡|峡|잘룩|istmo|isthme|istmo|istmo|istmus|Eo|इस्थमस
+ampulla|n ffffm|الأمبولة|壶腹|膨大部|팽대|ampolla|ampoule|ampolla|ampola|ampulla|Bóng|कलशिका
+hilum|n mmmmm|النقير|门|門|문|ilo|hile|hilio|hilo|hilum|Rốn|नाभिका
+impression|n mffffm|الانطباع|压迹|圧痕|자국|impronta|empreinte|impresión|impressão|baskı izi|Ấn|छाप
+gland|n fffff|الغدة|腺|腺|샘|ghiandola|glande|glándula|glândula|bez|Tuyến|ग्रंथि
+ring|n fmmmm|الحلقة|环|輪|고리|anello|anneau|anillo|anel|halka|Vòng|वलय
+wall|n mffff|الجدار|壁|壁|벽|parete|paroi|pared|parede|duvar|Thành|भित्ति
+layer|n fmfff|الطبقة|层|層|층|strato|couche|capa|camada|tabaka|Lớp|परत
+zone|n ffffm|المنطقة|区|域|구역|zona|zone|zona|zona|zon|Vùng|क्षेत्र
+plate|n ffffm|الصفيحة|板|板|판|piastra|plaque|placa|placa|plak|Tấm|पट्टिका
+bulb|n fmmmm|البصلة|球|球|망울|bulbo|bulbe|bulbo|bulbo|bulbus|Hành|कंद
+root|n mffffm|الجذر|根|根|뿌리|radice|racine|raíz|raiz|kök|Rễ|मूल
+cord|n mmmmf|الحبل|束|束|다발|corda|faisceau|fascículo|fascículo|kord|Bó|रज्जु
+belly|n mmmmm|البطن|腹|腹|힘살|ventre|ventre|vientre|ventre|karın|Bụng|उदर
+horn|n mmffm|القرن|角|角|뿔|corno|corne|asta|corno|boynuz|Sừng|शृंग
+limb|n mmmmm|الطرف|肢|脚|다리|braccio|bras|brazo|ramo|bacak|Trụ|भुजा
+fossa|n ffffm|الحفرة|窝|窩|오목|fossa|fosse|fosa|fossa|fossa|Hố|खात
+frenulum|n mmmmm|اللجام|系带|小帯|주름띠|frenulo|frein|frenillo|frênulo|frenulum|Hãm|बंध
+appendix|n fffmm|الزائدة|附件|垂|막창자꼬리|appendice|appendice|apéndice|apêndice|apendiks|Phần phụ|उपांग
+sheath|n mffff|الغمد|鞘|鞘|집|guaina|gaine|vaina|bainha|kılıf|Bao|आवरण
+kidney|x|الكلية|肾|腎臓|콩팥|rene|rein|riñón|rim|böbrek|thận|वृक्क

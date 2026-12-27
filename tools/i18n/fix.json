@@ -1,0 +1,97 @@
+{
+ "ar": {
+  "Right pubococcygeus": "العضلة العانية العصعصية (يمين)",
+  "Left pubococcygeus": "العضلة العانية العصعصية (يسار)",
+  "Right medial rectus": "العضلة المستقيمة الإنسية (يمين)",
+  "Left medial rectus": "العضلة المستقيمة الإنسية (يسار)",
+  "Common hepatic duct and bile duct": "القناة الكبدية المشتركة والقناة الصفراوية",
+  "Fundus of uterus": "قاع الرحم",
+  "Confluence of sinuses": "ملتقى الجيوب",
+  "Descending and sigmoid colon": "القولون النازل والسيني",
+  "Greater omentum": "الثرب الكبير",
+  "Lesser omentum": "الثرب الصغير",
+  "Omentum": "الثرب",
+  "Vomer": "عظم الميكعة",
+  "Ejaculatory ducts": "القناتان الدافقتان",
+  "Transverse arytenoid": "العضلة الطرجهالية المستعرضة",
+  "Ligament of head of right femur": "رباط رأس الفخذ (يمين)",
+  "Ligament of head of left femur": "رباط رأس الفخذ (يسار)",
+  "Right palmar carpometacarpal ligaments": "الأربطة الرسغية السنعية الراحية (يمين)",
+  "Left palmar carpometacarpal ligaments": "الأربطة الرسغية السنعية الراحية (يسار)",
+  "Right nerve to piriformis muscle": "العصب المغذي للعضلة الكمثرية (يمين)",
+  "Left nerve to piriformis muscle": "العصب المغذي للعضلة الكمثرية (يسار)",
+  "Radial collateral ligament of right wrist joint": "الرباط الجانبي الكعبري لمفصل الرسغ (يمين)",
+  "Radial collateral ligament of left wrist joint": "الرباط الجانبي الكعبري لمفصل الرسغ (يسار)",
+  "Ulnar collateral ligament of right wrist joint": "الرباط الجانبي الزندي لمفصل الرسغ (يمين)",
+  "Ulnar collateral ligament of left wrist joint": "الرباط الجانبي الزندي لمفصل الرسغ (يسار)",
+  "Tendon of right quadriceps femoris": "وتر العضلة رباعية الرؤوس الفخذية (يمين)",
+  "Tendon of left quadriceps femoris": "وتر العضلة رباعية الرؤوس الفخذية (يسار)",
+  "Right medial talocalcaneal ligament": "الرباط الكاحلي العقبي الإنسي (يمين)",
+  "Left medial talocalcaneal ligament": "الرباط الكاحلي العقبي الإنسي (يسار)",
+  "Right cochlear nuclei": "النوى القوقعية (يمين)",
+  "Left cochlear nuclei": "النوى القوقعية (يسار)",
+  "Right maxillary veins": "أوردة الفك العلوي (يمين)",
+  "Left maxillary veins": "أوردة الفك العلوي (يسار)",
+  "Anterior intermuscular septum of left leg": "الساق: الحاجز بين العضلات الأمامي (يسار)",
+  "Anterior intermuscular septum of right leg": "الساق: الحاجز بين العضلات الأمامي (يمين)",
+  "Deep head of left flexor pollicis brevis": "العضلة القابضة القصيرة لإبهام اليد: الرأس العميق (يسار)",
+  "Deep head of right flexor pollicis brevis": "العضلة القابضة القصيرة لإبهام اليد: الرأس العميق (يمين)",
+  "Flexor digiti minimi brevis of hand: insertion (left)": "العضلة القابضة القصيرة لخنصر اليد: المدغم (يسار)",
+  "Flexor digiti minimi brevis of hand: insertion (right)": "العضلة القابضة القصيرة لخنصر اليد: المدغم (يمين)",
+  "Flexor digiti minimi brevis of hand: origin (left)": "العضلة القابضة القصيرة لخنصر اليد: المنشأ (يسار)",
+  "Flexor digiti minimi brevis of hand: origin (right)": "العضلة القابضة القصيرة لخنصر اليد: المنشأ (يمين)",
+  "Flexor digiti minimi brevis of left hand": "العضلة القابضة القصيرة لخنصر اليد (يسار)",
+  "Flexor digiti minimi brevis of right hand": "العضلة القابضة القصيرة لخنصر اليد (يمين)",
+  "Flexor digitorum brevis: insertion (left)": "العضلة القابضة القصيرة للأصابع: المدغم (يسار)",
+  "Flexor digitorum brevis: insertion (right)": "العضلة القابضة القصيرة للأصابع: المدغم (يمين)",
+  "Flexor digitorum brevis: origin (left)": "العضلة القابضة القصيرة للأصابع: المنشأ (يسار)",
+  "Flexor digitorum brevis: origin (right)": "العضلة القابضة القصيرة للأصابع: المنشأ (يمين)",
+  "Interosseous membrane of left leg": "الساق: الغشاء بين العظام (يسار)",
+  "Interosseous membrane of right leg": "الساق: الغشاء بين العظام (يمين)",
+  "Lateral condyle of left femur (inf)": "لقمة الفخذ الوحشية (سفلي) (يسار)",
+  "Lateral condyle of left femur (sup)": "لقمة الفخذ الوحشية (علوي) (يسار)",
+  "Lateral condyle of right femur (inf)": "لقمة الفخذ الوحشية (سفلي) (يمين)",
+  "Lateral condyle of right femur (sup)": "لقمة الفخذ الوحشية (علوي) (يمين)",
+  "Left flexor digitorum brevis": "العضلة القابضة القصيرة للأصابع (يسار)",
+  "Medial condyle of left femur (inf)": "لقمة الفخذ الإنسية (سفلي) (يسار)",
+  "Medial condyle of left femur (sup)": "لقمة الفخذ الإنسية (علوي) (يسار)",
+  "Medial condyle of right femur (inf)": "لقمة الفخذ الإنسية (سفلي) (يمين)",
+  "Medial condyle of right femur (sup)": "لقمة الفخذ الإنسية (علوي) (يمين)",
+  "Posterior intermuscular septum of left leg": "الساق: الحاجز بين العضلات الخلفي (يسار)",
+  "Posterior intermuscular septum of right leg": "الساق: الحاجز بين العضلات الخلفي (يمين)",
+  "Right flexor digitorum brevis": "العضلة القابضة القصيرة للأصابع (يمين)",
+  "Superficial head of left flexor pollicis brevis": "العضلة القابضة القصيرة لإبهام اليد: الرأس السطحي (يسار)",
+  "Superficial head of right flexor pollicis brevis": "العضلة القابضة القصيرة لإبهام اليد: الرأس السطحي (يمين)",
+  "Transverse intermuscular septum of left leg": "الساق: الحاجز بين العضلات المستعرض (يسار)",
+  "Transverse intermuscular septum of right leg": "الساق: الحاجز بين العضلات المستعرض (يمين)"
+ },
+ "de": {
+  "Common hepatic duct and bile duct": "Ductus hepaticus communis und Ductus choledochus",
+  "Ulnar collateral ligament of right wrist joint": "Ligamentum collaterale carpi ulnare (rechts)",
+  "Ulnar collateral ligament of left wrist joint": "Ligamentum collaterale carpi ulnare (links)"
+ },
+ "it": {
+  "Common hepatic duct and bile duct": "Dotto epatico comune e coledoco",
+  "Descending and sigmoid colon": "Colon discendente e sigmoideo"
+ },
+ "ja": {
+  "Common hepatic duct and bile duct": "総肝管と総胆管",
+  "Descending and sigmoid colon": "下行結腸とS状結腸"
+ },
+ "ko": {
+  "Common hepatic duct and bile duct": "온간관과 온쓸개관",
+  "Descending and sigmoid colon": "내림창자와 구불창자",
+  "Ligament of head of right femur": "넙다리뼈머리인대 (오른쪽)",
+  "Ligament of head of left femur": "넙다리뼈머리인대 (왼쪽)"
+ },
+ "tr": {
+  "Common hepatic duct and bile duct": "Ortak hepatik kanal ve safra kanalı"
+ },
+ "vi": {
+  "Common hepatic duct and bile duct": "Ống gan chung và ống mật chủ"
+ },
+ "zh": {
+  "Descending and sigmoid colon": "降结肠和乙状结肠",
+  "Mitral valve": "二尖瓣"
+ }
+}

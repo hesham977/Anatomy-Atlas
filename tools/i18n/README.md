@@ -1,2 +1,6 @@
 # Names and texts in 12 languages (data/txt/)
 `gen.py` writes `data/txt/<language>.json` from the lists in this folder: `org`, `mus`, `extra`, `add` (names) and one file per language with the sentences of `src.json` in the same order (`#10`, `#20` … only count the lines). Italian names of other structures come from the TA2 table that ships with Z-Anatomy (CC BY-SA 4.0). The texts were not read by a native speaker of every language.
+
+Other 3D structures: `fam` (patterns such as nerve roots, discs, phalanges), `wd` (published names from Wikidata, CC0, matched by FMA number or English name; its input `wd.json` is a query result and is not kept here) and `comp` with `lex.txt` (names put together word by word). About 3,700 of the 5,192 names have an Arabic form this way, about 2,400 a German one; the rest is shown in Latin or English.
+
+`fix.json`: names corrected by hand after the automatic step. Write them over `data/txt/` last, every time these files are made again.

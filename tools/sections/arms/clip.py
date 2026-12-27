@@ -10,6 +10,10 @@ for i in range(len(L)):
     z=z0+i; a=max([q for q in Z if q<=z],default=Z[0]); c=min([q for q in Z if q>=z],default=Z[-1]); t=0 if a==c else (z-a)/(c-a); o=d['o'][i]
     for v in range(1,len(n)):
         m=L[i]==v
+        if n[v]=='FTE':      # tendons are not red: the drawn outline itself is used
+            A,B=sd(a,n[v],o),sd(c,n[v],o); D=A if B is None else B if A is None else A*(1-t)+B*t; L[i][m]=0
+            if D is not None: L[i][(D>0)&(L[i]==0)]=v
+            continue
         if not m.any(): continue
         A,B=sd(a,n[v],o),sd(c,n[v],o)
         D=A if B is None else B if A is None else A*(1-t)+B*t

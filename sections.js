@@ -1,10 +1,10 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui91';
-import { t, dn } from './i18n.js?v=ui91';
+import { json, bytes } from './net.js?v=ui92';
+import { t, dn } from './i18n.js?v=ui92';
 
-let body = 'm', DIR = 'data-sec/m/'; const VER = 's4', PACK = 16, NS = 'http://www.w3.org/2000/svg';
+let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
 const ICON = { x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6' };
 const IDX = {}, CRED = { m: 'Visible Human Male. Leg muscles', f: 'Visible Human Female. Leg muscles' };

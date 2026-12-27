@@ -1,0 +1,3 @@
+# wrist and hand
+from mkh import H,orig
+WH=(100,96); BONE=[]; K=H['mhr']; O=orig(K); EXT=6

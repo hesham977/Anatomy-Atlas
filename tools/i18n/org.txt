@@ -38,7 +38,7 @@ Thyroid gland|Schilddrüse|Tiroid bezi|Ghiandola tiroide|Glande thyroïde|Glánd
 Trachea|Luftröhre|Trakea|Trachea|Trachée|Tráquea|Traqueia|الرغامى|气管|気管|기관|श्वासनली|Khí quản
 Urinary bladder|Harnblase|Mesane|Vescica urinaria|Vessie|Vejiga urinaria|Bexiga urinária|المثانة|膀胱|膀胱|방광|मूत्राशय|Bàng quang
 Uterus|Gebärmutter|Uterus|Utero|Utérus|Útero|Útero|الرحم|子宫|子宮|자궁|गर्भाशय|Tử cung
-Vagina|Vagina|Vajina|Vagina|Vagin|Vagina|Vagina|المهبل|阴道|腟|질|योनि|Âm đạo
+Vagina|Vagina|Vajina|Vagina|Vagin|Vagina|Vagina|المهبل|阴道|膣|질|योनि|Âm đạo
 ovary|Eierstock|Over|Ovaio|Ovaire|Ovario|Ovário|المبيض|卵巢|卵巣|난소|अंडाशय|Buồng trứng
 amygdaloid body|Mandelkern|Amigdala|Amigdala|Corps amygdaloïde|Cuerpo amigdalino|Corpo amigdaloide|اللوزة الدماغية|杏仁体|扁桃体|편도체|एमिग्डाला|Thể hạnh nhân
 anterior cruciate ligament|Vorderes Kreuzband|Ön çapraz bağ|Legamento crociato anteriore|Ligament croisé antérieur|Ligamento cruzado anterior|Ligamento cruzado anterior|الرباط المتصالب الأمامي|前交叉韧带|前十字靱帯|앞십자인대|अग्र क्रूसिएट स्नायु|Dây chằng chéo trước
@@ -106,3 +106,9 @@ Testes|Hoden|Testisler|Testicoli|Testicules|Testículos|Testículos|الخصيت
 Corpora cavernosa of penis|Schwellkörper des Penis|Penis korpus kavernozumları|Corpi cavernosi del pene|Corps caverneux du pénis|Cuerpos cavernosos del pene|Corpos cavernosos do pênis|الجسمان الكهفيان للقضيب|阴茎海绵体|陰茎海綿体|음경해면체|लिंग के कॉर्पोरा कैवर्नोसा|Vật hang dương vật
 Corpus spongiosum of penis|Harnröhrenschwellkörper|Penis korpus spongiozumu|Corpo spongioso del pene|Corps spongieux du pénis|Cuerpo esponjoso del pene|Corpo esponjoso do pênis|الجسم الإسفنجي للقضيب|尿道海绵体|尿道海綿体|요도해면체|लिंग का कॉर्पस स्पॉन्जियोसम|Vật xốp dương vật
 Pelvic diaphragm|Beckenboden (Diaphragma pelvis)|Pelvik diyafram|Diaframma pelvico|Diaphragme pelvien|Diafragma pélvico|Diafragma da pelve|الحجاب الحوضي|盆膈|骨盤隔膜|골반가로막|श्रोणि डायाफ्राम|Hoành chậu hông
+flexor tendons in the carpal tunnel and palm|Beugesehnen in Karpaltunnel und Hohlhand|Karpal tünel ve avuçtaki fleksör tendonlar|Tendini flessori nel tunnel carpale e nel palmo|Tendons fléchisseurs du canal carpien et de la paume|Tendones flexores en el túnel carpiano y la palma|Tendões flexores no túnel do carpo e na palma|أوتار القابضات في نفق الرسغ وراحة اليد|腕管和手掌内的屈肌腱|手根管と手掌の屈筋腱|손목굴과 손바닥의 굽힘근힘줄|मणिबंध सुरंग और हथेली में आकोचनी कंडराएँ|Các gân gấp trong ống cổ tay và gan tay
+thenar muscles|Thenarmuskulatur|Tenar kaslar|Muscoli tenari|Muscles thénariens|Músculos tenares|Músculos tenares|عضلات الرانفة|鱼际肌|母指球筋|엄지두덩근육|थीनर पेशियाँ|Các cơ mô cái
+hypothenar muscles|Hypothenarmuskulatur|Hipotenar kaslar|Muscoli ipotenari|Muscles hypothénariens|Músculos hipotenares|Músculos hipotenares|عضلات الضرة|小鱼际肌|小指球筋|새끼두덩근육|हाइपोथीनर पेशियाँ|Các cơ mô út
+adductor pollicis|M. adductor pollicis|M. adductor pollicis|Muscolo adduttore del pollice|Muscle adducteur du pouce|Músculo aductor del pulgar|Músculo adutor do polegar|مقربة الإبهام|拇收肌|母指内転筋|엄지모음근|एडक्टर पोलिसिस|Cơ khép ngón cái
+first dorsal interosseous of hand|M. interosseus dorsalis I der Hand|Elin 1. dorsal interosseöz kası|Primo muscolo interosseo dorsale della mano|Premier muscle interosseux dorsal de la main|Primer músculo interóseo dorsal de la mano|Primeiro músculo interósseo dorsal da mão|العضلة بين العظام الظهرية الأولى لليد|手第一骨间背侧肌|手の第1背側骨間筋|첫째등쪽뼈사이근(손)|हाथ की पहली पृष्ठीय अंतरास्थि पेशी|Cơ gian cốt mu tay thứ nhất
+interossei and lumbricals of hand|Mm. interossei und lumbricales der Hand|Elin interosseöz ve lumbrikal kasları|Muscoli interossei e lombricali della mano|Muscles interosseux et lombricaux de la main|Músculos interóseos y lumbricales de la mano|Músculos interósseos e lumbricais da mão|العضلات بين العظام والخراطينية لليد|手的骨间肌和蚓状肌|手の骨間筋と虫様筋|손의 뼈사이근과 벌레근|हाथ की अंतरास्थि और लंब्रिकल पेशियाँ|Các cơ gian cốt và cơ giun bàn tay

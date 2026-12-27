@@ -1,0 +1,55 @@
+origin|Ursprung|başlangıç|origine|origine|origen|origem|المنشأ|起点|起始|이는곳|उद्गम|nguyên ủy
+insertion|Ansatz|sonlanma|inserzione|terminaison|inserción|inserção|المدغم|止点|停止|닿는곳|निवेश|bám tận
+long head|langer Kopf|uzun baş|capo lungo|chef long|cabeza larga|cabeça longa|الرأس الطويل|长头|長頭|긴갈래|दीर्घ शीर्ष|đầu dài
+short head|kurzer Kopf|kısa baş|capo breve|chef court|cabeza corta|cabeça curta|الرأس القصير|短头|短頭|짧은갈래|लघु शीर्ष|đầu ngắn
+medial head|medialer Kopf|medial baş|capo mediale|chef médial|cabeza medial|cabeça medial|الرأس الإنسي|内侧头|内側頭|안쪽갈래|मध्यवर्ती शीर्ष|đầu trong
+lateral head|lateraler Kopf|lateral baş|capo laterale|chef latéral|cabeza lateral|cabeça lateral|الرأس الوحشي|外侧头|外側頭|가쪽갈래|पार्श्व शीर्ष|đầu ngoài
+oblique head|schräger Kopf|oblik baş|capo obliquo|chef oblique|cabeza oblicua|cabeça oblíqua|الرأس المائل|斜头|斜頭|빗갈래|तिर्यक शीर्ष|đầu chéo
+transverse head|querer Kopf|transvers baş|capo trasverso|chef transverse|cabeza transversa|cabeça transversa|الرأس المستعرض|横头|横頭|가로갈래|अनुप्रस्थ शीर्ष|đầu ngang
+humeral head|Humeruskopf (Caput humerale)|humeral baş|capo omerale|chef huméral|cabeza humeral|cabeça umeral|الرأس العضدي|肱头|上腕頭|위팔갈래|प्रगंडिका शीर्ष|đầu cánh tay
+ulnar head|Ulnakopf (Caput ulnare)|ulnar baş|capo ulnare|chef ulnaire|cabeza ulnar|cabeça ulnar|الرأس الزندي|尺头|尺骨頭|자갈래|अलनर शीर्ष|đầu trụ
+superficial head|oberflächlicher Kopf|yüzeyel baş|capo superficiale|chef superficiel|cabeza superficial|cabeça superficial|الرأس السطحي|浅头|浅頭|얕은갈래|सतही शीर्ष|đầu nông
+deep head|tiefer Kopf|derin baş|capo profondo|chef profond|cabeza profunda|cabeça profunda|الرأس العميق|深头|深頭|깊은갈래|गहरा शीर्ष|đầu sâu
+superior head|oberer Kopf|üst baş|capo superiore|chef supérieur|cabeza superior|cabeça superior|الرأس العلوي|上头|上頭|위갈래|ऊर्ध्व शीर्ष|đầu trên
+inferior head|unterer Kopf|alt baş|capo inferiore|chef inférieur|cabeza inferior|cabeça inferior|الرأس السفلي|下头|下頭|아래갈래|अधो शीर्ष|đầu dưới
+anterior belly|vorderer Bauch|ön karın|ventre anteriore|ventre antérieur|vientre anterior|ventre anterior|البطن الأمامي|前腹|前腹|앞힘살|अग्र उदर|bụng trước
+posterior belly|hinterer Bauch|arka karın|ventre posteriore|ventre postérieur|vientre posterior|ventre posterior|البطن الخلفي|后腹|後腹|뒤힘살|पश्च उदर|bụng sau
+clavicular part|Pars clavicularis|klaviküler bölüm|parte clavicolare|partie claviculaire|porción clavicular|parte clavicular|الجزء الترقوي|锁骨部|鎖骨部|빗장부분|जत्रुक भाग|phần đòn
+sternocostal part|Pars sternocostalis|sternokostal bölüm|parte sternocostale|partie sternocostale|porción esternocostal|parte esternocostal|الجزء القصي الضلعي|胸肋部|胸肋部|복장갈비부분|उरोस्थि-पर्शुका भाग|phần ức sườn
+abdominal part|Pars abdominalis|abdominal bölüm|parte addominale|partie abdominale|porción abdominal|parte abdominal|الجزء البطني|腹部|腹部|배부분|उदरीय भाग|phần bụng
+acromial part|Pars acromialis|akromiyal bölüm|parte acromiale|partie acromiale|porción acromial|parte acromial|الجزء الأخرمي|肩峰部|肩峰部|봉우리부분|अंसकूट भाग|phần mỏm cùng vai
+spinal part|Pars spinalis|spinal bölüm|parte spinale|partie spinale|porción espinal|parte espinal|الجزء الشوكي|脊柱部|肩甲棘部|가시부분|कंटक भाग|phần gai vai
+ascending part|Pars ascendens|çıkan bölüm|parte ascendente|partie ascendante|porción ascendente|parte ascendente|الجزء الصاعد|升部|上行部|오름부분|आरोही भाग|phần lên
+descending part|Pars descendens|inen bölüm|parte discendente|partie descendante|porción descendente|parte descendente|الجزء النازل|降部|下行部|내림부분|अवरोही भाग|phần xuống
+transverse part|Pars transversa|transvers bölüm|parte trasversa|partie transverse|porción transversa|parte transversa|الجزء المستعرض|横部|横行部|가로부분|अनुप्रस्थ भाग|phần ngang
+superficial part|Pars superficialis|yüzeyel bölüm|parte superficiale|partie superficielle|porción superficial|parte superficial|الجزء السطحي|浅部|浅部|얕은부분|सतही भाग|phần nông
+deep part|Pars profunda|derin bölüm|parte profonda|partie profonde|porción profunda|parte profunda|الجزء العميق|深部|深部|깊은부분|गहरा भाग|phần sâu
+frontal belly|Venter frontalis|frontal karın|ventre frontale|ventre frontal|vientre frontal|ventre frontal|البطن الجبهي|额腹|前頭筋|이마힘살|ललाट उदर|bụng trán
+occipital belly|Venter occipitalis|oksipital karın|ventre occipitale|ventre occipital|vientre occipital|ventre occipital|البطن القذالي|枕腹|後頭筋|뒤통수힘살|पश्चकपाल उदर|bụng chẩm
+@nerve|Spinalnerv {c}|{c} spinal siniri|Nervo spinale {c}|Nerf spinal {c}|Nervio espinal {c}|Nervo espinal {c}|العصب الشوكي {c}|{c}脊神经|{c}脊髄神経|{c} 척수신경|मेरु तंत्रिका {c}|Thần kinh gai sống {c}
+@drg|Spinalganglion {c}|{c} arka kök gangliyonu|Ganglio spinale {c}|Ganglion spinal {c}|Ganglio espinal {c}|Gânglio espinal {c}|عقدة الجذر الخلفي {c}|{c}脊神经节|{c}脊髄神経節|{c} 척수신경절|पश्च मूल गंडिका {c}|Hạch gai {c}
+@droot|Hinterwurzel {c}|{c} arka kökü|Radice posteriore {c}|Racine postérieure {c}|Raíz posterior {c}|Raiz posterior {c}|الجذر الخلفي {c}|{c}后根|{c}後根|{c} 뒤뿌리|पश्च मूल {c}|Rễ sau {c}
+@vroot|Vorderwurzel {c}|{c} ön kökü|Radice anteriore {c}|Racine antérieure {c}|Raíz anterior {c}|Raiz anterior {c}|الجذر الأمامي {c}|{c}前根|{c}前根|{c} 앞뿌리|अग्र मूल {c}|Rễ trước {c}
+@seg|Rückenmarkssegment {c}|{c} omurilik segmenti|Segmento {c} del midollo spinale|Segment {c} de la moelle spinale|Segmento {c} de la médula espinal|Segmento {c} da medula espinal|القطعة {c} من النخاع الشوكي|脊髓{c}节段|脊髄{c}髄節|척수 {c}분절|मेरुरज्जु खंड {c}|Đoạn tủy sống {c}
+@disc|Bandscheibe unter {v}|{v} altındaki intervertebral disk|Disco intervertebrale sotto {v}|Disque intervertébral sous {v}|Disco intervertebral debajo de {v}|Disco intervertebral abaixo de {v}|القرص بين الفقري أسفل {v}|{v}下方的椎间盘|{v}の下の椎間円板|{v} 아래 척추사이원반|{v} के नीचे का अंतराकशेरुक चक्र|Đĩa gian đốt sống dưới {v}
+@nucleus|Nucleus pulposus der Bandscheibe unter {v}|{v} altındaki diskin nükleus pulpozusu|Nucleo polposo del disco sotto {v}|Nucleus pulposus du disque sous {v}|Núcleo pulposo del disco debajo de {v}|Núcleo pulposo do disco abaixo de {v}|النواة اللبية للقرص أسفل {v}|{v}下方椎间盘的髓核|{v}の下の椎間円板の髄核|{v} 아래 척추사이원반의 속질핵|{v} के नीचे के चक्र का न्यूक्लियस पल्पोसस|Nhân tủy của đĩa dưới {v}
+@prox|Grundphalanx|proksimal falanks|falange prossimale|phalange proximale|falange proximal|falange proximal|السلامية الدانية|近节骨|基節骨|첫마디뼈|निकटस्थ अंगुलास्थि|đốt gần
+@midd|Mittelphalanx|orta falanks|falange media|phalange moyenne|falange media|falange média|السلامية الوسطى|中节骨|中節骨|중간마디뼈|मध्य अंगुलास्थि|đốt giữa
+@dist|Endphalanx|distal falanks|falange distale|phalange distale|falange distal|falange distal|السلامية القاصية|远节骨|末節骨|끝마디뼈|दूरस्थ अंगुलास्थि|đốt xa
+@ccart|{n}. Rippenknorpel|{n}. kostal kıkırdak|Cartilagine costale {n}|Cartilage costal {n}|Cartílago costal {n}|Cartilagem costal {n}|الغضروف الضلعي {n}|第{n}肋软骨|第{n}肋軟骨|{n}번 갈비연골|पर्शुका उपास्थि {n}|Sụn sườn {n}
+@lumf|Fuß: {n}. M. lumbricalis|Ayak: {n}. lumbrikal kas|Piede: {n}º muscolo lombricale|Pied : lombrical {n}|Pie: lumbrical {n}|Pé: lumbrical {n}|القدم: العضلة الخراطينية {n}|足：第{n}蚓状肌|足：第{n}虫様筋|발: {n}번 벌레근|पैर: लंब्रिकल पेशी {n}|Bàn chân: cơ giun {n}
+@pint|Fuß: {n}. M. interosseus plantaris|Ayak: {n}. plantar interosseöz kas|Piede: {n}º muscolo interosseo plantare|Pied : interosseux plantaire {n}|Pie: interóseo plantar {n}|Pé: interósseo plantar {n}|القدم: العضلة بين العظام الأخمصية {n}|足：第{n}骨间足底肌|足：第{n}底側骨間筋|발: {n}번 바닥쪽뼈사이근|पैर: पादतल अंतरास्थि पेशी {n}|Bàn chân: cơ gian cốt gan chân {n}
+@cpda|A. digitalis palmaris communis {n}|{n}. ortak palmar dijital arter|Arteria digitale palmare comune {n}|Artère digitale palmaire commune {n}|Arteria digital palmar común {n}|Artéria digital palmar comum {n}|الشريان الإصبعي الراحي المشترك {n}|第{n}指掌侧总动脉|第{n}総掌側指動脈|{n}번 온바닥쪽손가락동맥|सामान्य हथेली अंगुलि धमनी {n}|Động mạch gan ngón tay chung {n}
+@pia|A. intercostalis posterior {n}|{n}. arka interkostal arter|Arteria intercostale posteriore {n}|Artère intercostale postérieure {n}|Arteria intercostal posterior {n}|Artéria intercostal posterior {n}|الشريان الوربي الخلفي {n}|第{n}肋间后动脉|第{n}肋間動脈|{n}번 뒤갈비사이동맥|पश्च अंतरापर्शुक धमनी {n}|Động mạch gian sườn sau {n}
+@inc1|mittlerer Schneidezahn|santral kesici diş|incisivo centrale|incisive centrale|incisivo central|incisivo central|القاطعة المركزية|中切牙|中切歯|안쪽앞니|मध्य कृंतक|răng cửa giữa
+@inc2|seitlicher Schneidezahn|lateral kesici diş|incisivo laterale|incisive latérale|incisivo lateral|incisivo lateral|القاطعة الجانبية|侧切牙|側切歯|가쪽앞니|पार्श्व कृंतक|răng cửa bên
+@can|Eckzahn|kanin diş|canino|canine|canino|canino|الناب|尖牙|犬歯|송곳니|रदनक|răng nanh
+@pm1|1. Prämolar|1. küçük azı|1º premolare|1re prémolaire|1.er premolar|1º pré-molar|الضاحك الأول|第一前磨牙|第1小臼歯|첫째작은어금니|पहला अग्रचर्वणक|răng cối nhỏ thứ nhất
+@pm2|2. Prämolar|2. küçük azı|2º premolare|2e prémolaire|2.º premolar|2º pré-molar|الضاحك الثاني|第二前磨牙|第2小臼歯|둘째작은어금니|दूसरा अग्रचर्वणक|răng cối nhỏ thứ hai
+@mo1|1. Molar|1. büyük azı|1º molare|1re molaire|1.er molar|1º molar|الرحى الأولى|第一磨牙|第1大臼歯|첫째큰어금니|पहला चर्वणक|răng cối lớn thứ nhất
+@mo2|2. Molar|2. büyük azı|2º molare|2e molaire|2.º molar|2º molar|الرحى الثانية|第二磨牙|第2大臼歯|둘째큰어금니|दूसरा चर्वणक|răng cối lớn thứ hai
+@mo3|3. Molar|3. büyük azı|3º molare|3e molaire|3.er molar|3º molar|الرحى الثالثة|第三磨牙|第3大臼歯|셋째큰어금니|तीसरा चर्वणक|răng cối lớn thứ ba
+@upper|oben|üst|superiore|supérieure|superior|superior|العلوي|上颌|上顎|위|ऊपरी|hàm trên
+@lower|unten|alt|inferiore|inférieure|inferior|inferior|السفلي|下颌|下顎|아래|निचला|hàm dưới
+@conus|Conus medullaris|konus medullaris|cono midollare|cône médullaire|cono medular|cone medular|المخروط النخاعي|脊髓圆锥|脊髄円錐|척수원뿔|मेरु शंकु|nón tủy
+@half|Hälfte|yarım|metà|moitié|mitad|metade|نصف|一半|半分|반쪽|आधा भाग|một nửa

@@ -96,6 +96,7 @@ def tr(n):
     i=None if not s else 0 if s[1].lower()=='right' else 1
     return {g:up(r[g])+(SIDE[g][i] if s else '') for g in ALL if g in r}
 if __name__=='__main__':
+    from fam import fam
     sec=[]
     for f in ('/home/claude/vh/labels.json','/home/claude/vf/labels.json'):
         sec+=[l['n'] for l in json.load(open(f)) if l]
@@ -107,7 +108,7 @@ if __name__=='__main__':
     inc=[(n,[g for g in ALL if not tr(n).get(g)]) for n in sec if tr(n)]; print([x for x in inc if x[1] and x[1]!=['la']]); print('no latin',[n for n,g in inc if g==['la'] and n not in NAMES])
     names=json.load(open('all.json')); src=json.load(open('src.json')); out={g:{} for g in ALL}; COL=dict(la=0,fr=1,es=2,pt=3); cov={}
     for n in dict.fromkeys(sec+names):
-        r=tr(n) or {}; e=NAMES.get(n)
+        r={**(fam(n) or {}),**(tr(n) or {})}; e=NAMES.get(n)
         for g in ALL:
             if g in COL and e and e[COL[g]]: cov[g]=cov.get(g,0)+1; continue
             v=r.get(g)

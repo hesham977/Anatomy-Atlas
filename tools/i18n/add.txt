@@ -31,3 +31,9 @@ Corpora cavernosa of penis|la|Corpora cavernosa penis
 Brachiocephalic veins|la|Venae brachiocephalicae
 renal vein|la|Vena renalis
 Intervertebral discs|la|Disci intervertebrales
+flexor tendons in the carpal tunnel and palm|la|Tendines musculorum flexorum in canali carpi et palma
+thenar muscles|la|Musculi thenaris
+hypothenar muscles|la|Musculi hypothenaris
+adductor pollicis|la|Musculus adductor pollicis
+first dorsal interosseous of hand|la|Musculus interosseus dorsalis primus manus
+interossei and lumbricals of hand|la|Musculi interossei et lumbricales manus
