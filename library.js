@@ -1,14 +1,14 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui107';
-import { MODELS } from './models3d.js?v=ui107';
-import { FILMS } from './xray.js?v=ui107';
-import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui107';
-import { ALT } from './altnames.js?v=ui107';
-import { BONES, plateOf } from './attach.js?v=ui107';
-import { here, model, histo, go, WEB } from './ext.js?v=ui107';
-import { HISTO } from './histowords.js?v=ui107';
+import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui108';
+import { MODELS } from './models3d.js?v=ui108';
+import { FILMS } from './xray.js?v=ui108';
+import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui108';
+import { ALT } from './altnames.js?v=ui108';
+import { BONES, plateOf } from './attach.js?v=ui108';
+import { here, model, histo, go, WEB } from './ext.js?v=ui108';
+import { HISTO } from './histowords.js?v=ui108';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, LAT = {}, back = [];
 export function init(ctx) { C = ctx; }
@@ -68,11 +68,11 @@ SAY.push([/^(apical|apicoposterior|(?:superior|inferior) lingular|(?:medial|ante
   [/^(\w+) costal cartilage/, (m) => `costal cartilage of ${m[1]} rib`], [/^body of (rib|phalanx|metacarpal|metatarsal)/, () => 'shaft'], [/growth plate|epiphysial line/, () => 'epiphyseal growth plate physis']);
 const also = (e) => { const n = `${e.n} ${e.of || ''}`.toLowerCase(), o = []; for (const [r, f] of SAY) { const m = r.exec(e.n.toLowerCase()) || r.exec((e.of || '').toLowerCase()) || (r.source[0] !== '^' && r.exec(n)); if (m) o.push(f(m)); } return o.join(' '); };
 const VIEWS = { d3: (e) => e.m.length || e.f.length || e.marks.length, sec: (e) => e.sec.m || e.sec.f, ph: (e) => e.ph.length, mod: (e) => e.mod.length || e.his, xr: (e) => e.xr };
-const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[·’'"“”;:]/g, ' ').replace(/[–—]/g, '-').replace(/\b(\d+)(?:st|nd|rd|th)\b/g, (m, n) => NUM[+n] || m);
+const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[·’'"“”;:]/g, ' ').replace(/[–—]/g, '-').replace(/\b(infra|supra)-(?=[a-z])/g, '$1').replace(/\b(\d+)(?:st|nd|rd|th)\b/g, (m, n) => NUM[+n] || m);
 const words = (s) => plain(s).trim().split(/\s+/).filter(Boolean);
 // little words are left out and plurals cut back, so "lumbar arteries" also finds "Lumbar artery"
 const stem = (w) => w.length > 5 && w.endsWith('ies') ? w.slice(0, -3) : /^foram(en|ina)$/.test(w) ? 'foram' : /^nucle(us|i)$/.test(w) ? 'nucle' : /^fibr?[er]{2}s?$/.test(w) ? 'fib' : w.length > 6 && /(ss|x|ch|sh)es$/.test(w) ? w.slice(0, -2) : w.length > 4 && /[^s]s$/.test(w) && !/(us|is)$/.test(w) ? w.slice(0, -1) : w;
-const query = (q) => { const W = words(q.replace(/[(),]/g, ' ')), K = W.filter((w) => !/^(of|the|and|for|to|in)$/.test(w)).map((w) => w === 'infraorbital' ? 'infra-orbital' : w === 'supraorbital' ? 'supra-orbital' : w); return (K.length ? K : W).map(stem); };
+const query = (q) => { const W = words(q.replace(/[(),]/g, ' ')), K = W.filter((w) => !/^(of|the|and|for|to|in)$/.test(w)); return (K.length ? K : W).map(stem); };
 // when nothing fits: first without what stands in brackets, then without the side, then without words such as "muscle" or "bone"
 const LOOSE = [(q) => q, (q) => q.replace(/\([^)]*\)/g, ' '), (q) => q.replace(/\([^)]*\)/g, ' ').replace(/\b(right|left)\b/gi, ' '), (q) => q.replace(/\([^)]*\)/g, ' ').replace(/\b(right|left|muscles?|bones?|parts?|regions?|section|general|near|with|on)\b/gi, ' ')];
 const hits = (W) => L.filter((e) => (!F.g || e.g === F.g) && (!F.v || VIEWS[F.v](e)) && W.every((w) => e.s.includes(w)));

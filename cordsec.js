@@ -54,6 +54,9 @@ export function figure(key, phone) {
   const hw = key === 'T4' ? .22 : key === 'S3' ? .5 : .38, tx = (g[g.indexOf(tip) - 1][0] + g[g.indexOf(tip) + 1][0]) / 2, sg = tip[1] - (key === 'T4' ? .42 : .55);
   el2('Substantia gelatinosa (lamina II)', tx, sg, hw * .95, .24, '#8d6fc0', 0); el2('Nucleus proprius (laminae III–IV)', tx - (key === 'S3' ? .15 : .32) * (key === 'T4' ? .45 : 1), sg - (key === 'T4' ? .62 : key === 'S3' ? .55 : .8), hw * .85, .30, '#6fa3cf', 0);
   if (key === 'T4') { el2('Nucleus dorsalis (Clarke, C8–L3)', .78, .42, .26, .24, '#3fae8f'); el2('Lateral horn: intermediolateral nucleus (T1–L2)', 1.72, .10, .24, .20, '#9a62d0'); el2('Anterior horn: medial motor nuclei', 1.22, -1.55, .24, .34, '#d8574a'); }
+  if (key === 'T4') { el2('Intermediomedial nucleus', .60, -.04, .22, .14, '#3f8fae'); el2('Lateral intermediate substance (lamina VII)', 1.16, .0, .22, .15, '#c3a0d8'); }
+  // strands of grey matter among the white fibres beside the neck of the posterior horn, clearest in the neck
+  if (cerv) { const x = neck[0] + .22, y = neck[1] + .1; for (const [u, v, r] of [[-.12, .3, 28], [.02, .02, 14], [-.02, -.28, -12]]) s += `<ellipse cx="${x + u}" cy="${-(y + v)}" rx=".36" ry=".055" fill="#c9a08c" stroke="#7a5545" stroke-width=".02" transform="rotate(${-r} ${x + u} ${-(y + v)})"/>`; add('Reticular process', x + .1, y, '#c9a08c'); }
   if (cerv) { el2('Lateral motor nuclei (upper limb)', 3.6, -1.25, .5, .5, '#e0483e'); el2('Medial motor nuclei (trunk and neck)', 1.85, -1.9, .27, .36, '#ee8a5a'); el2('Phrenic nucleus (C3–C5)', 2.62, -2.05, .28, .28, '#d9a53a'); }
   if (key === 'L4') { el2('Lateral motor nuclei (lower limb)', 3.3, -1.4, .55, .62, '#e0483e'); el2('Medial motor nuclei (trunk)', 1.85, -2.1, .27, .42, '#ee8a5a'); }
   if (key === 'S3') { el2('Sacral parasympathetic nucleus (S2–S4)', 1.75, .05, .30, .22, '#9a62d0'); el2("Motor nuclei (Onuf's nucleus: sphincters, S2–S3)", 1.75, -1.25, .30, .28, '#e0483e'); }
@@ -72,7 +75,7 @@ export function figure(key, phone) {
   for (const q of [-1, 1]) { const A = lab.filter(e => e.s === q).sort((a, b) => a.y - b.y); const y = A.map(e => e.y); for (let it = 0; it < 200; it++) { for (let i = 1; i < y.length; i++) { const o = rh - (y[i] - y[i - 1]); if (o > 0) { y[i - 1] -= o / 2; y[i] += o / 2; } } if (y[0] < -H) y[0] = -H; if (y.at(-1) > H) y[y.length - 1] = H; }
     const cr = (i, j) => { const x = q > 0 ? Math.max(A[i].x, A[j].x) : Math.min(A[i].x, A[j].x), f = (e, yy) => e.y + (yy - e.y) * (x - e.x) / (q * X - e.x); return (f(A[i], y[i]) - f(A[j], y[j])) * (y[i] - y[j]) < 0; }; for (let it = 0; it < 30; it++) for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) if (cr(i, j)) [A[i], A[j]] = [A[j], A[i]];
     A.forEach((e, i) => { h += `<path d="M${e.x} ${e.y}L${q * X} ${y[i]}" class="o"/><path d="M${e.x} ${e.y}L${q * X} ${y[i]}" class="l"/><circle cx="${e.x}" cy="${e.y}" r="${.07 * k}" fill="#fff" stroke="#000" stroke-width="${.03 * k}"/><rect x="${q > 0 ? X + .05 * k : -X - .27 * k}" y="${y[i] - .13 * k}" width="${.22 * k}" height="${.26 * k}" rx="${.06 * k}" fill="${e.c}"/><text x="${q * (X + .38 * k)}" y="${y[i] + fs * .35}" font-size="${fs}" text-anchor="${q > 0 ? 'start' : 'end'}">${e.t}</text>`; }); }
-  const VX = X + 10.6 * k; return { svg: `<svg viewBox="${-VX} ${-H - .3 * k} ${2 * VX} ${2 * H + .6 * k}" style="--w:${.028 * k}">${s}${h}</svg>`, list: lab };
+  const VX = X + 10.6 * k; return { svg: `<svg viewBox="${-VX} ${-H - .3 * k} ${2 * VX} ${2 * H + .6 * k}" style="--w:${.028 * k};overflow:visible">${s}${h}</svg>`, list: lab };
 }
 function render() {
   const ph = innerWidth <= 760, f = figure(cur, ph);

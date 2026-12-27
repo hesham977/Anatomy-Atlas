@@ -51,7 +51,7 @@ win=np.sqrt(((G2.y+.25)/.9)**2+((G2.z+.95)/1.5)**2)-1; rw=np.sqrt((G2.x-4.1)**2+
 bony=I(bony,-(bony+.17)); bony=I(bony,-I(win,G2.x-4.2))
 T=lambda P,r,n=12,k=5: tube(P,r,n,k)
 sm_=lambda c,s:(lambda m:(m.apply_scale(s),m.apply_translation(c),m)[2])(trimesh.creation.icosphere(3,1.))
-utr=join([sm_((5.35,.95,-1.6),(1.45,.72,.85)),T([cc[0],(6.2,1.5,-2.2),(5.8,1.1,-1.8)],[.3,.34,.4])]); sac=sm_((5.45,-.75,-.25),(.72,.78,.72)); ampul=join([sm_(antc[1]*.7+antc[0]*.3,(.55,.62,.55)),sm_(posc[1]*.7+posc[0]*.3,(.55,.55,.55)),sm_(latc[1]*.7+latc[0]*.3,(.6,.5,.55))])
+utr=join([sm_((5.35,.95,-1.6),(1.45,.72,.85)),T([cc[0],(6.2,1.5,-2.2),(5.8,1.1,-1.8)],[.3,.34,.4])]); sac=sm_((5.45,-.75,-.25),(.72,.78,.72)); ampa,ampp,ampl=sm_(antc[1]*.7+antc[0]*.3,(.55,.62,.55)),sm_(posc[1]*.42+posc[0]*.58,(.55,.55,.55)),sm_(latc[1]*.7+latc[0]*.3,(.6,.5,.55))
 mc=lambda P: T(sub(P,2),.27,10,4)
 duct=[p+ (p-(CH-ax_*1.4+ax_*h))*.10+ax_*.18 for p,h in zip(sp[2:],hh[1:])]; cdu=T(sub(duct,2),np.linspace(.42,.2,len(sub(duct,2))),10,3)
 # nerves
@@ -67,9 +67,14 @@ tub=I(tf-.5,-tf,fr-.15,-((gt.x-ta[0])*d_[0]+(gt.y-ta[1])*d_[1]+(gt.z-ta[2])*d_[2
 ten=T([(12.6,-4.6,11.0),(9.2,-2.6,8.2),(5.4,-.6,5.0),(2.7,.95,2.5),(1.9,1.25,1.65)],[.35,.72,.78,.5,.28],12,8); tend=T([(1.95,1.25,1.7),(.6,1.15,1.1),(-.9,1.05,.65),(-1.85,1.0,.45)],[.26,.17,.15,.15],8,6)
 stm=join([T([(2.3,-2.6,-4.4),(1.9,-1.4,-3.9),(1.25,-.75,-2.6)],[.55,.5,.18],10,8),T([(1.25,-.75,-2.6),(.75,-.6,-1.75),(.45,-.56,-1.25)],[.15,.11,.09],8,5)])
 rwm=sm_((4.1,-2.45,-.35),(.18,.62,.62)); rwm.apply_transform(trimesh.transformations.rotation_matrix(.5,[0,0,1],(4.1,-2.45,-.35)))
+# rim of the oval window around the footplate, hollow of the vestibule for the utricle (elliptical recess), upper ligament of the malleus
+owin=tube([(2.98,-.25+.90*np.cos(a),-.95+1.52*np.sin(a)) for a in np.linspace(0,2*pi,37)],.13,8,3)
+_e=trimesh.creation.icosphere(5,1.); _d=A([.55,.72,-.42]); _d/=np.linalg.norm(_d); _k=(_e.triangles_center@_d)>.88; _e=_e.submesh([np.where(_k)[0]],append=True); _u=_e.vertices.copy(); _R=A([2.25,2.25,2.0]); _o=V+_u*(_R+.06); _i=V+_u*(_R-.16); _n=len(_u); _ed=trimesh.grouping.group_rows(_e.edges_sorted,require_count=1); _b=_e.edges[_ed]
+erec=trimesh.Trimesh(np.vstack([_o,_i]),np.vstack([_e.faces,_e.faces[:,::-1]+_n,np.c_[_b[:,1],_b[:,0],_b[:,0]+_n],np.c_[_b[:,1],_b[:,0]+_n,_b[:,1]+_n]]),process=False); erc=V+_d*2.3
+slm=T([(-1.55,5.35,.75),(-1.6,6.4,.72),(-1.7,7.5,.65)],[.2,.13,.26],12,8)
 apex=CH+ax_*2.3; D=lambda gr,f,n: gr.mesh(f,n); mx=lambda P,i: tuple(P[i])
 parts=[('skin',D(g,skin,26000),(-14,-4.6,.0)),('cart',D(g,cart,24000),(-22.5,4.4,0)),('bone',D(g,bone,24000),(-10.5,3.6,0)),('drum',dm,tuple(dc+du*2.6+dv*(-.6))),('ann',ann,tuple(dc+du*4.1)),('mal',D(gm,mal,16000),(-1.5,5.0,1.6)),('inc',D(gm,inc,16000),(-1.2,4.9,-1.4)),('sta',D(gm,sta,14000),(1.6,-.35,.08)),
- ('bony',D(G2,bony,70000),(4.0,-.9,.6)),('acan',mc(antc),mx(antc,11)),('pcan',mc(posc),mx(posc,9)),('lcan',mc(latc),mx(latc,11)),('amp',ampul,tuple(antc[1])),('utr',utr,(4.9,1.35,-1.0)),('sac',sac,(5.45,-.75,.45)),('cdu',cdu,mx(duct,60)),('coch',None,tuple(apex)),('rw',rwm,(4.0,-2.45,-.1)),
+ ('bony',D(G2,bony,70000),(4.0,-.9,.6)),('acan',mc(antc),mx(antc,11)),('pcan',mc(posc),mx(posc,9)),('lcan',mc(latc),mx(latc,11)),('ampa',ampa,tuple(antc[1])),('ampp',ampp,tuple(posc[1]*.42+posc[0]*.58)),('amp',ampl,tuple(latc[1])),('ow',owin,(2.6,.55,-.95)),('erec',erec,tuple(erc)),('slm',slm,(-1.55,6.5,.75)),('utr',utr,(4.9,1.35,-1.0)),('sac',sac,(5.45,-.75,.45)),('cdu',cdu,mx(duct,60)),('coch',None,tuple(apex)),('rw',rwm,(4.0,-2.45,-.1)),
  ('mod',mod,tuple(CH+ax_*1.2)),('cn',cn,(14.5,-.8,-1.2)),('vn',vn,(15,1.1,-2.3)),('sg',sg,(10.4,.9,-1.3)),('fac',fac,(14,2.7,-.7)),('chor',chor,(-.9,.4,3.2)),('gpn',gpn,(9.4,2.85,6.4)),('tub',D(gt,tub,24000),(9.5,-5.9,9.2)),('ten',join([ten,tend]),(8.2,-2.0,7.9)),('stm',stm,(1.9,-1.4,-3.5))]
 parts=[(i,m if m is not None else sm_(c,(.25,.25,.25)),c) for i,m,c in parts]
 if __name__=='__main__': pack('ear',parts); [print(i,len(m.faces),m.bounds.round(1).tolist()) for i,m,_ in parts]
