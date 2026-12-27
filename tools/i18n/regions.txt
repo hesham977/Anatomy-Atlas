@@ -1,0 +1,74 @@
+Frontal region|الناحية الجبهية|Regio frontalis
+Parietal region|الناحية الجدارية|Regio parietalis
+Occipital region|الناحية القذالية|Regio occipitalis
+Temporal region|الناحية الصدغية|Regio temporalis
+Auricular region|الناحية الأذنية|Regio auricularis
+Mastoid region|الناحية الخشائية|Regio mastoidea
+Orbital region|الناحية الحجاجية|Regio orbitalis
+Infra-orbital region|الناحية تحت الحجاج|Regio infraorbitalis
+Nasal region|الناحية الأنفية|Regio nasalis
+Oral region|الناحية الفموية|Regio oralis
+Mental region|الناحية الذقنية|Regio mentalis
+Buccal region|الناحية الشدقية|Regio buccalis
+Zygomatic region|الناحية الوجنية|Regio zygomatica
+Parotideomasseteric region|الناحية النكفية الماضغية|Regio parotideomasseterica
+Submental triangle|المثلث تحت الذقن|Trigonum submentale
+Submandibular triangle|المثلث تحت الفك السفلي|Trigonum submandibulare
+Carotid triangle|المثلث السباتي|Trigonum caroticum
+Muscular triangle|المثلث العضلي|Trigonum musculare
+Sternocleidomastoid region|الناحية القصية الترقوية الخشائية|Regio sternocleidomastoidea
+Lateral region of neck|الناحية الجانبية للعنق (المثلث الخلفي)|Regio cervicalis lateralis
+Posterior region of neck|الناحية الخلفية للعنق|Regio cervicalis posterior
+Presternal region|الناحية أمام القص|Regio presternalis
+Pectoral region|الناحية الصدرية|Regio pectoralis
+Mammary region|الناحية الثديية|Regio mammaria
+Inframammary region|الناحية تحت الثدي|Regio inframammaria
+Lateral region of thorax|الناحية الجانبية للصدر|Regio pectoralis lateralis
+Hypochondriac region|المراق|Hypochondrium
+Epigastric region|الناحية الشرسوفية|Epigastrium
+Umbilical region|الناحية السرية|Umbilicus (Regio umbilicalis)
+Lateral region of abdomen|الناحية الجانبية للبطن (الخاصرة)|Regio lateralis abdominis
+Inguinal region|الناحية الأربية|Inguen (Regio inguinalis)
+Hypogastric region|الناحية الخثلية (العانية)|Hypogastrium (Regio pubica)
+Vertebral region|الناحية الفقرية|Regio vertebralis
+Interscapular region|الناحية بين الكتفين|Regio interscapularis
+Scapular region|الناحية الكتفية|Regio scapularis
+Infrascapular region|الناحية تحت الكتف|Regio infrascapularis
+Lumbar region|الناحية القطنية|Regio lumbalis
+Sacral region|الناحية العجزية|Regio sacralis
+Anal region|الناحية الشرجية|Regio analis
+Urogenital region|الناحية البولية التناسلية|Regio urogenitalis
+Deltoid region|الناحية الدالية|Regio deltoidea
+Anterior region of arm|الناحية الأمامية للعضد|Regio brachialis anterior
+Posterior region of arm|الناحية الخلفية للعضد|Regio brachialis posterior
+Anterior region of elbow|الناحية الأمامية للمرفق|Regio cubitalis anterior
+Posterior region of elbow|الناحية الخلفية للمرفق|Regio cubitalis posterior
+Anterior region of forearm|الناحية الأمامية للساعد|Regio antebrachialis anterior
+Posterior region of forearm|الناحية الخلفية للساعد|Regio antebrachialis posterior
+Anterior region of wrist|الناحية الأمامية للرسغ|Regio carpalis anterior
+Posterior region of wrist|الناحية الخلفية للرسغ|Regio carpalis posterior
+Palm|راحة اليد|Palma manus
+Dorsum of hand|ظهر اليد|Dorsum manus
+Palmar surfaces of digits of hand|السطوح الراحية للأصابع|Facies palmares digitorum manus
+Dorsal surfaces of digits of hand|السطوح الظهرية لأصابع اليد|Facies dorsales digitorum manus
+Gluteal region|الناحية الألوية|Regio glutealis
+Hip region|ناحية الورك|Regio coxae
+Anterior region of thigh|الناحية الأمامية للفخذ|Regio femoris anterior
+Posterior region of thigh|الناحية الخلفية للفخذ|Regio femoris posterior
+Anterior region of knee|الناحية الأمامية للركبة|Regio genus anterior
+Posterior region of knee|الناحية الخلفية للركبة (الحفرة المأبضية)|Regio genus posterior (Fossa poplitea)
+Anterior region of leg|الناحية الأمامية للساق|Regio cruris anterior
+Posterior region of leg|الناحية الخلفية للساق|Regio cruris posterior
+Anterior region of ankle|الناحية الأمامية للكاحل|Regio talocruralis anterior
+Lateral retromalleolar region|الناحية خلف الكعب الوحشي|Regio retromalleolaris lateralis
+Medial retromalleolar region|الناحية خلف الكعب الإنسي|Regio retromalleolaris medialis
+Heel region|ناحية العقب|Regio calcanea
+Dorsum of foot|ظهر القدم|Dorsum pedis
+Sole|أخمص القدم|Planta pedis
+Plantar surfaces of digits of foot|السطوح الأخمصية لأصابع القدم|Facies plantares digitorum pedis
+Dorsal surfaces of digits of foot|السطوح الظهرية لأصابع القدم|Facies dorsales digitorum pedis
+Infraclavicular fossa|الحفرة تحت الترقوة|Fossa infraclavicularis
+Lesser supraclavicular fossa|الحفرة الصغيرة فوق الترقوة|Fossa supraclavicularis minor
+Femoral triangle|المثلث الفخذي|Trigonum femorale
+Cubital fossa|الحفرة المرفقية|Fossa cubitalis
+Triangle of auscultation|مثلث التسمع|Trigonum auscultationis

@@ -1,7 +1,7 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-import * as nm from './namemode.js?v=ui103';
+import * as nm from './namemode.js?v=ui104';
 const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
 let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); }
@@ -103,7 +103,7 @@ function measure() {
   // named points of the bones: shown when nothing stands in front of them
   const mk = [], vv = new THREE.Vector3(); for (const m of C.marks?.() || []) { vv.copy(m.p).project(camera); if (vv.z > 1) continue; const x = Math.round((vv.x * 0.5 + 0.5) * w), y = Math.round((vv.y * 0.5 + 0.5) * h); if (x < 3 || y < 3 || x > w - 4 || y > h - 4) continue; if (m.n && vv.copy(camera.position).sub(m.p).normalize().dot(m.n) < -0.3) continue;
     let ok = false; for (let a = -2; a < 3 && !ok; a++) for (let b = -2; b < 3; b++) { const j = ((y + b) * w + x + a) * 4; if (A[j + 3] > 0.5 && Math.hypot(P[j] - m.p.x, P[j + 1] - m.p.y, P[j + 2] - m.p.z) < 0.009) { ok = true; break; } } if (!ok) continue;
-    mk.push({ text: m.t, col: '#' + (old[list.findIndex(q => q && q.userData.id === m.b) - 1]?.[0].color.getHexString() || 'f0cd8f'), n: 1, lead: 0, thin: 0, sel: 0, mark: 1, at: [{ p: m.p, n: 1 }] }); }
+    mk.push({ text: C.lesson?.() ? m.t : C.dn(m.t), col: '#' + (old[list.findIndex(q => q && q.userData.id === m.b) - 1]?.[0].color.getHexString() || 'f0cd8f'), n: 1, lead: 0, thin: 0, sel: 0, mark: 1, at: [{ p: m.p, n: 1 }] }); }
   items = C.only?.() ? [] : [...by.values()]; for (const o of items) { const m = Math.max(...o.at.map(a => a.n)); o.at = o.at.filter(a => a.n > m * 0.35); o.rank = -o.n * (o.lead ? (o.thin ? 60 : 6) : 1) * (o.sel ? 1e6 : 1) * (les ? 1e4 : 1); }
   if (mk.length) { mk.forEach(o => { o.rank = -1e4; }); items.push(...mk); }
   draw(); C.markDirty();

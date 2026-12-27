@@ -1,0 +1,665 @@
+Acetabular fossa|حفرة الحق|Fossa acetabuli
+Acetabular margin|حافة الحق|Limbus acetabuli
+Acetabular notch|ثلمة الحق|Incisura acetabuli
+Acetabulum|الحق|Acetabulum
+Acromial angle|زاوية الأخرم|Angulus acromii
+Acromial end|النهاية الأخرمية|Extremitas acromialis
+Acromial facet|الوجيه الأخرمي|Facies articularis acromialis
+Acromion|الأخرم|Acromion
+Adductor tubercle|حديبة المقربة|Tuberculum adductorium
+Ala of ilium|جناح الحرقفة|Ala ossis ilii
+Ala of sacrum|جناح العجز|Ala ossis sacri
+Ampulla of rectum|أمبولة المستقيم|Ampulla recti
+Anatomical neck|العنق التشريحي|Collum anatomicum
+Angle of rib|زاوية الضلع|Angulus costae
+Anterior arch|القوس الأمامية|Arcus anterior
+Anterior articular facet of dens axis|الوجيه المفصلي الأمامي لسن المحور|Facies articularis anterior dentis
+Anterior border|الحافة الأمامية|Margo anterior
+Anterior clinoid process|الناتئ السريري الأمامي|Processus clinoideus anterior
+Anterior gluteal line|الخط الألوي الأمامي|Linea glutea anterior
+Anterior inferior iliac spine|الشوكة الحرقفية الأمامية السفلية|Spina iliaca anterior inferior
+Anterior intercondylar area|الباحة الأمامية بين اللقمتين|Area intercondylaris anterior
+Anterior obturator tubercle|الحديبة السدادية الأمامية|Tuberculum obturatorium anterius
+Anterior process|الناتئ الأمامي|Processus anterior
+Anterior sacral foramina|الثقوب العجزية الأمامية|Foramina sacralia anteriora
+Anterior superior iliac spine|الشوكة الحرقفية الأمامية العلوية|Spina iliaca anterior superior
+Anterior surface|السطح الأمامي|Facies anterior
+Anterior surface of petrous part|السطح الأمامي للجزء الصخري|Facies anterior partis petrosae
+Anterior tubercle|الحديبة الأمامية|Tuberculum anterius
+Anterior tubercle of transverse process|الحديبة الأمامية للناتئ المستعرض|Tuberculum anterius processus transversi
+Anterolateral surface|السطح الأمامي الوحشي|Facies anterolateralis
+Anteromedial surface|السطح الأمامي الإنسي|Facies anteromedialis
+Apex of arytenoid cartilage|قمة الغضروف الطرجهالي|Apex cartilaginis arytenoideae
+Apex of dens axis|قمة سن المحور|Apex dentis axis
+Apex of head of fibula|قمة رأس الشظية|Apex capitis fibulae
+Apex of petrous part|قمة الجزء الصخري|Apex partis petrosae
+Apex of sacrum|قمة العجز|Apex ossis sacri
+Arch of cricoid cartilage|قوس الغضروف الحلقي|Arcus cartilaginis cricoideae
+Arcuate crest|العرف المقوس|Crista arcuata
+Arcuate eminence|البارزة المقوسة|Eminentia arcuata
+Arcuate line|الخط المقوس|Linea arcuata
+Articular circumference of head|المحيط المفصلي للرأس|Circumferentia articularis capitis
+Articular facet of head|الوجيه المفصلي للرأس|Facies articularis capitis
+Articular facet of lateral malleolus|الوجيه المفصلي للكعب الوحشي|Facies articularis malleoli lateralis
+Articular facet of medial malleolus|الوجيه المفصلي للكعب الإنسي|Facies articularis malleoli medialis
+Articular facet of tubercle of rib|الوجيه المفصلي لحديبة الضلع|Facies articularis tuberculi costae
+Articular facets of head of rib|الوجيهات المفصلية لرأس الضلع|Facies articularis capitis costae
+Articular surface|السطح المفصلي|Facies articularis
+Articular surface for cuboid|السطح المفصلي للعظم النردي|Facies articularis cuboidea
+Articular surface of medial condyle|السطح المفصلي للقمة الإنسية|Facies articularis condyli medialis
+Auricular surface|السطح الأذيني|Facies auricularis
+Base of arytenoid cartilage|قاعدة الغضروف الطرجهالي|Basis cartilaginis arytenoideae
+Base of mandible|قاعدة الفك السفلي|Basis mandibulae
+Base of metatarsal bone|قاعدة العظم المشطي|Basis ossis metatarsi
+Base of sacrum|قاعدة العجز|Basis ossis sacri
+Basilar part|الجزء القاعدي|Pars basilaris
+Body of clavicle|جسم الترقوة|Corpus claviculae
+Body of femur|جسم الفخذ|Corpus femoris
+Body of fibula|جسم الشظية|Corpus fibulae
+Body of humerus|جسم العضد|Corpus humeri
+Body of hyoid bone|جسم العظم اللامي|Corpus ossis hyoidei
+Body of ilium|جسم الحرقفة|Corpus ossis ilii
+Body of ischium|جسم الإسك|Corpus ossis ischii
+Body of mandible|جسم الفك السفلي|Corpus mandibulae
+Body of metacarpal bone|جسم العظم السنعي|Corpus ossis metacarpi
+Body of metatarsal bone|جسم العظم المشطي|Corpus ossis metatarsi
+Body of pubis|جسم العانة|Corpus ossis pubis
+Body of radius|جسم الكعبرة|Corpus radii
+Body of rib|جسم الضلع|Corpus costae
+Body of sphenoid bone|جسم العظم الوتدي|Corpus ossis sphenoidalis
+Body of talus|جسم الكاحل|Corpus tali
+Body of tibia|جسم الظنبوب|Corpus tibiae
+Body of ulna|جسم الزند|Corpus ulnae
+Calcaneal sulcus|التلم العقبي|Sulcus calcanei
+Calcaneal tubercle|الحديبة العقبية|Tuberculum calcanei
+Calcaneal tuberosity|الأحدوبة العقبية|Tuber calcanei
+Capitulum|الرؤيس|Capitulum
+Carotid sulcus|التلم السباتي|Sulcus caroticus
+Carpal articular surface|السطح المفصلي الرسغي|Facies articularis carpalis
+Cavity of tunica vaginalis|جوف الغلالة الغمدية|Cavitas tunicae vaginalis
+Cavity of urinary bladder|جوف المثانة|Cavitas vesicae urinariae
+Cerebellar fossa|الحفرة المخيخية|Fossa cerebellaris
+Cerebral fossa|الحفرة المخية|Fossa cerebralis
+Cerebral surface|السطح المخي|Facies cerebralis
+Chiasmatic sulcus|التلم التصالبي|Sulcus prechiasmaticus
+Clavicular facet|الوجيه الترقوي|Facies articularis clavicularis
+Clavicular notch|الثلمة الترقوية|Incisura clavicularis
+Colliculus|الأكيمة|Colliculus
+Condylar canal|القناة اللقمية|Canalis condylaris
+Condylar fossa|الحفرة اللقمية|Fossa condylaris
+Conoid tubercle|الحديبة المخروطية|Tuberculum conoideum
+Coracoid process|الناتئ الغرابي|Processus coracoideus
+Coronoid fossa|الحفرة الإكليلانية|Fossa coronoidea
+Coronoid process|الناتئ الإكليلاني|Processus coronoideus
+Costal groove|التلم الضلعي|Sulcus costae
+Costal notches|الثلمات الضلعية|Incisurae costales
+Costal part of transverse process|الجزء الضلعي للناتئ المستعرض|Processus costiformis
+Costal surface|السطح الضلعي|Facies costalis
+Crest of greater tubercle|عرف الحديبة الكبيرة|Crista tuberculi majoris
+Crest of head of rib|عرف رأس الضلع|Crista capitis costae
+Crest of lesser tubercle|عرف الحديبة الصغيرة|Crista tuberculi minoris
+Crest of neck of rib|عرف عنق الضلع|Crista colli costae
+Cruciform eminence|البارزة الصليبية|Eminentia cruciformis
+Deltoid tubercle|الحديبة الدالية|Tuberculum deltoideum
+Deltoid tuberosity|الأحدوبة الدالية|Tuberositas deltoidea
+Dens axis|سن المحور|Dens axis
+Digastric fossa|حفرة ذات البطنين|Fossa digastrica
+Dorsal radial tubercle|الحديبة الكعبرية الظهرية (ليستر)|Tuberculum dorsale radii
+Dorsal surface|السطح الظهري|Facies dorsalis
+Dorsum sellae|ظهر السرج|Dorsum sellae
+Ethmoidal notch|الثلمة الغربالية|Incisura ethmoidalis
+External occipital crest|العرف القذالي الظاهر|Crista occipitalis externa
+External occipital protuberance|الناتئة القذالية الظاهرة|Protuberantia occipitalis externa
+External surface|السطح الظاهر|Facies externa
+Facet for calcaneonavicular part of bifurcate ligament|وجيه الجزء العقبي الزورقي للرباط المتشعب|Facies articularis partis calcaneonavicularis ligamenti bifurcati
+Facet for dens|وجيه السن|Fovea dentis
+Facet for plantar calcaneonavicular ligament|وجيه الرباط العقبي الزورقي الأخمصي|Facies articularis ligamenti calcaneonavicularis plantaris
+Fibular articular facet|الوجيه المفصلي الشظوي|Facies articularis fibularis
+Fibular notch|الثلمة الشظوية|Incisura fibularis
+Foramen caecum|الثقبة العوراء|Foramen caecum
+Foramen magnum|الثقبة العظمى|Foramen magnum
+Foramen ovale|الثقبة البيضية|Foramen ovale
+Foramen rotundum|الثقبة المدورة|Foramen rotundum
+Foramen spinosum|الثقبة الشوكية|Foramen spinosum
+Foramen transversarium|ثقبة الناتئ المستعرض|Foramen transversarium
+Fossa for lacrimal gland|حفرة الغدة الدمعية|Fossa glandulae lacrimalis
+Fovea for ligament of head|نقرة رباط الرأس|Fovea capitis
+Frontal angle|الزاوية الجبهية|Angulus frontalis
+Frontal border|الحافة الجبهية|Margo frontalis
+Frontal crest|العرف الجبهي|Crista frontalis
+Frontal eminence|الحدبة الجبهية|Tuber frontale
+Frontal part of orbital margin|الجزء الجبهي من حافة الحجاج|Margo supraorbitalis
+Glabella|المقطب|Glabella
+Glenoid fossa|الجوف الحقاني|Cavitas glenoidalis
+Glenoid process|الناتئ الحقاني|Processus glenoidalis
+Gluteal surface|السطح الألوي|Facies glutea
+Gluteal tuberosity|الأحدوبة الألوية|Tuberositas glutea
+Greater horn of hyoid bone|القرن الكبير للعظم اللامي|Cornu majus ossis hyoidei
+Greater sciatic notch|الثلمة الوركية الكبيرة|Incisura ischiadica major
+Greater trochanter|المدور الكبير|Trochanter major
+Greater tubercle|الحديبة الكبيرة|Tuberculum majus
+Greater wing|الجناح الكبير|Ala major
+Groove for middle meningeal artery|تلم الشريان السحائي المتوسط|Sulcus arteriae meningeae mediae
+Groove for popliteus muscle|تلم العضلة المأبضية|Sulcus popliteus
+Groove for spinal nerve|تلم العصب الشوكي|Sulcus nervi spinalis
+Groove for subclavius muscle|تلم العضلة تحت الترقوة|Sulcus musculi subclavii
+Groove for tendon of fibularis longus muscle of cuboid bone|تلم وتر العضلة الشظوية الطويلة على العظم النردي|Sulcus tendinis musculi fibularis longi ossis cuboidei
+Groove for tendon of flexor hallucis longus|تلم وتر قابضة إبهام القدم الطويلة|Sulcus tendinis musculi flexoris hallucis longi
+Groove for transverse sinus|تلم الجيب المستعرض|Sulcus sinus transversi
+Groove for ulnar nerve|تلم العصب الزندي|Sulcus nervi ulnaris
+Groove for vertebral artery|تلم الشريان الفقري|Sulcus arteriae vertebralis
+Groove of pterygoid hamulus|تلم الشص الجناحي|Sulcus hamuli pterygoidei
+Head of femur|رأس الفخذ|Caput femoris
+Head of fibula|رأس الشظية|Caput fibulae
+Head of humerus|رأس العضد|Caput humeri
+Head of metacarpal bone|رأس العظم السنعي|Caput ossis metacarpi
+Head of metatarsal bone|رأس العظم المشطي|Caput ossis metatarsi
+Head of radius|رأس الكعبرة|Caput radii
+Head of rib|رأس الضلع|Caput costae
+Head of talus|رأس الكاحل|Caput tali
+Head of ulna|رأس الزند|Caput ulnae
+Hypoglossal canal|قناة العصب تحت اللسان|Canalis nervi hypoglossi
+Hypophysial fossa|الحفرة النخامية|Fossa hypophysialis
+Iliac crest|العرف الحرقفي|Crista iliaca
+Iliac fossa|الحفرة الحرقفية|Fossa iliaca
+Iliac tubercle|الحديبة الحرقفية|Tuberculum iliacum
+Iliac tuberosity|الأحدوبة الحرقفية|Tuberositas iliaca
+Iliopubic eminence|البارزة الحرقفية العانية|Eminentia iliopubica
+Impression for costoclavicular ligament|انطباع الرباط الضلعي الترقوي|Impressio ligamenti costoclavicularis
+Inferior angle|الزاوية السفلية|Angulus inferior
+Inferior articular facet of vertebra|الوجيه المفصلي السفلي للفقرة|Facies articularis inferior vertebrae
+Inferior articular surface|السطح المفصلي السفلي|Facies articularis inferior
+Inferior costal facet|الوجيه الضلعي السفلي|Fovea costalis inferior
+Inferior gluteal line|الخط الألوي السفلي|Linea glutea inferior
+Inferior horn|القرن السفلي|Cornu inferius
+Inferior mental spine|الشوكة الذقنية السفلية|Spina mentalis inferior
+Inferior nuchal line|الخط القفوي السفلي|Linea nuchalis inferior
+Inferior pubic ramus|الفرع السفلي للعانة|Ramus inferior ossis pubis
+Inferior temporal line|الخط الصدغي السفلي|Linea temporalis inferior
+Inferior thyroid notch|الثلمة الدرقية السفلية|Incisura thyroidea inferior
+Inferior thyroid tubercle|الحديبة الدرقية السفلية|Tuberculum thyroideum inferius
+Inferior vertebral notch|الثلمة الفقرية السفلية|Incisura vertebralis inferior
+Infraglenoid tubercle|الحديبة تحت الحقاني|Tuberculum infraglenoidale
+Infraspinous fossa|الحفرة تحت الشوكة|Fossa infraspinata
+Infratemporal surface|السطح تحت الصدغي|Facies infratemporalis
+Inner lip of iliac crest|الشفة الداخلية للعرف الحرقفي|Labium internum cristae iliacae
+Intercondylar area|الباحة بين اللقمتين|Area intercondylaris
+Intercondylar eminence|البارزة بين اللقمتين|Eminentia intercondylaris
+Intercondylar fossa|الحفرة بين اللقمتين|Fossa intercondylaris
+Intercondylar line|الخط بين اللقمتين|Linea intercondylaris
+Intermediate sacral crest|العرف العجزي المتوسط|Crista sacralis medialis
+Intermediate zone|المنطقة المتوسطة|Linea intermedia
+Internal occipital crest|العرف القذالي الباطن|Crista occipitalis interna
+Internal occipital protuberance|الناتئة القذالية الباطنة|Protuberantia occipitalis interna
+Internal surface|السطح الباطن|Facies interna
+Internal surface of squamous part|السطح الباطن للجزء الصدفي|Facies interna partis squamosae
+Internal urethral orifice|الفوهة الباطنة للإحليل|Ostium urethrae internum
+Interosseous border|الحافة بين العظمين|Margo interosseus
+Interosseous crest|العرف بين العظمين|Crista interossea
+Intertrochanteric crest|العرف بين المدورين|Crista intertrochanterica
+Intertrochanteric line|الخط بين المدورين|Linea intertrochanterica
+Intertubercular sulcus|التلم بين الحديبتين|Sulcus intertubercularis
+Intervertebral surface|السطح بين الفقرات|Facies intervertebralis
+Ischial spine|الشوكة الإسكية|Spina ischiadica
+Ischial tuberosity|الأحدوبة الإسكية|Tuber ischiadicum
+Ischiopubic ramus|الفرع الإسكي العاني|Ramus ischiopubicus
+Jugular notch|الثلمة الوداجية|Incisura jugularis
+Jugular process|الناتئ الوداجي|Processus jugularis
+Lamina of thyroid cartilage|صفيحة الغضروف الدرقي|Lamina cartilaginis thyroideae
+Lamina of vertebral arch|صفيحة قوس الفقرة|Lamina arcus vertebrae
+Laryngeal prominence|البارزة الحنجرية|Prominentia laryngea
+Lateral angle|الزاوية الوحشية|Angulus lateralis
+Lateral border|الحافة الوحشية|Margo lateralis
+Lateral condyle|اللقمة الوحشية|Condylus lateralis
+Lateral epicondyle|اللقيمة الوحشية|Epicondylus lateralis
+Lateral intercondylar tubercle|الحديبة الوحشية بين اللقمتين|Tuberculum intercondylare laterale
+Lateral lip of linea aspera|الشفة الوحشية للخط الخشن|Labium laterale lineae asperae
+Lateral malleolar facet|الوجيه الكعبي الوحشي|Facies malleolaris lateralis
+Lateral malleolus|الكعب الوحشي|Malleolus lateralis
+Lateral mass|الكتلة الجانبية|Massa lateralis
+Lateral part of occipital bone|الجزء الوحشي للعظم القذالي|Pars lateralis ossis occipitalis
+Lateral part of sacrum|الجزء الوحشي للعجز|Pars lateralis ossis sacri
+Lateral process|الناتئ الوحشي|Processus lateralis
+Lateral process of calcaneal tuberosity|الناتئ الوحشي للأحدوبة العقبية|Processus lateralis tuberis calcanei
+Lateral pterygoid plate|الصفيحة الجناحية الوحشية|Lamina lateralis processus pterygoidei
+Lateral sacral crest|العرف العجزي الوحشي|Crista sacralis lateralis
+Lateral supracondylar line|الخط الوحشي فوق اللقمة|Linea supracondylaris lateralis
+Lateral supracondylar ridge|الحيد الوحشي فوق اللقمة|Crista supraepicondylaris lateralis
+Lateral surface|السطح الوحشي|Facies lateralis
+Lateral tubercle|الحديبة الوحشية|Tuberculum laterale
+Lesser horn of hyoid bone|القرن الصغير للعظم اللامي|Cornu minus ossis hyoidei
+Lesser sciatic notch|الثلمة الوركية الصغيرة|Incisura ischiadica minor
+Lesser trochanter|المدور الصغير|Trochanter minor
+Lesser tubercle|الحديبة الصغيرة|Tuberculum minus
+Lesser wing|الجناح الصغير|Ala minor
+Limbus|الحوف الوتدي|Limbus sphenoidalis
+Linea aspera|الخط الخشن|Linea aspera
+Lunate surface|السطح الهلالي|Facies lunata
+Malleolar fossa|حفرة الكعب|Fossa malleoli lateralis
+Malleolar groove|تلم الكعب|Sulcus malleolaris
+Mandibular dental arch|القوس السنية السفلية|Arcus dentalis mandibularis
+Mandibular symphysis|ارتفاق الفك السفلي|Symphysis mandibulae
+Mastoid angle|الزاوية الخشائية|Angulus mastoideus
+Mastoid border|الحافة الخشائية|Margo mastoideus
+Mastoid notch|الثلمة الخشائية|Incisura mastoidea
+Mastoid process|الناتئ الخشائي|Processus mastoideus
+Maxillary dental arch|القوس السنية العلوية|Arcus dentalis maxillaris
+Maxillary surface|السطح الفكي العلوي|Facies maxillaris
+Medial border|الحافة الإنسية|Margo medialis
+Medial condyle|اللقمة الإنسية|Condylus medialis
+Medial epicondyle|اللقيمة الإنسية|Epicondylus medialis
+Medial intercondylar tubercle|الحديبة الإنسية بين اللقمتين|Tuberculum intercondylare mediale
+Medial lip of linea aspera|الشفة الإنسية للخط الخشن|Labium mediale lineae asperae
+Medial malleolar facet|الوجيه الكعبي الإنسي|Facies malleolaris medialis
+Medial malleolus|الكعب الإنسي|Malleolus medialis
+Medial process of calcaneal tuberosity|الناتئ الإنسي للأحدوبة العقبية|Processus medialis tuberis calcanei
+Medial pterygoid plate|الصفيحة الجناحية الإنسية|Lamina medialis processus pterygoidei
+Medial supracondylar line|الخط الإنسي فوق اللقمة|Linea supracondylaris medialis
+Medial supracondylar ridge|الحيد الإنسي فوق اللقمة|Crista supraepicondylaris medialis
+Medial surface|السطح الإنسي|Facies medialis
+Medial tubercle|الحديبة الإنسية|Tuberculum mediale
+Median sacral crest|العرف العجزي الناصف|Crista sacralis mediana
+Mental foramen|الثقبة الذقنية|Foramen mentale
+Mental protuberance|الناتئة الذقنية|Protuberantia mentalis
+Mental tubercle|الحديبة الذقنية|Tuberculum mentale
+Metacarpal base|قاعدة العظم السنعي|Basis ossis metacarpi
+Middle facet for calcaneus|الوجيه الأوسط للعقب|Facies articularis calcanea media
+Muscular process|الناتئ العضلي|Processus muscularis
+Mylohyoid line|الخط الضرسي اللامي|Linea mylohyoidea
+Nasal margin|الحافة الأنفية|Margo nasalis
+Nasal part|الجزء الأنفي|Pars nasalis
+Nasal spine|الشوكة الأنفية|Spina nasalis
+Navicular articular surface|السطح المفصلي الزورقي|Facies articularis navicularis
+Neck of femur|عنق الفخذ|Collum femoris
+Neck of fibula|عنق الشظية|Collum fibulae
+Neck of radius|عنق الكعبرة|Collum radii
+Neck of rib|عنق الضلع|Collum costae
+Neck of scapula|عنق لوح الكتف|Collum scapulae
+Neck of talus|عنق الكاحل|Collum tali
+Oblique line|الخط المائل|Linea obliqua
+Oblique line of mandible|الخط المائل للفك السفلي|Linea obliqua mandibulae
+Oblong fovea|النقرة المستطيلة|Fovea oblonga
+Obturator crest|العرف السدادي|Crista obturatoria
+Obturator foramen|الثقبة السدادية|Foramen obturatum
+Obturator groove|التلم السدادي|Sulcus obturatorius
+Occipital angle|الزاوية القذالية|Angulus occipitalis
+Occipital border|الحافة القذالية|Margo occipitalis
+Occipital condyle|اللقمة القذالية|Condylus occipitalis
+Occipital margin|الحافة القذالية|Margo occipitalis
+Occipital plane|المستوى القذالي|Planum occipitale
+Olecranon|الزج|Olecranon
+Olecranon fossa|حفرة الزج|Fossa olecrani
+Opening of frontal sinus|فتحة الجيب الجبهي|Apertura sinus frontalis
+Optic canal|القناة البصرية|Canalis opticus
+Orbital part|الجزء الحجاجي|Pars orbitalis
+Orbital plate|الصفيحة الحجاجية|Lamina orbitalis
+Orbital surface|السطح الحجاجي|Facies orbitalis
+Outer lip of iliac crest|الشفة الخارجية للعرف الحرقفي|Labium externum cristae iliacae
+Parietal eminence|الحدبة الجدارية|Tuber parietale
+Parietal foramen|الثقبة الجدارية|Foramen parietale
+Parietal margin|الحافة الجدارية|Margo parietalis
+Pars interarticularis of vertebral arch|الجزء بين المفصلي لقوس الفقرة|Pars interarticularis arcus vertebrae
+Patellar surface|السطح الرضفي|Facies patellaris
+Pecten pubis|مشط العانة|Pecten ossis pubis
+Pectineal line|الخط المشطي|Linea pectinea
+Pedicle of vertebral arch|سويقة قوس الفقرة|Pediculus arcus vertebrae
+Pelvic surface|السطح الحوضي|Facies pelvica
+Petrous part|الجزء الصخري|Pars petrosa
+Pharyngeal tubercle|الحديبة البلعومية|Tuberculum pharyngeum
+Popliteal surface|السطح المأبضي|Facies poplitea
+Posterior arch|القوس الخلفية|Arcus posterior
+Posterior border|الحافة الخلفية|Margo posterior
+Posterior calcaneal articular facet|الوجيه المفصلي الخلفي للعقب|Facies articularis calcanea posterior
+Posterior clinoid process|الناتئ السريري الخلفي|Processus clinoideus posterior
+Posterior gluteal line|الخط الألوي الخلفي|Linea glutea posterior
+Posterior inferior iliac spine|الشوكة الحرقفية الخلفية السفلية|Spina iliaca posterior inferior
+Posterior intercondylar area|الباحة الخلفية بين اللقمتين|Area intercondylaris posterior
+Posterior malleolus|الكعب الخلفي|Malleolus posterior
+Posterior obturator tubercle|الحديبة السدادية الخلفية|Tuberculum obturatorium posterius
+Posterior process|الناتئ الخلفي|Processus posterior
+Posterior sacral foramina|الثقوب العجزية الخلفية|Foramina sacralia posteriora
+Posterior superior iliac spine|الشوكة الحرقفية الخلفية العلوية|Spina iliaca posterior superior
+Posterior surface|السطح الخلفي|Facies posterior
+Posterior surface of petrous part|السطح الخلفي للجزء الصخري|Facies posterior partis petrosae
+Posterior tubercle|الحديبة الخلفية|Tuberculum posterius
+Posterior tubercle of transverse process|الحديبة الخلفية للناتئ المستعرض|Tuberculum posterius processus transversi
+Posteromedial surface|السطح الخلفي الإنسي|Facies posteromedialis
+Promontory|الطنف|Promontorium
+Pronator tuberosity|أحدوبة الكابة|Tuberositas pronatoria
+Pterygoid canal|القناة الجناحية|Canalis pterygoideus
+Pterygoid fossa|الحفرة الجناحية|Fossa pterygoidea
+Pterygoid hamulus|الشص الجناحي|Hamulus pterygoideus
+Pterygoid notch|الثلمة الجناحية|Incisura pterygoidea
+Pterygoid process|الناتئ الجناحي|Processus pterygoideus
+Pterygospinous process|الناتئ الجناحي الشوكي|Processus pterygospinosus
+Pubic crest|عرف العانة|Crista pubica
+Pubic tubercle|حديبة العانة|Tuberculum pubicum
+Quadrate tubercle|الحديبة المربعة|Tuberculum quadratum
+Radial fossa|الحفرة الكعبرية|Fossa radialis
+Radial groove|التلم الكعبري|Sulcus nervi radialis
+Radial notch|الثلمة الكعبرية|Incisura radialis
+Radial styloid process|الناتئ الإبري للكعبرة|Processus styloideus radii
+Radial tuberosity|أحدوبة الكعبرة|Tuberositas radii
+Ramus of ischium|فرع الإسك|Ramus ossis ischii
+Rectovesical pouch|الجيبة المستقيمية المثانية|Excavatio rectovesicalis
+Retropubic space|الحيز خلف العانة|Spatium retropubicum
+Sacral canal|القناة العجزية|Canalis sacralis
+Sacral hiatus|الفرجة العجزية|Hiatus sacralis
+Sacral horn|القرن العجزي|Cornu sacrale
+Sacral tuberosity|الأحدوبة العجزية|Tuberositas ossis sacri
+Sacropelvic surface|السطح العجزي الحوضي|Facies sacropelvica
+Sagittal border|الحافة السهمية|Margo sagittalis
+Scaphoid fossa|الحفرة الزورقية|Fossa scaphoidea
+Scapular notch|ثلمة لوح الكتف|Incisura scapulae
+Sella turcica|السرج التركي|Sella turcica
+Soleal line|الخط النعلي|Linea musculi solei
+Sphenoidal angle|الزاوية الوتدية|Angulus sphenoidalis
+Sphenoidal crest|العرف الوتدي|Crista sphenoidalis
+Sphenoidal margin|الحافة الوتدية|Margo sphenoidalis
+Sphenoidal yoke|النير الوتدي|Jugum sphenoidale
+Spine of scapula|شوكة لوح الكتف|Spina scapulae
+Spine of sphenoid bone|شوكة العظم الوتدي|Spina ossis sphenoidalis
+Spinoglenoid notch|الثلمة الشوكية الحقانية|Incisura spinoglenoidalis
+Squamosal border|الحافة الصدفية|Margo squamosus
+Squamosal margin|الحافة الصدفية|Margo squamosus
+Squamous part|الجزء الصدفي|Pars squamosa
+Sternal angle|زاوية القص|Angulus sterni
+Sternal articular surface|السطح المفصلي القصي|Facies articularis sternalis
+Sternal end|النهاية القصية|Extremitas sternalis
+Styloid process|الناتئ الإبري|Processus styloideus
+Styloid process of third metacarpal bone|الناتئ الإبري للعظم السنعي الثالث|Processus styloideus ossis metacarpi tertii
+Sublingual fossa|الحفرة تحت اللسان|Fovea sublingualis
+Subscapular fossa|الحفرة تحت الكتف|Fossa subscapularis
+Sulcus of auditory tube|تلم النفير السمعي|Sulcus tubae auditivae
+Superciliary arch|القوس الحاجبية|Arcus superciliaris
+Superficial perineal pouch|الجيبة العجانية السطحية|Compartimentum superficiale perinei
+Superior angle|الزاوية العلوية|Angulus superior
+Superior articular facet of vertebra|الوجيه المفصلي العلوي للفقرة|Facies articularis superior vertebrae
+Superior articular process|الناتئ المفصلي العلوي|Processus articularis superior
+Superior articular process of vertebra|الناتئ المفصلي العلوي للفقرة|Processus articularis superior vertebrae
+Superior articular surface|السطح المفصلي العلوي|Facies articularis superior
+Superior articular surface of lateral condyle|السطح المفصلي العلوي للقمة الوحشية|Facies articularis superior condyli lateralis
+Superior border|الحافة العلوية|Margo superior
+Superior costal facet|الوجيه الضلعي العلوي|Fovea costalis superior
+Superior horn|القرن العلوي|Cornu superius
+Superior mental spine|الشوكة الذقنية العلوية|Spina mentalis superior
+Superior nuchal line|الخط القفوي العلوي|Linea nuchalis superior
+Superior pubic ramus|الفرع العلوي للعانة|Ramus superior ossis pubis
+Superior temporal line|الخط الصدغي العلوي|Linea temporalis superior
+Superior thyroid notch|الثلمة الدرقية العلوية|Incisura thyroidea superior
+Superior thyroid tubercle|الحديبة الدرقية العلوية|Tuberculum thyroideum superius
+Superior vertebral notch|الثلمة الفقرية العلوية|Incisura vertebralis superior
+Supinator crest|عرف الاستلقائية|Crista musculi supinatoris
+Supra-acetabular groove|التلم فوق الحق|Sulcus supraacetabularis
+Supra-orbital notch|الثلمة فوق الحجاج|Incisura supraorbitalis
+Supraglenoid tubercle|الحديبة فوق الحقاني|Tuberculum supraglenoidale
+Supraspinous fossa|الحفرة فوق الشوكة|Fossa supraspinata
+Suprastyloid crest|العرف فوق الإبري|Crista suprastyloidea
+Supreme nuchal line|الخط القفوي الأعلى|Linea nuchalis suprema
+Surgical neck|العنق الجراحي|Collum chirurgicum
+Sustentaculum tali|حامل الكاحل|Sustentaculum tali
+Symphysial surface|السطح الارتفاقي|Facies symphysialis
+Talar sulcus|التلم الكاحلي|Sulcus tali
+Tegmen tympani|سقف الطبلة|Tegmen tympani
+Temporal line|الخط الصدغي|Linea temporalis
+Temporal surface|السطح الصدغي|Facies temporalis
+Third trochanter|المدور الثالث|Trochanter tertius
+Tibial tuberosity|أحدوبة الظنبوب|Tuberositas tibiae
+Transverse costal facet|الوجيه الضلعي للناتئ المستعرض|Fovea costalis processus transversi
+Transverse ligament tubercle|حديبة الرباط المستعرض|Tuberculum ligamenti transversi
+Transverse process|الناتئ المستعرض|Processus transversus
+Transverse ridges|الخطوط المستعرضة|Lineae transversae
+Trapezoid line|الخط شبه المنحرف|Linea trapezoidea
+Triangular fovea|النقرة المثلثة|Fovea triangularis
+Trochanteric fossa|الحفرة المدورية|Fossa trochanterica
+Trochlea of humerus|بكرة العضد|Trochlea humeri
+Trochlea of talus|بكرة الكاحل|Trochlea tali
+Trochlear fovea|النقرة البكرية|Fovea trochlearis
+Trochlear notch|الثلمة البكرية|Incisura trochlearis
+Tubercle of iliotibial tract|حديبة السبيل الحرقفي الظنبوبي (جيردي)|Tuberculum tractus iliotibialis
+Tubercle of rib|حديبة الضلع|Tuberculum costae
+Tuberculum sellae|حديبة السرج|Tuberculum sellae
+Tuberosity for coracoclavicular ligament|أحدوبة الرباط الغرابي الترقوي|Tuberositas ligamenti coracoclavicularis
+Tuberosity of cuboid bone|أحدوبة العظم النردي|Tuberositas ossis cuboidei
+Tuberosity of navicular bone|أحدوبة العظم الزورقي|Tuberositas ossis navicularis
+Tuberosity of ulna|أحدوبة الزند|Tuberositas ulnae
+Tympanic part|الجزء الطبلي|Pars tympanica
+Ulnar notch|الثلمة الزندية|Incisura ulnaris
+Ulnar styloid process|الناتئ الإبري للزند|Processus styloideus ulnae
+Uncinate process of first thoracic vertebra|الناتئ الشصي للفقرة الصدرية الأولى|Uncus corporis vertebrae thoracicae primae
+Uncinate process of vertebra|الناتئ الشصي للفقرة|Uncus corporis vertebrae
+Vermian fossa|الحفرة الدودية|Fossa vermiana
+Vertebral arch|قوس الفقرة|Arcus vertebrae
+Vertebral body|جسم الفقرة|Corpus vertebrae
+Vertebral foramen|الثقبة الفقرية|Foramen vertebrale
+Vocal process|الناتئ الصوتي|Processus vocalis
+Zygomatic margin|الحافة الوجنية|Margo zygomaticus
+Zygomatic process|الناتئ الوجني|Processus zygomaticus
+Accessory process|الناتئ الإضافي|Processus accessorius
+Ala of crista galli|جناح عرف الديك|Ala cristae galli
+Ala of vomer|جناح الميكعة|Ala vomeris
+Alveolar part of mandible|الجزء السنخي للفك السفلي|Pars alveolaris mandibulae
+Alveolar process of maxilla|الناتئ السنخي للفك العلوي|Processus alveolaris maxillae
+Alveolar yokes|الأنيار السنخية|Juga alveolaria
+Angle of mandible|زاوية الفك السفلي|Angulus mandibulae
+Annular epiphysis|المشاشة الحلقية|Epiphysis anularis
+Anterior end of inferior nasal concha|النهاية الأمامية للمحارة الأنفية السفلية|Extremitas anterior conchae nasalis inferioris
+Anterior facet for calcaneus|الوجيه الأمامي للعقب|Facies articularis calcanea anterior
+Anterior lacrimal crest|العرف الدمعي الأمامي|Crista lacrimalis anterior
+Anterior nasal spine|الشوكة الأنفية الأمامية|Spina nasalis anterior
+Anterior surface of maxilla|السطح الأمامي للفك العلوي|Facies anterior maxillae
+Anterior surface of patella|السطح الأمامي للرضفة|Facies anterior patellae
+Anterior talar articular surface|السطح المفصلي الكاحلي الأمامي|Facies articularis talaris anterior
+Apex of coccyx|قمة العصعص|Apex ossis coccygis
+Apex of patella|قمة الرضفة|Apex patellae
+Articular pillar|العمود المفصلي|Columna articularis
+Articular surface of patella|السطح المفصلي للرضفة|Facies articularis patellae
+Articular tubercle|الحديبة المفصلية|Tuberculum articulare
+Arytenoid articular surface of cricoid|السطح المفصلي الطرجهالي للغضروف الحلقي|Facies articularis arytenoidea cartilaginis cricoideae
+Base of coccyx|قاعدة العصعص|Basis ossis coccygis
+Base of patella|قاعدة الرضفة|Basis patellae
+Base of phalanx of foot|قاعدة سلامية القدم|Basis phalangis pedis
+Base of phalanx of hand|قاعدة سلامية اليد|Basis phalangis manus
+Basion|النقطة القاعدية (باسيون)|Basion
+Body of maxilla|جسم الفك العلوي|Corpus maxillae
+Body of phalanx of foot|جسم سلامية القدم|Corpus phalangis pedis
+Body of phalanx of hand|جسم سلامية اليد|Corpus phalangis manus
+Canine fossa|الحفرة النابية|Fossa canina
+Choanal crest of vomer|عرف المنعر للميكعة|Crista choanalis vomeris
+Clivus|المنحدر|Clivus
+Coccygeal horn|القرن العصعصي|Cornu coccygeum
+Conchal crest of maxilla|العرف المحاري للفك العلوي|Crista conchalis maxillae
+Conchal crest of palatine bone|العرف المحاري للعظم الحنكي|Crista conchalis ossis palatini
+Condylar process of mandible|الناتئ اللقمي للفك السفلي|Processus condylaris mandibulae
+Condyle of humerus|لقمة العضد|Condylus humeri
+Coronoid process of mandible|الناتئ الإكليلاني للفك السفلي|Processus coronoideus mandibulae
+Costal facet|الوجيه الضلعي|Fovea costalis
+Cribriform plate|الصفيحة المصفوية|Lamina cribrosa
+Crista galli|عرف الديك|Crista galli
+Crown of tooth|تاج السن|Corona dentis
+Cusp of tooth|شرفة السن|Cuspis dentis
+Dental alveoli of maxilla|أسناخ الفك العلوي|Alveoli dentales maxillae
+Distal surface of tooth|السطح القاصي للسن|Facies distalis dentis
+Ethmoidal crest of maxilla|العرف الغربالي للفك العلوي|Crista ethmoidalis maxillae
+Ethmoidal crest of palatine bone|العرف الغربالي للعظم الحنكي|Crista ethmoidalis ossis palatini
+Ethmoidal groove of nasal bone|التلم الغربالي للعظم الأنفي|Sulcus ethmoidalis ossis nasalis
+Ethmoidal labyrinth|التيه الغربالي|Labyrinthus ethmoidalis
+Ethmoidal process of inferior nasal concha|الناتئ الغربالي للمحارة السفلية|Processus ethmoidalis conchae nasalis inferioris
+Ethmoidal spine of sphenoid|الشوكة الغربالية للوتدي|Spina ethmoidalis ossis sphenoidalis
+External acoustic pore|الصماخ السمعي الظاهر|Porus acusticus externus
+External opening of carotid canal|الفتحة الظاهرة للقناة السباتية|Apertura externa canalis carotici
+Fibular trochlea of calcaneus|البكرة الشظوية للعقب|Trochlea fibularis calcanei
+First costal notch|الثلمة الضلعية الأولى|Incisura costalis prima
+Second costal notch|الثلمة الضلعية الثانية|Incisura costalis secunda
+Third costal notch|الثلمة الضلعية الثالثة|Incisura costalis tertia
+Fourth costal notch|الثلمة الضلعية الرابعة|Incisura costalis quarta
+Fifth costal notch|الثلمة الضلعية الخامسة|Incisura costalis quinta
+Sixth costal notch|الثلمة الضلعية السادسة|Incisura costalis sexta
+Seventh costal notch|الثلمة الضلعية السابعة|Incisura costalis septima
+Frontal margin of greater wing|الحافة الجبهية للجناح الكبير|Margo frontalis alae majoris
+Frontal process of maxilla|الناتئ الجبهي للفك العلوي|Processus frontalis maxillae
+Frontal process of zygomatic bone|الناتئ الجبهي للعظم الوجني|Processus frontalis ossis zygomatici
+Gnathion|النقطة الفكية (غناثيون)|Gnathion
+Greater palatine groove|التلم الحنكي الكبير|Sulcus palatinus major
+Groove for inferior petrosal sinus|تلم الجيب الصخري السفلي|Sulcus sinus petrosi inferioris
+Groove for lateral sesamoid bone|تلم العظم السمسماني الوحشي|Sulcus ossis sesamoidei lateralis
+Groove for marginal sinus|تلم الجيب الهامشي|Sulcus sinus marginalis
+Groove for medial sesamoid bone|تلم العظم السمسماني الإنسي|Sulcus ossis sesamoidei medialis
+Groove for occipital sinus|تلم الجيب القذالي|Sulcus sinus occipitalis
+Groove for sigmoid sinus|تلم الجيب السيني|Sulcus sinus sigmoidei
+Groove for subclavian artery|تلم الشريان تحت الترقوة|Sulcus arteriae subclaviae
+Groove for subclavian vein|تلم الوريد تحت الترقوة|Sulcus venae subclaviae
+Groove for superior petrosal sinus|تلم الجيب الصخري العلوي|Sulcus sinus petrosi superioris
+Groove for superior sagittal sinus|تلم الجيب السهمي العلوي|Sulcus sinus sagittalis superioris
+Groove for tendon of fibularis longus|تلم وتر الشظوية الطويلة|Sulcus tendinis musculi fibularis longi
+Grooves for extensor tendons|أتلام أوتار الباسطات|Sulci tendinum musculorum extensorum
+Head of capitate bone|رأس العظم الكبير|Caput ossis capitati
+Head of mandible|رأس الفك السفلي|Caput mandibulae
+Head of phalanx of foot|رأس سلامية القدم|Caput phalangis pedis
+Head of phalanx of hand|رأس سلامية اليد|Caput phalangis manus
+Hook of hamate bone|شص العظم الكلابي|Hamulus ossis hamati
+Horizontal plate of palatine bone|الصفيحة الأفقية للعظم الحنكي|Lamina horizontalis ossis palatini
+Ilium|الحرقفة|Os ilium
+Incisive fossa|الحفرة القاطعة|Fossa incisiva
+Inferior articular process|الناتئ المفصلي السفلي|Processus articularis inferior
+Infra-orbital foramen|الثقبة تحت الحجاج|Foramen infraorbitale
+Infra-orbital groove|التلم تحت الحجاج|Sulcus infraorbitalis
+Infra-orbital margin|الحافة تحت الحجاج|Margo infraorbitalis
+Infratemporal crest|العرف تحت الصدغي|Crista infratemporalis
+Infratemporal surface of maxilla|السطح تحت الصدغي للفك العلوي|Facies infratemporalis maxillae
+Internal acoustic pore|الصماخ السمعي الباطن|Porus acusticus internus
+Internal opening of carotid canal|الفتحة الباطنة للقناة السباتية|Apertura interna canalis carotici
+Intrajugular process of occipital bone|الناتئ داخل الوداجي للعظم القذالي|Processus intrajugularis ossis occipitalis
+Ischium|الإسك|Os ischii
+Jugular fossa|الحفرة الوداجية|Fossa jugularis
+Jugular notch of sternum|الثلمة الوداجية للقص|Incisura jugularis sterni
+Jugular tubercle|الحديبة الوداجية|Tuberculum jugulare
+Lacrimal groove|التلم الدمعي|Sulcus lacrimalis
+Lacrimal groove of lacrimal bone|التلم الدمعي للعظم الدمعي|Sulcus lacrimalis ossis lacrimalis
+Lacrimal hamulus|الشص الدمعي|Hamulus lacrimalis
+Lacrimal process of inferior nasal concha|الناتئ الدمعي للمحارة السفلية|Processus lacrimalis conchae nasalis inferioris
+Lambda|اللامدا|Lambda
+Lambdoid border|الحافة اللامية|Margo lambdoideus
+Lamina of cricoid cartilage|صفيحة الغضروف الحلقي|Lamina cartilaginis cricoideae
+Lateral facet of patella|الوجيه الوحشي للرضفة|Facies lateralis patellae
+Lateral facet of patellar surface|الوجيه الوحشي للسطح الرضفي|Pars lateralis faciei patellaris
+Lateral surface of zygomatic bone|السطح الوحشي للعظم الوجني|Facies lateralis ossis zygomatici
+Linea terminalis|الخط الانتهائي|Linea terminalis
+Lingual surface of tooth|السطح اللساني للسن|Facies lingualis dentis
+Lingula of mandible|لسينة الفك السفلي|Lingula mandibulae
+Mammillary process|الناتئ الحلمي|Processus mammillaris
+Mandibular foramen|ثقبة الفك السفلي|Foramen mandibulae
+Mandibular fossa|حفرة الفك السفلي|Fossa mandibularis
+Mandibular notch|ثلمة الفك السفلي|Incisura mandibulae
+Marginal tubercle|الحديبة الهامشية|Tuberculum marginale
+Masseteric tuberosity|الأحدوبة الماضغية|Tuberositas masseterica
+Maxillary border of zygomatic bone|الحافة الفكية للعظم الوجني|Margo maxillaris ossis zygomatici
+Maxillary hiatus|فرجة الجيب الفكي|Hiatus maxillaris
+Maxillary process of inferior nasal concha|الناتئ الفكي للمحارة السفلية|Processus maxillaris conchae nasalis inferioris
+Maxillary sinus|الجيب الفكي العلوي|Sinus maxillaris
+Maxillary tuberosity|أحدوبة الفك العلوي|Tuber maxillae
+Medial facet of patella|الوجيه الإنسي للرضفة|Facies medialis patellae
+Medial facet of patellar surface|الوجيه الإنسي للسطح الرضفي|Pars medialis faciei patellaris
+Mesial surface of tooth|السطح الأنسي للسن|Facies mesialis dentis
+Middle nasal concha|المحارة الأنفية الوسطى|Concha nasalis media
+Middle talar articular surface|السطح المفصلي الكاحلي الأوسط|Facies articularis talaris media
+Mylohyoid groove|التلم الضرسي اللامي|Sulcus mylohyoideus
+Nasal crest of maxilla|العرف الأنفي للفك العلوي|Crista nasalis maxillae
+Nasal crest of palatine bone|العرف الأنفي للعظم الحنكي|Crista nasalis ossis palatini
+Nasal notch|الثلمة الأنفية|Incisura nasalis
+Nasion|النقطة الأنفية (ناسيون)|Nasion
+Neck of mandible|عنق الفك السفلي|Collum mandibulae
+Neck of tooth|عنق السن|Cervix dentis
+Nuchal plane|المستوى القفوي|Planum nuchale
+Occipital groove|التلم القذالي|Sulcus arteriae occipitalis
+Occlusal surface of tooth|السطح الإطباقي للسن|Facies occlusalis dentis
+Opening of sphenoidal sinus|فتحة الجيب الوتدي|Apertura sinus sphenoidalis
+Opisthion|النقطة الخلفية (أوبيستيون)|Opisthion
+Optic strut|الدعامة البصرية|Radix inferior alae minoris
+Orbital plate of ethmoid bone|الصفيحة الحجاجية للعظم الغربالي|Lamina orbitalis ossis ethmoidalis
+Orbital process of palatine bone|الناتئ الحجاجي للعظم الحنكي|Processus orbitalis ossis palatini
+Orbital surface of maxilla|السطح الحجاجي للفك العلوي|Facies orbitalis maxillae
+Orbital surface of zygomatic bone|السطح الحجاجي للعظم الوجني|Facies orbitalis ossis zygomatici
+Orbital tubercle|الحديبة الحجاجية|Tuberculum orbitale
+Palatine process of maxilla|الناتئ الحنكي للفك العلوي|Processus palatinus maxillae
+Parietal border of temporal bone|الحافة الجدارية للعظم الصدغي|Margo parietalis ossis temporalis
+Parietal notch|الثلمة الجدارية|Incisura parietalis
+Perpendicular plate of ethmoid bone|الصفيحة العمودية للعظم الغربالي|Lamina perpendicularis ossis ethmoidalis
+Perpendicular plate of palatine bone|الصفيحة العمودية للعظم الحنكي|Lamina perpendicularis ossis palatini
+Petrotympanic fissure|الشق الصخري الطبلي|Fissura petrotympanica
+Posterior articular facet of dens axis|الوجيه المفصلي الخلفي لسن المحور|Facies articularis posterior dentis
+Posterior end of inferior nasal concha|النهاية الخلفية للمحارة الأنفية السفلية|Extremitas posterior conchae nasalis inferioris
+Posterior lacrimal crest|العرف الدمعي الخلفي|Crista lacrimalis posterior
+Posterior nasal spine|الشوكة الأنفية الخلفية|Spina nasalis posterior
+Posterior talar articular surface|السطح المفصلي الكاحلي الخلفي|Facies articularis talaris posterior
+Proximal pole of scaphoid bone|القطب الداني للعظم الزورقي|Polus proximalis ossis scaphoidei
+Pterygoid fovea|النقرة الجناحية|Fovea pterygoidea
+Pterygoid tuberosity|الأحدوبة الجناحية|Tuberositas pterygoidea
+Pubis|العانة|Os pubis
+Pyramidal process of palatine bone|الناتئ الهرمي للعظم الحنكي|Processus pyramidalis ossis palatini
+Ramus of mandible|فرع الفك السفلي|Ramus mandibulae
+Retro-articular process|الناتئ خلف المفصل|Processus retroarticularis
+Retromolar fossa|الحفرة خلف الأرحاء|Fossa retromolaris
+Retromolar triangle|المثلث خلف الأرحاء|Trigonum retromolare
+Rhinion|نقطة طرف الأنف العظمي (راينيون)|Rhinion
+Root apex|ذروة الجذر|Apex radicis dentis
+Root furcation|مفترق الجذور|Furcatio radicum
+Root of tooth|جذر السن|Radix dentis
+Scalene tubercle|حديبة الأخمعية الأمامية|Tuberculum musculi scaleni anterioris
+Sheath of styloid process|غمد الناتئ الإبري|Vagina processus styloidei
+Sphenoidal lingula|اللسينة الوتدية|Lingula sphenoidalis
+Sphenoidal margin of temporal bone|الحافة الوتدية للعظم الصدغي|Margo sphenoidalis ossis temporalis
+Sphenoidal process of palatine bone|الناتئ الوتدي للعظم الحنكي|Processus sphenoidalis ossis palatini
+Sphenoidal rostrum|المنقار الوتدي|Rostrum sphenoidale
+Sphenopalatine notch|الثلمة الوتدية الحنكية|Incisura sphenopalatina
+Stylomastoid foramen|الثقبة الإبرية الخشائية|Foramen stylomastoideum
+Sublime tubercle|الحديبة السامية للزند|Tuberculum sublime
+Submandibular fossa|الحفرة تحت الفك السفلي|Fovea submandibularis
+Superior articular surface of axis|السطح المفصلي العلوي للمحور|Facies articularis superior axis
+Superior border of petrous part|الحافة العلوية للجزء الصخري|Margo superior partis petrosae
+Superior facet of talus|الوجيه العلوي للكاحل|Facies superior trochleae tali
+Superior orbital fissure|الشق الحجاجي العلوي|Fissura orbitalis superior
+Supramastoid crest|العرف فوق الخشاء|Crista supramastoidea
+Suprameatal triangle|المثلث فوق الصماخ|Foveola suprameatica
+Tarsal sinus|الجيب الرصغي|Sinus tarsi
+Temporal crest of mandible|العرف الصدغي للفك السفلي|Crista temporalis mandibulae
+Temporal process of zygomatic bone|الناتئ الصدغي للعظم الوجني|Processus temporalis ossis zygomatici
+Temporal surface of zygomatic bone|السطح الصدغي للعظم الوجني|Facies temporalis ossis zygomatici
+Thyroid articular surface of cricoid|السطح المفصلي الدرقي للغضروف الحلقي|Facies articularis thyroidea cartilaginis cricoideae
+Tibial plateau|الهضبة الظنبوبية|Facies articularis superior tibiae
+Transverse process of coccyx|الناتئ المستعرض للعصعص|Processus transversus ossis coccygis
+Trigeminal impression|الانطباع الثلاثي التوائم|Impressio trigeminalis
+Trochlea of phalanx of foot|بكرة سلامية القدم|Trochlea phalangis pedis
+Trochlea of phalanx of hand|بكرة سلامية اليد|Trochlea phalangis manus
+Trochlear groove of femur|تلم بكرة الفخذ|Sulcus trochleae femoris
+Tubercle of scaphoid bone|حديبة العظم الزورقي|Tuberculum ossis scaphoidei
+Tubercle of trapezium bone|حديبة العظم المربعي|Tuberculum ossis trapezii
+Tuberosity for serratus anterior|أحدوبة المنشارية الأمامية|Tuberositas musculi serrati anterioris
+Tuberosity of distal phalanx of foot|أحدوبة السلامية القاصية للقدم|Tuberositas phalangis distalis pedis
+Tuberosity of distal phalanx of hand|أحدوبة السلامية القاصية لليد|Tuberositas phalangis distalis manus
+Tuberosity of fifth metatarsal bone|أحدوبة العظم المشطي الخامس|Tuberositas ossis metatarsi quinti
+Tuberosity of first metatarsal bone|أحدوبة العظم المشطي الأول|Tuberositas ossis metatarsi primi
+Vaginal process of sphenoid bone|الناتئ الغمدي للعظم الوتدي|Processus vaginalis ossis sphenoidalis
+Vertical ridge of patella|الحيد العمودي للرضفة|Crista verticalis patellae
+Vestibular surface of tooth|السطح الدهليزي للسن|Facies vestibularis dentis
+Waist of scaphoid bone|خصر العظم الزورقي|Collum ossis scaphoidei
+Zygomatic process of maxilla|الناتئ الوجني للفك العلوي|Processus zygomaticus maxillae
+Zygomatic process of temporal bone|الناتئ الوجني للعظم الصدغي|Processus zygomaticus ossis temporalis
+Zygomaticoalveolar crest|العرف الوجني السنخي|Crista zygomaticoalveolaris
+Zygomaticofacial foramen|الثقبة الوجنية الوجهية|Foramen zygomaticofaciale
+Abdominal ostium of uterine tube|الفوهة البطنية للبوق الرحمي|Ostium abdominale tubae uterinae
+Anterior fornix of vagina|القبو الأمامي للمهبل|Pars anterior fornicis vaginae
+Lateral fornix of vagina|القبو الوحشي للمهبل|Pars lateralis fornicis vaginae
+Posterior fornix of vagina|القبو الخلفي للمهبل|Pars posterior fornicis vaginae
+Cavity of uterus|جوف الرحم|Cavitas uteri
+Cervical canal|قناة عنق الرحم|Canalis cervicis uteri
+External os|الفوهة الظاهرة للرحم|Ostium externum uteri
+External os of uterus|الفوهة الظاهرة للرحم|Ostium externum uteri
+Internal os|الفوهة الباطنة للرحم|Ostium internum uteri
+Internal os of uterus|الفوهة الباطنة للرحم|Ostium internum uteri
+Hilum of ovary|نقير المبيض|Hilum ovarii
+Recto-uterine pouch (of Douglas)|الجيبة المستقيمية الرحمية (دوغلاس)|Excavatio rectouterina
+Rectovaginal septum|الحاجز المستقيمي المهبلي|Septum rectovaginale
+Uterine horn (cornu)|قرن الرحم|Cornu uteri
+Vesico-uterine pouch|الجيبة المثانية الرحمية|Excavatio vesicouterina
+Vestibule of vagina|دهليز المهبل|Vestibulum vaginae

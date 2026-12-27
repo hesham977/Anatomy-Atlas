@@ -1,0 +1,2 @@
+# Named points of the bones
+`defs.py` lists the points: a bone, a name and either a place on a picture of the bone (side, x, y), the contact with a neighbouring bone, or the middle of two older points. `run.py` finds them on the surface, `put.py` writes them for the male body and carries them over to the female body (`fem.py`: same mesh where the bone is shared, otherwise a fit of the two bones), `fix.py` holds corrections, `plates.py` writes `data-les/plates/`. `lm.py` draws the check pictures.

@@ -58,6 +58,8 @@ Part names are the FMA/BodyParts3D English names, corrected as listed under "Sci
 - **Drawn for this atlas** (head and neck): paranasal sinuses, cavity of the pharynx (nasopharynx, oropharynx, laryngopharynx), tonsillar ring and parathyroid glands (`data*/organs_z.bin.gz`); shapes are schematic. Pictures `data-les/img/planes.webp` and `data-les/img/vert.webp` were made from the models of this atlas (skeleton: BodyParts3D 4.0, CC BY 4.0).
 - **Names corrected:** the posterior papillary muscle of the left ventricle (male model) and the anterior papillary muscle of the right ventricle (female model) carried wrong names in the source models.
 
+- ui104: `data-les/marks-*.json`: about 310 further named points of the bones, placed for this atlas on the BodyParts3D bones (articular facets from the contact of neighbouring bones) and carried over to the female bones; `data-les/plates/`: 64 single bones (BodyParts3D, CC BY 4.0) with these points (`tools/marks/`). `data-les/skinmap-r*.bin.gz`: 74 regions of the body surface, from the region patches of Z-Anatomy (CC BY-SA 4.0), carried over to the skin of both bodies, with a new outline of the female breast (`tools/skinmap/regions.py`). These files stay under CC BY-SA 4.0. Arabic and Latin names of the points and regions were written for this atlas (`tools/i18n/marks.txt`, `tools/i18n/regions.txt`).
+
 ## Muscles missing from BodyParts3D (Z-Anatomy)
 76 parts per body (`data/muscular_z.bin.gz`, `data-female/muscular_z.bin.gz`, entries with `"s":"muscular_z"`): latissimus dorsi, rectus abdominis, pyramidalis, internal oblique,
 transversus abdominis, quadratus lumborum, the muscles of mastication, the muscles of facial expression, occipitofrontalis with the epicranial aponeurosis, multifidus, dorsal interossei of the foot and extensor digitorum brevis.
@@ -371,3 +373,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Layer "Muscle attachments" of the 3D bodies: 21 of these areas replaced on both sides of the male body, 19 on both sides of the female body (`layer.py`).
 - ui103: loose pieces of supraspinatus on the scapular spine and upper border removed (`tune.py`), also in the layer of the two 3D bodies; card of stylopharyngeus added.
 - ui103: normals of the attachment layer of both bodies repaired (some areas looked black).
+- ui104 review: points of the trochlear groove and patellar facets, nasal crest of the maxilla, pubic tubercle and crest, symphysial surface, tubercle of the iliotibial tract, deltoid tubercle, arytenoid cartilage and hyoid bone corrected on both bodies; points of T1, T8, T12, second rib and first and fifth metatarsal bones added.

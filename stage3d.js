@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui103';
-import * as nm from './namemode.js?v=ui103';
+import { t, dn, tx } from './i18n.js?v=ui104';
+import * as nm from './namemode.js?v=ui104';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -22,12 +22,12 @@ export async function show(m, id) {
   menu = m; open = true; names = nm.all(); document.body.classList.add('sec'); if (!el || el.dataset.menu !== m.key) { if (el) { el.remove(); R.dispose(); } build(); } el.hidden = false; cancelAnimationFrame(raf); loop();
   await use(m.items.some((i) => i.id === id) ? id : m.items[0].id);
 }
-export function close() { open = false; quiz = null; cancelAnimationFrame(raf); raf = 0; document.body.classList.remove('sec'); if (el) el.hidden = true; if (/^#(skin|model|xray|attach)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
+export function close() { open = false; quiz = null; cancelAnimationFrame(raf); raf = 0; document.body.classList.remove('sec'); if (el) el.hidden = true; if (/^#(skin|model|xray|attach|plate)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
 
 function build() {
   U = { segs: [] }; cv = h('canvas', { tabindex: 0, 'aria-label': menu.title() }); ov = h('canvas', { cls: 'st3o', 'aria-hidden': 'true' }); g = ov.getContext('2d');
   const btn = (x, on) => h('button', { type: 'button', onclick: on }, x);
-  U.menu = h('div', {}); if (tabs().length > 5) U.menu.append(h('select', { cls: 'st3s', 'aria-label': menu.title(), onchange: (e) => use(e.target.value) }, ...tabs().map((i) => h('option', { value: i.id }, i.label())))); else for (const grp of new Set(tabs().map((i) => i.group || ''))) { const box = h('div', { cls: 'sseg', role: 'group' }); for (const i of tabs().filter((q) => (q.group || '') === grp)) box.append(h('button', { type: 'button', 'data-v': i.id, onclick: () => use(i.pick ? i.pick(cur) : i.id) }, i.label())); U.menu.append(box); }
+  U.menu = h('div', {}); if (tabs().length > 5) U.menu.append(h('select', { cls: 'st3s', 'aria-label': menu.title(), onchange: (e) => use(e.target.value) }, ...(tabs().some((i) => i.group) ? [...new Set(tabs().map((i) => i.group))].map((q) => h('optgroup', { label: q }, ...tabs().filter((i) => i.group === q).map((i) => h('option', { value: i.id }, i.label())))) : tabs().map((i) => h('option', { value: i.id }, i.label()))))); else for (const grp of new Set(tabs().map((i) => i.group || ''))) { const box = h('div', { cls: 'sseg', role: 'group' }); for (const i of tabs().filter((q) => (q.group || '') === grp)) box.append(h('button', { type: 'button', 'data-v': i.id, onclick: () => use(i.pick ? i.pick(cur) : i.id) }, i.label())); U.menu.append(box); }
   U.menu.className = 'st3m'; U.views = h('div', { cls: 'sseg', role: 'group' }); U.bN = btn(t('sec_names'), () => { names = !names || test; test = false; nm.set(names ? 'all' : 'hover'); sync(); }); U.bT = btn(t('sec_test'), () => { test = !test; seen.clear(); quiz = null; U.ask.hidden = true; sync(); }); U.bQ = btn(t('sec_quiz'), () => quiz ? stopQuiz() : startQuiz());
   U.tip = h('div', { cls: 'stip', hidden: '' }); U.card = h('div', { cls: 'scard st3c', hidden: '' }); U.ask = h('div', { cls: 'sask', hidden: '' }); U.wait = h('i', { cls: 'swait', hidden: '' }); U.list = h('ul', { cls: 'st3l' }); U.note = h('p', { cls: 'st3n' }); U.stage = h('div', { cls: 'sstage' }, cv, ov, U.tip, U.card, U.ask, U.wait); U.foot = h('footer', { dir: 'ltr' });
   el = h('section', { id: 'stView', cls: 'st3', hidden: '', 'data-menu': menu.key }, h('header', {}, h('h2', {}, menu.title()), U.menu, U.views, h('span', { cls: 'sgap' }), U.bN, U.bT, U.bQ, h('button', { type: 'button', cls: 'icon tiny', title: t('close'), 'aria-label': t('close'), onclick: close }, svg(ICON.x))),
@@ -68,7 +68,7 @@ function occl() { const b = new Set(); for (const p of M.parts) { const a = best
 const anchors = (p) => (p._a ||= (typeof p.at[0] === 'number' ? [p.at] : p.at).map((a) => ({ p: new THREE.Vector3(a[0], a[1], a[2]), n: a.length > 3 ? [a[3], a[4], a[5]] : null })));
 function best(p, any) { let b = null, bs = -9; for (const a of anchors(p)) { let s = 0; if (a.n) { v3.copy(cam.position).sub(a.p).normalize(); s = v3.x * a.n[0] + v3.y * a.n[1] + v3.z * a.n[2]; if (s < .12 && !any) continue; } if (s > bs) { bs = s; b = a; } } return b; }
 function tags(W, H) {
-  hits = []; g.clearRect(0, 0, W, H); if (quiz) return; const A = [[], []], bare = !names && !test, small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
+  hits = []; g.clearRect(0, 0, W, H); if (quiz && !M.dots) return; const A = [[], []], bare = !!quiz || (!names && !test), small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
   for (const p of M.parts) { if (off.has(p.id) || blocked.has(p.id)) continue; const a = best(p); if (!a) continue; v4.copy(a.p).applyMatrix4(M.root.matrixWorld).project(cam); if (v4.z > 1) continue; const x = (v4.x + 1) / 2 * W, y = (1 - v4.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) continue; A[x < W / 2 ? 0 : 1].push({ id: p.id, x, y, c: p.c }); }
   if (bare) { for (const z of [...A[0], ...A[1]]) { const on = z.id === hot || z.id === pick; g.fillStyle = on ? '#ffe9a8' : '#fff'; g.strokeStyle = '#000'; g.lineWidth = 1.300; g.beginPath(); g.arc(z.x, z.y, on ? 5 : 3.300, 0, 7); g.fill(); g.stroke(); hits.push({ id: z.id, dot: 1, x0: z.x - 9, x1: z.x + 9, y0: z.y - 9, y1: z.y + 9, d: z }); } return; }   // names hidden: a point on every part, its name under the pointer
   const gap = Math.abs(A[0].length - A[1].length); if (gap > 6) { const [f, to] = A[0].length > A[1].length ? [A[0], A[1]] : [A[1], A[0]]; f.sort((a, b) => Math.abs(a.x - W / 2) - Math.abs(b.x - W / 2)); to.push(...f.splice(0, gap >> 1)); }

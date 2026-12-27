@@ -1,8 +1,8 @@
 /* The study card and the names under the pointer.
    Bones: the named bony points light up on the bone under the pointer and give their names; the card lists them.
    Muscles: origin, insertion, nerve and action, and the places of origin and insertion marked on the bones. */
-import { t } from './i18n.js?v=ui103';
-import * as nm from './namemode.js?v=ui103';
+import { t, dn } from './i18n.js?v=ui104';
+import * as nm from './namemode.js?v=ui104';
 let C, svg, MUS = null, LMK = {}, loading = null, bone = null, pts = [], due = 0, queue = null, hot = null, pin = null, lmOn = null, ov = null, card = 0;
 const $ = (s) => document.querySelector(s), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bare = (n) => n.toLowerCase().replace(/ \((left|right|half)\)/g, '').replace(/\b(left|right)\b\s*/g, '').replace(/\s+/g, ' ').trim();
@@ -23,12 +23,13 @@ const FAM = [/\b(ilium|ischium|pubis)\b/i, /\bfemur\b/i];
 export const kin = (a, b) => { if (!a || !b) return false; if (a.id === b.id) return true; const s = sideOf(a.n); return C.sex() === 'female' && /^skeletal/.test(a.s) && /^skeletal/.test(b.s) && s === sideOf(b.n) && FAM.some(r => r.test(a.n) && r.test(b.n)); };
 const cache = new Map();
 export function clearBody() { cache.clear(); bone = null; pts = []; hot = pin = null; lmOn = null; ov = null; queue = null; draw(); }
-// the bones whose points have been placed and checked one by one on the surface of the model (26 December 2026)
+// the bones whose points have been placed and checked one by one on the surface of the model (26 and 27 December 2026)
+const MORE = /^(left|right) (maxilla|zygomatic bone|palatine bone|nasal bone|lacrimal bone|inferior nasal concha|lower first permanent molar tooth|arytenoid cartilage|first rib|second rib|patella|scaphoid|lunate|triquetral|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|third metacarpal bone|cuboid bone|navicular bone|(medial|intermediate|lateral) cuneiform bone|(first|third|fifth) metatarsal bone)$|^navicular bone of (left|right) foot$|^(proximal|distal) phalanx of (left|right) (middle finger|third toe)$|^(ethmoid bone|vomer|thyroid cartilage|cricoid cartilage|sternum|body of sternum|manubrium of sternum|coccyx|first thoracic vertebra|twelfth thoracic vertebra|seventh cervical vertebra.*|cervical vertebra c?7|thoracic vertebra t?(1|12))$/i;
 const CHECKED = /^(left|right) (humerus|femur|tibia|fibula|radius|ulna|scapula|clavicle|hip bone|talus|calcaneus|sixth rib|temporal bone|parietal bone)$|(ilium|ischium|pubis) \((compact|trabecular) bone\)$|\bof (left|right) femur\b|^(sphenoid bone|occipital bone|frontal bone|mandible|hyoid bone|atlas|axis|sacrum|sacrum and coccyx|(fourth cervical|eighth thoracic|third lumbar) vertebra|cervical vertebra c?4|thoracic vertebra t?8|lumbar vertebra l?3)( \(c[12]\))?$/i;
 const DOUBT = [];
 const fine = (n, x) => !DOUBT.some(([b, r]) => b.test(n) && r.test(x.t));
 export function marksOf(p) {
-  const L = LMK[C.sex()]; if (!p || !L || !/^skeletal/.test(p.s) || !CHECKED.test(p.n)) return [];
+  const L = LMK[C.sex()]; if (!p || !L || !/^skeletal/.test(p.s) || !(CHECKED.test(p.n) || MORE.test(p.n))) return [];
   if (cache.has(p.id)) return cache.get(p.id);
   const V = C.THREE.Vector3, out = [];
   for (const x of L) { const q = C.part(x.b); if (q && kin(q, p) && fine(p.n, x)) out.push({ t: x.t, p: new V(...x.p), n: x.n ? new V(...x.n) : null, b: p.id }); }
@@ -68,9 +69,11 @@ export function near(x, y, r = 13) { let b = null, e = r; if (!nm.test() && !C.b
 export function draw() {
   if (!svg) return; const show = nm.hover() && !lmOn ? pts : hot && !nm.test() ? [hot] : [];
   let h = ''; for (const m of show) { const s = C.toScreen(m.p.clone()); if (s.z > 1) continue; h += `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${m === hot ? 6 : 3.2}"${m === hot ? ' class="hot"' : ''}/>`; }
-  if (pin) { const s = C.toScreen(pin.p.clone()); if (s.z < 1) { const dx = s.x > innerWidth * 0.62 ? -1 : 1; h += `<circle class="hot" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="7"/><path d="M${s.x.toFixed(1)} ${s.y.toFixed(1)}l${46 * dx} -34"/><text x="${(s.x + 52 * dx).toFixed(1)}" y="${(s.y - 33).toFixed(1)}" text-anchor="${dx > 0 ? 'start' : 'end'}">${esc(pin.t)}</text>`; } }
+  if (pin) { const s = C.toScreen(pin.p.clone()); if (s.z < 1) { const dx = s.x > innerWidth * 0.62 ? -1 : 1; h += `<circle class="hot" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="7"/><path d="M${s.x.toFixed(1)} ${s.y.toFixed(1)}l${46 * dx} -34"/><text x="${(s.x + 52 * dx).toFixed(1)}" y="${(s.y - 33).toFixed(1)}" text-anchor="${dx > 0 ? 'start' : 'end'}">${esc(dn(pin.t))}</text>`; } }
   if (svg.innerHTML !== h) svg.innerHTML = h;
 }
+// one named point of the selected bone, opened from the library
+export async function point(t) { await load(); const p = C.part(C.selected()), m = p && marksOf(p).find((q) => q.t === t); if (!m) return false; ov = null; lmOn = p; pin = m; C.refresh(); fill(p.id); C.lookAt(m.p, m.n, p); draw(); C.names(); return true; }
 export const namedMarks = () => lmOn && !pin ? marksOf(lmOn) : [];
 export const only = () => lmOn;
 export const isolates = (p) => !!lmOn && !kin(lmOn, p);
@@ -110,7 +113,7 @@ export async function fill(id) {
     if (f) h += `<dl>${['origin', 'insertion', 'nerve', 'action'].map((k, i) => `<dt>${esc(t('m_' + k))}</dt><dd dir="ltr">${esc(f[i])}</dd>`).join('')}</dl>`;
     if (n && plain) h += `<button data-k="oi" class="wide${ov ? ' on' : ''}">${a.o.length ? '<i style="background:#e0483e"></i>' : ''}${a.i.length ? '<i style="background:#3b78e0"></i>' : ''}${esc(t(ov ? 'st_oi_off' : a.o.length && a.i.length ? 'st_oi' : a.o.length ? 'st_o' : 'st_i'))}</button>`; }
   if (isB && plain) { const L = marksOf(p); bone = p; due = 1;
-    if (L.length) h += `<button data-k="lm" class="wide${lmOn ? ' on' : ''}">${esc(t(lmOn ? 'st_lm_off' : 'st_lm'))} <small>${L.length}</small></button><details${lmOn ? ' open' : ''}><summary>${esc(t('st_list'))}</summary><div class="lml" dir="ltr">${L.map((m, i) => `<button data-m="${i}">${esc(m.t)}</button>`).join('')}</div></details>`;
+    if (L.length) h += `<button data-k="lm" class="wide${lmOn ? ' on' : ''}">${esc(t(lmOn ? 'st_lm_off' : 'st_lm'))} <small>${L.length}</small></button><details${lmOn ? ' open' : ''}><summary>${esc(t('st_list'))}</summary><div class="lml" dir="auto">${L.map((m, i) => `<button data-m="${i}">${esc(dn(m.t))}</button>`).join('')}</div></details>`;
     h += `<button data-k="att" class="wide">${esc(t('p_attach'))}</button>`; }
   const T = await C.topics(p).catch(() => []); if (my !== card) return;
   if (T.length && !C.lesson()) h += `<div class="lec"><b>${esc(t('st_lec'))}</b>${T.map(x => `<button data-go="${x.m}.${x.l}.${x.i}" dir="ltr">${esc(x.t)}</button>`).join('')}</div>`;
