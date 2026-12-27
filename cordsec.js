@@ -21,6 +21,8 @@ const flip = (P) => P.map(([x, y]) => [x, -y]);
 function outline(l) { const P = []; for (let i = 0; i < 90; i++) { const a = i / 90 * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), k = 1 - .05 * Math.exp(-(((a - Math.PI / 2) / .09) ** 2)); P.push([c * l.W * k * (1 + .02 * Math.cos(2 * a)), s * l.D * k]); } return P; }
 function rim(l, a0, a1, k) { const P = [], R = Math.PI / 180; for (let i = 0; i <= 14; i++) { const a = (a0 + (a1 - a0) * i / 14) * R; P.push([Math.cos(a) * l.W * .985, Math.sin(a) * l.D * .985]); } for (let i = 14; i >= 0; i--) { const a = (a0 + (a1 - a0) * i / 14) * R; P.push([Math.cos(a) * l.W * k, Math.sin(a) * l.D * k]); } return P; }
 let el = null, cur = 'C5';
+// every section with the names on it, for the library
+export const names = () => Object.keys(LV).map((k) => ({ id: k, title: LV[k].t, n: figure(k, false).list.map((q) => q.t) }));
 export const isOpen = () => !!el && !el.hidden;
 export function close() { if (el) el.hidden = true; document.body.classList.remove('xsecOn'); }
 export function open(k) {

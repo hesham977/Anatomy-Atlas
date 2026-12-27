@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Learning path: units and short lessons on the 3D body, a quiz of the day and a one-minute round. Progress is kept in this browser only. */
-import { t, dn } from './i18n.js?v=ui105';
+import { t, dn } from './i18n.js?v=ui106';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, MARKS = null, UN = null, S = null;
 export function init(ctx) { C = ctx; }
@@ -32,7 +32,7 @@ async function units() {
   await C.male(); if (UN) return UN; MARKS ||= await C.net.json(`data-les/marks-male.json?v=${C.ver}`); const P = C.parts(), size = (p) => Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]), by = new Map(P.map((p) => [p.id, p]));
   UN = DEF.map((d, i) => {
     let items;
-    if (d.bones) { const re = new RegExp(d.bones, 'i'), seen = new Set(); items = MARKS.filter((m) => { const b = by.get(m.b), k = b && m.t + b.n; if (!b || !re.test(b.n) || seen.has(k) || m.t.length > 60 || WIDE.test(m.t)) return false; seen.add(k); return true; }).map((m) => ({ mark: m, p: by.get(m.b), n: m.t })); }
+    if (d.bones) { const re = new RegExp(d.bones, 'i'), seen = new Set(); items = MARKS.filter((m) => { if (m.j === 1) return false; const b = by.get(m.b), k = b && m.t + b.n; if (!b || !re.test(b.n) || seen.has(k) || m.t.length > 60 || WIDE.test(m.t)) return false; seen.add(k); return true; }).map((m) => ({ mark: m, p: by.get(m.b), n: m.t })); }
     else { const x = d.x && new RegExp(d.x, 'i'), no = d.no && new RegExp(d.no, 'i'), seen = new Set(); items = P.filter((p) => { if (!d.y.includes(p.s) || /\bleft\b/i.test(p.n) || BAD.test(p.n) || p.n.length > 60 || size(p) < 0.012 || (x && !x.test(p.n)) || (no && no.test(p.n)) || (d.w && !d.w(p)) || seen.has(p.n.toLowerCase())) return false; seen.add(p.n.toLowerCase()); return true; }).sort((a, b) => size(b) - size(a)).map((p) => ({ p, n: p.n })); }
     const les = []; for (let k = 0; k < items.length; k += LEN) les.push(items.slice(k, k + LEN)); if (les.length > 1 && les.at(-1).length < 3) les.at(-2).push(...les.pop()); return { ...d, id: 'u' + i, i, items, les };
   }).filter((u) => u.items.length >= 4); return UN;

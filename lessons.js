@@ -1,9 +1,9 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui105';
-import * as nm from './namemode.js?v=ui105';
-import * as ext from './ext.js?v=ui105';
+import { t } from './i18n.js?v=ui106';
+import * as nm from './namemode.js?v=ui106';
+import * as ext from './ext.js?v=ui106';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -42,7 +42,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui105`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui106`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
@@ -121,7 +121,7 @@ export async function go(m, l, i, keep, stay) {                       // stay: t
     if (q.b && !stay && C.sex() !== q.b) { early = [m, l, i]; return C.body(q.b); }   // this topic is shown on the body that has the parts
     MUS ||= await C.net.json(`data-les/muscles.json?v=${C.ver}`); const lk = C.sex(); LMK[lk] ||= await C.net.json(`data-les/marks-${lk}.json?v=${C.ver}`); if (my !== tr) return;
     const first = !cur; C.clear(); cur = { m, l, i, q, L, d }; const bones = resolve(q);
-    marks = !q.lm ? [] : LMK[lk].filter(x => (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b }));
+    marks = !q.lm ? [] : LMK[lk].filter(x => !x.j && (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b }));
     document.body.classList.add('lesson'); $('#lesBar').hidden = false; if (first) C.enter(); C.select(null);
     try { history.replaceState(null, '', `#lecture=${m}.${l + 1}.${i + 1}`); } catch { /* framed page */ }
     bar(); paintCard(); pic(-1);

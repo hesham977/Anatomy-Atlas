@@ -13,6 +13,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Movements**: shoulder, elbow and forearm, wrist, hip, knee, ankle and foot, jaw, eye, walking and six exercises; bones turn about their joints, the muscles bend with them, and the chief and helping muscles are coloured with their nerves (male body)
 - **Chest X-ray**: two real normal radiographs (front and side) with 56 named points, drawn borders, self-test and find-it quiz
 - **Muscle attachments**: 20 bones or groups of bones in 3D with 337 places of attachment, origin red and insertion blue; turning, muscle cards, self-test, find-it quiz and a picture to save
+- **Joints, sutures and sulci by name**: every joint of the limbs and trunk, the sutures of the skull, the facet joints and intervertebral foramina level by level, and the sulci and fissures of cerebrum and cerebellum, each as a named point on the 3D parts of both bodies
 - **Bones to label**: 64 bones, each in 3D with all its landmarks: names, self-test and find-it quiz, English, Arabic and Latin names
 - **Pulleys, digital sheaths and extensor expansions** of all fingers and toes, the heads of flexor digitorum superficialis and extensor carpi ulnaris, and finer arteries, veins and knee ligaments, on both bodies; named points on every vertebra, rib and bone of the hand and foot, and on nerves and vessels (roots, divisions, segments)
 - **Regions of the body surface**: 74 regions on the male and the female body with Latin names
