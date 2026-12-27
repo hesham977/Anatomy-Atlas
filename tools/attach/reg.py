@@ -1,6 +1,6 @@
 from base import *; from spec import *; import pickle,sys,fast_simplification as fs,cv2,os
-DROP=set(); LAST=set(); L=[]; SWAP={}; KILL=set(); RENAME={}; ROLE={}; FRONT={}
-try: from fixes import DROP,LAST,L,SWAP,KILL,RENAME,ROLE,FRONT
+DROP=set(); LAST=set(); L=[]; SWAP={}; KILL=set(); RENAME={}; ROLE={}; FRONT={}; CLIP={}; WIPE=set()
+try: from fixes import DROP,LAST,L,SWAP,KILL,RENAME,ROLE,FRONT,CLIP,WIPE
 except ImportError: pass
 XR=[x for x in X if x['s']=='skeletal' and 'tooth' not in x['n'] and 'disc' not in x['n']]; MU=[x for x in X if x['s'].startswith('muscular')]
 def bones(sc):
@@ -62,6 +62,9 @@ def build(sc,cache=True):
         else:
             if s.sum()<4 and 'far' not in o: print('FAR',n,r,round(d.min(),1)); continue
         R[(n,r)]=R.get((n,r),np.zeros(len(V),bool))|s; print(sc,n,r,'t',t,'mm2',round(s.sum()*A))
+    for k in list(R):
+        if (sc,)+k in CLIP: R[k]=R[k]&CLIP[(sc,)+k](V)
+        if (sc,)+k in WIPE: del R[k]
     for n,r,s_,bx,pts,rad in L:
         if s_!=sc: continue
         p=np.array(pts,float); 
@@ -69,6 +72,7 @@ def build(sc,cache=True):
         ok=np.array([bool(re.search(bx,x)) for x in B]); i=np.nonzero(ok)[0]; j=i[cKDTree(V[i]).query(p)[1]]; q=V[j]; dd,jj=cKDTree(q).query(V); s=ok&(dd<rad)&((Nn[j][jj]*Nn).sum(1)>.15); R[(n,r)]=R.get((n,r),np.zeros(len(V),bool))|s
     for a,b_ in SWAP.get(sc,[]): R[a],R[b_]=R[b_],R[a]
     for k in [k for k in R if (sc,)+k in KILL]: del R[k]
+    from rules import rules; rules(sc,V,Nn,B,R)
     pickle.dump(dict(m=(V,np.array(m.faces),Nn),B=B,R=R),open(fn,'wb')); return fn
 def hc(n,r):
     import colorsys,zlib; h=zlib.crc32((n+r).encode()); a,b=(h%97)/97,(h//97%5)/5
@@ -81,7 +85,7 @@ def tidy(m,s,A,it):
     if f.sum()*A<.45*s.sum()*A: f=smooth(m,s.astype(float),2)>.42
     if f.sum()<3: f=s.copy()
     l=comps(m,f); c=np.bincount(l[f]); big=c.max(); keep=np.nonzero(c>=max(4,min(9/A,big*.5)))[0]; f&=np.isin(l,keep)
-    l=comps(m,~f); c=np.bincount(l[~f]); f|=(~f)&np.isin(l,np.nonzero((c>0)&(c*A<max(45,min(160,.35*f.sum()*A))))[0]); return f
+    l=comps(m,~f); c=np.bincount(l[~f],minlength=len(f)); e=m.edges_unique; x=e[f[e[:,0]]!=f[e[:,1]]].ravel(); touch=np.zeros(len(c),bool); touch[l[x[~f[x]]]]=True; f|=(~f)&np.isin(l,np.nonzero(touch&(c>0)&(c*A<max(45,min(160,.35*f.sum()*A))))[0]); return f
 def final(sc,d):
     V,F,_=d['m']; m=trimesh.Trimesh(V,F,process=False); A=m.area/len(V); it=int(max(5,min(22,10/A))); T={k:tidy(m,s,A,it) for k,s in d['R'].items() if s.sum()}; free=np.ones(len(V),bool); O={}
     for k in sorted(T,key=lambda k:(k in LAST,T[k].sum())): s=T[k]&free; O[k]=s; free&=~s

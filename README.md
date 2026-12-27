@@ -12,7 +12,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Enlarged models** (11): tooth in its socket, end of the airway with alveoli, hepatic lobule, wall of the small intestine, kidney, nephron, ear, cochlea with the organ of Corti, eyeball, cavernous sinus, intervertebral disc; 209 named parts with a short text for each
 - **Movements**: shoulder, elbow and forearm, wrist, hip, knee, ankle and foot, jaw, eye, walking and six exercises; bones turn about their joints, the muscles bend with them, and the chief and helping muscles are coloured with their nerves (male body)
 - **Chest X-ray**: two real normal radiographs (front and side) with 56 named points, drawn borders, self-test and find-it quiz
-- **Muscle attachments**: 20 bones or groups of bones in 3D with 325 places of attachment, origin red and insertion blue; turning, muscle cards, self-test, find-it quiz and a picture to save
+- **Muscle attachments**: 20 bones or groups of bones in 3D with 332 places of attachment, origin red and insertion blue; turning, muscle cards, self-test, find-it quiz and a picture to save
 - **Real ear**: a real right temporal bone (OpenEar, CC BY 4.0) with 24 parts; a plane cuts it in three directions and shows the photograph of the real slice, with the CT around it, colours and names
 - **Library**: every named structure from A to Z with all the places where it is shown
 - **Learning path**: 31 units with 307 short lessons on the 3D body, a quiz of the day and a 60-second round; progress is kept in the reader's own browser

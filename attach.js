@@ -1,16 +1,16 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Muscle attachments: every bone with the places of its muscles painted on it, origin red, insertion blue (data-les/attach, tools/attach). */
 import * as THREE from 'three';
-import { bytes, json } from './net.js?v=ui100';
-import { t } from './i18n.js?v=ui100';
-const VER = 'a2', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
+import { bytes, json } from './net.js?v=ui101';
+import { t } from './i18n.js?v=ui101';
+const VER = 'a3', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
 const S = (v, d, up = 6) => ({ v, d, up });
 // bones: key of the title, distance of the camera (mm), views: [azimuth, height]
 const B = {
   skull: ['at_skull', 500, { v_side: [-90, 4], v_front: [-20, 4], v_back: [180, 6], v_below: [180, -80] }], mandible: ['at_mandible', 300, { v_side: [-68, 8], v_front: [0, 8], v_inside: [130, 14], v_back: [180, 14] }], hyoid: ['at_hyoid', 145, { v_front: [-10, 24], v_back: [180, 10], v_top: [0, 84] }],
   atlas: ['at_atlas', 210, { v_top: [180, 82], v_back: [180, 20], v_below: [180, -80], v_side: [-90, 10] }], axis: ['at_axis', 190, { v_back: [200, 24], v_side: [-90, 8], v_front: [0, 8] }], cerv: ['at_cerv', 300, { v_side: [-100, 8], v_back: [180, 8], v_front: [-24, 4] }], thor: ['at_thor', 760, { v_back: [200, 4], v_side: [-90, 4], v_front: [-20, 4] }], lumb: ['at_lumb', 500, { v_front: [-50, 6], v_back: [180, 4], v_side: [-90, 4] }], sacrum: ['at_sacrum', 340, { v_back: [180, 6], v_front: [0, 0], v_side: [-90, 4] }],
   sternum: ['at_sternum', 420, { v_front: [0, 2], v_back: [180, 2], v_side: [-70, 4] }], ribs: ['at_ribs', 900, { v_front: [-28, 4], v_side: [-90, 4], v_back: [198, 4], v_inside: [70, 6] }],
-  clavicle: ['at_clavicle', 320, { v_top: [180, 78], v_below: [180, -78], v_front: [0, 8] }], scapula: ['at_scapula', 430, { v_back: [180, 8], v_front: [0, 4], v_side: [-92, 6] }], humerus: ['at_humerus', 640, { v_front: [0, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [80, 4] }], forearm: ['at_forearm', 640, { v_front: [0, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [90, 4] }], hand: ['at_hand', 400, { v_front: [0, 4], v_back: [180, 4], v_side: [-70, 6] }],
+  clavicle: ['at_clavicle', 320, { v_top: [180, 78], v_below: [180, -78], v_front: [0, 8] }], scapula: ['at_scapula', 430, { v_back: [180, 8], v_front: [0, 4], v_side: [-92, 6] }], humerus: ['at_humerus', 690, { v_front: [0, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [80, 4] }], forearm: ['at_forearm', 640, { v_front: [0, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [90, 4] }], hand: ['at_hand', 400, { v_front: [0, 4], v_back: [180, 4], v_side: [-70, 6] }],
   hip: ['at_hip', 520, { v_side: [-72, -4], v_inside: [84, 6], v_front: [-20, -20], v_back: [205, 4] }], femur: ['at_femur', 980, { v_front: [0, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [90, 4] }], leg: ['at_leg', 960, { v_front: [-12, 4], v_back: [180, 4], v_side: [-90, 4], v_inside: [90, 4] }], foot: ['at_foot', 450, { v_top: [180, 72], v_below: [180, -84], v_inside: [100, 16], v_side: [-80, 18] }] };
 // texts for groups of muscles that share one place, and for names that differ from the muscle cards: [origin, insertion, nerve, action] or the name of a card
 const X = {

@@ -92,15 +92,11 @@ def border(P,x,y):      # distance to a line of points
     for a,b in zip(P,P[1:]):
         a=np.array(a,float);b=np.array(b,float);u=b-a;s=np.clip(((x-a[0])*u[0]+(y-a[1])*u[1])/(u@u),0,1);d=np.minimum(d,np.hypot(x-a[0]-u[0]*s,y-a[1]-u[1]*s))
     return d
-hyp=np.hypot;MB=[(40,72),(47,58),(53,36),(52,5),(47,-25),(38,-52),(27,-76)];mid=lambda z:np.interp(z,[-18,-10,-2,6,12],[7,4.4,.2,-3,-4])
-BF=('Long head of biceps femoris','o');ST=('Semitendinosus','o');SM=('Semimembranosus','o');NA=('Nasalis','o');PR=('Procerus','o');SC=('Semispinalis capitis','i');PS=('Psoas major','o');HG=('Hyoglossus','o');TH=('Thyrohyoid','i')
+hyp=np.hypot;mid=lambda z:np.interp(z,[-18,-10,-2,6,12],[7,4.4,.2,-3,-4])
+PS=('Psoas major','o');HG=('Hyoglossus','o');TH=('Thyrohyoid','i')
 OPS={
-# serratus anterior: a strip along the medial border, wider at the two angles; the rest of the fossa belongs to subscapularis
-'scapula':[(('Subscapularis','o'),[('Serratus anterior','i')],lambda x,y,z,n:np.interp(y,[-85,-62,-45,45,58,80],[24,22,8,8,15,17])-border(MB,x,y))],
-# upper lateral part of the ischial tuberosity: semimembranosus; lower medial part: long head of biceps and semitendinosus
-'hip':[('bone',[SM],None),(SM,[BF],None),(SM,['bone'],lambda x,y,z,n:np.maximum(hyp((x-7)/8,(y+81)/11)-1,n[:,2]+.25)),(BF,[ST],lambda x,y,z,n:x-19)],
-# procerus: nasal bone; nasalis: maxilla beside the nasal opening; semispinalis capitis: medial area between the nuchal lines
-'skull':[('bone',[PR],None),(PR,[NA],None),(NA,['bone'],lambda x,y,z,n:np.maximum(hyp(hyp(x+15,y+65),(z-84)*.7)/4.6-1,.1-n[:,2])),(SC,['bone'],lambda x,y,z,n:np.maximum(hyp((x+16)/12.5,(z+75)/5.8)-1,(y+35)/9))],
+# parts of subscapularis and serratus anterior that came through the thin bone to its back surface
+'scapula':[(('Infraspinatus','o'),[('Subscapularis','o')],lambda x,y,z,n:n[:,2]+.2),('bone',[('Serratus anterior','i')],lambda x,y,z,n:np.maximum.reduce([n[:,2]+.3,(abs(y-6)-11)/9,(x-52)/9]))],
 'lumb':[('bone',[('Longissimus thoracis','i')],lambda x,y,z,n:-(x+10))],
 'thor':[('bone',[PS],lambda x,y,z,n:.4-abs(n[:,1])),(PS,['bone'],lambda x,y,z,n:np.maximum.reduce([hyp((y+131)/9,(z-32)/8)-1,(x+9)/5,abs(n[:,1])-.6]))],
 'hyoid':[(HG,['bone'],lambda x,y,z,n:np.maximum.reduce([mid(z)-y+.2,(n[:,0]+.2)*6,-15.5-z,z-9,x+6])),(TH,['bone'],lambda x,y,z,n:np.maximum.reduce([y-mid(z)+.6,(n[:,0]+.1)*6,-9-z,z-7,x+6]))]}

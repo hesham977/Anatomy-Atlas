@@ -1,3 +1,5 @@
 # Muscle attachments
 
 Order: `dump.mjs` (bones, muscles and areas of the atlas to raw files), `zexp.py`, `zexpb.py` (areas and bones of the Z-Anatomy Blender file, needs `bpy`), `zfit.py`, `zpat.py` (every source bone fitted to the bone of the atlas), `merge.py` (names, exchanged origins and insertions put right), `reg.py <bones>` (areas on the bones; `spec.py`: areas computed from the muscles, `fixes.py`: corrections and areas set by hand), `zoom.py` (pictures for review), `fin.py` (borders, packed files).
+
+`rules.py`: bones and levels of the books, areas on named processes. `lmtest.py`: distance of the areas from the named bony points. `lev.py`: list of the bones of every area. `layer.py -w`: puts corrected areas into the layer of the two 3D bodies.
