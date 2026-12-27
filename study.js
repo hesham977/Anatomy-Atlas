@@ -1,8 +1,8 @@
 /* The study card and the names under the pointer.
    Bones: the named bony points light up on the bone under the pointer and give their names; the card lists them.
    Muscles: origin, insertion, nerve and action, and the places of origin and insertion marked on the bones. */
-import { t, dn } from './i18n.js?v=ui104';
-import * as nm from './namemode.js?v=ui104';
+import { t, dn } from './i18n.js?v=ui105';
+import * as nm from './namemode.js?v=ui105';
 let C, svg, MUS = null, LMK = {}, loading = null, bone = null, pts = [], due = 0, queue = null, hot = null, pin = null, lmOn = null, ov = null, card = 0;
 const $ = (s) => document.querySelector(s), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bare = (n) => n.toLowerCase().replace(/ \((left|right|half)\)/g, '').replace(/\b(left|right)\b\s*/g, '').replace(/\s+/g, ' ').trim();
@@ -24,12 +24,15 @@ export const kin = (a, b) => { if (!a || !b) return false; if (a.id === b.id) re
 const cache = new Map();
 export function clearBody() { cache.clear(); bone = null; pts = []; hot = pin = null; lmOn = null; ov = null; queue = null; draw(); }
 // the bones whose points have been placed and checked one by one on the surface of the model (26 and 27 December 2026)
-const MORE = /^(left|right) (maxilla|zygomatic bone|palatine bone|nasal bone|lacrimal bone|inferior nasal concha|lower first permanent molar tooth|arytenoid cartilage|first rib|second rib|patella|scaphoid|lunate|triquetral|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|third metacarpal bone|cuboid bone|navicular bone|(medial|intermediate|lateral) cuneiform bone|(first|third|fifth) metatarsal bone)$|^navicular bone of (left|right) foot$|^(proximal|distal) phalanx of (left|right) (middle finger|third toe)$|^(ethmoid bone|vomer|thyroid cartilage|cricoid cartilage|sternum|body of sternum|manubrium of sternum|coccyx|first thoracic vertebra|twelfth thoracic vertebra|seventh cervical vertebra.*|cervical vertebra c?7|thoracic vertebra t?(1|12))$/i;
+const MORE = /^(left|right) (maxilla|zygomatic bone|palatine bone|nasal bone|lacrimal bone|inferior nasal concha|lower first permanent molar tooth|arytenoid cartilage|\w+ rib|patella|scaphoid|lunate|triquetral|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|\w+ metacarpal bone|cuboid bone|navicular bone|(medial|intermediate|lateral) cuneiform bone|\w+ metatarsal bone)$|^navicular bone of (left|right) foot$|^(proximal|middle|distal) phalanx of (left|right) .+$|^(ethmoid bone|vomer|thyroid cartilage|cricoid cartilage|sternum|body of sternum|manubrium of sternum|coccyx|\w+ (cervical|thoracic|lumbar) vertebra.*|(cervical|thoracic|lumbar) vertebra [ctl]?\d+)$/i;
 const CHECKED = /^(left|right) (humerus|femur|tibia|fibula|radius|ulna|scapula|clavicle|hip bone|talus|calcaneus|sixth rib|temporal bone|parietal bone)$|(ilium|ischium|pubis) \((compact|trabecular) bone\)$|\bof (left|right) femur\b|^(sphenoid bone|occipital bone|frontal bone|mandible|hyoid bone|atlas|axis|sacrum|sacrum and coccyx|(fourth cervical|eighth thoracic|third lumbar) vertebra|cervical vertebra c?4|thoracic vertebra t?8|lumbar vertebra l?3)( \(c[12]\))?$/i;
 const DOUBT = [];
 const fine = (n, x) => !DOUBT.some(([b, r]) => b.test(n) && r.test(x.t));
+// vessels, nerves and muscles carry a few points too (roots, segments, divisions): stored for each side by itself
+const soft = (p) => !!p && !/^skeletal|^repro/.test(p.s);
 export function marksOf(p) {
-  const L = LMK[C.sex()]; if (!p || !L || !/^skeletal/.test(p.s) || !(CHECKED.test(p.n) || MORE.test(p.n))) return [];
+  const L = LMK[C.sex()]; if (soft(p) && L) { if (!cache.has(p.id)) cache.set(p.id, L.filter((x) => x.b === p.id).map((x) => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: new C.THREE.Vector3(...x.n), b: p.id }))); return cache.get(p.id); }
+  if (!p || !L || !/^skeletal/.test(p.s) || !(CHECKED.test(p.n) || MORE.test(p.n))) return [];
   if (cache.has(p.id)) return cache.get(p.id);
   const V = C.THREE.Vector3, out = [];
   for (const x of L) { const q = C.part(x.b); if (q && kin(q, p) && fine(p.n, x)) out.push({ t: x.t, p: new V(...x.p), n: x.n ? new V(...x.n) : null, b: p.id }); }
@@ -62,7 +65,7 @@ export function tick(now, still) {
   if (due && now > due && still) { due = 0; scan(); } if (queue) work();
 }
 export function over(id) {                                              // the structure under the pointer
-  const p = id && C.part(id), b = p && /^skeletal/.test(p.s) ? p : lmOn || (C.selected() && /^skeletal/.test(C.part(C.selected())?.s || '') ? C.part(C.selected()) : null);
+  const p = id && C.part(id), sp = C.selected() && C.part(C.selected()), b = p && /^skeletal/.test(p.s) ? p : lmOn || (sp && (/^skeletal/.test(sp.s) || marksOf(sp).length) ? sp : null);
   if (!C.lesson() && b !== bone) { bone = b; pts = []; queue = null; draw(); if (b) { if (LMK[C.sex()]) due = 1; else load().then(() => { due = 1; }).catch(() => {}); } } else if (C.lesson() && !pts.length && !queue) due ||= 1;
 }
 export function near(x, y, r = 13) { let b = null, e = r; if (!nm.test() && !C.busy()) for (const m of pts) { const s = C.toScreen(m.p.clone()), d = Math.hypot(s.x - x, s.y - y); if (d < e) { e = d; b = m; } } if (b !== hot) { hot = b; draw(); } return b; }
@@ -83,7 +86,7 @@ const facts = (p) => factsOf(bare(p.n).replace(/ muscles?$/, ''));
 function factsOf(n) { for (const k of [n, root(n), n.replace(/^(?:first|second|third|fourth) /, '')]) if (MUS[k]) return MUS[k]; return null; }
 const norm = (n) => { n = bare(n).replace(/\bhead\b/g, 'part').replace(/^(.*), (.*)$/, '$2 of $1').replace(/^(upper|middle|lower) fibres of trapezius$/, (a, b) => ({ upper: 'descending', middle: 'transverse', lower: 'ascending' })[b] + ' part of trapezius').replace(/^(inferior|superior) gemellus$/, 'gemellus $1').replace(/^occipitalis$/, 'occipital belly of occipitofrontalis').replace(/^plantar interossei$/, 'plantar interosseous of foot').replace(/^(first|second|third) (plantar interosseous of foot)$/, '$2').replace(/ muscles?$/, ''); return n; };
 const JOINT = [[/^iliopsoas/, /^(iliacus|psoas major)$/], [/^triceps surae/, /(gastrocnemius|^soleus)$/], [/^quadriceps femoris/, /^(rectus femoris|vastus (lateralis|medialis|intermedius))$/],
-  [/^common flexor origin/, /^(humeral part of (flexor carpi ulnaris|pronator teres)|flexor carpi radialis|palmaris longus|flexor digitorum superficialis)$/], [/^common extensor origin/, /^(extensor carpi radialis brevis|extensor digitorum|extensor digiti minimi|extensor carpi ulnaris)$/],
+  [/^common flexor origin/, /^(humeral part of (flexor carpi ulnaris|pronator teres)|flexor carpi radialis|palmaris longus|(humero-ulnar part of )?flexor digitorum superficialis)$/], [/^common extensor origin/, /^(extensor carpi radialis brevis|extensor digitorum|extensor digiti minimi|(humeral part of )?extensor carpi ulnaris)$/],
   [/^erector spinae/, /^(iliocostalis lumborum|longissimus thoracis)$/], [/^levator ani/, /^(pubococcygeus|puborectalis|iliococcygeus)$/], [/^levatores costarum/, /^levatores costarum/]];
 export function patches(p) {
   const full = norm(p.n), rt = root(full), s = sideOf(p.n), out = { o: [], i: [] };
@@ -112,9 +115,9 @@ export async function fill(id) {
   if (isM) { const f = isP ? factsOf(norm(p.n.replace(/: (origin|insertion).*/, ''))) : facts(p), a = isP ? { o: [], i: [] } : patches(p), n = a.o.length + a.i.length;
     if (f) h += `<dl>${['origin', 'insertion', 'nerve', 'action'].map((k, i) => `<dt>${esc(t('m_' + k))}</dt><dd dir="ltr">${esc(f[i])}</dd>`).join('')}</dl>`;
     if (n && plain) h += `<button data-k="oi" class="wide${ov ? ' on' : ''}">${a.o.length ? '<i style="background:#e0483e"></i>' : ''}${a.i.length ? '<i style="background:#3b78e0"></i>' : ''}${esc(t(ov ? 'st_oi_off' : a.o.length && a.i.length ? 'st_oi' : a.o.length ? 'st_o' : 'st_i'))}</button>`; }
-  if (isB && plain) { const L = marksOf(p); bone = p; due = 1;
-    if (L.length) h += `<button data-k="lm" class="wide${lmOn ? ' on' : ''}">${esc(t(lmOn ? 'st_lm_off' : 'st_lm'))} <small>${L.length}</small></button><details${lmOn ? ' open' : ''}><summary>${esc(t('st_list'))}</summary><div class="lml" dir="auto">${L.map((m, i) => `<button data-m="${i}">${esc(dn(m.t))}</button>`).join('')}</div></details>`;
-    h += `<button data-k="att" class="wide">${esc(t('p_attach'))}</button>`; }
+  if (plain && (isB || marksOf(p).length)) { const L = marksOf(p); bone = p; due = 1;
+    if (L.length) h += `<button data-k="lm" class="wide${lmOn ? ' on' : ''}">${esc(t((lmOn ? 'st_lm_off' : 'st_lm') + (isB ? '' : '2')))} <small>${L.length}</small></button><details${lmOn ? ' open' : ''}><summary>${esc(t('st_list'))}</summary><div class="lml" dir="auto">${L.map((m, i) => `<button data-m="${i}">${esc(dn(m.t))}</button>`).join('')}</div></details>`;
+    if (isB) h += `<button data-k="att" class="wide">${esc(t('p_attach'))}</button>`; }
   const T = await C.topics(p).catch(() => []); if (my !== card) return;
   if (T.length && !C.lesson()) h += `<div class="lec"><b>${esc(t('st_lec'))}</b>${T.map(x => `<button data-go="${x.m}.${x.l}.${x.i}" dir="ltr">${esc(x.t)}</button>`).join('')}</div>`;
   el.innerHTML = h; C.resized();

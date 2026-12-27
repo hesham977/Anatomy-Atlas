@@ -14,6 +14,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Chest X-ray**: two real normal radiographs (front and side) with 56 named points, drawn borders, self-test and find-it quiz
 - **Muscle attachments**: 20 bones or groups of bones in 3D with 337 places of attachment, origin red and insertion blue; turning, muscle cards, self-test, find-it quiz and a picture to save
 - **Bones to label**: 64 bones, each in 3D with all its landmarks: names, self-test and find-it quiz, English, Arabic and Latin names
+- **Pulleys, digital sheaths and extensor expansions** of all fingers and toes, the heads of flexor digitorum superficialis and extensor carpi ulnaris, and finer arteries, veins and knee ligaments, on both bodies; named points on every vertebra, rib and bone of the hand and foot, and on nerves and vessels (roots, divisions, segments)
 - **Regions of the body surface**: 74 regions on the male and the female body with Latin names
 - **Real ear**: a real right temporal bone (OpenEar, CC BY 4.0) with 24 parts; a plane cuts it in three directions and shows the photograph of the real slice, with the CT around it, colours and names
 - **Library**: every named structure from A to Z with all the places where it is shown

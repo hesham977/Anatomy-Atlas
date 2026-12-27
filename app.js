@@ -5,18 +5,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui104';
-import * as sec from './brainsec.js?v=ui104';
-import { TRACTS, card } from './tracts.js?v=ui104';
-import * as xsec from './cordsec.js?v=ui104';
-import * as figs from './neurofig.js?v=ui104';
-import * as net from './net.js?v=ui104';
-import * as names3 from './names3d.js?v=ui104';
-import * as les from './lessons.js?v=ui104';
-import * as nm from './namemode.js?v=ui104';
-import * as ext from './ext.js?v=ui104';
-import * as study from './study.js?v=ui104';
-import { unpack } from './meshz.js?v=ui104';
+import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic } from './i18n.js?v=ui105';
+import * as sec from './brainsec.js?v=ui105';
+import { TRACTS, card } from './tracts.js?v=ui105';
+import * as xsec from './cordsec.js?v=ui105';
+import * as figs from './neurofig.js?v=ui105';
+import * as net from './net.js?v=ui105';
+import * as names3 from './names3d.js?v=ui105';
+import * as les from './lessons.js?v=ui105';
+import * as nm from './namemode.js?v=ui105';
+import * as ext from './ext.js?v=ui105';
+import * as study from './study.js?v=ui105';
+import { unpack } from './meshz.js?v=ui105';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -30,15 +30,19 @@ const SYSTEMS = [
   { id: 'muscular_z',    label: 'Muscles: Z-Anatomy',    color: '#b9473d' },
   { id: 'arterial',      label: 'Arteries',             color: '#e03a3a' },
   { id: 'arterial_z',    label: 'Arteries: Z-Anatomy',  color: '#e03a3a' },
+  { id: 'arterial_d',    label: 'Arteries: finer branches', color: '#e03a3a' },   // *_d: drawn for this atlas on the model's own bones, tendons and vessels (tools/fine)
   { id: 'arterial_h',    label: 'Arteries: adapted from male', color: '#e03a3a', femaleOnly: true },
   { id: 'venous',        label: 'Veins',                color: '#3f72dc' },
   { id: 'venous_z',      label: 'Veins: Z-Anatomy',     color: '#3f72dc' },
+  { id: 'venous_d',      label: 'Veins: finer branches', color: '#3f72dc' },
   { id: 'venous_h',      label: 'Veins: adapted from male', color: '#3f72dc', femaleOnly: true },
   { id: 'nervous',       label: 'Brain & nerves',       color: '#f0cf55' },
   // Peripheral nerves, joints and ligaments, lymph nodes, fasciae, bursae, tendon sheaths, muscle attachments: Z-Anatomy, CC BY-SA 4.0, fitted to each body.
   { id: 'nerves_z',      label: 'Peripheral nerves',    color: '#f0cf55' },
   { id: 'joints_z',      label: 'Joints & ligaments',   color: '#d8cfa4' },
   { id: 'fascia_z',      label: 'Fascia, bursae & tendon sheaths', color: '#c9b7d8' },
+  { id: 'joints_d',      label: 'Joints & ligaments: finer parts', color: '#d8cfa4' },
+  { id: 'fascia_d',      label: 'Pulleys, digital sheaths & extensor expansions', color: '#e9dcc0' },
   { id: 'attach_z',      label: 'Muscle attachments (red origin, blue insertion)', color: '#e0483e' },
   { id: 'nodes_z',       label: 'Lymph nodes',          color: '#74cf86' },
   { id: 'organs_z',      label: 'Pleura, omenta, sinuses, pharynx, tonsils, parathyroids & conducting system', labelF: 'Pleura, lesser omentum, sinuses, pharynx, tonsils, parathyroids & conducting system', color: '#e6c267' },
@@ -82,10 +86,10 @@ let PRESETS = {
   inside:   ['integumentary', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'arterial', 'venous', 'nervous'],
   skeleton: ['skeletal', 'skeletal_h'],
   muscles:  ['skeletal', 'skeletal_h', 'muscular', 'muscular_h', 'muscular_z'],
-  vessels:  ['skeletal', 'skeletal_h', 'arterial', 'arterial_h', 'arterial_z', 'venous', 'venous_h', 'venous_z', 'cardiac'],
+  vessels:  ['skeletal', 'skeletal_h', 'arterial', 'arterial_h', 'arterial_z', 'arterial_d', 'venous', 'venous_h', 'venous_z', 'venous_d', 'cardiac'],
   nerves:   ['skeletal', 'skeletal_h', 'nervous', 'cord', 'nerves_z'],
   attach:   ['skeletal', 'skeletal_h', 'attach_z'],
-  joints:   ['skeletal', 'skeletal_h', 'joints_z'],
+  joints:   ['skeletal', 'skeletal_h', 'joints_z', 'joints_d'],
   lymph:    ['skeletal', 'skeletal_h', 'nodes_z', 'lymphatic'],
   organs:   ['skeletal', 'skeletal_h', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'endocrine_z'],
   resp:     ['skeletal', 'skeletal_h', 'respiratory'],
@@ -94,7 +98,7 @@ let PRESETS = {
   endo:     ['skeletal', 'skeletal_h', 'endocrine', 'endocrine_z'],
   brain:    ['brain_hra', 'cord'],
   repro:    ['reproductive', 'repro_s'],
-  all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'muscular_z', 'arterial', 'arterial_h', 'arterial_z', 'venous', 'venous_h', 'venous_z', 'nervous', 'cord', 'nerves_z', 'joints_z', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'endocrine_z', 'lymphatic', 'nodes_z', 'sensory'],
+  all:      ['skeletal', 'skeletal_h', 'connective', 'connective_h', 'muscular', 'muscular_h', 'muscular_z', 'arterial', 'arterial_h', 'arterial_z', 'arterial_d', 'venous', 'venous_h', 'venous_z', 'venous_d', 'nervous', 'cord', 'nerves_z', 'joints_z', 'cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine', 'endocrine_z', 'lymphatic', 'nodes_z', 'sensory'],
 };
 // Alternative terminology shown next to the official (Terminologia Anatomica) name.
 const ALIASES = [[/fibularis/gi, 'peroneus'], [/fibular/gi, 'peroneal']];
@@ -115,7 +119,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261227ui104';
+const DATA_VER = '20261227ui105';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -782,7 +786,7 @@ const LAYER_GROUPS = [
   { label: 'Bones', ids: ['skeletal', 'skeletal_h'] },
   { label: 'Cartilage & ligaments', ids: ['connective', 'connective_h'] },
   { label: 'Muscles', ids: ['muscular', 'muscular_h', 'muscular_z'] },
-  { label: 'Arteries', ids: ['arterial', 'arterial_h', 'arterial_z'] }, { label: 'Veins', ids: ['venous', 'venous_h', 'venous_z'] }, { label: 'Lymphatic', ids: ['lymphatic', 'nodes_z'] }, { label: 'Endocrine', ids: ['endocrine', 'endocrine_z'] },
+  { label: 'Arteries', ids: ['arterial', 'arterial_h', 'arterial_z', 'arterial_d'] }, { label: 'Veins', ids: ['venous', 'venous_h', 'venous_z', 'venous_d'] }, { label: 'Joints & ligaments', ids: ['joints_z', 'joints_d'] }, { label: 'Fascia, bursae & tendon sheaths', ids: ['fascia_z', 'fascia_d'] }, { label: 'Lymphatic', ids: ['lymphatic', 'nodes_z'] }, { label: 'Endocrine', ids: ['endocrine', 'endocrine_z'] },
 ];
 function layerRows() {
   const rows = [], done = new Set();
@@ -792,9 +796,9 @@ function layerRows() {
     const ids = (g ? g.ids : [s.id]).filter(i => manifest.systems[i]);
     ids.forEach(i => done.add(i));
     let tip = '';
-    if (sex === 'female' && ids.length > 1) tip = ids.map(i => `${manifest.systems[i].count} ${SYS[i].label.split(': ')[1] || ''}`).join(' + ') + '. Parts adapted from the male reference are an approximation.';
+    if (sex === 'female' && ids.length > 1 && !/^(joints|fascia)/.test(ids[0])) tip = ids.map(i => `${manifest.systems[i].count} ${SYS[i].label.split(': ')[1] || ''}`).join(' + ') + '. Parts adapted from the male reference are an approximation.';
     else if (sex === 'female' && g && ids[0].endsWith('_h')) tip = 'Adapted from the male reference: an approximation.';
-    rows.push({ ids, label: sysLabel(g ? g.ids[0].replace(/_[hz]$/, '') : s.id), color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
+    rows.push({ ids, label: sysLabel(g ? (SYS[g.ids[0].replace(/_[hz]$/, '')] ? g.ids[0].replace(/_[hz]$/, '') : g.ids[0]) : s.id), color: s.color, opacity: s.opacity ?? 1, count: ids.reduce((n, i) => n + manifest.systems[i].count, 0), tip });
   }
   return rows;
 }
@@ -831,7 +835,7 @@ const SCENE_ADD = ['muscular', 'arterial', 'venous', 'nervous', 'lymphatic', 'co
 function buildSceneChips() {
   const box = $('#sceneChips'); box.innerHTML = '';
   for (const id of SCENE_ADD) {
-    const ids = (id === 'nervous' ? ['nervous', 'nerves_z'] : id === 'connective' ? ['connective', 'connective_h', 'joints_z'] : LAYER_GROUPS.find(g => g.ids.includes(id))?.ids || [id]).filter(i => manifest.systems[i]); if (!ids.length) continue;
+    const ids = (id === 'nervous' ? ['nervous', 'nerves_z'] : id === 'connective' ? ['connective', 'connective_h', 'joints_z', 'joints_d'] : LAYER_GROUPS.find(g => g.ids.includes(id))?.ids || [id]).filter(i => manifest.systems[i]); if (!ids.length) continue;
     const b = document.createElement('button'); b.dataset.ids = ids.join(' ');
     b.innerHTML = `<i style="background:${SYS[id].color}"></i><span></span>`;
     b.onclick = () => { const on = !ids.some(i => sysState[i].visible); Promise.all(ids.map(i => setSystemVisible(i, on))); };
@@ -1270,7 +1274,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { const L = quiz.lesson, go = L && L.next && quiz.score / quiz.list.length >= 0.6; await leaveQuiz(); if (L) { setTab('explore'); return go ? L.next() : L.back(); } setTab('quiz'); };
 $('#endRetry').onclick = async () => { if (quiz.lesson) { const L = quiz.lesson; await leaveQuiz(); return L.again(); } const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui104').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui105').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1327,8 +1331,8 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui104').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
-  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui104').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui105').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  else if (r) (radMod ? Promise.resolve(radMod) : import('./rad.js?v=ui105').then(m => (radMod = m))).then(m => m.openRad()).catch(showError);
 }
 $('#tabExplore').onclick = () => setTab('explore');
 $('#tabGal').onclick = () => setTab('gal');
@@ -1339,19 +1343,19 @@ $('#goCs').onclick = () => openQuiz('case');
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 // Real body sections (Visible Human Male photographs with CT), loaded on first use
-let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui104').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui105').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
 $('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
 // skin maps and enlarged models share one small stage
-let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui104'), import('./skinmap.js?v=ui104'), import('./models3d.js?v=ui104'), import('./xray.js?v=ui104'), import('./attach.js?v=ui104')]).then(([st, sk, md, xr, at]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), xray: (id) => st.show(xr.menu(), id), attach: (id) => st.show(at.menu(), id), plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui105'), import('./skinmap.js?v=ui105'), import('./models3d.js?v=ui105'), import('./xray.js?v=ui105'), import('./attach.js?v=ui105')]).then(([st, sk, md, xr, at]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), xray: (id) => st.show(xr.menu(), id), attach: (id) => st.show(at.menu(), id), plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
 // movements, library, learning path and the body in cubes: each is loaded on first use
 const lazy = (load) => { let p = null; return () => (p ??= load().catch((e) => { p = null; throw e; })); };
-const motLoad = lazy(() => import('./motion.js?v=ui104').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
+const motLoad = lazy(() => import('./motion.js?v=ui105').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
   male: async () => { if (sex !== 'male') await loadBody('male'); return sex === 'male'; }, fit: (b, d, stay, side, free) => { if (!stay) fitBox(b, d, side, free); },
   enter: () => { if (les.active()) les.close(); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } hidden.clear(); sun.castShadow = false; $('#side').classList.add('closed'); resize(); },
   leave: (quiet) => { sun.castShadow = true; tipEl.hidden = true; canvas.style.cursor = ''; if (innerWidth > 760) $('#side').classList.remove('closed'); resize(); refreshAll(); if (!quiet) setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); } }); return (mot = m); }));
-const libLoad = lazy(() => import('./library.js?v=ui104').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; } }); return m; }));
-const pathLoad = lazy(() => import('./path.js?v=ui104').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
-const cubeLoad = lazy(() => import('./cubes.js?v=ui104').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
+const libLoad = lazy(() => import('./library.js?v=ui105').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; } }); return m; }));
+const pathLoad = lazy(() => import('./path.js?v=ui105').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
+const cubeLoad = lazy(() => import('./cubes.js?v=ui105').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
 const alone = async (k) => { $('#moreMenu').hidden = true; for (const [q, f, v] of [['library', libLoad, '#libView'], ['path', pathLoad, '#pathView'], ['cubes', cubeLoad, '#cubeView']]) if (q !== k && $(v) && !$(v).hidden) (await f()).close(); if (k !== 'move' && mot?.active()) mot.close(); if (stage && !/^#(skin|model|xray|attach|plate)=/.test(location.hash) && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
 if (ext.WEB) document.querySelector('#moreMenu [data-k=xray]')?.remove();
 const MORE_ITEMS = { plate: () => stLoad().then((m) => m.plate()), attach: () => stLoad().then((m) => m.attach()), xray: () => stLoad().then((m) => m.xray()), move: () => motLoad().then((m) => m.open('shoulder')), library: () => libLoad().then((m) => m.open()), path: () => pathLoad().then((m) => m.open()), cubes: () => cubeLoad().then((m) => m.open()) };

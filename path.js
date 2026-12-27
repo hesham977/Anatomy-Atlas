@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Learning path: units and short lessons on the 3D body, a quiz of the day and a one-minute round. Progress is kept in this browser only. */
-import { t, dn } from './i18n.js?v=ui104';
+import { t, dn } from './i18n.js?v=ui105';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, MARKS = null, UN = null, S = null;
 export function init(ctx) { C = ctx; }
@@ -24,7 +24,7 @@ const DEF = [
   { s: 5, a: 'L_brain_hra', b: 'gr_head', y: ['brain_hra'], ghost: 0 }, { s: 5, a: 'L_sensory', b: 'gr_head', y: ['sensory'], no: 'lash' }, { s: 5, a: 'p_organs', b: 'gr_abdomen', y: ['digestive', 'respiratory', 'urinary', 'endocrine', 'endocrine_z', 'organs_z'], w: (p) => cy(p) < 1.52 }, { s: 5, a: 'p_lymph', b: 'p_overview', y: ['nodes_z', 'lymphatic'] },
 ];
 // names that cover other named points: no question about them, because two answers would be right
-const WIDE = /^(Ilium|Ischium|Pubis|Tibial plateau|Condyle of humerus|Body of maxilla|Anterior surface of maxilla|Trochlea of phalanx of (hand|foot)|Costal notches|Maxillary hiatus|Articular surface of patella|Retromolar triangle|Linea terminalis|Crown of tooth|Superior facet of talus|Grooves for extensor tendons|Vertebral arch|Mandibular dental arch|Maxillary dental arch|Nuchal plane|Waist of scaphoid bone)$/;
+const WIDE = /^(Site of .*|Nutrient foramen of .*|Inion|Ilium|Ischium|Pubis|Tibial plateau|Condyle of humerus|Body of maxilla|Anterior surface of maxilla|Trochlea of phalanx of (hand|foot)|Costal notches|Maxillary hiatus|Articular surface of patella|Retromolar triangle|Linea terminalis|Crown of tooth|Superior facet of talus|Grooves for extensor tendons|Vertebral arch|Mandibular dental arch|Maxillary dental arch|Nuchal plane|Waist of scaphoid bone)$/;
 const BAD = /\((a|b|c|d|e|f|g|h|i|j|k|sup|inf|frontal|upper lobe|lower lobe|middle lobe)\)$|ventricular wall|tributary|→|bursa|sheath/i, LEN = 6;
 const mix = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let z = Math.imul(seed ^ seed >>> 15, 1 | seed); z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z; return ((z ^ z >>> 14) >>> 0) / 4294967296; };
 const deal = (L, r = Math.random) => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };

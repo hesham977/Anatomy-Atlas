@@ -1,0 +1,344 @@
+# en|type|zh|ja|ko|it|fr|es|pt|vi|hi    type a = adjective, n = noun, N = plural noun; * after a word = feminine
+border|n|缘|縁|모서리|margine|bord|borde|borda*|bờ|किनारा
+margin|n|缘|縁|모서리|margine|bord|borde|margem*|bờ|किनारा
+crest|n|嵴|稜|능선|cresta*|crête*|cresta*|crista*|mào|शिखा*
+process|n|突|突起|돌기|processo|processus|proceso|processo|mỏm|प्रवर्ध
+foramen|n|孔|孔|구멍|foro|foramen|agujero|forame|lỗ|रंध्र
+foramina|N|孔|孔|구멍|fori|foramens|agujeros|forames|các lỗ|रंध्र
+notch|n|切迹|切痕|패임|incisura*|incisure*|escotadura*|incisura*|khuyết|भंगिका*
+tubercle|n|结节|結節|결절|tubercolo|tubercule|tubérculo|tubérculo|củ|गुलिका*
+tuberosity|n|粗隆|粗面|거친면|tuberosità*|tubérosité*|tuberosidad*|tuberosidade*|lồi củ|गंडक
+facet|n|关节面|関節面|관절면|faccetta articolare*|surface articulaire*|carilla articular*|face articular*|diện khớp|संधि फलक
+articular facet|n|关节面|関節面|관절면|faccetta articolare*|surface articulaire*|carilla articular*|face articular*|diện khớp|संधि फलक
+articular surface|n|关节面|関節面|관절면|superficie articolare*|surface articulaire*|superficie articular*|face articular*|diện khớp|संधि सतह*
+articular process|n|关节突|関節突起|관절돌기|processo articolare|processus articulaire|proceso articular|processo articular|mỏm khớp|संधि प्रवर्ध
+costal facet|n|肋凹|肋骨窩|갈비오목|faccetta costale*|fossette costale*|carilla costal*|fóvea costal*|hõm sườn|पर्शुका फलक
+groove|n|沟|溝|고랑|solco|sillon|surco|sulco|rãnh|खाँच*
+sulcus|n|沟|溝|고랑|solco|sillon|surco|sulco|rãnh|खाँच*
+condyle|n|髁|顆|관절융기|condilo|condyle|cóndilo|côndilo|lồi cầu|स्थूलक
+epicondyle|n|上髁|上顆|위관절융기|epicondilo|épicondyle|epicóndilo|epicôndilo|mỏm trên lồi cầu|अधिस्थूलक
+spine|n|棘|棘|가시|spina*|épine*|espina*|espinha*|gai|कंटक
+line|n|线|線|선|linea*|ligne*|línea*|linha*|đường|रेखा*
+lip|n|唇|唇|선|labbro|lèvre*|labio|lábio|mép|ओष्ठ
+ridge|n|嵴|稜|능선|cresta*|crête*|cresta*|crista*|gờ|कटक
+region|n|区|部|부위|regione*|région*|región*|região*|vùng|क्षेत्र
+angle|n|角|角|각|angolo|angle|ángulo|ângulo|góc|कोण
+end|n|端|端|끝|estremità*|extrémité*|extremidad*|extremidade*|đầu|सिरा
+shaft|n|体|体|몸통|corpo|corps|cuerpo|corpo|thân|काय
+neck|n|颈|頸|목|collo|col|cuello|colo|cổ|ग्रीवा*
+head|n|头|頭|머리|testa*|tête*|cabeza*|cabeça*|chỏm|शीर्ष
+body|n|体|体|몸통|corpo|corps|cuerpo|corpo|thân|काय
+base|n|底|底|바닥|base*|base*|base*|base*|nền|आधार
+apex|n|尖|尖|끝|apice|apex|ápex|ápice|đỉnh|शिखर
+plate|n|板|板|판|lamina*|lame*|lámina*|lâmina*|mảnh|पट्टिका*
+lamina|n|板|板|판|lamina*|lame*|lámina*|lâmina*|mảnh|पट्टिका*
+arch|n|弓|弓|활|arco|arc|arco|arco|cung|चाप
+trochanter|n|转子|転子|돌기|trocantere|trochanter|trocánter|trocanter|mấu chuyển|ट्रोकैंटर
+fornix|n|穹窿|円蓋|천장|fornice|fornix|fórnix|fórnice|vòm|फॉर्निक्स
+horn|n|角|角|뿔|corno|corne*|asta*|corno|sừng|शृंग
+canal|n|管|管|관|canale|canal|conducto|canal|ống|नलिका*
+opening|n|开口|開口|구멍|apertura*|ouverture*|abertura*|abertura*|lỗ mở|छिद्र
+part|n|部|部|부분|parte*|partie*|porción*|parte*|phần|भाग
+ramus|n|支|枝|가지|ramo|branche*|rama*|ramo|ngành|शाखा*
+pedicle|n|根|根|뿌리|peduncolo|pédicule|pedículo|pedículo|cuống|पेडिकल
+trochlea|n|滑车|滑車|도르래|troclea*|trochlée*|tróclea*|tróclea*|ròng rọc|ट्रॉक्लिया
+malleolus|n|踝|果|복사|malleolo|malléole*|maléolo|maléolo|mắt cá|मैलियोलस
+impression|n|压迹|圧痕|자국|impronta*|empreinte*|impresión*|impressão*|vết ấn|छाप*
+eminence|n|隆起|隆起|융기|eminenza*|éminence*|eminencia*|eminência*|lồi|उभार
+protuberance|n|隆凸|隆起|융기|protuberanza*|protubérance*|protuberancia*|protuberância*|ụ|उभार
+fovea|n|凹|窩|오목|fovea*|fossette*|fosita*|fóvea*|hõm|गर्तिका*
+fossa|n|窝|窩|오목|fossa*|fosse*|fosa*|fossa*|hố|खात
+surface|n|面|面|면|superficie*|face*|cara*|face*|mặt|सतह*
+root|n|根|根|뿌리|radice*|racine*|raíz*|raiz*|rễ|मूल
+labyrinth|n|迷路|蜂巣|미로|labirinto|labyrinthe|laberinto|labirinto|mê đạo|लैबिरिंथ
+hamulus|n|钩|鈎|갈고리|uncino|hamulus|gancho|hâmulo|móc|हुक
+fissure|n|裂|裂|틈새|fessura*|fissure*|fisura*|fissura*|khe|विदर
+tooth|n|牙|歯|치아|dente|dent*|diente|dente|răng|दाँत
+crown|n|冠|冠|관|corona*|couronne*|corona*|coroa*|thân răng|शिखर
+pouch|n|陷凹|窩|오목|escavazione*|cul-de-sac|fondo de saco|escavação*|túi cùng|थैली*
+rib|n|肋|肋骨|갈비뼈|costa*|côte*|costilla*|costela*|xương sườn|पसली*
+mandible|n|下颌骨|下顎骨|아래턱뼈|mandibola*|mandibule*|mandíbula*|mandíbula*|xương hàm dưới|मैंडिबल
+maxilla|n|上颌骨|上顎骨|위턱뼈|mascella*|maxillaire|maxilar|maxila*|xương hàm trên|मैक्सिला
+clavicle|n|锁骨|鎖骨|빗장뼈|clavicola*|clavicule*|clavícula*|clavícula*|xương đòn|क्लैविकल
+scapula|n|肩胛骨|肩甲骨|어깨뼈|scapola*|scapula*|escápula*|escápula*|xương vai|स्कैपुला
+humerus|n|肱骨|上腕骨|위팔뼈|omero|humérus|húmero|úmero|xương cánh tay|ह्यूमरस
+radius|n|桡骨|橈骨|노뼈|radio|radius|radio|rádio|xương quay|रेडियस
+ulna|n|尺骨|尺骨|자뼈|ulna*|ulna*|cúbito|ulna*|xương trụ|अल्ना
+femur|n|股骨|大腿骨|넙다리뼈|femore|fémur|fémur|fêmur|xương đùi|फीमर
+tibia|n|胫骨|脛骨|정강뼈|tibia*|tibia|tibia*|tíbia*|xương chày|टिबिया
+fibula|n|腓骨|腓骨|종아리뼈|fibula*|fibula*|peroné|fíbula*|xương mác|फिबुला
+patella|n|髌骨|膝蓋骨|무릎뼈|patella*|patella*|rótula*|patela*|xương bánh chè|पटेला
+talus|n|距骨|距骨|목말뼈|astragalo|talus|astrágalo|tálus|xương sên|टेलस
+calcaneus|n|跟骨|踵骨|발꿈치뼈|calcagno|calcanéus|calcáneo|calcâneo|xương gót|कैल्केनियस
+sacrum|n|骶骨|仙骨|엉치뼈|sacro|sacrum|sacro|sacro|xương cùng|सेक्रम
+coccyx|n|尾骨|尾骨|꼬리뼈|coccige|coccyx|cóccix|cóccix|xương cụt|कॉक्सिक्स
+axis|n|枢椎|軸椎|중쇠뼈|epistrofeo|axis|axis|áxis|đốt trục|एक्सिस
+dens axis|n|枢椎齿突|軸椎の歯突起|중쇠뼈 치아돌기|dente dell'epistrofeo|dent de l'axis*|diente del axis|dente do áxis|mỏm răng đốt trục|एक्सिस का दंत प्रवर्ध
+ilium|n|髂骨|腸骨|엉덩뼈|ileo|ilium|ilion|ílio|xương chậu|इलियम
+ischium|n|坐骨|坐骨|궁둥뼈|ischio|ischium|isquion|ísquio|xương ngồi|इस्कियम
+pubis|n|耻骨|恥骨|두덩뼈|pube|pubis|pubis|púbis|xương mu|प्यूबिस
+sternum|n|胸骨|胸骨|복장뼈|sterno|sternum|esternón|esterno|xương ức|स्टर्नम
+vomer|n|犁骨|鋤骨|보습뼈|vomere|vomer|vómer|vômer|xương lá mía|वोमर
+vertebra|n|椎骨|椎骨|척추뼈|vertebra*|vertèbre*|vértebra*|vértebra*|đốt sống|कशेरुका*
+first thoracic vertebra|n|第一胸椎|第1胸椎|첫째등뼈|prima vertebra toracica*|première vertèbre thoracique*|primera vértebra torácica*|primeira vértebra torácica*|đốt sống ngực I|प्रथम वक्ष कशेरुका*
+hyoid bone|n|舌骨|舌骨|목뿔뼈|osso ioide|os hyoïde|hueso hioides|osso hioide|xương móng|हायॉइड अस्थि*
+sphenoid bone|n|蝶骨|蝶形骨|나비뼈|osso sfenoide|os sphénoïde|hueso esfenoides|osso esfenoide|xương bướm|स्फीनॉइड अस्थि*
+sphenoid|n|蝶骨|蝶形骨|나비뼈|osso sfenoide|os sphénoïde|hueso esfenoides|osso esfenoide|xương bướm|स्फीनॉइड अस्थि*
+occipital bone|n|枕骨|後頭骨|뒤통수뼈|osso occipitale|os occipital|hueso occipital|osso occipital|xương chẩm|ऑक्सिपिटल अस्थि*
+temporal bone|n|颞骨|側頭骨|관자뼈|osso temporale|os temporal|hueso temporal|osso temporal|xương thái dương|टेम्पोरल अस्थि*
+zygomatic bone|n|颧骨|頬骨|광대뼈|osso zigomatico|os zygomatique|hueso cigomático|osso zigomático|xương gò má|ज़ाइगोमैटिक अस्थि*
+palatine bone|n|腭骨|口蓋骨|입천장뼈|osso palatino|os palatin|hueso palatino|osso palatino|xương khẩu cái|पैलेटाइन अस्थि*
+ethmoid bone|n|筛骨|篩骨|벌집뼈|osso etmoide|os ethmoïde|hueso etmoides|osso etmoide|xương sàng|एथमॉइड अस्थि*
+lacrimal bone|n|泪骨|涙骨|눈물뼈|osso lacrimale|os lacrymal|hueso lagrimal|osso lacrimal|xương lệ|लैक्रिमल अस्थि*
+nasal bone|n|鼻骨|鼻骨|코뼈|osso nasale|os nasal|hueso nasal|osso nasal|xương mũi|नासा अस्थि*
+cuboid bone|n|骰骨|立方骨|입방뼈|osso cuboide|os cuboïde|hueso cuboides|osso cuboide|xương hộp|क्यूबॉइड अस्थि*
+navicular bone|n|足舟骨|舟状骨|발배뼈|osso navicolare|os naviculaire|hueso navicular|osso navicular|xương ghe|नैविकुलर अस्थि*
+scaphoid bone|n|手舟骨|舟状骨|손배뼈|osso scafoide|os scaphoïde|hueso escafoides|osso escafoide|xương thuyền|स्कैफॉइड अस्थि*
+hamate bone|n|钩骨|有鈎骨|갈고리뼈|osso uncinato|os hamatum|hueso ganchoso|osso hamato|xương móc|हैमेट अस्थि*
+capitate bone|n|头状骨|有頭骨|알머리뼈|osso capitato|os capitatum|hueso grande|osso capitato|xương cả|कैपिटेट अस्थि*
+trapezium bone|n|大多角骨|大菱形骨|큰마름뼈|osso trapezio|os trapèze|hueso trapecio|osso trapézio|xương thang|ट्रेपेज़ियम अस्थि*
+trapezoid bone|n|小多角骨|小菱形骨|작은마름뼈|osso trapezoide|os trapézoïde|hueso trapezoide|osso trapezoide|xương thê|ट्रेपेज़ॉइड अस्थि*
+lunate bone|n|月骨|月状骨|반달뼈|osso semilunare|os lunatum|hueso semilunar|osso semilunar|xương nguyệt|ल्यूनेट अस्थि*
+triquetral bone|n|三角骨|三角骨|세모뼈|osso piramidale|os triquetrum|hueso piramidal|osso piramidal|xương tháp|ट्राइक्वेट्रल अस्थि*
+pisiform bone|n|豌豆骨|豆状骨|콩알뼈|osso pisiforme|os pisiforme|hueso pisiforme|osso pisiforme|xương đậu|पिसिफॉर्म अस्थि*
+medial cuneiform bone|n|内侧楔骨|内側楔状骨|안쪽쐐기뼈|osso cuneiforme mediale|os cunéiforme médial|hueso cuneiforme medial|osso cuneiforme medial|xương chêm trong|मीडियल क्यूनिफॉर्म अस्थि*
+intermediate cuneiform bone|n|中间楔骨|中間楔状骨|중간쐐기뼈|osso cuneiforme intermedio|os cunéiforme intermédiaire|hueso cuneiforme intermedio|osso cuneiforme intermédio|xương chêm giữa|इंटरमीडिएट क्यूनिफॉर्म अस्थि*
+lateral cuneiform bone|n|外侧楔骨|外側楔状骨|가쪽쐐기뼈|osso cuneiforme laterale|os cunéiforme latéral|hueso cuneiforme lateral|osso cuneiforme lateral|xương chêm ngoài|लेटरल क्यूनिफॉर्म अस्थि*
+metacarpal bone|n|掌骨|中手骨|손허리뼈|osso metacarpale|os métacarpien|hueso metacarpiano|osso metacarpal|xương bàn tay|मेटाकार्पल अस्थि*
+metatarsal bone|n|跖骨|中足骨|발허리뼈|osso metatarsale|os métatarsien|hueso metatarsiano|osso metatarsal|xương bàn chân|मेटाटार्सल अस्थि*
+first metacarpal bone|n|第一掌骨|第1中手骨|첫째손허리뼈|primo osso metacarpale|premier os métacarpien|primer hueso metacarpiano|primeiro osso metacarpal|xương bàn tay I|प्रथम मेटाकार्पल अस्थि*
+second metacarpal bone|n|第二掌骨|第2中手骨|둘째손허리뼈|secondo osso metacarpale|deuxième os métacarpien|segundo hueso metacarpiano|segundo osso metacarpal|xương bàn tay II|द्वितीय मेटाकार्पल अस्थि*
+third metacarpal bone|n|第三掌骨|第3中手骨|셋째손허리뼈|terzo osso metacarpale|troisième os métacarpien|tercer hueso metacarpiano|terceiro osso metacarpal|xương bàn tay III|तृतीय मेटाकार्पल अस्थि*
+fourth metacarpal bone|n|第四掌骨|第4中手骨|넷째손허리뼈|quarto osso metacarpale|quatrième os métacarpien|cuarto hueso metacarpiano|quarto osso metacarpal|xương bàn tay IV|चतुर्थ मेटाकार्पल अस्थि*
+fifth metacarpal bone|n|第五掌骨|第5中手骨|다섯째손허리뼈|quinto osso metacarpale|cinquième os métacarpien|quinto hueso metacarpiano|quinto osso metacarpal|xương bàn tay V|पंचम मेटाकार्पल अस्थि*
+first metatarsal bone|n|第一跖骨|第1中足骨|첫째발허리뼈|primo osso metatarsale|premier os métatarsien|primer hueso metatarsiano|primeiro osso metatarsal|xương bàn chân I|प्रथम मेटाटार्सल अस्थि*
+second metatarsal bone|n|第二跖骨|第2中足骨|둘째발허리뼈|secondo osso metatarsale|deuxième os métatarsien|segundo hueso metatarsiano|segundo osso metatarsal|xương bàn chân II|द्वितीय मेटाटार्सल अस्थि*
+third metatarsal bone|n|第三跖骨|第3中足骨|셋째발허리뼈|terzo osso metatarsale|troisième os métatarsien|tercer hueso metatarsiano|terceiro osso metatarsal|xương bàn chân III|तृतीय मेटाटार्सल अस्थि*
+fourth metatarsal bone|n|第四跖骨|第4中足骨|넷째발허리뼈|quarto osso metatarsale|quatrième os métatarsien|cuarto hueso metatarsiano|quarto osso metatarsal|xương bàn chân IV|चतुर्थ मेटाटार्सल अस्थि*
+fifth metatarsal bone|n|第五跖骨|第5中足骨|다섯째발허리뼈|quinto osso metatarsale|cinquième os métatarsien|quinto hueso metatarsiano|quinto osso metatarsal|xương bàn chân V|पंचम मेटाटार्सल अस्थि*
+phalanx of foot|n|趾骨|足の指節骨|발가락뼈|falange del piede*|phalange du pied*|falange del pie*|falange do pé*|xương đốt ngón chân|पादांगुलि अस्थि*
+phalanx of hand|n|指骨|手の指節骨|손가락뼈|falange della mano*|phalange de la main*|falange de la mano*|falange da mão*|xương đốt ngón tay|हस्तांगुलि अस्थि*
+distal phalanx of foot|n|远节趾骨|足の末節骨|발가락끝마디뼈|falange distale del piede*|phalange distale du pied*|falange distal del pie*|falange distal do pé*|xương đốt xa ngón chân|दूरस्थ पादांगुलि अस्थि*
+distal phalanx of hand|n|远节指骨|手の末節骨|손가락끝마디뼈|falange distale della mano*|phalange distale de la main*|falange distal de la mano*|falange distal da mão*|xương đốt xa ngón tay|दूरस्थ हस्तांगुलि अस्थि*
+inferior nasal concha|n|下鼻甲|下鼻甲介|아래코선반|conca nasale inferiore*|cornet nasal inférieur|cornete nasal inferior|concha nasal inferior*|xương xoăn mũi dưới|निचली नासा शंखिका*
+cricoid cartilage|n|环状软骨|輪状軟骨|반지연골|cartilagine cricoidea*|cartilage cricoïde|cartílago cricoides|cartilagem cricóidea*|sụn nhẫn|क्रिकॉइड उपास्थि*
+cricoid|n|环状软骨|輪状軟骨|반지연골|cartilagine cricoidea*|cartilage cricoïde|cartílago cricoides|cartilagem cricóidea*|sụn nhẫn|क्रिकॉइड उपास्थि*
+thyroid cartilage|n|甲状软骨|甲状軟骨|방패연골|cartilagine tiroidea*|cartilage thyroïde|cartílago tiroides|cartilagem tireóidea*|sụn giáp|थायरॉइड उपास्थि*
+arytenoid cartilage|n|杓状软骨|披裂軟骨|모뿔연골|cartilagine aritenoidea*|cartilage aryténoïde|cartílago aritenoides|cartilagem aritenóidea*|sụn phễu|एरिटीनॉइड उपास्थि*
+transverse process|n|横突|横突起|가로돌기|processo trasverso|processus transverse|proceso transverso|processo transverso|mỏm ngang|अनुप्रस्थ प्रवर्ध
+vertebral arch|n|椎弓|椎弓|척추뼈고리|arco vertebrale|arc vertébral|arco vertebral|arco vertebral|cung đốt sống|कशेरुका चाप
+inferior vena cava|n|下腔静脉|下大静脈|아래대정맥|vena cava inferiore*|veine cave inférieure*|vena cava inferior*|veia cava inferior*|tĩnh mạch chủ dưới|अधो महाशिरा*
+median nerve|n|正中神经|正中神経|정중신경|nervo mediano|nerf médian|nervio mediano|nervo mediano|thần kinh giữa|मीडियन तंत्रिका*
+trigeminal nerve|n|三叉神经|三叉神経|삼차신경|nervo trigemino|nerf trijumeau|nervio trigémino|nervo trigêmeo|thần kinh sinh ba|ट्राइजेमिनल तंत्रिका*
+pulmonary trunk|n|肺动脉干|肺動脈幹|폐동맥줄기|tronco polmonare|tronc pulmonaire|tronco pulmonar|tronco pulmonar|thân động mạch phổi|फुफ्फुस धमनी कांड
+petrous part|n|岩部|岩様部|바위부분|parte petrosa*|partie pétreuse*|porción petrosa*|parte petrosa*|phần đá|पेट्रस भाग
+squamous part|n|鳞部|鱗部|비늘부분|parte squamosa*|partie squameuse*|porción escamosa*|parte escamosa*|phần trai|स्क्वैमस भाग
+medial condyle|n|内侧髁|内側顆|안쪽관절융기|condilo mediale|condyle médial|cóndilo medial|côndilo medial|lồi cầu trong|मीडियल स्थूलक
+lateral condyle|n|外侧髁|外側顆|가쪽관절융기|condilo laterale|condyle latéral|cóndilo lateral|côndilo lateral|lồi cầu ngoài|लेटरल स्थूलक
+medial malleolus|n|内踝|内果|안쪽복사|malleolo mediale|malléole médiale*|maléolo medial|maléolo medial|mắt cá trong|मीडियल मैलियोलस
+lateral malleolus|n|外踝|外果|가쪽복사|malleolo laterale|malléole latérale*|maléolo lateral|maléolo lateral|mắt cá ngoài|लेटरल मैलियोलस
+posterior malleolus|n|后踝|後果|뒤복사|malleolo posteriore|malléole postérieure*|maléolo posterior|maléolo posterior|mắt cá sau|पश्च मैलियोलस
+patellar surface|n|髌面|膝蓋面|무릎면|superficie patellare*|surface patellaire*|cara rotuliana*|face patelar*|diện bánh chè|पटेला सतह*
+calcaneal tuberosity|n|跟骨结节|踵骨隆起|발꿈치뼈융기|tuberosità del calcagno*|tubérosité du calcanéus*|tuberosidad del calcáneo*|tuberosidade do calcâneo*|củ gót|कैल्केनियस गंडक
+iliac crest|n|髂嵴|腸骨稜|엉덩뼈능선|cresta iliaca*|crête iliaque*|cresta ilíaca*|crista ilíaca*|mào chậu|इलियक शिखा*
+linea aspera|n|股骨粗线|粗線|거친선|linea aspra*|ligne âpre*|línea áspera*|linha áspera*|đường ráp|लिनिया एस्पेरा*
+orbital margin|n|眶缘|眼窩縁|눈확모서리|margine orbitale|bord orbitaire|borde orbitario|margem orbital*|bờ ổ mắt|कक्षा किनारा
+greater wing|n|大翼|大翼|큰날개|grande ala*|grande aile*|ala mayor*|asa maior*|cánh lớn|वृहत् पंख
+lesser wing|n|小翼|小翼|작은날개|piccola ala*|petite aile*|ala menor*|asa menor*|cánh nhỏ|लघु पंख
+carotid canal|n|颈动脉管|頸動脈管|목동맥관|canale carotideo|canal carotidien|conducto carotídeo|canal carótico|ống động mạch cảnh|कैरोटिड नलिका*
+greater tubercle|n|大结节|大結節|큰결절|grande tubercolo|tubercule majeur|tubérculo mayor|tubérculo maior|củ lớn|वृहत् गुलिका*
+lesser tubercle|n|小结节|小結節|작은결절|piccolo tubercolo|tubercule mineur|tubérculo menor|tubérculo menor|củ bé|लघु गुलिका*
+lateral sesamoid bone|n|外侧籽骨|外側種子骨|가쪽종자뼈|osso sesamoide laterale|os sésamoïde latéral|hueso sesamoideo lateral|osso sesamoide lateral|xương vừng ngoài|लेटरल सेसामॉइड अस्थि*
+medial sesamoid bone|n|内侧籽骨|内側種子骨|안쪽종자뼈|osso sesamoide mediale|os sésamoïde médial|hueso sesamoideo medial|osso sesamoide medial|xương vừng trong|मीडियल सेसामॉइड अस्थि*
+crista galli|n|鸡冠|鶏冠|볏돌기|crista galli*|crista galli*|crista galli*|crista galli*|mào gà|क्रिस्टा गैली
+pterygoid hamulus|n|翼突钩|翼突鈎|날개갈고리|uncino pterigoideo|hamulus ptérygoïdien|gancho pterigoideo|hâmulo pterigóideo|móc chân bướm|टेरिगॉइड हुक
+auditory tube|n|咽鼓管|耳管|귀관|tuba uditiva*|trompe auditive*|trompa auditiva*|tuba auditiva*|vòi tai|श्रवण नली*
+uterus|n|子宫|子宮|자궁|utero|utérus|útero|útero|tử cung|गर्भाशय
+vagina|n|阴道|腟|질|vagina*|vagin|vagina*|vagina*|âm đạo|योनि*
+ovary|n|卵巢|卵巣|난소|ovaio|ovaire|ovario|ovário|buồng trứng|अंडाशय
+urinary bladder|n|膀胱|膀胱|방광|vescica urinaria*|vessie*|vejiga urinaria*|bexiga urinária*|bàng quang|मूत्राशय
+rectum|n|直肠|直腸|곧창자|retto|rectum|recto|reto|trực tràng|मलाशय
+arm|n|臂|上腕|위팔|braccio|bras|brazo|braço|cánh tay|बाहु*
+elbow|n|肘|肘|팔꿈치|gomito|coude|codo|cotovelo|khuỷu|कोहनी*
+forearm|n|前臂|前腕|아래팔|avambraccio|avant-bras|antebrazo|antebraço|cẳng tay|अग्रबाहु*
+wrist|n|腕|手首|손목|polso|poignet|muñeca*|punho|cổ tay|कलाई*
+thigh|n|股|大腿|넙다리|coscia*|cuisse*|muslo|coxa*|đùi|जाँघ*
+knee|n|膝|膝|무릎|ginocchio|genou|rodilla*|joelho|gối|घुटना
+leg|n|小腿|下腿|종아리|gamba*|jambe*|pierna*|perna*|cẳng chân|टाँग*
+ankle|n|踝|足首|발목|caviglia*|cheville*|tobillo|tornozelo|cổ chân|टखना
+neck region|n|颈|頸|목|collo|cou|cuello|pescoço|cổ|गर्दन*
+thorax|n|胸|胸郭|가슴|torace|thorax|tórax|tórax|ngực|वक्ष
+abdomen|n|腹|腹|배|addome|abdomen|abdomen|abdome|bụng|उदर
+hand|n|手|手|손|mano*|main*|mano*|mão*|bàn tay|हाथ
+foot|n|足|足|발|piede|pied|pie|pé|bàn chân|पैर
+segment|n|段|区|구역|segmento|segment|segmento|segmento|đoạn|खंड
+greater|a|大|大|큰|maggiore|grand|mayor|maior|lớn|वृहत्
+lesser|a|小|小|작은|minore|petit|menor|menor|bé|लघु
+acromial|a|肩峰|肩峰|봉우리|acromiale|acromial|acromial|acromial|cùng vai|एक्रोमियल
+sternal|a|胸骨|胸骨|복장|sternale|sternal|esternal|esternal|ức|स्टर्नल
+accessory|a|副|副|덧|accessorio|accessoire|accesorio|acessório|phụ|सहायक
+acetabular|a|髋臼|寛骨臼|절구|acetabolare|acétabulaire|acetabular|acetabular|ổ cối|एसिटैबुलर
+adductor|a|收肌|内転筋|모음근|adduttorio|adducteur|aductor|adutor|cơ khép|एडक्टर
+alveolar|a|牙槽|歯槽|이틀|alveolare|alvéolaire|alveolar|alveolar|huyệt răng|दंतकोष्ठ
+anal|a|肛|肛門|항문|anale|anal|anal|anal|hậu môn|गुदा
+anatomical|a|解剖|解剖|해부|anatomico|anatomique|anatómico|anatômico|giải phẫu|शारीर
+surgical|a|外科|外科|외과|chirurgico|chirurgical|quirúrgico|cirúrgico|phẫu thuật|शल्य
+clinoid|a|床|床|침대|clinoideo|clinoïde|clinoideo|clinoide|yên|क्लिनॉइड
+gluteal|a|臀|殿筋|볼기근|gluteo|glutéal|glúteo|glúteo|mông|ग्लूटियल
+iliac|a|髂|腸骨|엉덩뼈|iliaco|iliaque|ilíaco|ilíaco|chậu|इलियक
+lacrimal|a|泪|涙嚢|눈물|lacrimale|lacrymal|lagrimal|lacrimal|lệ|लैक्रिमल
+nasal|a|鼻|鼻|코|nasale|nasal|nasal|nasal|mũi|नासा
+obturator|a|闭孔|閉鎖|폐쇄|otturatorio|obturateur|obturador|obturador|bịt|ऑब्ट्यूरेटर
+sacral|a|骶|仙骨|엉치|sacrale|sacral|sacro|sacral|cùng|सेक्रल
+talar|a|距骨|距骨|목말|astragalico|talaire|astragalino|talar|sên|टेलर
+calcaneal|a|跟骨|踵骨|발꿈치|calcaneare|calcanéen|calcáneo|calcâneo|gót|कैल्केनियल
+arytenoid|a|杓|披裂|모뿔|aritenoideo|aryténoïdien|aritenoideo|aritenóideo|phễu|एरिटीनॉइड
+auricular|a|耳|耳介|귓바퀴|auricolare|auriculaire|auricular|auricular|tai|कर्ण
+buccal|a|颊|頬|볼|buccale|buccal|bucal|bucal|má|कपोल
+canine|a|尖牙|犬歯|송곳니|canino|canin|canino|canino|nanh|कैनाइन
+carotid|a|颈动脉|頸動脈|목동맥|carotideo|carotidien|carotídeo|carótico|động mạch cảnh|कैरोटिड
+carpal|a|腕|手根|손목|carpale|carpien|carpiano|carpal|cổ tay|कार्पल
+cerebellar|a|小脑|小脳|소뇌|cerebellare|cérébelleux|cerebeloso|cerebelar|tiểu não|अनुमस्तिष्क
+cerebral|a|大脑|大脳|대뇌|cerebrale|cérébral|cerebral|cerebral|đại não|प्रमस्तिष्क
+clavicular|a|锁骨|鎖骨|빗장뼈|clavicolare|claviculaire|clavicular|clavicular|đòn|क्लैविकुलर
+coccygeal|a|尾骨|尾骨|꼬리뼈|coccigeo|coccygien|coccígeo|coccígeo|cụt|कॉक्सीजियल
+conchal|a|鼻甲|鼻甲介|선반|concale|conchal|conchal|conchal|xoăn|शंखिका
+condylar|a|髁|顆|관절융기|condiloideo|condylaire|condíleo|condilar|lồi cầu|कॉन्डाइलर
+conoid|a|锥状|円錐靱帯|원뿔|conoideo|conoïde|conoideo|conoide|nón|कोनॉइड
+coracoid|a|喙|烏口|부리|coracoideo|coracoïde|coracoideo|coracoide|quạ|कोराकॉइड
+coronoid|a|冠|鈎状|갈고리|coronoideo|coronoïde|coronoideo|coronoide|vẹt|कोरोनॉइड
+costal|a|肋|肋骨|갈비|costale|costal|costal|costal|sườn|पर्शुका
+cruciform|a|十字|十字|십자|cruciforme|cruciforme|cruciforme|cruciforme|chữ thập|क्रॉस-आकार
+cubital|a|肘|肘|팔오금|cubitale|cubital|cubital|cubital|khuỷu|क्यूबिटल
+deltoid|a|三角肌|三角筋|어깨세모근|deltoideo|deltoïdien|deltoideo|deltoide|delta|डेल्टॉइड
+digastric|a|二腹肌|顎二腹筋|두힘살근|digastrico|digastrique|digástrico|digástrico|cơ hai thân|डाइगैस्ट्रिक
+ethmoidal|a|筛|篩骨|벌집뼈|etmoidale|ethmoïdal|etmoidal|etmoidal|sàng|एथमॉइडल
+epigastric|a|腹上|上胃|명치|epigastrico|épigastrique|epigástrico|epigástrico|thượng vị|अधिजठर
+external occipital|a|枕外|外後頭|바깥뒤통수|occipitale esterno|occipital externe|occipital externo|occipital externo|chẩm ngoài|बाह्य ऑक्सिपिटल
+internal occipital|a|枕内|内後頭|속뒤통수|occipitale interno|occipital interne|occipital interno|occipital interno|chẩm trong|आंतरिक ऑक्सिपिटल
+fibular|a|腓骨|腓骨|종아리|fibulare|fibulaire|peroneo|fibular|mác|फिबुलर
+tibial|a|胫骨|脛骨|정강|tibiale|tibial|tibial|tibial|chày|टिबियल
+femoral|a|股|大腿|넙다리|femorale|fémoral|femoral|femoral|đùi|फीमोरल
+frontal|a|额|前頭|이마|frontale|frontal|frontal|frontal|trán|फ्रंटल
+hypochondriac|a|季肋|下肋|갈비아래|ipocondriaco|hypochondriaque|hipocondríaco|hipocondríaco|hạ sườn|अधःपर्शुक
+hypogastric|a|腹下|下腹|아랫배|ipogastrico|hypogastrique|hipogástrico|hipogástrico|hạ vị|अधोजठर
+hypoglossal|a|舌下神经|舌下神経|혀밑신경|dell'ipoglosso|hypoglosse|del hipogloso|do hipoglosso|thần kinh hạ thiệt|हाइपोग्लॉसल
+hypophysial|a|垂体|下垂体|뇌하수체|ipofisario|hypophysaire|hipofisario|hipofisário|tuyến yên|हाइपोफिसियल
+iliopubic|a|髂耻|腸恥|엉덩두덩|ileopubico|ilio-pubien|iliopúbico|iliopúbico|chậu mu|इलियोप्यूबिक
+incisive|a|切牙|切歯|앞니|incisivo|incisif|incisivo|incisivo|cửa|इंसाइसिव
+infraclavicular|a|锁骨下|鎖骨下|빗장아래|infraclavicolare|infraclaviculaire|infraclavicular|infraclavicular|dưới đòn|अधोक्लैविकुलर
+infraglenoid|a|盂下|関節下|관절아래|infraglenoideo|infraglénoïdien|infraglenoideo|infraglenoidal|dưới ổ chảo|इन्फ्राग्लेनॉइड
+supraglenoid|a|盂上|関節上|관절위|sovraglenoideo|supraglénoïdien|supraglenoideo|supraglenoidal|trên ổ chảo|सुप्राग्लेनॉइड
+inframammary|a|乳房下|乳房下|유방아래|inframammario|inframammaire|inframamario|inframamário|dưới vú|अधोस्तन
+infrascapular|a|肩胛下|肩甲下|어깨아래|infrascapolare|infrascapulaire|infraescapular|infraescapular|dưới vai|अधोस्कैपुलर
+interscapular|a|肩胛间|肩甲間|어깨사이|interscapolare|interscapulaire|interescapular|interescapular|gian vai|अंतरास्कैपुलर
+infraspinous|a|冈下|棘下|가시아래|infraspinato|infraépineux|infraespinoso|infraespinal|dưới gai|इन्फ्रास्पाइनस
+supraspinous|a|冈上|棘上|가시위|sovraspinato|supraépineux|supraespinoso|supraespinal|trên gai|सुप्रास्पाइनस
+infratemporal|a|颞下|側頭下|관자아래|infratemporale|infratemporal|infratemporal|infratemporal|dưới thái dương|इन्फ्राटेम्पोरल
+infra-orbital|a|眶下|眼窩下|눈확아래|infraorbitario|infraorbitaire|infraorbitario|infraorbital|dưới ổ mắt|अधोकक्षीय
+supra-orbital|a|眶上|眼窩上|눈확위|sovraorbitario|supraorbitaire|supraorbitario|supraorbital|trên ổ mắt|ऊर्ध्वकक्षीय
+intercondylar|a|髁间|顆間|융기사이|intercondiloideo|intercondylaire|intercondíleo|intercondilar|gian lồi cầu|अंतरास्थूलक
+interosseous|a|骨间|骨間|뼈사이|interosseo|interosseux|interóseo|interósseo|gian cốt|अंतरास्थि
+intertrochanteric|a|转子间|転子間|돌기사이|intertrocanterico|intertrochantérique|intertrocantéreo|intertrocantérico|gian mấu|इंटरट्रोकैंटरिक
+intertubercular|a|结节间|結節間|결절사이|intertubercolare|intertuberculaire|intertubercular|intertubercular|gian củ|अंतरागुलिका
+intervertebral|a|椎间|椎間|척추사이|intervertebrale|intervertébral|intervertebral|intervertebral|gian đốt sống|अंतराकशेरुका
+ischial|a|坐骨|坐骨|궁둥|ischiatico|ischiatique|isquiático|isquiático|ngồi|इस्कियल
+ischiopubic|a|坐耻骨|坐骨恥骨|궁둥두덩|ischiopubico|ischio-pubien|isquiopúbico|isquiopúbico|ngồi mu|इस्कियोप्यूबिक
+sciatic|a|坐骨|坐骨|궁둥|ischiatico|ischiatique|ciático|isquiático|ngồi|सायटिक
+jugular|a|颈静脉|頸静脈|목정맥|giugulare|jugulaire|yugular|jugular|tĩnh mạch cảnh|जुगुलर
+lumbar|a|腰|腰|허리|lombare|lombaire|lumbar|lombar|thắt lưng|कटि
+inguinal|a|腹股沟|鼡径|샅굴|inguinale|inguinal|inguinal|inguinal|bẹn|वंक्षण
+lunate|a|月状|月状|반달|semilunare|semi-lunaire|semilunar|semilunar|nguyệt|अर्धचंद्राकार
+malleolar|a|踝|果|복사|malleolare|malléolaire|maleolar|maleolar|mắt cá|मैलियोलर
+mammary|a|乳房|乳房|유방|mammario|mammaire|mamario|mamário|vú|स्तन
+mammillary|a|乳状|乳頭|꼭지|mammillare|mamillaire|mamilar|mamilar|vú|मैमिलरी
+mandibular|a|下颌|下顎|턱뼈|mandibolare|mandibulaire|mandibular|mandibular|hàm dưới|मैंडिबुलर
+marginal|a|缘|縁|모서리|marginale|marginal|marginal|marginal|bờ|सीमांत
+masseteric|a|咬肌|咬筋|깨물근|masseterico|massétérique|masetérico|massetérico|cơ cắn|मैसेटेरिक
+mastoid|a|乳突|乳様|꼭지|mastoideo|mastoïdien|mastoideo|mastóideo|chũm|मैस्टॉइड
+maxillary|a|上颌|上顎|위턱|mascellare|maxillaire|maxilar|maxilar|hàm trên|मैक्सिलरी
+mental|a|颏|オトガイ|턱끝|mentoniero|mentonnier|mentoniano|mentual|cằm|चिबुक
+median|a|正中|正中|정중|mediano|médian|mediano|mediano|giữa|मध्यस्थ
+muscular|a|肌|筋|근육|muscolare|musculaire|muscular|muscular|cơ|पेशी
+mylohyoid|a|下颌舌骨肌|顎舌骨筋|턱목뿔근|miloioideo|mylohyoïdien|milohioideo|milo-hióideo|hàm móng|माइलोहायॉइड
+nuchal|a|项|項|목덜미|nucale|nuchal|nucal|nucal|gáy|नूकल
+occipital|a|枕|後頭|뒤통수|occipitale|occipital|occipital|occipital|chẩm|ऑक्सिपिटल
+optic|a|视神经|視神経|시각신경|ottico|optique|óptico|óptico|thị giác|ऑप्टिक
+oral|a|口|口|입|orale|oral|oral|oral|miệng|मुख
+orbital|a|眶|眼窩|눈확|orbitale|orbitaire|orbitario|orbital|ổ mắt|कक्षीय
+palatine|a|腭|口蓋|입천장|palatino|palatin|palatino|palatino|khẩu cái|पैलेटाइन
+parietal|a|顶|頭頂|마루|parietale|pariétal|parietal|parietal|đỉnh|पैराइटल
+parotideomasseteric|a|腮腺咬肌|耳下腺咬筋|귀밑샘깨물근|parotideomasseterico|parotidéo-massétérique|parotideomasetérico|parotideomassetérico|tuyến mang tai - cơ cắn|पैरोटिड-मैसेटर
+patellar|a|髌|膝蓋|무릎뼈|patellare|patellaire|rotuliano|patelar|bánh chè|पटेलर
+pectoral|a|胸|胸|가슴|pettorale|pectoral|pectoral|peitoral|ngực|वक्षीय
+pelvic|a|盆|骨盤|골반|pelvico|pelvien|pélvico|pélvico|chậu hông|श्रोणि
+perpendicular|a|垂直|垂直|수직|perpendicolare|perpendiculaire|perpendicular|perpendicular|thẳng đứng|लंबवत
+horizontal|a|水平|水平|수평|orizzontale|horizontal|horizontal|horizontal|ngang|क्षैतिज
+petrotympanic|a|岩鼓|錐体鼓室|바위고실|petrotimpanico|pétro-tympanique|petrotimpánico|petrotimpânico|đá nhĩ|पेट्रोटिम्पैनिक
+pharyngeal|a|咽|咽頭|인두|faringeo|pharyngien|faríngeo|faríngeo|hầu|ग्रसनी
+popliteal|a|腘|膝窩|오금|popliteo|poplité|poplíteo|poplíteo|khoeo|पॉप्लिटियल
+presternal|a|胸骨前|胸骨前|복장앞|presternale|présternal|preesternal|pré-esternal|trước ức|प्रीस्टर्नल
+pronator|a|旋前肌|回内筋|엎침근|del pronatore|du pronateur|del pronador|do pronador|cơ sấp|प्रोनेटर
+supinator|a|旋后肌|回外筋|손뒤침근|del supinatore|du supinateur|del supinador|do supinador|cơ ngửa|सुपिनेटर
+pterygoid|a|翼|翼状|날개|pterigoideo|ptérygoïdien|pterigoideo|pterigóideo|chân bướm|टेरिगॉइड
+pterygospinous|a|翼棘|翼棘|날개가시|pterigospinoso|ptérygo-épineux|pterigoespinoso|pterigoespinhoso|chân bướm gai|टेरिगोस्पाइनस
+pubic|a|耻骨|恥骨|두덩|pubico|pubien|púbico|púbico|mu|प्यूबिक
+pyramidal|a|锥|錐体|피라미드|piramidale|pyramidal|piramidal|piramidal|tháp|पिरामिडाकार
+radial|a|桡|橈骨|노|radiale|radial|radial|radial|quay|रेडियल
+ulnar|a|尺|尺骨|자|ulnare|ulnaire|cubital|ulnar|trụ|अल्नर
+retro-articular|a|关节后|関節後|관절뒤|retroarticolare|rétro-articulaire|retroarticular|retroarticular|sau khớp|पश्चसंधि
+retromalleolar|a|踝后|果後|복사뒤|retromalleolare|rétro-malléolaire|retromaleolar|retromaleolar|sau mắt cá|पश्चमैलियोलर
+retromolar|a|磨牙后|臼歯後|어금니뒤|retromolare|rétromolaire|retromolar|retromolar|sau răng hàm|पश्चमोलर
+sacropelvic|a|骶盆|仙骨盤|엉치골반|sacropelvico|sacro-pelvien|sacropélvico|sacropélvico|cùng chậu|सेक्रोपेल्विक
+sagittal|a|矢状|矢状|시상|sagittale|sagittal|sagital|sagital|dọc|सैजिटल
+scalene|a|斜角肌|斜角筋|목갈비근|scaleno|scalène|escaleno|escaleno|cơ bậc thang|स्केलीन
+scaphoid|a|舟状|舟状|배|scafoideo|scaphoïde|escafoideo|escafoide|thuyền|स्कैफॉइड
+scapular|a|肩胛|肩甲|어깨뼈|scapolare|scapulaire|escapular|escapular|vai|स्कैपुलर
+soleal|a|比目鱼肌|ヒラメ筋|가자미근|soleo|soléaire|sóleo|solear|cơ dép|सोलियल
+sphenoidal|a|蝶|蝶形骨|나비|sfenoidale|sphénoïdal|esfenoidal|esfenoidal|bướm|स्फीनॉइडल
+sphenopalatine|a|蝶腭|蝶口蓋|나비입천장|sfenopalatino|sphéno-palatin|esfenopalatino|esfenopalatino|bướm khẩu cái|स्फीनोपैलेटाइन
+spinoglenoid|a|冈盂|棘関節窩|가시관절오목|spinoglenoideo|spino-glénoïdien|espinoglenoideo|espinoglenoidal|gai ổ chảo|स्पाइनोग्लेनॉइड
+spinous|a|棘|棘|가시|spinoso|épineux|espinoso|espinhoso|gai|कंटकीय
+squamosal|a|鳞|鱗|비늘|squamoso|squameux|escamoso|escamoso|trai|स्क्वैमोसल
+squamous|a|鳞|鱗|비늘|squamoso|squameux|escamoso|escamoso|trai|स्क्वैमस
+sternocleidomastoid|a|胸锁乳突肌|胸鎖乳突筋|목빗근|sternocleidomastoideo|sterno-cléido-mastoïdien|esternocleidomastoideo|esternocleidomastóideo|ức đòn chũm|स्टर्नोक्लाइडोमैस्टॉइड
+styloid|a|茎|茎状|붓|stiloideo|styloïde|estiloides|estiloide|trâm|स्टाइलॉइड
+stylomastoid|a|茎乳|茎乳突|붓꼭지|stilomastoideo|stylo-mastoïdien|estilomastoideo|estilomastóideo|trâm chũm|स्टाइलोमैस्टॉइड
+sublingual|a|舌下|舌下|혀밑|sottolinguale|sublingual|sublingual|sublingual|dưới lưỡi|अधोजिह्वा
+submandibular|a|下颌下|顎下|턱밑|sottomandibolare|submandibulaire|submandibular|submandibular|dưới hàm|अधोहनु
+submental|a|颏下|オトガイ下|턱끝밑|sottomentale|submental|submentoniano|submentual|dưới cằm|अधोचिबुक
+subscapular|a|肩胛下|肩甲下|어깨밑|sottoscapolare|subscapulaire|subescapular|subescapular|dưới vai|सबस्कैपुलर
+supra-acetabular|a|髋臼上|寛骨臼上|절구위|sovracetabolare|supra-acétabulaire|supraacetabular|supra-acetabular|trên ổ cối|सुप्रा-एसिटैबुलर
+supramastoid|a|乳突上|乳突上|꼭지위|sovramastoideo|supramastoïdien|supramastoideo|supramastóideo|trên chũm|सुप्रामैस्टॉइड
+suprameatal|a|外耳道上|外耳道上|바깥귀길위|sovrameatale|suprameatal|suprameatal|suprameatal|trên ống tai|सुप्रामीएटल
+suprastyloid|a|茎突上|茎状突起上|붓돌기위|sovrastiloideo|suprastyloïdien|supraestiloideo|supraestiloide|trên trâm|सुप्रास्टाइलॉइड
+supracondylar|a|髁上|顆上|관절융기위|sovracondiloideo|supracondylaire|supracondíleo|supracondilar|trên lồi cầu|अधिस्थूलक
+symphysial|a|联合|結合|결합|sinfisario|symphysaire|sinfisario|sinfisial|khớp mu|संधान
+temporal|a|颞|側頭|관자|temporale|temporal|temporal|temporal|thái dương|टेम्पोरल
+thyroid|a|甲|甲状|방패|tiroideo|thyroïdien|tiroideo|tireóideo|giáp|थायरॉइड
+trapezoid|a|斜方|菱形靱帯|마름|trapezoideo|trapézoïde|trapezoideo|trapezoide|thang|ट्रेपेज़ॉइड
+triangular|a|三角|三角|세모|triangolare|triangulaire|triangular|triangular|tam giác|त्रिकोणीय
+trochanteric|a|转子|転子|돌기|trocanterico|trochantérique|trocantérico|trocantérico|mấu chuyển|ट्रोकैंटरिक
+trochlear|a|滑车|滑車|도르래|trocleare|trochléaire|troclear|troclear|ròng rọc|ट्रॉक्लियर
+tympanic|a|鼓|鼓室|고실|timpanico|tympanique|timpánico|timpânico|nhĩ|टिम्पैनिक
+umbilical|a|脐|臍|배꼽|ombelicale|ombilical|umbilical|umbilical|rốn|नाभि
+uncinate|a|钩|鈎状|갈고리|uncinato|unciné|unciforme|uncinado|móc|अंकुशाकार
+urogenital|a|尿生殖|尿生殖|비뇨생식|urogenitale|urogénital|urogenital|urogenital|niệu dục|मूत्रजनन
+vertebral|a|椎|脊柱|척주|vertebrale|vertébral|vertebral|vertebral|đốt sống|कशेरुकीय
+vocal|a|声带|声帯|성대|vocale|vocal|vocal|vocal|thanh âm|स्वर
+xiphoid|a|剑|剣状|칼|xifoideo|xiphoïde|xifoides|xifoide|mũi kiếm|ज़िफ़ॉइड
+zygomatic|a|颧|頬骨|광대|zigomatico|zygomatique|cigomático|zigomático|gò má|ज़ाइगोमैटिक
+zygomaticoalveolar|a|颧牙槽|頬骨歯槽|광대이틀|zigomaticoalveolare|zygomatico-alvéolaire|cigomaticoalveolar|zigomaticoalveolar|gò má huyệt răng|ज़ाइगोमैटिकोएल्वियोलर
+zygomaticofacial|a|颧面|頬骨顔面|광대얼굴|zigomaticofacciale|zygomatico-facial|cigomaticofacial|zigomaticofacial|gò má mặt|ज़ाइगोमैटिकोफेशियल
+trigeminal|a|三叉神经|三叉神経|삼차신경|del trigemino|du trijumeau|del trigémino|do trigêmeo|thần kinh sinh ba|ट्राइजेमिनल
+vermian|a|小脑蚓|虫部|소뇌벌레|del verme|vermien|del vermis|do verme|thùy giun|वर्मियन
+genicular|a|膝|膝|무릎|genicolare|géniculé|genicular|genicular|gối|जानु
+oblique|a|斜|斜|빗|obliquo|oblique|oblicuo|oblíquo|chéo|तिर्यक
+arcuate|a|弓状|弓状|활꼴|arcuato|arqué|arqueado|arqueado|cung|चापाकार
+transverse|a|横|横|가로|trasverso|transverse|transverso|transverso|ngang|अनुप्रस्थ
+intermediate|a|中间|中間|중간|intermedio|intermédiaire|intermedio|intermédio|trung gian|मध्यवर्ती
+quadrate|a|方|方形|네모|quadrato|carré|cuadrado|quadrado|vuông|चतुर्भुज
+lesser supraclavicular|a|锁骨上小|小鎖骨上|작은빗장위|sovraclavicolare minore|supraclaviculaire petit|supraclavicular menor|supraclavicular menor|trên đòn bé|लघु अधिक्लैविकुलर
+supreme nuchal|a|最上项|最上項|맨위목덜미|nucale suprema|nuchal suprême|nucal suprema|nucal suprema|gáy trên cùng|सर्वोच्च नूकल
+superior nuchal|a|上项|上項|위목덜미|nucale superiore|nuchal supérieur|nucal superior|nucal superior|gáy trên|ऊर्ध्व नूकल
+inferior nuchal|a|下项|下項|아래목덜미|nucale inferiore|nuchal inférieur|nucal inferior|nucal inferior|gáy dưới|अधो नूकल

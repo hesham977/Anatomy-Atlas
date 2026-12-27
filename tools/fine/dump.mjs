@@ -1,0 +1,6 @@
+import fs from 'fs'; import zlib from 'zlib'; import {unpack} from '/tmp/meshz.mjs';
+const [,,sub,dst]=process.argv; const R='/home/claude/w/Anatomy-Atlas/'+sub+'/', M=JSON.parse(fs.readFileSync(R+'manifest.json')), out=[];
+const rd=(f)=>fs.existsSync(f)?fs.readFileSync(f):Buffer.concat([0,1,2,3,4,5,6,7].map(k=>f+'.'+k).filter(x=>fs.existsSync(x)).map(x=>fs.readFileSync(x)));
+for (const s of Object.keys(M.systems)) { if (/brain_hra|repro_s|pelvis_mri|neuro$|variants|prostate_hra|pregn/.test(s)) continue; const S=M.systems[s], P=M.parts.filter(p=>p.s===s); const b=zlib.gunzipSync(rd(R+s+'.bin.gz')); let ab=b.buffer.slice(b.byteOffset,b.byteOffset+b.length); if (S.z) ab=unpack(ab,P,S.raw).buf;
+ for (const p of P) { const I=p.i2?new Uint16Array(ab,p.io,p.ic):new Uint32Array(ab,p.io,p.ic), V=new Float32Array(p.vc*3); if(p.q){const Q=new Uint16Array(ab,p.po,p.vc*3); for(let i=0;i<p.vc*3;i++){const d=i%3;V[i]=(p.qb[d]+Q[i]/65535*(p.qb[d+3]-p.qb[d]))*1000;}} else {const Q=new Float32Array(ab,p.po,p.vc*3); for(let i=0;i<p.vc*3;i++)V[i]=Q[i]*1000;} const f=out.length; fs.writeFileSync(`${dst}/${f}.v`,Buffer.from(V.buffer)); fs.writeFileSync(`${dst}/${f}.f`,Buffer.from(Uint32Array.from(I).buffer)); out.push({i:f,id:p.id,n:p.n,s,b:p.b}); } }
+fs.writeFileSync(dst+'/idx.json',JSON.stringify(out)); console.log(sub,out.length);
