@@ -9,6 +9,7 @@ for k,n,v,f,c in D:
 R+=[(k+('' if k=='PVL' else '_R'),n,v,f,c) for k,n,v,f,c in pickle.load(open('ves_out.pkl','rb'))]+[(k+'_L',n,v,f,c) for k,n,v,f,c in pickle.load(open('ves_outL.pkl','rb'))]
 try: R+=pickle.load(open('extra_out.pkl','rb'))
 except FileNotFoundError: pass
+R+=pickle.load(open('extra107.pkl','rb'))
 A=[];C=[];S=[]; oth=[]; no=[]; bs=lambda n:'skel'
 for x in B.X:
     if x['s'] not in('skeletal','muscular','muscular_z','joints_z','arterial_z','arterial'): continue
@@ -34,7 +35,8 @@ for x,a,b in oth:                                      # bones whose points are 
     d,j=T.query(p); ex.append((x['n'],round(float(d.mean()),2))); 
     if d.mean()<1.2: P0,Q0,_=TR['b']; TR['b']=(np.vstack([P0,v]),np.vstack([Q0,p]),None); TR['b']=(*TR['b'][:2],cKDTree(TR['b'][0]))
 print('fitted',len(ex),[e for e in ex if e[1]>.8])
-CFG=lambda k:('a',400,8.) if k[:2]=='IL' else ('x',900,14.) if k[:2]=='SU' else ('x',900,9.) if k[:2]=='MF' else ('b',500,6.)
+_e=[(B.m(a)[0],F.m('H_'+a)[0]) for a in('FJ1375','FJ1379','FJ1324','FJ1328')]; _p,_q=np.vstack([a for a,b in _e]),np.vstack([b for a,b in _e]); print('eyelids',[(len(a),len(b)) for a,b in _e]); TR['e']=(_p,_q,cKDTree(_p))
+CFG=lambda k:('b',500,6.) if k[:2]=='CC' else ('e',400,5.) if k[:2]=='PA' else ('a',400,8.) if k[:2]=='IL' else ('x',900,14.) if k[:2]=='SU' else ('x',900,9.) if k[:2]=='MF' else ('b',500,6.)
 W=[]; bad=[]
 for k,n,v,f,c in R:
     if k=='PVL': continue

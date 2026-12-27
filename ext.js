@@ -6,6 +6,7 @@ const TOPIC = { 'thx.9.1': RAD + 'cxpa', 'thx.9.2': RAD + 'cxlat', 'thx.8': EMB 
 const MICRO = ['lung', 'liver', 'gut', 'nephron', 'snail', 'cochlea'];
 export const topic = (m, l, i) => WEB ? TOPIC[`${m}.${l + 1}.${i + 1}`] || TOPIC[`${m}.${l + 1}`] || null : null;
 export const model = (id) => WEB && MICRO.includes(id) ? HIS + id : null;
+export const histo = (u) => WEB ? HIS.replace('model=', '') + u : null;      // a word of microscopic anatomy: the page of the Histology atlas that explains it
 export const film = (id) => WEB ? RAD + (id === 'cxl' || /lat/.test(id || '') ? 'cxlat' : 'cxpa') : null;
 export const here = (id) => !WEB || (!MICRO.includes(id) && id !== 'ear');      // the drawn ear only where the real one is not shown
 export const go = (u) => { if (!u) return false; location.href = u; return true; };

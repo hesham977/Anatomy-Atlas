@@ -2,7 +2,7 @@
 /* Movements: the bones turn about their joints and the muscles bend with them. Every vertex carries the share that each joint has in it
    (from its distance to the bones on both sides of the joint); the turning itself is done on the graphics card. */
 import * as THREE from 'three';
-import { t, dn } from './i18n.js?v=ui106';
+import { t, dn } from './i18n.js?v=ui107';
 let C, on = false, cur = null, side = 'r', k = 0, play = true, last = 0, phase = 0, U = null, el = null, NERVE = null, only = null, run = 0, hot = null, view = new Set();
 const $ = (s) => document.querySelector(s), D2R = Math.PI / 180, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], neg = (a) => a.map((v) => -v);
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else e.setAttribute(q, a[q]); e.append(...kids); return e; };
@@ -100,7 +100,7 @@ function sortOut() {
   if (info.size) return;
   for (const p of C.parts()) {
     const n = p.n;
-    if (p.s === 'skeletal') { let f = null; for (const l in BONES) for (const [re, q] of BONES[l]) if (!f && re.test(n) && !(l === 'leg' && /finger|thumb|hand/i.test(n)) && !(l === 'arm' && /toe|foot/i.test(n))) f = { limb: l, q }; if (/mandible|^(left|right) lower .*tooth/i.test(n)) f = { limb: 'jaw', q: 1 }; info.set(p.id, f ? { limb: f.limb, sd: f.limb === 'jaw' ? '' : sideOf(p), bone: f.q } : { bone: 0 }); }
+    if (p.s === 'skeletal' || p.s === 'skeletal_d') { let f = null; for (const l in BONES) for (const [re, q] of BONES[l]) if (!f && re.test(n) && !(l === 'leg' && /finger|thumb|hand/i.test(n)) && !(l === 'arm' && /toe|foot/i.test(n))) f = { limb: l, q }; if (/mandible|^(left|right) lower .*tooth/i.test(n)) f = { limb: 'jaw', q: 1 }; info.set(p.id, f ? { limb: f.limb, sd: f.limb === 'jaw' ? '' : sideOf(p), bone: f.q } : { bone: 0 }); }
     else if (/^muscular/.test(p.s)) { if (/bursa|papillary/i.test(n)) continue; const l = JAW.test(n) ? 'jaw' : EYE.test(n) ? 'eye' : ARM.test(n) && !/hallucis|of foot|longus$.*toe/i.test(n) && !/flexor digitorum brevis|digitorum longus/i.test(n) ? 'arm' : LEG.test(n) && !NOTLEG.test(n) ? 'leg' : ''; if (l) info.set(p.id, { limb: l, sd: l === 'jaw' ? '' : sideOf(p) }); }
     else if (p.s === 'sensory' && /cornea|sclera|iris|lens|retina|choroid|pupil|vitreous|ciliary|optic nerve|aqueous/i.test(n) || (p.s === 'nervous' && /optic nerve$/i.test(n))) info.set(p.id, { limb: 'eye', sd: sideOf(p), globe: 1 });
   }
@@ -181,7 +181,7 @@ export function look(m, p) {
 }
 
 /* ------------------------------------------------------------------ panel */
-const LAY = { arm: ['skeletal', 'muscular', 'muscular_z'], leg: ['skeletal', 'muscular', 'muscular_z'], jaw: ['skeletal', 'muscular', 'muscular_z'], eye: ['skeletal', 'muscular', 'sensory'] };
+const LAY = { arm: ['skeletal', 'muscular', 'muscular_z'], leg: ['skeletal', 'muscular', 'muscular_z'], jaw: ['skeletal', 'skeletal_d', 'muscular', 'muscular_z'], eye: ['skeletal', 'muscular', 'sensory'] };
 export function init(ctx) { C = ctx; }
 function build() {
   U = {}; U.g = h('div', { cls: 'moG' }); U.l = h('div', { cls: 'moL' }); U.play = h('button', { type: 'button', cls: 'moP', onclick: () => { play = !play; ui(); } }); U.pos = h('input', { type: 'range', min: 0, max: 1000, 'aria-label': t('mo_pos'), oninput: () => { play = false; const v = +U.pos.value / 1000; if (cur.m.gait) phase = v * 0.9999; else k = cur.m.from ? 1 - v : v; tickMarks(); pose(); ui(); } });

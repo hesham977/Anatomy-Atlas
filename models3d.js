@@ -1,11 +1,11 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui106';
-import { t } from './i18n.js?v=ui106';
-import { MB } from './models-b.js?v=ui106';
-import { here } from './ext.js?v=ui106';
-const VER = 'e6';
+import { bytes } from './net.js?v=ui107';
+import { t } from './i18n.js?v=ui107';
+import { MB } from './models-b.js?v=ui107';
+import { here } from './ext.js?v=ui107';
+const VER = 'e7';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
   tooth: { key: 'm_tooth', note: 'Lower molar in its socket, cut lengthwise through the mesial and distal roots. The periodontal ligament, the cement and the vessels are drawn thicker than they are.', views: { v_front: [0, 4, 52, 0, -6, 0], v_angle: [28, 18, 56, 0, -6, 0], v_top: [15, 62, 48, 0, -3, -2], v_back: [180, 8, 58, 0, -6, 0] }, parts: {
@@ -20,7 +20,7 @@ const M = {
 Object.assign(M, MB);
 const cache = {};
 async function load(id) {
-  const raw = await bytes(`data-les/model-${id}.bin.gz?v=${VER}`), u = raw[0] === 0x1f && raw[1] === 0x8b ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : raw;
+  const raw = await bytes(`data-les/model-${M[id].file || id}.bin.gz?v=${VER}`), u = raw[0] === 0x1f && raw[1] === 0x8b ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : raw;
   const hl = u[0] | u[1] << 8 | u[2] << 16 | u[3] << 24, H = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + hl))), n = H.nv; let o = 4 + hl;
   const chan = () => { const lo = u.subarray(o, o + n * 3), hi = u.subarray(o + n * 3, o + n * 6); o += n * 6; const a = new Int32Array(n * 3); for (let d = 0; d < 3; d++) { let v = 0; for (let i = 0; i < n; i++) { const z = lo[d * n + i] | hi[d * n + i] << 8; v += (z >>> 1) ^ -(z & 1); a[i * 3 + d] = v; } } return a; };
   const Q = chan(), N = chan(), D = M[id], root = new THREE.Group(), mats = {}, parts = []; let b = 0;
@@ -35,7 +35,7 @@ async function load(id) {
   
   const out = { title: '', note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui106')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui107')).addCut(out, rgb); }
   return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });

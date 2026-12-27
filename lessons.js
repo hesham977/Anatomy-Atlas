@@ -1,9 +1,9 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui106';
-import * as nm from './namemode.js?v=ui106';
-import * as ext from './ext.js?v=ui106';
+import { t } from './i18n.js?v=ui107';
+import * as nm from './namemode.js?v=ui107';
+import * as ext from './ext.js?v=ui107';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -12,7 +12,7 @@ export const active = () => !!cur;
 export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
 const GREAT = /(?:aorta|pulmonary trunk|pulmonary artery|brachiocephalic trunk)$/i;   // the great arteries of the female body are kept with her heart
-const S2 = { B: ['skeletal', 'skeletal_h'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h', 'arterial_z', 'arterial_d'], V: ['venous', 'venous_h', 'venous_z', 'venous_d'], N: ['nerves_z'], J: ['joints_z', 'joints_d'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z', 'fascia_d'], T: ['attach_z'],
+const S2 = { B: ['skeletal', 'skeletal_h', 'skeletal_d'], M: ['muscular', 'muscular_h', 'muscular_z'], A: ['arterial', 'arterial_h', 'arterial_z', 'arterial_d'], V: ['venous', 'venous_h', 'venous_z', 'venous_d'], N: ['nerves_z'], J: ['joints_z', 'joints_d'], K: ['connective', 'connective_h'], L: ['nodes_z', 'lymphatic'], F: ['fascia_z', 'fascia_d'], T: ['attach_z'],
   H: ['cardiac'], R: ['respiratory'], D: ['digestive'], U: ['urinary'], G: ['reproductive'], E: ['endocrine', 'endocrine_z'], O: ['organs_z'], C: ['cord'], X: ['sensory'], S: ['integumentary'], W: ['nervous'], Q: ['brain_hra'], P: ['repro_s', 'prostate_hra'], Z: ['neuro'], Y: ['variants_z'] };
 const BONE = ['#7db7ea', '#8ed49b', '#f3c553', '#ee8d7c', '#b99fe6', '#5fcfc6', '#f4a55f', '#e085a8', '#a9cb5f', '#7297e0', '#d9b38c', '#76c7a0'];
 const FLESH = ['#dd5349', '#ee9a3d', '#4aa3e2', '#58bb77', '#a877d8', '#e6bf3a', '#df6fa4', '#3cb7ae', '#a98060', '#7f8fe8', '#b9cf4c', '#c24a63', '#5fb0c4', '#d98a6a'];
@@ -42,7 +42,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui106`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui107`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */

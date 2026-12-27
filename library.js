@@ -1,13 +1,14 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui106';
-import { MODELS } from './models3d.js?v=ui106';
-import { FILMS } from './xray.js?v=ui106';
-import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui106';
-import { ALT } from './altnames.js?v=ui106';
-import { BONES, plateOf } from './attach.js?v=ui106';
-import { here, model, WEB } from './ext.js?v=ui106';
+import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui107';
+import { MODELS } from './models3d.js?v=ui107';
+import { FILMS } from './xray.js?v=ui107';
+import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui107';
+import { ALT } from './altnames.js?v=ui107';
+import { BONES, plateOf } from './attach.js?v=ui107';
+import { here, model, histo, go, WEB } from './ext.js?v=ui107';
+import { HISTO } from './histowords.js?v=ui107';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, LAT = {}, back = [];
 export function init(ctx) { C = ctx; }
@@ -18,7 +19,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // one key for the same structure under slightly different names
 const ORDN = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const keyOf = (n) => bare(n).toLowerCase().replace(/^(cervical|thoracic|lumbar) vertebra [ctl]?(\d+)$/, (m, a, b) => `${ORDN[b]} ${a} vertebra`).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, ' ').replace(/oesoph/g, 'esoph').replace(/coeliac/g, 'celiac').replace(/caec/g, 'cec').replace(/haem/g, 'hem').replace(/peroneal/g, 'fibular').replace(/\bmuscles?\b|\bthe\b|\bbones?\b/g, ' ').replace(/\b(1st|2nd|3rd|4th|5th)\b/g, (x) => ({ '1st': 'first', '2nd': 'second', '3rd': 'third', '4th': 'fourth', '5th': 'fifth' }[x])).replace(/[^a-z0-9]+/g, ' ').replace(/\b(\w{4,})s\b/g, '$1').trim();
-const GROUP = { skeletal: 'bones', connective: 'joints', joints_z: 'joints', muscular: 'muscles', muscular_z: 'muscles', attach_z: '', fascia_z: 'fascia', fascia_d: 'fascia', joints_d: 'joints', arterial_d: 'arteries', venous_d: 'veins', skeletal_h: 'bones', connective_h: 'joints', muscular_h: 'muscles', arterial_h: 'arteries', venous_h: 'veins', arterial: 'arteries', arterial_z: 'arteries', venous: 'veins', venous_z: 'veins', nervous: 'nerves', nerves_z: 'nerves', cord: 'brain', brain_hra: 'brain', neuro: 'brain', cardiac: 'heart', respiratory: 'resp', digestive: 'dig', urinary: 'uro', reproductive: 'uro', repro_s: 'uro', prostate_hra: 'uro', endocrine: 'endo', endocrine_z: 'endo', lymphatic: 'lymph', nodes_z: 'lymph', sensory: 'sense', organs_z: 'organs', integumentary: 'skin', variants_z: 'variants' };
+const GROUP = { skeletal: 'bones', skeletal_d: 'bones', connective: 'joints', joints_z: 'joints', muscular: 'muscles', muscular_z: 'muscles', attach_z: '', fascia_z: 'fascia', fascia_d: 'fascia', joints_d: 'joints', arterial_d: 'arteries', venous_d: 'veins', skeletal_h: 'bones', connective_h: 'joints', muscular_h: 'muscles', arterial_h: 'arteries', venous_h: 'veins', arterial: 'arteries', arterial_z: 'arteries', venous: 'veins', venous_z: 'veins', nervous: 'nerves', nerves_z: 'nerves', cord: 'brain', brain_hra: 'brain', neuro: 'brain', cardiac: 'heart', respiratory: 'resp', digestive: 'dig', urinary: 'uro', reproductive: 'uro', repro_s: 'uro', prostate_hra: 'uro', endocrine: 'endo', endocrine_z: 'endo', lymphatic: 'lymph', nodes_z: 'lymph', sensory: 'sense', organs_z: 'organs', integumentary: 'skin', variants_z: 'variants' };
 // the page with the muscle attachments of a bone
 const BN = [[/^(occipital|frontal|sphenoid|parietal|temporal|zygomatic|nasal) bone$|^(maxilla|skull)$/, 'skull'], [/^mandible$/, 'mandible'], [/^hyoid bone$/, 'hyoid'], [/^atlas$/, 'atlas'], [/^axis$/, 'axis'], [/(third|fourth|fifth|sixth|seventh) cervical vertebra/, 'cerv'], [/^\w+ thoracic vertebra$/, 'thor'], [/^\w+ lumbar vertebra$/, 'lumb'], [/^sacrum/, 'sacrum'], [/^(body of sternum|manubrium of sternum|xiphoid process|sternum)$/, 'sternum'], [/^\w+ rib$/, 'ribs'], [/^clavicle$/, 'clavicle'], [/^scapula$/, 'scapula'], [/^humerus$/, 'humerus'], [/^(radius|ulna)$/, 'forearm'], [/^(scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate|\w+ metacarpal bone)$|phalanx.*(finger|thumb)/, 'hand'], [/^hip bone$/, 'hip'], [/^femur$/, 'femur'], [/^(tibia|fibula|patella)$/, 'leg'], [/^(calcaneus|talus|cuboid bone|navicular bone.*|\w+ cuneiform bone|\w+ metatarsal bone)$|phalanx.*toe/, 'foot']];
 const boneOf = (n) => BN.find(([r]) => r.test(n.toLowerCase()))?.[1];
@@ -39,6 +40,8 @@ async function data() {
   for (const [I, s] of [[sm, 'm'], [sf, 'f']]) if (I) for (const x of I.labels) if (x) { const e = put(x.n, 'organs'); if (e) (e.sec[s] ||= []).push({ n: x.n, r: x.r, P: I.planes }); }
   for (const n of REGIONS) { const e = put(n, 'skin'); if (e) e.rgn = true; }
   for (const id in MODELS) if (here(id) || model(id)) for (const p in MODELS[id].parts) { const q = MODELS[id].parts[p], e = put(q[0], 'micro'); if (e) { e.mod.push({ id, part: p }); e.d ||= q[2]; } }
+  // words of microscopic anatomy: their place is in the Histology atlas
+  for (const w of HISTO) for (const n of w.n) { const e = put(n, 'micro'); if (e) { (e.his ||= []).push(w.u); e.alt = `${e.alt || ''} ${w.o}`; } }
   for (const id in FILMS) for (const p in FILMS[id].parts) { const q = FILMS[id].parts[p], k = keyOf(q[0]), e = E.get(k) || put(q[0], 'organs'); if (e) (e.xr ||= []).push(id); }
   // skin areas of the roots and of the nerves, the drawn sections of the cord and brain stem, and the other drawings
   for (const [k, n, r, d] of ROOTS) { const e = put(`Dermatome ${k}`, 'skin'); if (!e) continue; e.skin = 0; e.nn = () => `${t('derm')} · ${n}`; e.d = [d, r && r + '.'].filter(Boolean).join(' '); e.alt = `${k} dermatome cutaneous territory` + (/^V/.test(k) ? ` of the ${{ V1: 'ophthalmic', V2: 'maxillary', V3: 'mandibular' }[k]} nerve sensory` : /^S[45]/.test(k) ? ' s4-s5' : ''); }
@@ -50,7 +53,7 @@ async function data() {
   GAL.forEach((x, i) => { for (const l of x.l) { const n = l.replace(/\s*\([^)]*(?:cut|reflected|section|divid|open|contin|elevat|pointer|indicat|approx|remov|displac|retract|expos|seen|view)[^)]*\)/gi, '').replace(/^\((\w+)\)\s*/, '$1 '); if (n.length > 80 || !/[a-z]{3}/i.test(n)) continue; const k = keyOf(n), mk = marksBy.get(k), hits = E.has(k) ? [E.get(k)] : mk && mk.length < 4 ? mk : [put(n, 'photo')]; for (const e of hits) if (e && e.ph.at(-1) !== i) { e.ph.push(i); e.rg ||= x.r[0]; } } });
   const by = new Map(); for (const e of E.values()) for (const k of [e.n, ...(e.of ? [`${e.n}@${e.of}`] : [])]) { const q = plain(k); (by.get(q) || by.set(q, []).get(q)).push(e); }
   for (const l of ALT.split('\n')) { const i = l.indexOf(' = '); if (i < 0) continue; const T = by.get(plain(l.slice(0, i).trim())); if (!T) continue; for (const e of T) e.alt = `${e.alt || ''} ${l.slice(i + 3)}`; }
-  L = [...E.values()]; for (const e of L) { e.s = [e.n, e.of || '', nameOf(e), e.m[0]?.a || '', latinOf(e.m[0]?.n || e.n) || '', e.alt || '', also(e)].join(' '); e.s = plain(e.s); e.c = (e.m.length ? 1 : 0) + (e.f.length ? 1 : 0) + e.marks.length + (e.sec.m ? 1 : 0) + (e.sec.f ? 1 : 0) + e.ph.length + e.mod.length + (e.xr?.length || 0) + (e.rgn ? 1 : 0) + (e.skin != null ? 2 : 0) + (e.dia?.length || 0) + (e.cord?.length || 0); }
+  L = [...E.values()]; for (const e of L) { e.s = [e.n, e.of || '', nameOf(e), e.m[0]?.a || '', latinOf(e.m[0]?.n || e.n) || '', e.alt || '', also(e)].join(' '); e.s = plain(e.s); e.c = (e.m.length ? 1 : 0) + (e.f.length ? 1 : 0) + e.marks.length + (e.sec.m ? 1 : 0) + (e.sec.f ? 1 : 0) + e.ph.length + e.mod.length + (e.xr?.length || 0) + (e.rgn ? 1 : 0) + (e.skin != null ? 2 : 0) + (e.dia?.length || 0) + (e.cord?.length || 0) + (e.his?.length || 0); }
   L.byKey = new Map(L.map((e) => [e.k, e])); L.sort((a, b) => /^[a-z]/i.test(b.n) - /^[a-z]/i.test(a.n) || a.n.localeCompare(b.n, 'en', { numeric: true }));
 }
 // other names that readers type: vertebrae by number, fingers and toes, the Latin genitives of the back muscles, older English names
@@ -64,7 +67,7 @@ const segS = { apical: 1, 'apicoposterior': '1+2', posterior: 2, anterior: 3, la
 SAY.push([/^(apical|apicoposterior|(?:superior|inferior) lingular|(?:medial|anteromedial|anterior|lateral|posterior) basal|posterior|anterior|lateral|medial|superior) (bronchopulmonary segment|segmental bronch|bronchus)/, (m) => { const n = segS[m[1]]; return n ? (m[2][0] === 'b' && m[2] !== 'bronchus' ? `s${n} segment of left lung of right lung of middle lobe` : `b${n} of left lung of right lung of the middle lobe`) : ''; }],
   [/^(\w+) costal cartilage/, (m) => `costal cartilage of ${m[1]} rib`], [/^body of (rib|phalanx|metacarpal|metatarsal)/, () => 'shaft'], [/growth plate|epiphysial line/, () => 'epiphyseal growth plate physis']);
 const also = (e) => { const n = `${e.n} ${e.of || ''}`.toLowerCase(), o = []; for (const [r, f] of SAY) { const m = r.exec(e.n.toLowerCase()) || r.exec((e.of || '').toLowerCase()) || (r.source[0] !== '^' && r.exec(n)); if (m) o.push(f(m)); } return o.join(' '); };
-const VIEWS = { d3: (e) => e.m.length || e.f.length || e.marks.length, sec: (e) => e.sec.m || e.sec.f, ph: (e) => e.ph.length, mod: (e) => e.mod.length, xr: (e) => e.xr };
+const VIEWS = { d3: (e) => e.m.length || e.f.length || e.marks.length, sec: (e) => e.sec.m || e.sec.f, ph: (e) => e.ph.length, mod: (e) => e.mod.length || e.his, xr: (e) => e.xr };
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[·’'"“”;:]/g, ' ').replace(/[–—]/g, '-').replace(/\b(\d+)(?:st|nd|rd|th)\b/g, (m, n) => NUM[+n] || m);
 const words = (s) => plain(s).trim().split(/\s+/).filter(Boolean);
 // little words are left out and plurals cut back, so "lumbar arteries" also finds "Lumbar artery"
@@ -74,8 +77,11 @@ const query = (q) => { const W = words(q.replace(/[(),]/g, ' ')), K = W.filter((
 const LOOSE = [(q) => q, (q) => q.replace(/\([^)]*\)/g, ' '), (q) => q.replace(/\([^)]*\)/g, ' ').replace(/\b(right|left)\b/gi, ' '), (q) => q.replace(/\([^)]*\)/g, ' ').replace(/\b(right|left|muscles?|bones?|parts?|regions?|section|general|near|with|on)\b/gi, ' ')];
 const hits = (W) => L.filter((e) => (!F.g || e.g === F.g) && (!F.v || VIEWS[F.v](e)) && W.every((w) => e.s.includes(w)));
 const find = (q) => { let r = q.trim() ? [] : hits([]), was = ''; for (const f of LOOSE) { const z = f(q).trim(); if (!z || z === was) continue; was = z; r = hits(query(z)); if (r.length) break; } return r; };
+// a word whose only place is in the Histology atlas opens that atlas at once
+const away = (e) => { const H = e.his || [], P = e.mod.filter((m) => model(m.id)); return WEB && (H.length || P.length) && e.c === H.length + P.length ? H[0] ? histo(H[0]) : `${model(P[0].id)}.${P[0].part}` : null; };
+const tap = (e) => { const u = away(e); if (u) { history.replaceState(null, '', '#library=' + encodeURIComponent(e.k)); go(u); } else pick(e); };
 function filter() { const W = query(F.q); list = find(F.q); if (W.length) { const q = words(F.q).join(' '); list.sort((a, b) => (a.s.startsWith(q) ? 0 : 1) - (b.s.startsWith(q) ? 0 : 1) || b.c - a.c); } shown = 0; U.list.replaceChildren(); U.list.scrollTop = 0; U.n.textContent = t('lib_n', list.length.toLocaleString('en')); more(); }
-function more() { for (const e of list.slice(shown, shown + 80)) U.list.append(h('button', { type: 'button', cls: e === cur ? 'on' : '', 'data-k': e.k, onclick: () => pick(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', {}, h('b', { dir: 'auto' }, nameOf(e)), h('small', { dir: 'auto' }, e.of ? dn(e.of) : t('lg_' + e.g))), h('em', {}, String(e.c)))); shown = Math.min(list.length, shown + 80); }
+function more() { for (const e of list.slice(shown, shown + 80)) U.list.append(h('button', { type: 'button', cls: e === cur ? 'on' : '', 'data-k': e.k, onclick: () => tap(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', {}, h('b', { dir: 'auto' }, nameOf(e)), h('small', { dir: 'auto' }, e.of ? dn(e.of) : away(e) ? t('histo') + ' ↗' : t('lg_' + e.g))), h('em', {}, String(e.c)))); shown = Math.min(list.length, shown + 80); }
 export async function open(q = '') {
   if (!el) build(); el.hidden = false; document.body.classList.add('lib'); history.replaceState(null, '', '#library' + (q ? '=' + encodeURIComponent(q) : ''));
   if (!L) { U.n.textContent = t('loading'); wait ||= data().catch((e) => { wait = null; throw e; }); await wait; }
@@ -92,7 +98,7 @@ function build() {
   addEventListener('keydown', (e) => { if (el && !el.hidden && e.key === 'Escape') { e.stopImmediatePropagation(); if (el.classList.contains('one')) el.classList.remove('one'); else close(); } }, true);
 }
 const chip = (txt, fn, sub) => h('button', { type: 'button', cls: 'libC', onclick: () => { close(); Promise.resolve(fn()).catch(C.error); } }, txt, sub ? h('small', {}, sub) : null);
-const link = (e) => h('button', { type: 'button', cls: 'libR', onclick: () => pick(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', { dir: 'auto' }, nameOf(e)));
+const link = (e) => h('button', { type: 'button', cls: 'libR', onclick: () => tap(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', { dir: 'auto' }, nameOf(e)));
 const planeKey = (I, x, pl) => { const r = x.r[pl]; if (!r) return null; const n = I[pl].n; return n[Math.round((r[0] + r[1]) / 2)]; };
 function musFacts(e) { const n = e.n.toLowerCase(); for (const k of [n, n.replace(/^.*? (?:head|part|belly) of /, ''), n.replace(/^(first|second|third|fourth) /, '')]) if (MUS[k]) return MUS[k]; return null; }
 function pick(e, quiet) {
@@ -101,7 +107,8 @@ function pick(e, quiet) {
   for (const [q, s] of [['m', 'male'], ['f', 'female']]) { const S = sides(e[q]); for (const k of ['r', 'l', 'x']) if (S[k]) acts.push(chip(`3D · ${t(s)}`, () => s === sx ? C.show(C.parts().find((p) => p.id === S[k].id) || S[k]) : C.showBody(s, S[k].n), k === 'x' ? '' : t(k === 'r' ? 'right_side' : 'left_side'))); }
   { const did = new Set(); for (const m of e.marks) { const k = m.s + m.b.n; if (did.has(k)) continue; did.add(k); acts.push(chip(`3D · ${t(m.s === 'm' ? 'male' : 'female')}`, async () => { await C.showBody(m.s === 'm' ? 'male' : 'female', m.b.n); await C.mark(m.t); }, dn(m.b.n))); } }
   for (const s of ['m', 'f']) if (e.sec[s]) for (const x of e.sec[s].slice(0, 2)) { const n = planeKey(x.P, x, 'a'); if (n) acts.push(chip(`${t('sec')} · ${t(s === 'm' ? 'male' : 'female')}`, () => C.section(`#section=${s}.a.${n}`), /\b(left|right)\b/i.test(x.n) ? t(/\bleft\b/i.test(x.n) ? 'left_side' : 'right_side') : '')); }
-  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(`${model(id) ? t('histo') + ' ↗' : t('models')}`, () => C.stage('#model=' + id), t(MODELS[id].key)));
+  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(`${model(id) ? t('histo') + ' ↗' : t('models')}`, () => model(id) ? go(`${model(id)}.${e.mod.find((m) => m.id === id).part}`) : C.stage('#model=' + id), t(MODELS[id].key)));
+  if (WEB) for (const u of e.his || []) acts.push(chip(t('histo') + ' ↗', () => go(histo(u)), t(/^model/.test(u) ? 'models' : 'lectures')));
   if (e.skin != null) for (const [q, s] of [['m', 'male'], ['f', 'female']]) acts.push(chip(`${t(e.skin ? 'cutn' : 'derm')} · ${t(s)}`, () => C.stage(`#skin=${q}${e.skin}`)));
   for (const f of e.dia || []) acts.push(chip(f.title, () => C.dia(f.id), f.cat));
   for (const f of e.cord || []) acts.push(chip(f.title, () => C.cord(f.id), 'Spinal cord'));

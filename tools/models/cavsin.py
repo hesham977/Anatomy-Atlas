@@ -42,5 +42,42 @@ for ph in (0,2.1,4.2):
 D=lambda f,n: g.mesh(f,n)
 parts=[('sph',D(bone,90000),(9.0,-8.3,0)),('air',D(muc,26000),(2.9,-7.7,0)),('ant_',D(ant,20000),(1.6,1.1,0)),('post_',D(post,9000),(0,1.6,-4.4)),('stalk',stalk,(0,4.2,-3.4)),('dia',D(dia,12000),(-2.4,2.8,0)),('blood',D(blood,110000),(5.35,.9,0)),('wall',D(wall,30000),(4.6,-2.0,0)),('dura',D(outer,22000),(9.5,-2.1,0)),
  ('ica',art,(-5.75,1.0,5.7)),('sym',join(sym),(-6.6,-.1,3.6)),('n3',nv(n3,f3,.5),(7.85,1.95,.1)),('n4',nv(n4,f4,.26),(8.8,.75,.1)),('v1',nv(v1,f1,.5),(9.05,-.95,.1)),('v2',nv(v2,f2,.63),(8.85,-3.7,.1)),('n6',nv(n6,f6,.34),(7.8,-2.35,.1)),('gang',join(gang),(-9.95,-3.2,-6.3)),('v3',v3,(-9.9,-9.6,-6)),('chi',chi,(-1.6,5.5,1.6)),('sov',sov,(-6.5,3.3,7.8)),('ics',ics,(0,-1.75,.25)),('sps',sps,(-10.6,1.5,-10.4)),('ips',ips,(-4.7,-6.5,-11.2))]
+# branches of the cavernous part of the internal carotid artery, dural folds and rings (both sides behind the cut; the front part on the right side of the body only)
+def pair(P,r,n=16,k=7): return join([tube(mx(P,q),r,n,k) for q in (1,-1)])
+M0=(6.45,-3.45,-7.75); M1=(6.15,-2.75,-8.75)                                                     # the first bend of the artery; the trunk leaves its convex back
+mht=pair([M0,(6.3,-3.0,-8.3),M1],[.42,.38,.34],10,9)
+tent=pair([M1,(6.9,-1.6,-9.5),(8.4,-.2,-10.3),(10.6,.65,-11.6),(13.0,.9,-13.0)],[.26,.22,.2,.17,.13],26)
+dmen=pair([M1,(5.0,-3.2,-9.9),(3.6,-4.6,-10.4),(2.3,-6.4,-10.7),(1.2,-8.6,-11.1)],[.26,.22,.2,.16,.1],26)
+ihy=pair([M1,(5.3,-1.5,-8.3),(4.2,-.4,-7.2),(2.9,.2,-6.35),(1.7,.5,-5.75)],[.26,.23,.2,.17,.12],24)
+L0=(7.25,-1.45,-3.9); L1=(8.0,-1.55,-3.75); L2=(8.45,-1.95,-3.6)                                  # lateral side of the horizontal part; the trunk crosses above VI
+ilt=pair([L0,L1,L2],[.36,.33,.28],12,9)
+ils=pair([L1,(8.35,-.4,-4.0),(8.45,.9,-4.4),(8.0,2.2,-4.8)],[.2,.17,.14,.1],18)
+ilam=join([tube(mx([L2,(8.6,-1.7,-1.6),(8.5,-1.5,.0)],1),[.2,.17,.15],14,7),tube(mx([L2,(8.6,-1.7,-1.6),(8.5,-1.5,1.4),(8.1,-.7,5),(7.8,.2,9)],-1),[.2,.18,.16,.14,.1],26,7)])
+ilal=join([tube(mx([L2,(8.75,-2.7,-2.0),(8.75,-2.95,.0)],1),[.2,.17,.15],14,7),tube(mx([L2,(8.75,-2.7,-2.0),(8.75,-2.95,1.2),(8.6,-3.35,5),(8.1,-3.5,9.6)],-1),[.2,.18,.16,.14,.1],26,7)])
+ilp=pair([L2,(9.0,-3.0,-4.9),(9.35,-4.6,-6.0),(9.35,-6.8,-6.0),(9.35,-9.6,-5.8)],[.22,.19,.17,.14,.1],26)
+cap=pair([(4.85,-1.75,-3.2),(4.35,-1.75,-3.25),(2.9,-1.95,-3.4),(1.3,-2.05,-3.5)],[.2,.17,.14,.09],18)
+oph=tube(mx([(5.0,3.85,2.9),(5.2,3.75,4.6),(5.75,3.3,7.4),(6.0,3.05,11)],-1),[.62,.58,.55,.52],22,10)
+sha=tube(mx([(4.9,4.4,1.5),(3.9,4.75,-.2),(2.3,4.75,-2.0),(.75,4.35,-3.3)],-1),[.24,.2,.17,.12],20,7)
+def ring(c,n,R,r):
+    m=trimesh.creation.torus(R,r,48,12); m.apply_transform(trimesh.geometry.align_vectors([0,0,1],np.array(n,float)/np.linalg.norm(n))); m.apply_translation(c); return m
+cf=CubicSpline(np.arange(len(ICF)),A(mx(ICF,-1)))                                                 # the clinoid part lies between the two rings
+dr=ring(cf(3.25),cf(3.25,1),1.52,.2); pr=ring(cf(2.0),cf(2.0,1),1.5,.17)
+PX=(9.3,.75,-10.6)                                                                                # tip of the petrous part
+apf=join([tube(mx([PX,(9.15,1.9,-6.6),(8.75,2.9,-2.6),(8.55,3.25,-.05)],1),[.34,.27,.25,.25],20,8),tube(mx([PX,(9.15,1.9,-6.6),(8.75,2.9,-2.6),(8.1,3.7,1.2),(7.5,4.25,3.4)],-1),[.34,.27,.25,.27,.36],28,8)])
+ppf=pair([PX,(7.4,1.55,-10.0),(5.7,2.15,-9.45),(4.3,2.75,-9.0)],[.34,.26,.25,.32],18,8)
+psl=pair([(8.7,-1.0,-10.5),(6.6,-1.1,-10.15),(4.6,-.55,-9.75)],[.24,.2,.24],14,8)
+spar=tube(mx([(7.6,1.0,2.4),(9.2,2.6,3.6),(11.4,4.0,4.8),(14.2,4.9,5.6)],-1),[.62,.5,.45,.4],20,9)
+def cut_wall():
+    m=D(wall,34000); c=m.triangles_center; X,Y=np.abs(c[:,0]),c[:,1]; roof=(Y>1.75)&(X<8.75)&(X>4.2)&(Y>2.0-.0*(X)); med=(X<5.75)&~roof&(Y>-4.6); med|=(X<4.6)&(Y<2.3); roof&=~med
+    k=np.where(med,1,np.where(roof,2,0)); return [m.submesh([np.where(k==i)[0]],append=True) for i in range(3)]
+wl,wm,wr=cut_wall()
+def sheet(P,z0):                                                                                  # thin plate with the outline of the sinus: its hind wall
+    from shapely.geometry import Polygon
+    m=trimesh.creation.extrude_polygon(Polygon(P).buffer(.12),.22); m.apply_translation((0,0,z0-.22)); n=m.copy(); n.apply_scale([-1,1,1]); return join([m,n])
+wp=sheet(out,-9.25)
+q=lambda x: A(x).tolist()
+parts=[p for p in parts if p[0]!='wall']; k=[p[0] for p in parts].index('dura')
+parts[k:k]=[('wall',wl,(9.05,-3.0,0)),('wallm',wm,(4.5,-1.6,0)),('wallr',wr,(6.3,2.95,0)),('wallp',wp,[(-7.4,-4.0,-9.5,0,0,-1),(7.4,-4.0,-9.5,0,0,-1)])]
+parts+=[('mht',mht,[(-6.3,-3.0,-8.4),(6.3,-3.0,-8.4)]),('tent',tent,[(-9.4,.3,-10.9),(9.4,.3,-10.9)]),('dmen',dmen,[(-2.9,-5.4,-10.6),(2.9,-5.4,-10.6)]),('ihy',ihy,[(-4.2,-.4,-7.2),(4.2,-.4,-7.2)]),('ilt',ilt,[(-8.1,-1.6,-3.7),(8.1,-1.6,-3.7)]),('ils',ils,[(-8.45,.9,-4.4),(8.45,.9,-4.4)]),('ilam',ilam,(-8.1,-.7,5)),('ilal',ilal,(-8.6,-3.35,5)),('ilp',ilp,[(-9.35,-7.4,-6.0),(9.35,-7.4,-6.0)]),('cap',cap,[(-3.2,-1.95,-3.4),(3.2,-1.95,-3.4)]),('oph',oph,(-5.85,3.2,8.4)),('sha',sha,(-3.2,4.75,-1.0)),('dr',dr,q(cf(3.25)+A([-1.2,.6,.9]))),('pr',pr,q(cf(2.0)+A([-1.3,0,.9]))),('apf',apf,(-8.4,3.3,0)),('ppf',ppf,[(-5.9,2.1,-9.5),(5.9,2.1,-9.5)]),('psl',psl,[(-6.6,-1.1,-10.2),(6.6,-1.1,-10.2)]),('spar',spar,(-11.4,4.0,4.9))]
 print('empty:',[i for i,m,_ in parts if m is None])
 if __name__=='__main__': pack('cavsin',parts); [print(i,len(m.faces),m.bounds.round(1).tolist()) for i,m,_ in parts]

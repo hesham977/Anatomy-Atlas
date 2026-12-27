@@ -2,7 +2,7 @@
 /* Body in cubes: the photographs of the real sections put together again as blocks that can be dug, cut and peeled. Data: data-sec/cubes (tools/cubes). */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { t, dn } from './i18n.js?v=ui106';
+import { t, dn } from './i18n.js?v=ui107';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 const REG = [['whole', 'r_whole'], ['head', 'gr_head'], ['thorax', 'gr_thorax'], ['abdomen', 'gr_abdomen'], ['pelvis', 'gr_pelvis'], ['knees', 'cu_knees']], GR = ['skin', 'other', 'muscles', 'bones', 'organs', 'vessels', 'nerves'], CH = 24, VER = 'c2';
 let C, el = null, U = {}, R, scene, cam, ctl, V = null, reg = 'whole', sex = 'm', raf = 0, dirty = true, tool = 'look', step = 1, layer = new Set(GR), solo = 0, cut = [0, 1, 0, 1, 0, 1], job = 0, tour = 0, hot = 0, down = null, last = 0, undo = [];
