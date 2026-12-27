@@ -185,7 +185,22 @@
 "Oblique fissure": "Fissura obliqua",
 "Body of a thoracic vertebra": "Corpus vertebrae thoracicae",
 "Intervertebral foramen": "Foramen intervertebrale",
-"Posterior part of the ribs": "Pars posterior costarum"
+"Posterior part of the ribs": "Pars posterior costarum",
+"External acoustic meatus": "Meatus acusticus externus",
+"Tympanic cavity": "Cavitas tympani",
+"Mastoid antrum and aditus": "Antrum mastoideum et aditus",
+"Air cells of the temporal bone": "Cellulae pneumaticae ossis temporalis",
+"Vestibule": "Vestibulum",
+"Anterior semicircular canal": "Canalis semicircularis anterior",
+"Posterior semicircular canal": "Canalis semicircularis posterior",
+"Lateral semicircular canal": "Canalis semicircularis lateralis",
+"Common bony limb": "Crus osseum commune",
+"Scala vestibuli of the cochlea": "Scala vestibuli",
+"Scala tympani of the cochlea": "Scala tympani",
+"Vestibulocochlear nerve": "Nervus vestibulocochlearis",
+"Facial nerve": "Nervus facialis",
+"Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
+"Temporal bone": "Os temporale"
 },
 "de": {
 "Fibrous capsule of kidney": "Capsula fibrosa renis",
@@ -373,7 +388,22 @@
 "Oblique fissure": "Fissura obliqua",
 "Body of a thoracic vertebra": "Corpus vertebrae thoracicae",
 "Intervertebral foramen": "Foramen intervertebrale",
-"Posterior part of the ribs": "Pars posterior costarum"
+"Posterior part of the ribs": "Pars posterior costarum",
+"External acoustic meatus": "Meatus acusticus externus",
+"Tympanic cavity": "Paukenhöhle",
+"Mastoid antrum and aditus": "Antrum mastoideum et aditus",
+"Air cells of the temporal bone": "Cellulae pneumaticae ossis temporalis",
+"Vestibule": "Vestibulum",
+"Anterior semicircular canal": "Canalis semicircularis anterior",
+"Posterior semicircular canal": "Canalis semicircularis posterior",
+"Lateral semicircular canal": "Canalis semicircularis lateralis",
+"Common bony limb": "Crus osseum commune",
+"Scala vestibuli of the cochlea": "Scala vestibuli",
+"Scala tympani of the cochlea": "Scala tympani",
+"Vestibulocochlear nerve": "Nervus vestibulocochlearis",
+"Facial nerve": "Nervus facialis",
+"Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
+"Temporal bone": "Schläfenbein"
 },
 "tr": {
 "Fibrous capsule of kidney": "Capsula fibrosa renis",
@@ -561,7 +591,22 @@
 "Oblique fissure": "Fissura obliqua",
 "Body of a thoracic vertebra": "Corpus vertebrae thoracicae",
 "Intervertebral foramen": "Foramen intervertebrale",
-"Posterior part of the ribs": "Pars posterior costarum"
+"Posterior part of the ribs": "Pars posterior costarum",
+"External acoustic meatus": "Meatus acusticus externus",
+"Tympanic cavity": "Cavitas tympani",
+"Mastoid antrum and aditus": "Antrum mastoideum et aditus",
+"Air cells of the temporal bone": "Cellulae pneumaticae ossis temporalis",
+"Vestibule": "Vestibulum",
+"Anterior semicircular canal": "Canalis semicircularis anterior",
+"Posterior semicircular canal": "Canalis semicircularis posterior",
+"Lateral semicircular canal": "Canalis semicircularis lateralis",
+"Common bony limb": "Crus osseum commune",
+"Scala vestibuli of the cochlea": "Scala vestibuli",
+"Scala tympani of the cochlea": "Scala tympani",
+"Vestibulocochlear nerve": "Vestibulokohlear sinir",
+"Facial nerve": "Fasiyal sinir",
+"Dura mater and sigmoid sinus": "Dura mater et sinus sigmoideus",
+"Temporal bone": "Temporal kemik"
 },
 "it": {
 "Fibrous capsule of kidney": null,
@@ -713,7 +758,11 @@
 "Spinal nerve": "Nervo spinale",
 "Capsule of the zygapophysial (facet) joint": null,
 "Spinous process": "Processo spinoso",
-"Arch of the aorta": "Arco aortico"
+"Arch of the aorta": "Arco aortico",
+"Tympanic cavity": "Cavo del timpano",
+"Vestibulocochlear nerve": "Nervo vestibolococleare",
+"Facial nerve": "Nervo faciale",
+"Temporal bone": "Osso temporale"
 },
 "fr": {
 "Fibrous capsule of kidney": null,
@@ -868,7 +917,11 @@
 "Intercostal space": "Espace intercostal",
 "Arch of the aorta": "Arc de l'aorte",
 "Body of the sternum": "Corps du sternum",
-"Intervertebral foramen": "Foramen intervertébral"
+"Intervertebral foramen": "Foramen intervertébral",
+"Tympanic cavity": "Cavité tympanique",
+"Vestibulocochlear nerve": "Nerf vestibulocochléaire",
+"Facial nerve": "Nerf facial",
+"Temporal bone": "Os temporal"
 },
 "es": {
 "Fibrous capsule of kidney": null,
@@ -1023,7 +1076,11 @@
 "Intercostal space": "Espacio intercostal",
 "Arch of the aorta": "Arco aórtico",
 "Body of the sternum": "Cuerpo del esternón",
-"Intervertebral foramen": "Foramen intervertebral"
+"Intervertebral foramen": "Foramen intervertebral",
+"Tympanic cavity": "Cavidad timpánica",
+"Vestibulocochlear nerve": "Nervio vestibulococlear",
+"Facial nerve": "Nervio facial",
+"Temporal bone": "Hueso temporal"
 },
 "pt": {
 "Fibrous capsule of kidney": null,
@@ -1176,7 +1233,11 @@
 "Capsule of the zygapophysial (facet) joint": null,
 "Intercostal space": "Espaço intercostal",
 "Arch of the aorta": "Arco aórtico",
-"Intervertebral foramen": "Forame intervertebral"
+"Intervertebral foramen": "Forame intervertebral",
+"Tympanic cavity": "Cavidade timpânica",
+"Vestibulocochlear nerve": "Nervo vestibulococlear",
+"Facial nerve": "Nervo facial",
+"Temporal bone": "Osso temporal"
 },
 "ar": {
 "Fibrous capsule of kidney": "المحفظة الليفية للكلية",
@@ -1364,7 +1425,22 @@
 "Oblique fissure": "الشق المائل",
 "Body of a thoracic vertebra": "جسم فقرة صدرية",
 "Intervertebral foramen": "الثقبة بين الفقرات",
-"Posterior part of the ribs": "الجزء الخلفي من الأضلاع"
+"Posterior part of the ribs": "الجزء الخلفي من الأضلاع",
+"External acoustic meatus": "الصماخ السمعي الظاهر",
+"Tympanic cavity": "التجويف الطبلي",
+"Mastoid antrum and aditus": "الغار الخشائي ومدخله",
+"Air cells of the temporal bone": "الخلايا الهوائية للعظم الصدغي",
+"Vestibule": "الدهليز",
+"Anterior semicircular canal": "القناة الهلالية الأمامية",
+"Posterior semicircular canal": "القناة الهلالية الخلفية",
+"Lateral semicircular canal": "القناة الهلالية الوحشية",
+"Common bony limb": "الساق العظمية المشتركة",
+"Scala vestibuli of the cochlea": "السقالة الدهليزية للقوقعة",
+"Scala tympani of the cochlea": "السقالة الطبلية للقوقعة",
+"Vestibulocochlear nerve": "العصب الدهليزي القوقعي (VIII)",
+"Facial nerve": "العصب الوجهي (VII)",
+"Dura mater and sigmoid sinus": "الأم الجافية والجيب السيني",
+"Temporal bone": "العظم الصدغي"
 },
 "zh": {
 "Fibrous capsule of kidney": null,
@@ -1516,7 +1592,11 @@
 "Spinal nerve": "薦神經",
 "Capsule of the zygapophysial (facet) joint": null,
 "Arch of the aorta": "主動脈弓",
-"Intervertebral foramen": "椎間孔"
+"Intervertebral foramen": "椎間孔",
+"Tympanic cavity": "鼓室",
+"Vestibulocochlear nerve": "前庭耳蝸神經",
+"Facial nerve": "顏面神經",
+"Temporal bone": "颞骨"
 },
 "ja": {
 "Fibrous capsule of kidney": null,
@@ -1672,7 +1752,14 @@
 "Arch of the aorta": "大動脈弓",
 "Body of the sternum": "胸骨体",
 "Oblique fissure": "斜裂",
-"Intervertebral foramen": "椎間孔"
+"Intervertebral foramen": "椎間孔",
+"Tympanic cavity": "鼓室",
+"Anterior semicircular canal": "前半規管",
+"Posterior semicircular canal": "後半規管",
+"Lateral semicircular canal": "外側半規管",
+"Vestibulocochlear nerve": "内耳神経",
+"Facial nerve": "顔面神経",
+"Temporal bone": "側頭骨"
 },
 "ko": {
 "Fibrous capsule of kidney": null,
@@ -1826,7 +1913,11 @@
 "Spinous process": "가시돌기",
 "Intercostal space": "갈비사이공간",
 "Arch of the aorta": "대동맥활",
-"Intervertebral foramen": "척추사이구멍"
+"Intervertebral foramen": "척추사이구멍",
+"Tympanic cavity": "고실",
+"Vestibulocochlear nerve": "청신경",
+"Facial nerve": "얼굴신경",
+"Temporal bone": "관자뼈"
 },
 "hi": {
 "Fibrous capsule of kidney": null,
@@ -1977,7 +2068,8 @@
 "Spinal ganglion": null,
 "Spinal nerve": null,
 "Capsule of the zygapophysial (facet) joint": null,
-"Arch of the aorta": "महाधमनी चाप"
+"Arch of the aorta": "महाधमनी चाप",
+"Facial nerve": "आनन तंत्रिका"
 },
 "vi": {
 "Fibrous capsule of kidney": null,
@@ -2127,6 +2219,7 @@
 "Epidural fat": null,
 "Spinal ganglion": null,
 "Spinal nerve": "Thần kinh tủy sống",
-"Capsule of the zygapophysial (facet) joint": null
+"Capsule of the zygapophysial (facet) joint": null,
+"Facial nerve": "Thần kinh mặt"
 }
 }

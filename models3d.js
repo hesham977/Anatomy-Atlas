@@ -1,9 +1,9 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui95';
-import { t } from './i18n.js?v=ui95';
-import { MB } from './models-b.js?v=ui95';
+import { bytes } from './net.js?v=ui96';
+import { t } from './i18n.js?v=ui96';
+import { MB } from './models-b.js?v=ui96';
 const VER = 'e3';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -32,8 +32,10 @@ async function load(id) {
   }
   const ord = Object.keys(D.parts); parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
   
-  return { title: '', note: D.note, start: D.start, root, parts, views: D.views, credit: 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
+  const out = { title: '', note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui96')).addCut(out, rgb); }
+  return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).map((id) => ({ id, label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });
 export const MODELS = M;

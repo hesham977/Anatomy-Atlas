@@ -333,6 +333,10 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Ovaries of the female sections: found by eye on the full-resolution photographs (left 1785-1806, right 1797-1816), outlined for this atlas; the level was suggested by the ovary models of the Human Reference Atlas (HuBMAP, CC BY 4.0).
   - Muscles of the hand, pronator quadratus and the flexor tendons at the wrist: outlined for this atlas (`tools/sections/arms/mkh.py`). Bones of the hands (BoneHub, CC BY 4.0) were moved a few millimetres onto the bones seen on the photographs.
   - Names of the 3D structures in `data/txt/`: published names from Wikidata (CC0) where one exists; other names are put together from a word table written for this atlas (`tools/i18n/lex.txt`, `comp.py`).
+- ui96: **Real ear** (`earcut.js`, `data-les/model-earreal.bin.gz`, `data-sec/ear/`, tools in `tools/ear/`)
+  - OpenEar library, specimen ZETA: Sieber D, Erfurt P, John S, et al. The OpenEar library of 3D models of the human temporal bone based on computed tomography and micro-slicing. Sci Data 2019;6:180297. Data: doi 10.5281/zenodo.1473724, CC BY 4.0.
+  - Side: the source does not state it; the arrangement of the parts in the published volume is that of a right ear.
+  - Changed: turned by 25 degrees about the upright axis so that the canals stand in the planes of the body; meshes reduced; the segment "Scala Vestibuli" divided into cochlea, vestibule, three canals and common limb; tympanic cavity, antrum and air cells taken from the photographs by colour; slices cut again in three planes. Outside the photographed block the slices show the bone of the CT in one plain colour.
 - ui95: **Chest X-ray** (`xray.js`, `data-les/img/cxr-pa.webp`, `cxr-lat.webp`, lecture "Radiology of the thorax")
   - Radiographs: Mikael Häggström, M.D., Wikimedia Commons, CC0 1.0 (Normal posteroanterior and lateral chest radiograph). Changed only to WebP format.
   - Points, borders and texts were placed and written for this atlas by reading the films. Not named, because they cannot be told with certainty on these films: carina and horizontal fissure.

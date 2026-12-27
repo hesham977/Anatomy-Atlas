@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui95';
+import { t, dn, tx } from './i18n.js?v=ui96';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -41,7 +41,7 @@ async function use(id) {
   const it = menu.items.find((i) => i.id === id), my = ++job; const late = setTimeout(() => { if (my === job) U.wait.hidden = false; }, 150);
   try {
     const m = await it.load(); if (my !== job || !open) return; const keep = M && M.kin && M.kin === m.kin; if (M) scene.remove(M.root); M = m; cur = id; M.byId = new Map(M.parts.map((p) => [p.id, p])); scene.add(M.root); ctl.enableRotate = !M.flat; ctl.zoomToCursor = !!M.flat; ctl.screenSpacePanning = true; ctl.mouseButtons.LEFT = M.flat ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; ctl.touches.ONE = M.flat ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE; blocked = new Set(); rest = performance.now(); off = new Set(M.start || []); hot = pick = null; seen.clear(); quiz = null; U.ask.hidden = true;
-    U.note.textContent = tx(M.note || ''); U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); U.views.hidden = !!M.flat; if (!!M.flat !== wasFlat) { wasFlat = !!M.flat; names = !wasFlat || innerWidth >= 760; } if (!keep) go(Object.values(M.views)[0], true); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
+    U.note.textContent = tx(M.note || ''); U.foot.textContent = M.credit || ''; U.views.replaceChildren(...Object.keys(M.views).map((k) => h('button', { type: 'button', 'data-v': k, onclick: () => go(M.views[k]) }, t(k)))); U.views.hidden = !!M.flat; if (!!M.flat !== wasFlat) { wasFlat = !!M.flat; names = !wasFlat || innerWidth >= 760; } if (!keep) go(Object.values(M.views)[0], true); U.stage.querySelector('.st3t')?.remove(); if (M.attach) U.stage.append(M.attach({ go, off: () => off, sync: () => { if (M === m) { paintList(); light(); } } })); list(); card(); sync(); if (it.hash) history.replaceState(null, '', '#' + it.hash);
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
 // a view is [azimuth, height, distance, target]
@@ -95,7 +95,7 @@ function tip(u) { const no = !u.id || quiz || (test && !seen.has(u.id)); U.tip.h
 function click(u) { if (quiz) return answer(u.id); if (test && u.id) { seen.has(u.id) ? seen.delete(u.id) : seen.add(u.id); hot = u.id; tip(u); return light(); } choose(u.id); }
 function startQuiz() { quiz = { ok: 0, all: 0, id: null }; test = false; pick = null; card(); nextQ(); sync(); }
 function stopQuiz() { quiz = null; U.ask.hidden = true; pick = null; sync(); }
-function nextQ() { const c = M.parts.filter((p) => !off.has(p.id) && !p.noq); let p; do p = c[Math.floor(Math.random() * c.length)]; while (c.length > 1 && p.id === quiz.id); quiz.id = p.id; quiz.done = false; pick = null; ask(); light(); }
+function nextQ() { const c = M.parts.filter((p) => !off.has(p.id) && !p.noq && !(p._a && !p._a.length)); let p; do p = c[Math.floor(Math.random() * c.length)]; while (c.length > 1 && p.id === quiz.id); quiz.id = p.id; quiz.done = false; pick = null; ask(); light(); }
 function ask(msg, cls = '') { U.ask.hidden = false; U.ask.className = 'sask ' + cls; const nx = h('button', { type: 'button', cls: 'gold', onclick: nextQ }, t('sec_next')); nx.hidden = !quiz.done; U.ask.replaceChildren(h('span', {}, t('sec_find')), h('b', {}, nameOf(quiz.id)), h('span', {}, msg || ''), h('small', {}, `${quiz.ok} / ${quiz.all}`), nx); }
 function answer(id) { if (quiz.done || !id) return; quiz.done = true; quiz.all++; const ok = id === quiz.id; if (ok) quiz.ok++; pick = quiz.id; const a = best(P(pick)); if (!a) { quiz.done = true; const b = best(P(pick), true); if (b?.n) { const T = ctl.target.clone(), d = cam.position.distanceTo(T); fly = { p0: cam.position.clone(), t0: T, p1: new THREE.Vector3(b.n[0], b.n[1] * .4, b.n[2]).setLength(d).add(T), t1: T.clone(), s: performance.now() }; } } ask(ok ? t('sec_right') : t('sec_wrong', nameOf(id)), ok ? 'ok' : 'no'); light(); }
 function events() {

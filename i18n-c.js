@@ -1,7 +1,12 @@
-/* Interface text added in ui95. Order: en fr es pt de ar zh ja ko hi it tr vi */
+/* Interface text added in ui96. Order: en fr es pt de ar zh ja ko hi it tr vi */
 const A = {
   m_kidney: 'Kidney|Rein|Riñón|Rim|Niere|الكلية|肾|腎臓|콩팥|वृक्क|Rene|Böbrek|Thận',
   m_nephron: 'Nephron|Néphron|Nefrona|Néfron|Nephron|النيفرون|肾单位|ネフロン|콩팥단위|नेफ्रॉन|Nefrone|Nefron|Nephron',
+  ear_sec: 'Real section|Coupe réelle|Corte real|Corte real|Echter Schnitt|مقطع حقيقي|真实切面|実際の断面|실제 단면|वास्तविक काट|Sezione reale|Gerçek kesit|Lát cắt thật',
+  ear_off: 'Off|Sans|Sin corte|Sem corte|Aus|بدون|关|なし|끔|बंद|Nessuna|Kapalı|Tắt',
+  ear_col: 'Colours|Couleurs|Colores|Cores|Farben|الألوان|颜色|色分け|색|रंग|Colori|Renkler|Màu',
+  ear_front: 'Structures in front|Structures devant|Estructuras delante|Estruturas à frente|Strukturen davor|التراكيب أمام المقطع|切面前的结构|断面の手前の構造|단면 앞 구조|काट के आगे की संरचनाएँ|Strutture davanti|Kesitin önündeki yapılar|Cấu trúc phía trước',
+  m_earreal: 'Real ear (temporal bone)|Oreille réelle (os temporal)|Oído real (hueso temporal)|Ouvido real (osso temporal)|Echtes Ohr (Schläfenbein)|الأذن الحقيقية (العظم الصدغي)|真实的耳（颞骨）|実際の耳（側頭骨）|실제 귀(관자뼈)|वास्तविक कान (टेम्पोरल अस्थि)|Orecchio reale (osso temporale)|Gerçek kulak (temporal kemik)|Tai thật (xương thái dương)',
   m_ear: 'Ear|Oreille|Oído|Orelha|Ohr|الأذن|耳|耳|귀|कान|Orecchio|Kulak|Tai',
   m_cochlea: 'Cochlea and organ of Corti|Cochlée et organe de Corti|Cóclea y órgano de Corti|Cóclea e órgão de Corti|Schnecke und Corti-Organ|القوقعة وعضو كورتي|耳蜗与螺旋器|蝸牛とコルチ器|달팽이관과 코르티기관|कर्णावर्त और कॉर्टी अंग|Coclea e organo del Corti|Koklea ve Corti organı|Ốc tai và cơ quan Corti',
   m_eye: 'Eyeball|Globe oculaire|Globo ocular|Globo ocular|Augapfel|مقلة العين|眼球|眼球|안구|नेत्रगोलक|Bulbo oculare|Göz küresi|Nhãn cầu',
