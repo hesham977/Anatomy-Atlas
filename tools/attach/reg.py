@@ -72,7 +72,7 @@ def build(sc,cache=True):
         ok=np.array([bool(re.search(bx,x)) for x in B]); i=np.nonzero(ok)[0]; j=i[cKDTree(V[i]).query(p)[1]]; q=V[j]; dd,jj=cKDTree(q).query(V); s=ok&(dd<rad)&((Nn[j][jj]*Nn).sum(1)>.15); R[(n,r)]=R.get((n,r),np.zeros(len(V),bool))|s
     for a,b_ in SWAP.get(sc,[]): R[a],R[b_]=R[b_],R[a]
     for k in [k for k in R if (sc,)+k in KILL]: del R[k]
-    from rules import rules; rules(sc,V,Nn,B,R)
+    import rules as RL; RL.FACES[0]=np.array(m.faces); RL.rules(sc,V,Nn,B,R)
     pickle.dump(dict(m=(V,np.array(m.faces),Nn),B=B,R=R),open(fn,'wb')); return fn
 def hc(n,r):
     import colorsys,zlib; h=zlib.crc32((n+r).encode()); a,b=(h%97)/97,(h//97%5)/5

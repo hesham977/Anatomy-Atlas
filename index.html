@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
 <script src="guard.js?v=1"></script>
-<meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs, with labelled CT, MRI and X-ray imaging. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
+<meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui101">
+<link rel="stylesheet" href="style.css?v=ui103">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -53,7 +53,6 @@
     <button id="skinBtn" class="b3d tea"><svg viewBox="0 0 24 24"><path d="M8 3h8l2 6-2 12H8L6 9z"/><path d="M6.500 8h11M6.700 12h10.600M7.300 16h9.400"/></svg><span data-i18n="derm">Dermatomes</span></button>
     <button id="modBtn" class="b3d cop"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span data-i18n="models">Enlarged models</span><i>11</i></button>
     <button id="moreBtn" class="b3d emr" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M16.800 13.500v7M13.300 17h7"/></svg><span data-i18n="more">More</span></button>
-    <button id="tabRad" class="b3d sap" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4.500"/><path d="M12 7.500v9"/></svg><span data-i18n="rad">Imaging</span><i>CT · MRI · X-ray</i></button>
     <button id="tabQuiz" class="b3d ame" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
     <button id="goQb" class="b3d tea" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>537</i></button>
     <button id="goCs" class="b3d cop" role="tab"><svg viewBox="0 0 24 24"><path d="M6 3H4.5v5a4.5 4.5 0 0 0 9 0V3H12M9 12.500V15a5 5 0 0 0 10 0v-1.500"/><circle cx="19" cy="11" r="2.300"/></svg><span data-i18n="mode_case">Clinical cases</span><i>40</i></button>
@@ -384,8 +383,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui101"></script>
-<script type="module" src="account.js?v=ui101"></script>
+<script type="module" src="app.js?v=ui103"></script>
+<script type="module" src="account.js?v=ui103"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

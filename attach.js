@@ -1,9 +1,9 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Muscle attachments: every bone with the places of its muscles painted on it, origin red, insertion blue (data-les/attach, tools/attach). */
 import * as THREE from 'three';
-import { bytes, json } from './net.js?v=ui101';
-import { t } from './i18n.js?v=ui101';
-const VER = 'a3', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
+import { bytes, json } from './net.js?v=ui103';
+import { t } from './i18n.js?v=ui103';
+const VER = 'a5', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
 const S = (v, d, up = 6) => ({ v, d, up });
 // bones: key of the title, distance of the camera (mm), views: [azimuth, height]
 const B = {
@@ -17,6 +17,8 @@ const X = {
   'obturator internus and gemelli': ['Obturator internus: inner surface of the obturator membrane and the bone around it. Gemelli: ischial spine and tuberosity', 'Medial surface of the greater trochanter', 'Nerves to obturator internus and to quadratus femoris', 'Rotate the thigh laterally'], 'articularis genus': ['Lower anterior surface of the femur', 'Suprapatellar bursa', 'Femoral nerve', 'Pulls the suprapatellar bursa up in extension'], iliopsoas: ['Iliacus: iliac fossa. Psoas major: lumbar vertebrae', 'Lesser trochanter', 'Femoral nerve and L1–L3', 'Chief flexor of the hip'], 'plantar interossei': 'plantar interosseous of foot', 'quadratus plantae': 'quadratus plantae (flexor accessorius)', 'palmar interossei': 'palmar interossei of hand', 'superior gemellus': 'gemellus superior', 'inferior gemellus': 'gemellus inferior',
   'triceps surae (calcaneal tendon)': ['Gastrocnemius: femoral condyles. Soleus: fibula and soleal line of the tibia', 'Posterior surface of the calcaneus', 'Tibial nerve (S1, S2)', 'Plantar flexes the foot'], 'levator ani': ['Body of the pubis, tendinous arch of the obturator fascia, ischial spine', 'Perineal body, coccyx, anococcygeal ligament', 'S4 and the perineal nerve', 'Carries the pelvic organs'], 'erector spinae': ['Back of the sacrum and the iliac crest, lumbar spinous processes', 'Ribs, transverse and spinous processes, skull', 'Posterior rami of the spinal nerves', 'Extends the vertebral column'],
   'common extensor origin': ['Lateral epicondyle: extensor carpi radialis brevis, extensor digitorum, extensor digiti minimi, extensor carpi ulnaris', '', 'Radial nerve and its deep branch', 'Pain here: lateral epicondylitis (tennis elbow)'], 'common flexor origin': ['Medial epicondyle: pronator teres, flexor carpi radialis, palmaris longus, flexor digitorum superficialis, flexor carpi ulnaris', '', 'Median nerve; ulnar nerve for flexor carpi ulnaris', 'Pain here: medial epicondylitis (golfer’s elbow)'], 'iliotibial tract (gluteus maximus and tensor fasciae latae)': ['', 'Anterolateral tubercle (Gerdy) of the lateral tibial condyle. Three quarters of gluteus maximus and the whole tensor fasciae latae end in the tract', 'Inferior and superior gluteal nerves', 'Steadies the extended knee'], 'quadriceps femoris': ['Rectus femoris: ilium. Vasti: femur', 'Base of the patella and, by the patellar ligament, the tibial tuberosity', 'Femoral nerve (L2–L4)', 'Extends the knee'],
+  stylopharyngeus: ['Medial side of the base of the styloid process', 'Posterior border of the thyroid cartilage and the wall of the pharynx', 'Glossopharyngeal nerve (CN IX)', 'Raises the larynx and the pharynx in swallowing and speaking'],
+  styloglossus: ['Front and side of the styloid process near its tip, stylomandibular ligament', 'Side of the tongue', 'Hypoglossal nerve (CN XII)', 'Draws the tongue up and back'],
   'digastric, anterior belly': 'anterior belly of digastric', 'digastric, posterior belly': 'posterior belly of digastric', 'orbital part of orbicularis oculi': 'orbital part of orbicularis oculi', occipitalis: 'occipital belly of occipitofrontalis', multifidus: 'multifidus lumborum', 'levatores costarum': 'levatores costarum breves' };
 const facts = (n) => { let k = n.toLowerCase(), q = X[k]; if (Array.isArray(q)) return q; if (q) k = q; return MUS[k] || MUS[k = k.replace(/, .*$/, '')] || MUS[k.replace(/^(short|long|medial|lateral|oblique|transverse|ulnar) head of /, '')] || null; };
 async function load(id) {

@@ -2,8 +2,8 @@
 /* Dermatomes and cutaneous nerves painted on the skin of both bodies. The borders are cut into the mesh by tools/skinmap/.
    Checked against Moore's Clinically Oriented Anatomy (tables 3.1, 3.2, 7.1, 7.15, 8.4), Gray's Anatomy for Students and Snell. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui101';
-import { t } from './i18n.js?v=ui101';
+import { bytes } from './net.js?v=ui103';
+import { t } from './i18n.js?v=ui103';
 const VER = 'k2';
 
 // key: [colour, test point or landmark, what the area covers]

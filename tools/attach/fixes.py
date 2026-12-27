@@ -53,3 +53,8 @@ L+=[('Quadratus plantae','o','foot','calcaneus',[(-79,25,-26),(-79,22,-34)],3)]
 _h=lambda n,p,r:_set(n,'i','hyoid','Hyoid bone',p,r)
 _h('Geniohyoid',[(-2,1510,26),(-9,1509,25)],2.6); _h('Mylohyoid',[(-1.5,1506,27),(-10,1505.5,25)],1.4); _h('Sternohyoid',[(-1.5,1502.5,26),(-9,1502,25)],2)
 L+=[('Erector spinae','o','sacrum','Sacrum',[(-30,940,-91),(-20,920,-98),(-8,911,-103),(-3,916,-106)],3)]
+CLIP[('scapula','Teres minor','o')]=lambda V:V[:,1]>1323
+WIPE|={('femur','Vastus medialis','o')}
+L+=[('Vastus medialis','o','femur','femur',[(-102,842,-9),(-95,826,-13),(-94,808,-17),(-97,792,-19)],3.2),('Vastus medialis','o','femur','femur',[(-64,538,-12),(-58,518,-13)],2.6)]
+CLIP[('mandible','Medial pterygoid','i')]=lambda V:V[:,1]<1544
+L+=[('Geniohyoid','o','mandible','Mandible',[(-1.5,1509,57)],3)]

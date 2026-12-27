@@ -9,6 +9,7 @@ OK={('cerv','Iliocostalis cervicis','i'):lv(R_(4,6),CV),('cerv','Levator scapula
 ('ribs','Diaphragm','o'):lv(R_(7,12),'(rib|costal)'),('ribs','Longissimus thoracis','i'):lv(R_(3,12),RB),('ribs','Transversus abdominis','o'):lv(R_(7,12),'(rib|costal)'),
 ('hand','Adductor pollicis','i'):'thumb',('hand','Extensor digitorum','i'):'(Middle|Distal)',('foot','Adductor hallucis, oblique head','o'):'metatarsal',('foot','Flexor digitorum longus','i'):'Distal',('foot','Plantaris','i'):'calcaneus',
 ('skull','Longus capitis','i'):'Occipital',('skull','Obliquus capitis superior','i'):'Occipital',('skull','Rectus capitis posterior minor','i'):'Occipital',('skull','Procerus','o'):'^Right nasal'}
+FACES=[None]
 def rules(sc,V,Nn,B,R):
     n=len(V); Z=lambda:np.zeros(n,bool); has=lambda rx:np.array([bool(re.search(rx,x)) for x in B]); X=np.unique(B)
     def add(k,s): R[k]=R.get(k,Z())|s
@@ -88,4 +89,22 @@ def rules(sc,V,Nn,B,R):
     if sc=='ribs':
         k=('Serratus anterior','o'); a=R[k]; c2=V[a&has(lv((2,),RB))].mean(0); c4=V[a&has(lv((4,),RB))].mean(0); L=np.array([-1.,.1,.3]); spot(k,has(lv((3,),RB)),line([(c2+c4)/2,(c2+c4)/2+[0,-1,5]]),4,L,.2); spot(k,has(lv((1,),RB)),[c2+[3,9,0]],3.6,L,.1)
         b=has(lv((10,),RB)); W=V[b]; f=W[:,2]>np.percentile(W[:,2],72); e=W[f&(Nn[b][:,1]<-.6)]; e=e[np.argsort(e[:,2])]; spot(('Internal oblique','i'),b,e[len(e)//4:],1.8,np.array([0,-1.,0]),.3)
+    if sc=='hand':
+        R[('Extensor digitorum','i')]&=~has('Middle phalanx of right little'); ph(('Extensor digiti minimi','i'),'Middle phalanx of right little',(0,-.3,-1),(.2,.35),2.2,(0,-1,.6)); R.pop(('Extensor indicis','i'),0); ph(('Extensor indicis','i'),'Middle phalanx of right index',(.7,-.3,-1),(.15,.3),1.7,(0,-1,.5))
+        for sd in(-.8,.8): ph(('Flexor digitorum superficialis','i'),'Middle phalanx of right little',(sd,.4,1),(.3,.45),1.4,(0,-1,.6))
+    if sc=='forearm': spot(('Flexor digitorum superficialis, humeroulnar head','o'),has('ulna'),[(-203,1107,-28)],3.6)
+    if sc=='ribs':
+        k=('Diaphragm','o')
+        for q in(11,12):
+            b=has(lv((q,),RB)); W=V[b]; c=W.mean(0); ax=np.linalg.svd((W-c)[::7],full_matrices=False)[2][0]; ax*=-np.sign(ax[1]); h=(V-c)@ax; R[k]&=~(b&(h<np.percentile((W-c)@ax,50)))
+    if sc=='lumb': R[('Longissimus thoracis','i')]&=V[:,0]<-10
+    if sc=='mandible':
+        i=np.nonzero((V[:,0]<-25)&(V[:,1]>1536)&(V[:,1]<1585))[0]; by=((V[i,1]-1536)/2).astype(int); c=V[i,2]>12; mxz=np.array([V[i][c&(by==b)][:,2].max() if (c&(by==b)).any() else 0 for b in range(by.max()+1)]); g=mxz[by]-V[i,2]
+        s=Z(); s[i]=((Nn[i,0]>.1)&(V[i,1]>1550)&(g<12)&(V[i,2]>14))|((V[i,1]>1540)&(g<2.6)&(V[i,2]>14)); b=R[('Masseter','i')]; add(('Temporalis','i'),s&~b)
+    if sc=='humerus': spot(('Supinator','o'),has('humerus'),[(-240,1125,-37)],2.8)
+    if sc=='skull':
+        b=has('^Right temporal')&(V[:,0]<-20)&(V[:,0]>-42); W=V[b&(V[:,1]<1566)]; t=W[W[:,1].argmin()]
+        if t[1]<1562: spot(('Styloglossus','o'),b,[t+[0,3,2]],2.6); spot(('Stylopharyngeus','o'),b,[t+[1.5,14,0]],2.4,np.array([1.,0,0]),0)
+        print('styloid tip',t.round())
+    from paint import paint; paint(sc,V,FACES[0],Nn,B,R)
     for k in [k for k in R if not R[k].any()]: del R[k]

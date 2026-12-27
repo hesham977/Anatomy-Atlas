@@ -4,7 +4,7 @@ from scipy.spatial import cKDTree
 from scipy.interpolate import RBFInterpolator
 from fin import partition
 A='/home/claude/w/Anatomy-Atlas/'
-SET={'scapula':['Subscapularis o','Serratus anterior i','Teres major o'],'femur':['Pectineus i','Adductor longus i','Adductor magnus i','Gluteus medius i'],'humerus':['Pectoralis major i'],'hip':['Long head of biceps femoris o','Semimembranosus o','Semitendinosus o','Tensor fasciae latae o','Adductor magnus o','Gluteus medius o'],'foot':['Flexor digitorum brevis o','Abductor hallucis o']}
+SET={'scapula':['Levator scapulae i','Rhomboid minor i','Rhomboid major i','Supraspinatus o','Subscapularis o','Serratus anterior i','Teres major o'],'femur':['Pectineus i','Adductor longus i','Adductor magnus i','Gluteus medius i'],'humerus':['Pectoralis major i'],'hip':['Gluteus minimus o','Long head of biceps femoris o','Semimembranosus o','Semitendinosus o','Tensor fasciae latae o','Adductor magnus o','Gluteus medius o'],'foot':['Flexor digitorum brevis o','Abductor hallucis o']}
 BN={'scapula':'scapula','femur':'femur','humerus':'humerus','hip':'hip bone','foot':'calcaneus'}
 D={'data':(json.load(open('idx.json')),'raw'),'data-female':(json.load(open('idxf.json')),'rawf')}
 def g(b,x): f=D[b][1]; return np.fromfile(f'{f}/{x["i"]}.v','<f4').reshape(-1,3).astype(float),np.fromfile(f'{f}/{x["i"]}.f','<u4').reshape(-1,3).astype(int)

@@ -47,6 +47,9 @@ def run(path,ops):
     for tgt,src,fn in ops:
         t=lab(tgt);S=[lab(s) for s in src]
         if fn is None: L[np.isin(L,S)]=t;continue
+        if isinstance(fn,float):      # every loose piece smaller than so many mm2
+            import scipy.sparse as sp;from scipy.sparse.csgraph import connected_components as cc
+            m=np.nonzero(np.isin(L,S))[0];Q=T[m];E=np.vstack([Q[:,:2],Q[:,1:]]);_,l=cc(sp.coo_matrix((np.ones(len(E)),(E[:,0],E[:,1])),shape=(len(V),)*2),False);l=l[Q[:,0]];A=np.linalg.norm(np.cross(V[Q[:,1]]-V[Q[:,0]],V[Q[:,2]]-V[Q[:,0]]),axis=1)/2;a=np.bincount(l,A);L[m[a[l]<fn]]=t;continue
         f=np.asarray(fn(V[:,0],V[:,1],V[:,2],N),float);f=np.where(abs(f)<1e-6,1e-6,f);w=np.isin(L,S);ins=(f[T]<0);al=w&ins.all(1);cut=w&ins.any(1)&~ins.all(1);L[al]=t
         E={};nv=[];nn=[];nt=[];nl=[];base=len(V)
         def mid(i,j):
@@ -92,13 +95,8 @@ def border(P,x,y):      # distance to a line of points
     for a,b in zip(P,P[1:]):
         a=np.array(a,float);b=np.array(b,float);u=b-a;s=np.clip(((x-a[0])*u[0]+(y-a[1])*u[1])/(u@u),0,1);d=np.minimum(d,np.hypot(x-a[0]-u[0]*s,y-a[1]-u[1]*s))
     return d
-hyp=np.hypot;mid=lambda z:np.interp(z,[-18,-10,-2,6,12],[7,4.4,.2,-3,-4])
-PS=('Psoas major','o');HG=('Hyoglossus','o');TH=('Thyrohyoid','i')
 OPS={
-# parts of subscapularis and serratus anterior that came through the thin bone to its back surface
-'scapula':[(('Infraspinatus','o'),[('Subscapularis','o')],lambda x,y,z,n:n[:,2]+.2),('bone',[('Serratus anterior','i')],lambda x,y,z,n:np.maximum.reduce([n[:,2]+.3,(abs(y-6)-11)/9,(x-52)/9]))],
-'lumb':[('bone',[('Longissimus thoracis','i')],lambda x,y,z,n:-(x+10))],
-'thor':[('bone',[PS],lambda x,y,z,n:.4-abs(n[:,1])),(PS,['bone'],lambda x,y,z,n:np.maximum.reduce([hyp((y+131)/9,(z-32)/8)-1,(x+9)/5,abs(n[:,1])-.6]))],
-'hyoid':[(HG,['bone'],lambda x,y,z,n:np.maximum.reduce([mid(z)-y+.2,(n[:,0]+.2)*6,-15.5-z,z-9,x+6])),(TH,['bone'],lambda x,y,z,n:np.maximum.reduce([y-mid(z)+.6,(n[:,0]+.1)*6,-9-z,z-7,x+6]))]}
+# small loose pieces of supraspinatus on the spine and the upper border
+'scapula':[('bone',[('Supraspinatus','o')],60.)]}
 if __name__=='__main__':
     for k in (sys.argv[2:] or OPS): run(f'{sys.argv[1]}/{k}.bin.gz',OPS[k])
