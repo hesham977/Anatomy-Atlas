@@ -2,7 +2,7 @@
 /* Movements: the bones turn about their joints and the muscles bend with them. Every vertex carries the share that each joint has in it
    (from its distance to the bones on both sides of the joint); the turning itself is done on the graphics card. */
 import * as THREE from 'three';
-import { t, dn } from './i18n.js?v=ui110';
+import { t, dn } from './i18n.js?v=ui111';
 let C, on = false, cur = null, side = 'r', k = 0, play = true, last = 0, phase = 0, U = null, el = null, NERVE = null, only = null, run = 0, hot = null, view = new Set();
 const $ = (s) => document.querySelector(s), D2R = Math.PI / 180, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], neg = (a) => a.map((v) => -v);
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else e.setAttribute(q, a[q]); e.append(...kids); return e; };
@@ -42,7 +42,7 @@ const G = [
     { id: 'ext', r: '20–30°', a: [['hip', X, 22]], v: [-1, 0.08, -0.45], m: ['gluteus maximus'], s: ['long head of biceps femoris', 'semitendinosus', 'semimembranosus', 'adductor magnus'] },
     { id: 'abd', r: '45°', a: [['hip', neg(Z), 40]], v: [-0.35, 0.05, -1], m: ['gluteus medius', 'gluteus minimus'], s: ['tensor fasciae latae', 'gluteus maximus'] },
     { id: 'add', r: '20–30°', a: [['hip', neg(Z), 36, -8]], from: 1, v: [0, 0.05, 1], m: ['adductor longus', 'adductor brevis', 'adductor magnus'], s: ['gracilis', 'pectineus'] },
-    { id: 'mrot', r: '35–45°', a: [['hip', neg(X), 90, 90], ['kn', X, 90, 90], ['hip2', Z, 35]], v: [-0.25, 0.25, 1], m: ['gluteus medius', 'gluteus minimus'], s: ['tensor fasciae latae'] },
+    { id: 'mrot', r: '35–45°', a: [['hip', neg(X), 90, 90], ['kn', X, 90, 90], ['hip2', Y, 35]], v: [-0.25, 0.25, 1], m: ['gluteus medius', 'gluteus minimus'], s: ['tensor fasciae latae'] },
     { id: 'lrot', r: '45–60°', a: [['hip', neg(Y), 42]], v: [-0.5, 0.05, -1], m: ['obturator internus', 'obturator externus', 'piriformis', 'gemellus', 'quadratus femoris'], s: ['gluteus maximus', 'sartorius'] }] },
   { id: 'knee', limb: 'leg', v: [-1, 0.05, 0.4], box: [[-0.26, 0.02, -0.42], [0.04, 1.02, 0.2]], l: [
     { id: 'flex', r: '140–150°', a: [['kn', X, 125]], v: [-1, 0.05, -0.35], m: ['biceps femoris', 'semitendinosus', 'semimembranosus'], s: ['gastrocnemius', 'sartorius', 'gracilis', 'popliteus'] },
@@ -185,8 +185,9 @@ const LAY = { arm: ['skeletal', 'muscular', 'muscular_z'], leg: ['skeletal', 'mu
 export function init(ctx) { C = ctx; }
 function build() {
   U = {}; U.g = h('div', { cls: 'moG' }); U.l = h('div', { cls: 'moL' }); U.play = h('button', { type: 'button', cls: 'moP', onclick: () => { play = !play; ui(); } }); U.pos = h('input', { type: 'range', min: 0, max: 1000, 'aria-label': t('mo_pos'), oninput: () => { play = false; const v = +U.pos.value / 1000; if (cur.m.gait) phase = v * 0.9999; else k = cur.m.from ? 1 - v : v; tickMarks(); pose(); ui(); } });
+  U.spd = h('select', { cls: 'moV', 'aria-label': t('fl_speed'), title: t('fl_speed'), onchange: () => { speed = +U.spd.value; } }, ...[0.25, 0.5, 1, 1.5, 2].map((v) => h('option', { value: v }, `${v}×`))); U.spd.value = String(speed);
   U.side = h('button', { type: 'button', cls: 'moS', onclick: () => { side = side === 'r' ? 'l' : 'r'; open(cur.g.id, cur.m.id); } }); U.deg = h('b', { cls: 'moD', dir: 'ltr' }); U.card = h('aside', { id: 'moCard' });
-  el = h('section', { id: 'moBar' }, h('header', {}, h('b', {}, t('mo_title')), U.g, h('button', { type: 'button', cls: 'moX', 'aria-label': t('close'), onclick: () => close() }, '×')), U.l, h('footer', {}, U.play, U.pos, U.deg, U.side)); document.body.append(el, U.card);
+  el = h('section', { id: 'moBar' }, h('header', {}, h('b', {}, t('mo_title')), U.g, h('button', { type: 'button', cls: 'moX', 'aria-label': t('close'), onclick: () => close() }, '×')), U.l, h('footer', {}, U.play, U.pos, U.deg, U.spd, U.side)); document.body.append(el, U.card);
 }
 function ui() {
   U.g.replaceChildren(...G.map((g) => h('button', { type: 'button', cls: g === cur.g ? 'on' : '', onclick: () => open(g.id) }, gname(g)))); U.l.hidden = cur.g.l.length < 2; U.l.replaceChildren(...cur.g.l.map((m) => h('button', { type: 'button', cls: m === cur.m ? 'on' : '', onclick: () => open(cur.g.id, m.id) }, t('mv_' + m.id))));
@@ -215,10 +216,10 @@ function reset() { for (const q in SETS) { for (const a of SETS[q].uA.value) a.s
 export function close(quiet) { if (!on) return; on = false; run++; reset(); C.body.rotation.set(0, 0, 0); C.body.position.set(0, 0, 0); C.body.updateMatrixWorld(true); el.hidden = U.card.hidden = true; document.body.classList.remove('mot'); for (const m of mats.values()) m.dispose(); mats.clear(); cur = null; if (/^#move=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); C.leave(quiet); }
 export function forget() { info.clear(); }
 export function langChanged() { if (!el) return; const c = on && cur; el.remove(); U.card.remove(); el = null; if (c) { build(); ui(); cardUI(); tickMarks(); } }
-let dirn = 1, wait = 0;
+let dirn = 1, wait = 0, speed = 1;
 export function tick(now) {
   if (!on || !cur) return; const dt = Math.min(60, now - last); last = now; if (!play) return;
-  if (cur.m.gait) phase = (phase + dt / 1700) % 1; else { if (wait > 0) { wait -= dt; return; } k += dirn * dt / 1500; if (k >= 1 || k <= 0) { k = Math.max(0, Math.min(1, k)); dirn = -dirn; wait = 550; } }
+  if (cur.m.gait) phase = (phase + dt * speed / 1700) % 1; else { if (wait > 0) { wait -= dt; return; } k += dirn * dt * speed / 1500; if (k >= 1 || k <= 0) { k = Math.max(0, Math.min(1, k)); dirn = -dirn; wait = 550; } }
   const raw = k; if (!cur.m.gait) k = raw * raw * (3 - 2 * raw); pose(); tickMarks(); k = raw;
 }
 /* the name under the pointer: the moved shapes are drawn once into a single pixel */

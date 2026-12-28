@@ -905,8 +905,8 @@ b.qwhy{display:block;margin:10px 0 5px;font-size:13px;color:#e4c07e} #qbImg{marg
 @media (max-width:760px){ .osS,.osA{grid-template-columns:minmax(0,1fr)} .osM{padding:12px 12px 60px} .osF b{flex:1 0 100%} }
 .obj{margin:0 0 8px;font-size:13.5px} .obj summary{cursor:pointer;color:#e4c07e;font-weight:600;padding:5px 0;min-height:24px} .obj ul{margin:3px 0 6px;padding-inline-start:20px;line-height:1.75}
 /* student view: only what a beginner needs. teaching view: the body, large names and a pointer for the screen of a lecture room */
-body[data-way=simple] :is(#sliceBtn,#disBtn,#cmpBtn,#secBtn,#skinBtn,#hints,.stats){display:none!important} body[data-way=simple] #presets :is([data-p=attach],[data-p=brain],[data-p=repro],[data-p=lymph],[data-p=endo],[data-p=all]){display:none}
-body[data-way=teach] :is(#hints,#offBtn,.acct,.stats){display:none!important} body[data-way=teach] :is(#info,.scard){font-size:115%}
+html[data-way=simple] :is(#sliceBtn,#disBtn,#cmpBtn,#secBtn,#skinBtn,#hints,.stats){display:none!important} html[data-way=simple] #presets :is([data-p=attach],[data-p=brain],[data-p=repro],[data-p=lymph],[data-p=endo],[data-p=all]){display:none}
+html[data-way=teach] :is(#hints,#offBtn,.acct,.stats){display:none!important} html[data-way=teach] :is(#info,.scard){font-size:115%}
 html:not(.up) body>:not(#gl):not(#loading):not(#top):not(#fatal):not(#netMsg),html.wait #top{visibility:hidden} html.wait #top .brand{visibility:visible} html.wait #top .brand b{visibility:hidden}
 @media (max-width:760px){ #loading{top:48%} }
 .gpair.one{grid-template-columns:minmax(0,1fr)!important} .gpair.one #goP{max-width:960px;max-height:none} #goL.plain{list-style:disc} #goK[hidden]{display:none}
@@ -914,3 +914,13 @@ html:not(.up) body>:not(#gl):not(#loading):not(#top):not(#fatal):not(#netMsg),ht
 @media (max-width:760px){ #top .brand .logo{display:none} }
 /* nothing in the side panel jumps while the list of layers is on its way, and the panel of a phone does not slide away on the first picture */
 #layers:empty{min-height:900px} html:not(.up) #side{transition:none}
+/* student view and full view: choice at the top of the panel, note on a first visit */
+#waySeg{display:flex;gap:4px;margin:0 0 10px;padding:3px;border-radius:12px;background:rgba(255,255,255,.06)} #waySeg button{flex:1;min-height:30px;padding:5px 8px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer} #waySeg button.on{background:linear-gradient(180deg,#f3d08a,#d9a94f);color:#241a08}
+#wayTip{position:fixed;z-index:30;left:50%;bottom:84px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(560px,calc(100vw - 24px));padding:9px 12px;border-radius:14px;background:#1b1f27;color:#eef2f7;border:1px solid rgba(240,205,143,.45);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13.5px} #wayTip button{min-height:32px;padding:5px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap} #wayTip .go{background:linear-gradient(180deg,#f3d08a,#d9a94f);color:#241a08;border:0;font-weight:700}
+html[data-way=simple] #sceneBar #cmpBtn{display:none!important}
+@media (min-width:1201px) and (max-width:1500px){ #top .search kbd{display:none} #top .search{flex:1 1 110px;min-width:90px} #top{column-gap:6px} #top .seg button,#top .seg a.tab{padding:7px 9px} }
+@media (min-width:1251px){ #moBar footer{flex-wrap:wrap} #moBar footer input[type=range]{flex:1 1 60px;min-width:60px} } .moV{height:32px;padding:2px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:#1d222b;color:#eef2f7;font:inherit;font-size:12.5px;direction:ltr}
+@media (min-width:761px) and (max-width:1250px){ #moBar{left:auto;inset-inline-start:14px;transform:none;width:calc(100vw - 232px);max-width:none} }
+@media (min-width:961px) and (max-width:1200px){ #top{column-gap:5px;padding-inline:10px} #top .seg button,#top .seg a.tab{padding:7px 8px;font-size:12.5px} #top .brand .bt{font-size:92%} #top button.pill{padding-inline:9px} }
+@media (max-width:760px){ #wayTip{left:12px;right:12px;transform:none;max-width:none;bottom:70px} #wayTip span{flex:1} }
+body:is(.rad,.gal) #waySeg{display:none}

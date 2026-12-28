@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Muscle attachments: every bone with the places of its muscles painted on it, origin red, insertion blue (data-les/attach, tools/attach). */
 import * as THREE from 'three';
-import { bytes, json } from './net.js?v=ui110';
-import { t, dn, lang, latinOf } from './i18n.js?v=ui110';
+import { bytes, json } from './net.js?v=ui111';
+import { t, dn, lang, latinOf } from './i18n.js?v=ui111';
 const VER = 'a5', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
 const S = (v, d, up = 6) => ({ v, d, up });
 // bones: key of the title, distance of the camera (mm), views: [azimuth, height]

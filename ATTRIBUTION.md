@@ -467,6 +467,9 @@ The author's legends are shown with these corrections (single labels in `tools/f
 | o61 | [Human hip bone texture.jpg](https://commons.wikimedia.org/wiki/File:Human_hip_bone_texture.jpg) | Patrick Siemer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | o62 | [Em - Homo sapiens - 40.jpg](https://commons.wikimedia.org/wiki/File:Em_-_Homo_sapiens_-_40.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
+### Bones photographed by Wasiul Bahar (ui111)
+- Files `data-gal/img/o63.webp` to `o667.webp`: 604 photographs of human bones by [Wasiul Bahar](https://commons.wikimedia.org/wiki/User:Wasiul_Bahar) (o134 is not used; o41 to o43 and o49 to o60 are 15 earlier photographs by the same author) from Wikimedia Commons (project Korikath), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: taken in the standard size of 960 pixels and stored as WebP; they stay under CC BY-SA 4.0. The file on Commons is linked under each photograph; the list is in `tools/commons/sources_bones.json`. Titles and names were written for this atlas with the help of an AI assistant; side and aspect are only given where the author names them or the picture shows them clearly.
+
 ### CT and MRI pictures of questions and stations (ui110)
 - `data-qbank/img/ct_*.webp`, `mr_*.webp`: single slices of the data sets used in the [Virtual Radiology Atlas](https://hesham977.github.io/Virtual-Radiology-Atlas/), cut to size, with one structure outlined in orange and side letters added. Script: `tools/qbank/rad/`.
 - `ct_*`: *TotalSegmentator CT dataset* v3.0.0, Wasserthal J, et al., University Hospital Basel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://doi.org/10.1148/ryai.230024
@@ -484,3 +487,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - `data-qbank/img/*.webp`: pictures of the enlarged models with one part in orange (licence as for the models).
 - ui109 review: the questions, cases, objectives and model texts were read again; seven photographs with a wrong or unclear label were left out.
 - ui110: `data-les/bk.json` (lectures of the back and vertebral column), 35 questions and 35 stations on CT and MRI pictures, and the titles of the photographs `o01` to `o62` were written for this atlas with the help of an AI assistant.
+- ui111: `embwords.js` (links to the Embryology Atlas) uses the list of structures of the author's own Virtual Embryology Atlas.

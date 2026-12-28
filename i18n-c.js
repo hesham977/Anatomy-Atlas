@@ -29,6 +29,8 @@ const A = {
   dp_light: 'Light|Lumière|Luz|Luz|Licht|الإضاءة|亮度|明るさ|밝기|प्रकाश|Luce|Işık|Ánh sáng',
   dp_contrast: 'Contrast|Contraste|Contraste|Contraste|Kontrast|التباين|对比度|コントラスト|대비|कंट्रास्ट|Contrasto|Kontrast|Tương phản',
   dp_shine: 'Shine|Brillance|Brillo|Brilho|Glanz|لمعان السطح|光泽|つや|광택|चमक|Lucentezza|Parlaklık|Độ bóng',
+  dp_fine: 'Fine vessels and nerves|Vaisseaux et nerfs fins|Vasos y nervios finos|Vasos e nervos finos|Feine Gefäße und Nerven|الأوعية والأعصاب الدقيقة|细小血管和神经|細い血管と神経|가는 혈관과 신경|सूक्ष्म वाहिकाएँ और तंत्रिकाएँ|Vasi e nervi sottili|İnce damar ve sinirler|Mạch và thần kinh nhỏ',
+  dp_tip: 'Student view: only the main tools are shown.|Vue étudiant : seuls les outils principaux sont affichés.|Vista de estudiante: solo se muestran las herramientas principales.|Vista do estudante: só as ferramentas principais são mostradas.|Ansicht für Studierende: nur die wichtigsten Werkzeuge.|وضع الطالب: الأدوات الأساسية فقط ظاهرة.|学生模式：只显示主要工具。|学生用表示：主なツールだけを表示しています。|학생용 보기: 주요 도구만 표시됩니다.|छात्र दृश्य: केवल मुख्य उपकरण दिखाए गए हैं।|Vista studente: sono mostrati solo gli strumenti principali.|Öğrenci görünümü: yalnızca temel araçlar gösterilir.|Chế độ sinh viên: chỉ hiện các công cụ chính.',
   dp_label: 'Size of names|Taille des noms|Tamaño de los nombres|Tamanho dos nomes|Größe der Namen|حجم الأسماء|名称大小|名称の大きさ|이름 크기|नामों का आकार|Dimensione dei nomi|Ad boyutu|Cỡ tên',
   dp_reset: 'Reset|Réinitialiser|Restablecer|Repor|Zurücksetzen|إعادة الضبط|重置|リセット|초기화|रीसेट|Ripristina|Sıfırla|Đặt lại',
   ob_title: 'Learning objectives|Objectifs d’apprentissage|Objetivos de aprendizaje|Objetivos de aprendizagem|Lernziele|أهداف التعلم|学习目标|学習目標|학습 목표|सीखने के उद्देश्य|Obiettivi di apprendimento|Öğrenme hedefleri|Mục tiêu học tập',
