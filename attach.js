@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Muscle attachments: every bone with the places of its muscles painted on it, origin red, insertion blue (data-les/attach, tools/attach). */
 import * as THREE from 'three';
-import { bytes, json } from './net.js?v=ui115';
-import { t, dn, lang, latinOf } from './i18n.js?v=ui115';
+import { bytes, json } from './net.js?v=ui116';
+import { t, dn, tb, lang, latinOf } from './i18n.js?v=ui116';
 const VER = 'a5', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
 const S = (v, d, up = 6) => ({ v, d, up });
 // bones: key of the title, distance of the camera (mm), views: [azimuth, height]
@@ -33,7 +33,7 @@ async function load(id, pl) {
     g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true)); const p = info[k], m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: p ? p[2] === 'o' ? RED : BLUE : '#e8d9b8', roughness: p ? .46 : .62, clearcoat: p ? .25 : .1, clearcoatRoughness: .45, side: THREE.DoubleSide })); m.userData.k = k; mesh[k] = m; root.add(m);
     if (p) { const E = new Map(), M = nv; for (let i = 0; i < nt * 3; i += 3) for (let j = 0; j < 3; j++) { const x = idx[i + j], y = idx[i + (j + 1) % 3], q = x < y ? x * M + y : y * M + x; E.set(q, (E.get(q) || 0) + 1); } const L = []; for (const [q, c] of E) if (c === 1) for (const v of [Math.floor(q / M), q % M]) for (let d = 0; d < 3; d++) L.push(pos[v * 3 + d] + nor[v * 3 + d] / 127 * .012); const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(L, 3)); const l = new THREE.LineSegments(lg, lineMat); l.raycast = () => {}; m.add(l); }
   }
-  const parts = H.p.map(([k, name, r]) => { const f = facts(name) || ['', '', '', '']; return { id: k, n: name, x: r === 'o' ? ' (O)' : ' (I)', r, c: r === 'o' ? RED : BLUE, at: H.at[k], s: t(r === 'o' ? 'at_o' : 'at_i'), rows: [[t('m_origin'), f[0], RED], [t('m_insertion'), f[1], BLUE], [t('m_nerve'), f[2]], [t('m_action'), f[3]]].filter((q) => q[1]) }; }).sort((a, c) => a.r === c.r ? a.n.localeCompare(c.n) : a.r === 'o' ? -1 : 1);
+  const parts = H.p.map(([k, name, r]) => { const f = facts(name) || ['', '', '', '']; return { id: k, n: name, x: r === 'o' ? ' (O)' : ' (I)', r, c: r === 'o' ? RED : BLUE, at: H.at[k], s: t(r === 'o' ? 'at_o' : 'at_i'), rows: [[t('m_origin'), tb(f[0]), RED], [t('m_insertion'), tb(f[1]), BLUE], [t('m_nerve'), tb(f[2])], [t('m_action'), tb(f[3])]].filter((q) => q[1]) }; }).sort((a, c) => a.r === c.r ? a.n.localeCompare(c.n) : a.r === 'o' ? -1 : 1);
   if (pl) {
     MK ||= await json('data-les/marks-male.json?v=' + PV); const seen = new Set(); for (const x of pl[0] === 'sternum' ? [...MK, ...STERN] : MK) if (x.j !== 1 && pl[3].includes(x.b) && !seen.has(x.t)) { seen.add(x.t); const n = x.n || [0, 0, 0]; parts.push({ id: 'k' + parts.length, n: x.t, noq: WIDE.test(x.t), c: '#d9b45f', at: [...x.p.map((v, i) => (v * 1000 - H.c[i]) / 10 + n[i] * .015), ...(x.n ? n : [])], d: latinOf(x.t) || la(x.t) }); } parts.sort((a, c) => a.n.localeCompare(c.n));
     const bone = mesh.bone; return { title: '', note: t('pl_note'), root, parts, occlude: true, occ, eps: .1 * dist / 200, credit: 'Bones: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Named points: partly Z-Anatomy, CC BY-SA 4.0, partly placed for this atlas and checked against standard reference textbooks. This page: CC BY-SA 4.0.',

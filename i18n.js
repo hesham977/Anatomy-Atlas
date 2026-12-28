@@ -3,8 +3,8 @@
    Structure names in Latin, French, Spanish and Portuguese: Terminologia Anatomica (TA2, FIPAT) as published
    by the Z-Anatomy project, and TA98 Latin matched by FMA ID. Names with no TA match stay in English. */
 
-import { MORE } from './i18n-more.js?v=ui115';
-import { ADD } from './i18n-c.js?v=ui115';
+import { MORE } from './i18n-more.js?v=ui116';
+import { ADD } from './i18n-c.js?v=ui116';
 
 export const LANGS = [
   { id: 'en', name: 'English' },
@@ -178,18 +178,18 @@ const D = {
   h_point: ['point', 'pointer', 'apuntar', 'apontar', 'zeigen', 'المؤشر', '指向', 'ポイント', '가리키기', 'पॉइंट'],
   h_name: ['name', 'nom', 'nombre', 'nome', 'Name', 'الاسم', '名称', '名称', '이름', 'नाम'],
   m_origin: ['Origin', 'Origine', 'Origen', 'Origem', 'Ursprung', 'المنشأ', '起点', '起始', '이는곳', 'उद्गम'],
-  m_insertion: ['Insertion', 'Terminaison', 'Inserción', 'Inserção', 'Ansatz', 'المغرز', '止点', '停止', '닿는곳', 'निवेश'],
+  m_insertion: ['Insertion', 'Terminaison', 'Inserción', 'Inserção', 'Ansatz', 'المدغم', '止点', '停止', '닿는곳', 'निवेश'],
   m_nerve: ['Nerve', 'Nerf', 'Nervio', 'Nervo', 'Nerv', 'العصب', '神经', '神経', '신경', 'तंत्रिका'],
   m_action: ['Action', 'Action', 'Acción', 'Ação', 'Funktion', 'الوظيفة', '作用', '作用', '작용', 'क्रिया'],
-  st_oi: ['Show origin and insertion on the bones', 'Montrer l\'origine et la terminaison sur les os', 'Mostrar origen e inserción en los huesos', 'Mostrar origem e inserção nos ossos', 'Ursprung und Ansatz am Knochen zeigen', 'أظهر المنشأ والمغرز على العظام', '在骨上显示起止点', '骨上に起始と停止を表示', '뼈에 이는곳과 닿는곳 표시', 'हड्डियों पर उद्गम और निवेश दिखाएँ'],
+  st_oi: ['Show origin and insertion on the bones', 'Montrer l\'origine et la terminaison sur les os', 'Mostrar origen e inserción en los huesos', 'Mostrar origem e inserção nos ossos', 'Ursprung und Ansatz am Knochen zeigen', 'أظهر المنشأ والمدغم على العظام', '在骨上显示起止点', '骨上に起始と停止を表示', '뼈에 이는곳과 닿는곳 표시', 'हड्डियों पर उद्गम और निवेश दिखाएँ'],
   st_o: ['Show the origin on the bone', 'Montrer l\'origine sur l\'os', 'Mostrar el origen en el hueso', 'Mostrar a origem no osso', 'Ursprung am Knochen zeigen', 'أظهر المنشأ على العظمة', '在骨上显示起点', '骨上に起始を表示', '뼈에 이는곳 표시', 'हड्डी पर उद्गम दिखाएँ'],
-  st_i: ['Show the insertion on the bone', 'Montrer la terminaison sur l\'os', 'Mostrar la inserción en el hueso', 'Mostrar a inserção no osso', 'Ansatz am Knochen zeigen', 'أظهر المغرز على العظمة', '在骨上显示止点', '骨上に停止を表示', '뼈에 닿는곳 표시', 'हड्डी पर निवेश दिखाएँ'],
+  st_i: ['Show the insertion on the bone', 'Montrer la terminaison sur l\'os', 'Mostrar la inserción en el hueso', 'Mostrar a inserção no osso', 'Ansatz am Knochen zeigen', 'أظهر المدغم على العظمة', '在骨上显示止点', '骨上に停止を表示', '뼈에 닿는곳 표시', 'हड्डी पर निवेश दिखाएँ'],
   st_oi_off: ['Back to the picture', 'Retour à l\'image', 'Volver a la imagen', 'Voltar à imagem', 'Zurück zum Bild', 'ارجع للصورة', '返回图像', '図に戻る', '그림으로 돌아가기', 'चित्र पर लौटें'],
   st_lm: ['Show the bony landmarks', 'Montrer les repères osseux', 'Mostrar los relieves óseos', 'Mostrar os acidentes ósseos', 'Knochenpunkte zeigen', 'أظهر المعالم العظمية', '显示骨性标志', '骨のランドマークを表示', '뼈 표지점 표시', 'अस्थि चिह्न दिखाएँ'],
   st_lm_off: ['Hide the bony landmarks', 'Masquer les repères osseux', 'Ocultar los relieves óseos', 'Ocultar os acidentes ósseos', 'Knochenpunkte ausblenden', 'أخفِ المعالم العظمية', '隐藏骨性标志', '骨のランドマークを隠す', '뼈 표지점 숨기기', 'अस्थि चिह्न छिपाएँ'],
   st_list: ['List of landmarks', 'Liste des repères', 'Lista de relieves', 'Lista de acidentes', 'Liste der Knochenpunkte', 'قائمة المعالم', '标志列表', 'ランドマーク一覧', '표지점 목록', 'चिह्नों की सूची'],
   st_lec: ['In the lectures', 'Dans les cours', 'En las clases', 'Nas aulas', 'In den Vorlesungen', 'في المحاضرات', '相关讲座', '講義で見る', '강의에서 보기', 'व्याख्यानों में'],
-  p_attach: ['Muscle attachments', 'Insertions musculaires', 'Inserciones musculares', 'Inserções musculares', 'Muskelansätze', 'مناشئ ومغارز العضلات', '肌肉附着点', '筋の付着部', '근육 부착부', 'पेशी संलग्नन'],
+  p_attach: ['Muscle attachments', 'Insertions musculaires', 'Inserciones musculares', 'Inserções musculares', 'Muskelansätze', 'مناشئ ومداغم العضلات', '肌肉附着点', '筋の付着部', '근육 부착부', 'पेशी संलग्नन'],
   names_b: ['Names', 'Noms', 'Nombres', 'Nomes', 'Namen', 'الأسماء', '名称', '名称', '이름', 'नाम'],
   slice_view: ['Slice view', 'Vue en coupe', 'Vista en corte', 'Vista em corte', 'Schnittansicht', 'عرض المقاطع', '切面视图', '断面表示', '단면 보기', 'काट दृश्य'],
   from_floor: ['{a} cm from the floor', '{a} cm du sol', '{a} cm del suelo', '{a} cm do chão', '{a} cm über dem Boden', '{a} سم من الأرض', '距地面 {a} cm', '床から {a} cm', '바닥에서 {a} cm', 'ज़मीन से {a} सेमी'],
@@ -523,7 +523,11 @@ export async function loadTexts(id = cur) {
 }
 export const tx = (s) => TXT[s] || s;
 export const tb = (s) => cur === 'ar' && s ? TXT['b:' + s] || TXT[s] || oneSide(s) || s : s;
-const oneSide = (s) => (TXT['Left ' + s.charAt(0).toLowerCase() + s.slice(1)] || TXT['Left ' + s] || '').replace(/ \(يسار\)$/, '');
+let SIDES = null, sideOf = null;      // names of the left side, without the word for the side
+const oneSide = (s) => {
+  if (sideOf !== TXT) { sideOf = TXT; SIDES = new Map(); for (const k in TXT) if (/\bleft\b/i.test(k) && / \(يسار\)$/.test(TXT[k])) SIDES.set(k.replace(/\bleft /i, '').toLowerCase(), TXT[k].replace(/ \(يسار\)$/, '')); }
+  return SIDES.get(s.toLowerCase());
+};
 // tb: words of the brain view and of the reproductive view: Arabic, all other languages show the English
 export function t(key, a, b) {
   const add = ADD[key]; if (add) { let s = add[cur] || add.en; if (a !== undefined) s = s.replace('{a}', a); if (b !== undefined) s = s.replace('{b}', b); return s; }

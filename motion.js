@@ -2,7 +2,7 @@
 /* Movements: the bones turn about their joints and the muscles bend with them. Every vertex carries the share that each joint has in it
    (from its distance to the bones on both sides of the joint); the turning itself is done on the graphics card. */
 import * as THREE from 'three';
-import { t, dn } from './i18n.js?v=ui115';
+import { t, dn, tb } from './i18n.js?v=ui116';
 let C, on = false, cur = null, side = 'r', k = 0, play = true, last = 0, phase = 0, U = null, el = null, NERVE = null, only = null, run = 0, hot = null, view = new Set();
 const $ = (s) => document.querySelector(s), D2R = Math.PI / 180, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], neg = (a) => a.map((v) => -v);
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else e.setAttribute(q, a[q]); e.append(...kids); return e; };
@@ -194,9 +194,9 @@ function ui() {
   U.play.textContent = play ? '❚❚' : '▶'; U.play.title = t(play ? 'mo_pause' : 'mo_play'); U.side.hidden = !!cur.g.both || limbNow() === 'jaw'; U.side.textContent = t(side === 'r' ? 'right_side' : 'left_side');
 }
 const gname = (g) => t(g.id === 'jaw' ? 'mo_jaw_' : 'mo_' + g.id), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-function nerveOf(n) { const q = NERVE?.[n] || NERVE?.[n.replace(/^.*? (?:head|part|belly) of (lateral |medial )?/, '$1')] || (n === 'vastus' && NERVE?.['vastus lateralis']) || (n === 'gemellus' && NERVE?.['gemellus superior']); return q ? q[2] : ''; }
+function nerveOf(n) { const q = NERVE?.[n] || NERVE?.[n.replace(/^.*? (?:head|part|belly) of (lateral |medial )?/, '$1')] || (n === 'vastus' && NERVE?.['vastus lateralis']) || (n === 'gemellus' && NERVE?.['gemellus superior']); return q ? tb(q[2]) : ''; }
 function cardUI() {
-  const M = cur.m, g = working(), row = (n, c) => h('li', {}, h('button', { type: 'button', cls: only === n ? 'on' : '', onclick: () => { only = only === n ? null : n; cardUI(); C.refresh(); } }, h('i', { style: `background:${c}` }), h('span', {}, h('b', {}, dn(cap(n))), h('small', {}, nerveOf(n)))));
+  const M = cur.m, g = working(), row = (n, c) => h('li', {}, h('button', { type: 'button', cls: only === n ? 'on' : '', onclick: () => { only = only === n ? null : n; cardUI(); C.refresh(); } }, h('i', { style: `background:${c}` }), h('span', {}, h('b', {}, dn(cap(n)) === cap(n) ? tb(cap(n)) : dn(cap(n))), h('small', {}, nerveOf(n)))));
   const list = g ? [h('h4', {}, `${t('mo_now')}: ${t('mo_' + g[2])}`), h('ul', {}, ...g[3].map((n) => row(n, '#e2382c')))] : [h('h4', {}, t('mo_chief')), h('ul', {}, ...M.m.map((n) => row(n, '#e2382c'))), ...(M.s.length ? [h('h4', {}, t('mo_help')), h('ul', {}, ...M.s.map((n) => row(n, '#f2a03a')))] : [])];
   U.card.replaceChildren(h('h3', {}, cur.g.l.length > 1 ? `${gname(cur.g)}: ${t('mv_' + M.id)}` : gname(cur.g)), ...(M.r ? [h('p', { cls: 'moR' }, `${t('mo_range')}: `, h('b', { dir: 'ltr' }, M.r))] : []), ...(M.n ? [h('p', {}, t(M.n))] : []), ...(cur.g.both && !M.gait && !M.limb ? [h('p', {}, t('mo_ecc'))] : []), ...list, h('p', { cls: 'moN' }, t('mo_note')));
 }

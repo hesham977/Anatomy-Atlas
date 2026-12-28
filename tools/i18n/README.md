@@ -10,3 +10,5 @@ Other 3D structures: `fam` (patterns such as nerve roots, discs, phalanges), `wd
 ui114: the 1,585 names of structures that were still shown in English in Arabic were translated by hand (in `fix.json`); every structure now has an Arabic name.
 
 ui115: keys that begin with `b:` in `fix.json` are the words of the detailed brain and reproductive views (`tb()` in `i18n.js`).
+
+ui116: the `b:` keys also hold the origin, insertion, nerve and action of the muscles (`data-les/muscles.json`, `attach.js`).

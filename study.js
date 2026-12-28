@@ -1,8 +1,8 @@
 /* The study card and the names under the pointer.
    Bones: the named bony points light up on the bone under the pointer and give their names; the card lists them.
    Muscles: origin, insertion, nerve and action, and the places of origin and insertion marked on the bones. */
-import { t, dn } from './i18n.js?v=ui115';
-import * as nm from './namemode.js?v=ui115';
+import { t, dn, tb, lang } from './i18n.js?v=ui116';
+import * as nm from './namemode.js?v=ui116';
 let C, svg, MUS = null, LMK = {}, loading = null, bone = null, pts = [], due = 0, queue = null, hot = null, pin = null, lmOn = null, ov = null, card = 0;
 const $ = (s) => document.querySelector(s), esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bare = (n) => n.toLowerCase().replace(/ \((left|right|half)\)/g, '').replace(/\b(left|right)\b\s*/g, '').replace(/\s+/g, ' ').trim();
@@ -113,7 +113,7 @@ export async function fill(id) {
   try { await load(); } catch { return; } if (my !== card) return;
   const plain = !C.lesson() && !C.brain(); let h = '';
   if (isM) { const f = isP ? factsOf(norm(p.n.replace(/: (origin|insertion).*/, ''))) : facts(p), a = isP ? { o: [], i: [] } : patches(p), n = a.o.length + a.i.length;
-    if (f) h += `<dl>${['origin', 'insertion', 'nerve', 'action'].map((k, i) => `<dt>${esc(t('m_' + k))}</dt><dd dir="ltr">${esc(f[i])}</dd>`).join('')}</dl>`;
+    if (f) h += `<dl>${['origin', 'insertion', 'nerve', 'action'].map((k, i) => `<dt>${esc(t('m_' + k))}</dt><dd dir="${lang() === 'ar' ? 'rtl' : 'ltr'}">${esc(tb(f[i]))}</dd>`).join('')}</dl>`;
     if (n && plain) h += `<button data-k="oi" class="wide${ov ? ' on' : ''}">${a.o.length ? '<i style="background:#e0483e"></i>' : ''}${a.i.length ? '<i style="background:#3b78e0"></i>' : ''}${esc(t(ov ? 'st_oi_off' : a.o.length && a.i.length ? 'st_oi' : a.o.length ? 'st_o' : 'st_i'))}</button>`; }
   if (plain && (isB || marksOf(p).length)) { const L = marksOf(p); bone = p; due = 1;
     if (L.length) h += `<button data-k="lm" class="wide${lmOn ? ' on' : ''}">${esc(t((lmOn ? 'st_lm_off' : 'st_lm') + (isB ? '' : '2')))} <small>${L.length}</small></button><details${lmOn ? ' open' : ''}><summary>${esc(t('st_list'))}</summary><div class="lml" dir="auto">${L.map((m, i) => `<button data-m="${i}">${esc(dn(m.t))}</button>`).join('')}</div></details>`;

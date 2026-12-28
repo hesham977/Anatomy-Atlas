@@ -1,17 +1,17 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, latinOf, lang } from './i18n.js?v=ui115';
-import { MODELS } from './models3d.js?v=ui115';
-import { FILMS } from './xray.js?v=ui115';
-import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui115';
-import { ALT } from './altnames.js?v=ui115';
-import { BONES, plateOf } from './attach.js?v=ui115';
-import { here, model, histo, go, WEB } from './ext.js?v=ui115';
-import { HISTO } from './histowords.js?v=ui115';
-import { EMB, embOf } from './embwords.js?v=ui115';
-import { histOf } from './tissuewords.js?v=ui115';
-import { RADW, SCENES } from './radwords.js?v=ui115';
+import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui116';
+import { MODELS } from './models3d.js?v=ui116';
+import { FILMS } from './xray.js?v=ui116';
+import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui116';
+import { ALT } from './altnames.js?v=ui116';
+import { BONES, plateOf } from './attach.js?v=ui116';
+import { here, model, histo, go, WEB } from './ext.js?v=ui116';
+import { HISTO } from './histowords.js?v=ui116';
+import { EMB, embOf } from './embwords.js?v=ui116';
+import { histOf } from './tissuewords.js?v=ui116';
+import { RADW, SCENES } from './radwords.js?v=ui116';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, LAT = {}, back = [];
 export function init(ctx) { C = ctx; }
@@ -129,7 +129,7 @@ function pick(e, quiet) {
   for (const id of new Set(e.xr || [])) acts.push(chip(WEB ? t('rad_nav') + ' ↗' : t('xr_title'), () => C.stage('#xray=' + id), t(FILMS[id].key)));
   const la = latinOf(e.m[0]?.n || e.n) || LAT[e.n] || '', fa = e.g === 'muscles' && musFacts(e), box = [], sec = (ti, n, ...k) => box.push(h('section', {}, h('h4', {}, ti, n ? h('small', {}, String(n)) : null), ...k));
   if (e.d) box.push(h('p', { cls: 'libD', dir: 'auto' }, tx(e.d)));
-  if (fa) box.push(h('dl', {}, ...['m_origin', 'm_insertion', 'm_nerve', 'm_action'].flatMap((k, i) => [h('dt', {}, t(k)), h('dd', { dir: 'auto' }, fa[i])])));
+  if (fa) box.push(h('dl', {}, ...['m_origin', 'm_insertion', 'm_nerve', 'm_action'].flatMap((k, i) => [h('dt', {}, t(k)), h('dd', { dir: 'auto' }, tb(fa[i]))])));
   if (e.pts) sec(t('lg_marks'), e.pts.length, h('div', { cls: 'libW' }, ...e.pts.map((k) => L.byKey.get(k)).filter(Boolean).map(link)));
   if (e.ofk && L.byKey.get(e.ofk)) sec(t('lib_on'), 0, h('div', { cls: 'libW' }, link(L.byKey.get(e.ofk))));
   const les = h('div', { cls: 'libW' }), lesBox = h('section', { hidden: '' }, h('h4', {}, t('lectures')), les); box.push(lesBox); const p0 = e.m[0] || e.f[0] || e.marks[0]?.b;
