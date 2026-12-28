@@ -6,3 +6,5 @@ Other 3D structures: `fam` (patterns such as nerve roots, discs, phalanges), `wd
 `fix.json`: names corrected by hand after the automatic step. Write them over `data/txt/` last, every time these files are made again.
 
 `md_names.json`: names of the parts of the enlarged models added in ui94.
+
+ui114: the 1,585 names of structures that were still shown in English in Arabic were translated by hand (in `fix.json`); every structure now has an Arabic name.
