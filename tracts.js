@@ -1,3 +1,4 @@
+import { tb } from './i18n.js?v=ui115';
 // Tractology: text for every pathway. Written for this atlas; the order of the neurons, the crossings and the endings were compared with reference books of neuroanatomy.
 export const ORDC = ['', '#2f8fff', '#ffb000', '#ff3d6e', '#35d07f'], ORDN = ['', '1st', '2nd', '3rd', '4th'];
 const I2 = 'Interneuron in the grey matter of the cord (short)', L3 = 'Anterior horn cell (lower motor neuron) → anterior root → spinal nerve → **muscle**', TH = '**VPL nucleus of thalamus** → internal capsule (posterior limb) → **postcentral gyrus**';
@@ -31,7 +32,7 @@ export const TRACTS = [
 export const tractOf = (k) => TRACTS.find(e => e.k === k) || TRACTS[0];
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) for (const [i, s] of txt.split('**').entries()) if (s) { if (i % 2) { const b = document.createElement('b'); b.textContent = s; e.append(b); } else e.append(s); } return e; };
 export function card(k) {                             // the text beside the picture
-  const q = tractOf(k), c = el('div', 'tr'); c.id = 'trCard'; c.append(el('h3', '', q.t), el('p', 'f', q.f));
-  q.n.forEach((s, i) => { const r = el('div', 'o'), b = el('i', '', ORDN[i + 1]); b.style.background = ORDC[i + 1]; r.append(b, el('span', '', s)); c.append(r); });
-  c.append(el('p', 'x', '**Crosses:** ' + q.x), el('p', 'l', '**Lesion:** ' + q.l)); return c;
+  const q = tractOf(k), c = el('div', 'tr'); c.id = 'trCard'; c.append(el('h3', '', tb(q.t)), el('p', 'f', tb(q.f)));
+  q.n.forEach((s, i) => { const r = el('div', 'o'), b = el('i', '', tb(ORDN[i + 1])); b.style.background = ORDC[i + 1]; r.append(b, el('span', '', tb(s))); c.append(r); });
+  c.append(el('p', 'x', tb('**Crosses:** ') + tb(q.x)), el('p', 'l', tb('**Lesion:** ') + tb(q.l))); return c;
 }

@@ -490,3 +490,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - ui111: `embwords.js` (links to the Embryology Atlas) uses the list of structures of the author's own Virtual Embryology Atlas.
 - ui113: `tissuewords.js` (which page of the Histology Atlas belongs to a structure) and `data-les/go.json` (links in the card of a structure, written by `tools/golinks.py`) were written for this atlas with the help of an AI assistant.
 - ui114: the Arabic names of 1,585 structures (`tools/i18n/fix.json`) were written for this atlas with the help of an AI assistant.
+- ui115: the Arabic words of the detailed brain and reproductive views (names, buttons, notes, pathway cards) were written for this atlas with the help of an AI assistant.

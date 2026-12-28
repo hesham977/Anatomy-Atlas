@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Display: light, contrast and shine of the 3D picture, size of the names, and two ways of working: "simple" hides the tools a beginner does not need, "teaching" leaves the body, large names and a pointer for the screen of a lecture room. Kept in this browser. */
-import { t } from './i18n.js?v=ui114';
+import { t } from './i18n.js?v=ui115';
 const DEF = { light: 100, contrast: 100, shine: 50, label: 100, names: 100, fine: 100, mode: '' }, KEY = 'atlas.display', $ = (s) => document.querySelector(s);
 let C, S = { ...DEF }, box = null, dot = null;
 try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* storage closed */ }

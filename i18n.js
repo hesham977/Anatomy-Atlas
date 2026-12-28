@@ -3,8 +3,8 @@
    Structure names in Latin, French, Spanish and Portuguese: Terminologia Anatomica (TA2, FIPAT) as published
    by the Z-Anatomy project, and TA98 Latin matched by FMA ID. Names with no TA match stay in English. */
 
-import { MORE } from './i18n-more.js?v=ui114';
-import { ADD } from './i18n-c.js?v=ui114';
+import { MORE } from './i18n-more.js?v=ui115';
+import { ADD } from './i18n-c.js?v=ui115';
 
 export const LANGS = [
   { id: 'en', name: 'English' },
@@ -522,6 +522,9 @@ export async function loadTexts(id = cur) {
   if (id === cur) TXT = kept[id] || {};
 }
 export const tx = (s) => TXT[s] || s;
+export const tb = (s) => cur === 'ar' && s ? TXT['b:' + s] || TXT[s] || oneSide(s) || s : s;
+const oneSide = (s) => (TXT['Left ' + s.charAt(0).toLowerCase() + s.slice(1)] || TXT['Left ' + s] || '').replace(/ \(يسار\)$/, '');
+// tb: words of the brain view and of the reproductive view: Arabic, all other languages show the English
 export function t(key, a, b) {
   const add = ADD[key]; if (add) { let s = add[cur] || add.en; if (a !== undefined) s = s.replace('{a}', a); if (b !== undefined) s = s.replace('{b}', b); return s; }
   const row = D[key]; if (!row) return key;

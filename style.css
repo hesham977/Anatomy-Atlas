@@ -590,6 +590,7 @@ body.panelClosed #galScroll,body.panelClosed #galOne{inset-inline-start:0}
 #bbViews{padding:3px;border-radius:18px} #bbViews button{font-size:12px;padding:6px 10px;color:var(--mut)} #bbViews button.on{color:var(--txt);background:var(--line2)} #bbViews button.ax{color:var(--txt)} #bbViews button.ax.on{background:var(--gold);color:#1b1408} #bbViews button.tg.on{color:var(--gold)}
 #bbViews i{width:1px;margin:5px 5px;background:var(--line2)}
 #bbNote{color:var(--mut);font-size:12px;text-align:center;max-width:900px;direction:ltr;text-shadow:0 1px 3px rgba(0,0,0,.35)} #bbNote:empty{display:none}
+:root[lang=ar] #bbModes,:root[lang=ar] #bbViews,:root[lang=ar] #bbNote,:root[lang=ar] #trCard{direction:rtl} :root[lang=ar] #trCard{text-align:right} :root[lang=ar] #secLabels text.u{font-style:normal}
 body.brainView #sceneBar,body.brainView #hints,body.brainView #studyBar,body.brainView #sliceAxis{display:none}
 body.brainView #sliceCtl{top:auto;bottom:84px;transform:none} body.brainView #sliceCtl .rail{height:min(25vh,210px)}
 #secLabels{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;overflow:visible;direction:ltr}
