@@ -7,9 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
 <script src="guard.js?v=1"></script>
+<script src="early.js?v=ui109"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui108">
+<link rel="stylesheet" href="style.css?v=ui109">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -28,9 +29,9 @@
 
 <header id="top">
   <button id="menuBtn" class="icon" data-i18n-title="panel"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <a class="brand" href="./" aria-label="3D Anatomy Atlas">
+  <a class="brand" href="./">
     <span class="logo"><svg viewBox="0 0 32 32"><path d="M9 23 23 9" stroke-width="3.4" stroke-linecap="round"/><circle cx="8" cy="21" r="2.7"/><circle cx="11" cy="24" r="2.7"/><circle cx="21" cy="8" r="2.7"/><circle cx="24" cy="11" r="2.7"/></svg></span>
-    <span class="bt"><b data-i18n="brand">3D Anatomy Atlas</b><span id="sub"></span></span>
+    <span class="bt"><b data-i18n="brand">3D Anatomy Atlas</b><span id="sub">Prof. Hesham N. Mustafa</span></span>
   </a>
   <div class="search" id="searchBox">
     <svg class="mag" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
@@ -45,20 +46,21 @@
     <a id="tabEmbryo" class="tab" href="https://hesham977.github.io/Virtual-Embryology-Atlas/" data-i18n="embryo">Embryology</a>
     <a id="tabRadio" class="tab" href="https://hesham977.github.io/Virtual-Radiology-Atlas/" data-i18n="rad_nav">Radiology</a>
   </nav>
-  <div class="top3d six" role="tablist">
-    <button id="tabExplore" class="b3d on" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
+  <div class="top3d six">
+    <button id="tabExplore" class="b3d on"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
     <button id="lesOpen" class="b3d emr"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1.300 5.500-1 8 .7 2.500-1.700 5-2 8-.7V18c-3-1.200-5.500-1-8 .7-2.500-1.700-5-1.900-8-.7zM12 6.200v12.500"/></svg><span data-i18n="lectures">Lectures</span></button>
-    <button id="tabGal" class="b3d gar" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">1468</i></button>
+    <button id="tabGal" class="b3d gar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">1879</i></button>
     <button id="secBtn" class="b3d gar"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6.500"/><circle cx="12" cy="14.800" r="1.700"/><path d="M8.300 9.800c1.300 1.400 1.300 2.800 0 4M15.700 9.800c-1.300 1.400-1.300 2.800 0 4"/></svg><span data-i18n="sec">Real body sections</span><i>CT</i></button>
     <button id="skinBtn" class="b3d tea"><svg viewBox="0 0 24 24"><path d="M8 3h8l2 6-2 12H8L6 9z"/><path d="M6.500 8h11M6.700 12h10.600M7.300 16h9.400"/></svg><span data-i18n="derm">Dermatomes</span></button>
-    <button id="modBtn" class="b3d cop"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span data-i18n="models">Enlarged models</span><i>9</i></button>
+    <button id="modBtn" class="b3d cop"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span data-i18n="models">Enlarged models</span><i>30</i></button>
     <button id="moreBtn" class="b3d emr" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M16.800 13.500v7M13.300 17h7"/></svg><span data-i18n="more">More</span></button>
-    <button id="tabQuiz" class="b3d ame" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
-    <button id="goQb" class="b3d tea" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>537</i></button>
-    <button id="goCs" class="b3d cop" role="tab"><svg viewBox="0 0 24 24"><path d="M6 3H4.5v5a4.5 4.5 0 0 0 9 0V3H12M9 12.500V15a5 5 0 0 0 10 0v-1.500"/><circle cx="19" cy="11" r="2.300"/></svg><span data-i18n="mode_case">Clinical cases</span><i>40</i></button>
+    <button id="tabQuiz" class="b3d ame"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
+    <button id="goQb" class="b3d tea"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>1000</i></button>
+    <button id="goCs" class="b3d cop"><svg viewBox="0 0 24 24"><path d="M6 3H4.5v5a4.5 4.5 0 0 0 9 0V3H12M9 12.500V15a5 5 0 0 0 10 0v-1.500"/><circle cx="19" cy="11" r="2.300"/></svg><span data-i18n="mode_case">Clinical cases</span><i>100</i></button>
   </div>
+  <button id="dispBtn" class="icon" data-i18n-title="dp_title" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
   <button id="themeBtn" class="icon" data-i18n-title="theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-  <a id="offBtn" class="pill offl" href="https://heshamfire6.gumroad.com/l/lutry" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="offline">Offline</span></a>
+  <a id="offBtn" data-i18n-title="offline" class="pill offl" href="https://heshamfire6.gumroad.com/l/lutry" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="offline">Offline</span></a>
   <div class="acct"><button id="signBtn" class="pill gold"><span data-i18n="au_signin">Sign in</span></button>
     <div id="userMenu" hidden><b id="umName"></b><small id="umMail"></small><button id="signOut" data-i18n="au_signout">Sign out</button></div></div>
   <div class="lang">
@@ -72,6 +74,8 @@
   <button type="button" data-k="plate"><svg viewBox="0 0 24 24"><path d="M8.500 3.500a2.300 2.300 0 0 0-2.300 3.300A2.300 2.300 0 0 0 7.500 11c1 .4 1.500 1 1.500 2s-.5 1.600-1.500 2a2.300 2.300 0 0 0-1.300 4.200 2.300 2.300 0 0 0 4.300.8 2.300 2.300 0 0 0 4.300-.8A2.300 2.300 0 0 0 13.500 15c-1-.4-1.500-1-1.500-2s.5-1.600 1.500-2a2.300 2.300 0 0 0 1.300-4.200 2.300 2.300 0 0 0-4.300-.8 2.300 2.300 0 0 0-2-2.500zM16 8h5M16 13h5M16 18h5"/></svg><span><b data-i18n="pl_title">Bones to label</b><small data-i18n="pl_sub"></small></span></button>
   <button type="button" data-k="attach"><svg viewBox="0 0 24 24"><path d="M7.500 4.500a2.300 2.300 0 0 0-3 3 2.300 2.300 0 0 0 2.500 2.300l7.200 7.200a2.300 2.300 0 0 0 2.300 2.500 2.300 2.300 0 0 0 3-3 2.300 2.300 0 0 0-2.500-2.300L9.800 7a2.300 2.300 0 0 0-2.300-2.500z"/><circle cx="17.500" cy="6" r="2.500" fill="#e0322b" stroke="none"/><circle cx="6" cy="18" r="2.500" fill="#2f6fe4" stroke="none"/></svg><span><b data-i18n="at_title">Muscle attachments</b><small data-i18n="at_sub"></small></span></button>
   <button type="button" data-k="xray"><svg viewBox="0 0 24 24"><rect x="4" y="3.500" width="16" height="17" rx="3"/><path d="M12 6.500v11M12 8.500c-2-.8-3.800-.4-4.800.8M12 8.500c2-.8 3.800-.4 4.800.8M12 12c-2-.8-4-.4-5 .8M12 12c2-.8 4-.4 5 .8M12 15.500c-1.600-.6-3.200-.3-4 .6M12 15.500c1.600-.6 3.200-.3 4 .6"/></svg><span><b data-i18n="xr_title">Chest X-ray</b><small data-i18n="xr_sub"></small></span></button>
+  <button type="button" data-k="ospe"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5M12 2.500v3"/></svg><span><b data-i18n="os_title"></b><small data-i18n="os_sub"></small></span></button>
+  <button type="button" data-k="flow"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.300-7-9.600A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.400C19 15.700 12 20 12 20z"/><path d="M5.500 13H9l1.500-2.500L13 15l1.300-2h4"/></svg><span><b data-i18n="fl_title"></b><small data-i18n="fl_sub"></small></span></button>
   <button type="button" data-k="library"><svg viewBox="0 0 24 24"><path d="M5 4v16M9.500 4v16M13 4.500l5.500 15M4 20h16"/></svg><span><b data-i18n="lib_title">Library</b><small data-i18n="lib_sub"></small></span></button>
   <button type="button" data-k="path"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6"/></svg><span><b data-i18n="pa_title">Learning path</b><small data-i18n="pa_sub"></small></span></button>
   <button type="button" data-k="cubes"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span><b data-i18n="cu_title">Body in cubes</b><small data-i18n="cu_sub"></small></span></button>
@@ -83,7 +87,7 @@
   <button id="sliceBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="6" y="4" width="12" height="16" rx="3"/></svg><span data-i18n="slice_view">Slice view</span></button>
   <button id="nameBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><path d="M6.500 15.500 12 8h8M12 13h8"/></svg><span data-i18n="names_b">Names</span></button>
   <button id="testBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.600 2.600 0 1 1 3.700 2.400c-.8.4-1.200.9-1.200 1.800M12 16.800v.1"/></svg><span data-i18n="nm_test">Test me</span></button>
-  <button id="disBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><path d="M20 4 9.500 14.500M4 20l3.500-1.200 3.700-3.700-2.300-2.300-3.700 3.700z"/></svg><span data-i18n="dis">Dissect</span></button>
+  <button id="disBtn" class="cmpBtn" data-i18n-title="dis"><svg viewBox="0 0 24 24"><path d="M20 4 9.500 14.500M4 20l3.500-1.200 3.700-3.700-2.300-2.300-3.700 3.700z"/></svg><span data-i18n="dis">Dissect</span></button>
   <button id="cmpBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><span data-i18n="compare">Compare</span></button>
 </div>
 
@@ -160,7 +164,7 @@
         <button data-a="cor" data-i18n="c_cor">Coronal</button>
         <button data-a="tra" data-i18n="c_tra">Transverse</button>
       </div>
-      <input id="cutPos" type="range" min="0" max="1000" value="500" disabled>
+      <input id="cutPos" data-i18n-title="slice_view" type="range" min="0" max="1000" value="500" disabled>
       <label class="tog"><input id="cutFlip" type="checkbox" class="sw"><span data-i18n="flip">Flip side</span></label>
     </div>
 
@@ -182,6 +186,7 @@
       <button data-m="name" data-i18n="mode_name">Name it</button>
       <button data-m="mcq" data-i18n="mode_mcq">Question bank</button>
       <button data-m="case" data-i18n="mode_case">Clinical cases</button>
+      <button data-m="ospe" data-i18n="os_title">OSPE stations</button>
     </div>
     <h3 id="qbSetsH" hidden><i>2</i><span data-i18n="qb_sets">Question sets</span></h3>
     <div class="chips multi" id="qbSets" hidden></div>
@@ -212,8 +217,10 @@
     <div class="chips" id="galR"></div>
     <h4 data-i18n="gal_topic">Topic</h4>
     <div class="chips" id="galS"></div>
+    <h4 data-i18n="gal_col">Collection</h4>
+    <div class="chips" id="galC"></div>
     <p class="hint" data-i18n="gal_about"></p>
-    <p class="hint">Photographs, key drawings and legends: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection of Stereoscopic Images of Human Anatomy</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; one image of each stereo pair, converted to WebP.</p>
+    <p class="hint">Photographs, key drawings and legends: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection of Stereoscopic Images of Human Anatomy</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; one image of each stereo pair, converted to WebP. Labelled photographs: <a href="https://commons.wikimedia.org/wiki/User:Anatomist90" target="_blank" rel="noopener">Anatomist90</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
   </section>
 
   <section id="radPanel" hidden>
@@ -250,7 +257,7 @@
     <p>Added muscles (abdominal wall, face, mastication, back): <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, fitted to this body.</p>
     <p>Dissection photos: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
     <p>Detailed brain regions (male and female): <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> brain, built from the Allen Human Reference Atlas &ndash; 3D, 2020 (Ding SL, et al. 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to this body; region names checked against the Allen annotation volume.</p>
-    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://doi.org/10.48539/HBM637.DWBM.744" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free to use on this website; program code: GNU AGPL 3.0, see <a href="LICENSE">LICENSE</a>. Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
+    <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free to use on this website; program code: GNU AGPL 3.0, see <a href="LICENSE">LICENSE</a>. Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is <a href="LICENSE">GNU AGPL 3.0</a> and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
   </footer>
 </aside>
@@ -283,6 +290,7 @@
 <section id="qbCard" hidden>
   <div class="qtop"><span id="qbProg"></span><span id="qbScore"></span><button id="qbExit" class="link" data-i18n="exit">Exit</button></div>
   <div id="qbCase" hidden><b id="qbCaseT"></b><p id="qbCaseS"></p></div>
+  <div id="qbImg" hidden></div>
   <p id="qbStem"></p>
   <div id="qbOpts"></div>
   <div id="qbFb" hidden></div>
@@ -319,7 +327,7 @@
     <p id="goD" dir="ltr"></p>
     <ol id="goL" dir="ltr"></ol>
     <div id="goN" dir="ltr" hidden></div>
-    <p class="hint"><a id="goSrc" target="_blank" rel="noopener"></a> &middot; CC BY-SA 4.0</p>
+    <p class="hint"><a id="goSrc" target="_blank" rel="noopener"></a> &middot; <a id="goLic" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
   </article>
   <div id="galZoom" hidden></div>
 </section>
@@ -384,8 +392,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui108"></script>
-<script type="module" src="account.js?v=ui108"></script>
+<script type="module" src="app.js?v=ui109"></script>
+<script type="module" src="account.js?v=ui109"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

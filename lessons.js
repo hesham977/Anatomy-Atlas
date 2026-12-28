@@ -1,13 +1,14 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { t } from './i18n.js?v=ui108';
-import * as nm from './namemode.js?v=ui108';
-import * as ext from './ext.js?v=ui108';
+import { notice } from './ospe.js?v=ui109';
+import { t } from './i18n.js?v=ui109';
+import * as nm from './namemode.js?v=ui109';
+import * as ext from './ext.js?v=ui109';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
-let early = null;
+let early = null, OBJ = null;
 export const active = () => !!cur;
 export function resume() { if (!early) return false; const e = early; early = null; go(...e); return true; }
 export const level = (id) => map.get(id)?.k || 0;                       // 3 named, 2 solid without a name, 1 glass, 0 not in the picture
@@ -42,13 +43,13 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui108`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui109`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
 function hideMenu() { $('#lesMenu').hidden = true; }
 async function menu(m) {
-  try { const x = await index(); m = typeof m === 'string' ? m : cur?.m || x[0].id; const d = await mod(m);
+  try { const x = await index(); m = typeof m === 'string' ? m : cur?.m || x[0].id; const d = await mod(m); OBJ ||= await C.net.json(`data-les/objectives.json?v=${C.ver}`).catch(() => ({}));
     // Build the menu as DOM nodes: lesson data must never be interpreted as HTML.
     const el = (tag, cls, label) => {
       const node = document.createElement(tag);
@@ -73,7 +74,8 @@ async function menu(m) {
         button.dataset.go = `${m}|${a}|${b}`; const out = ext.topic(m, a, b); if (out) { button.classList.add('out'); button.title = t(ext.mark(out)); button.append(el('small', '', ` ${t(ext.mark(out))} ↗`)); }
         topics.append(button);
       });
-      section.append(heading, topics); list.append(section);
+      const ob = OBJ?.[m]?.[a], lg = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      if (ob) { const box = el('details', 'obj'), ul = el('ul'); ul.dir = lg === 'ar' ? 'rtl' : 'ltr'; ul.lang = lg; for (const x of ob[lg]) ul.append(el('li', '', x)); box.append(el('summary', '', t('ob_title')), ul, ...[notice()].filter(Boolean)); section.append(heading, box, topics); } else section.append(heading, topics); list.append(section);
     });
     panel.append(title, list); $('#lesMenu').replaceChildren(panel);
     $('#lesMenu').hidden = false; $('#lesMenu .ll button.on')?.scrollIntoView({ block: 'center' });

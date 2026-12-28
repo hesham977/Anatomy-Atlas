@@ -3,8 +3,8 @@
    Structure names in Latin, French, Spanish and Portuguese: Terminologia Anatomica (TA2, FIPAT) as published
    by the Z-Anatomy project, and TA98 Latin matched by FMA ID. Names with no TA match stay in English. */
 
-import { MORE } from './i18n-more.js?v=ui108';
-import { ADD } from './i18n-c.js?v=ui108';
+import { MORE } from './i18n-more.js?v=ui109';
+import { ADD } from './i18n-c.js?v=ui109';
 
 export const LANGS = [
   { id: 'en', name: 'English' },
@@ -560,4 +560,5 @@ export function applyStatic(root = document) {
   for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of root.querySelectorAll('[data-i18n-ph]')) el.placeholder = t(el.dataset.i18nPh);
   for (const el of root.querySelectorAll('[data-i18n-title]')) { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); }
+  document.documentElement.classList.remove('wait');
 }

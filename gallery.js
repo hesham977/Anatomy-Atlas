@@ -1,13 +1,13 @@
-/* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend.
+/* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend, and labelled photographs by Anatomist90 (Wikimedia Commons, CC BY-SA 3.0; tools/commons).
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py.
    data-gal/keys.json: where every number stands on each key drawing [W, H, then number, x, y, half width, side (0 left, 1 right, 2 top, 3 bottom)], so the names can be written beside the numbers. The drawing itself is unchanged. */
-import { json } from './net.js?v=ui108';
-import { t } from './i18n.js?v=ui108';
-import * as nm from './namemode.js?v=ui108';
-const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g3', PAGE = 48;
+import { json } from './net.js?v=ui109';
+import { t } from './i18n.js?v=ui109';
+import * as nm from './namemode.js?v=ui109';
+const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g4', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, KEYS = null, list = [], shown = 0, cur = -1, hide = false;
-const F = { r: '', s: '', q: '' };
+const F = { r: '', s: '', q: '', c: '' }, SRC = { b: 'Bassett Collection', w: 'Anatomist90' };   // c: collection. Photographs of the second one (x.w = file name) carry their names in the picture and have no numbered drawing
 const img = (x, k = '') => `${DIR}img/${(k ? x.q : x.p) || x.b}${k}.webp?v=${VER}`;   // p / q: clearer copy of the same photo / drawing
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -33,9 +33,9 @@ function filters() {
   };
   const R = [...new Set(ALL.flatMap(x => x.r))].sort();
   mk($('#galR'), 'r', R.map(r => [r, t('gr_' + r.toLowerCase().replace(/ /g, '_'))]));
-  mk($('#galS'), 's', TOPICS.map(s => [s, t('gs_' + s)]));
+  mk($('#galS'), 's', TOPICS.map(s => [s, t('gs_' + s)])); if (ALL.some((x) => x.w)) mk($('#galC'), 'c', Object.entries(SRC));
 }
-const hit = (x, f) => (!f.r || x.r.includes(f.r)) && (!f.s || x.s.includes(f.s)) && (!f.q || f.q.split(/\s+/).every(w => x.x.includes(w)));
+const hit = (x, f) => (!f.r || x.r.includes(f.r)) && (!f.s || x.s.includes(f.s)) && (!f.c || (f.c === 'w') === !!x.w) && (!f.q || f.q.split(/\s+/).every(w => x.x.includes(w)));
 function apply() {
   list = ALL.filter(x => hit(x, F)); shown = 0; galClose();
   $('#galGrid').innerHTML = ''; $('#galN').textContent = t('gal_n', list.length); $('#galScroll').scrollTop = 0; more();
@@ -52,16 +52,17 @@ function show(i) {
   if (i < 0 || i >= list.length) return; cur = i; const x = list[i], o = $('#galOne'); o.hidden = false;
   $('#goPos').textContent = `${i + 1} / ${list.length}`; $('#goPrev').disabled = !i; $('#goNext').disabled = i === list.length - 1;
   $('#goT').textContent = x.t; $('#goU').textContent = x.u; $('#goD').textContent = x.d;
-  $('#goP').src = img(x); $('#goP').alt = `${x.t}. ${x.u}`; $('#goK').replaceChildren(keySvg(x)); $('#goK').scrollLeft = 0;
+  $('#goP').src = img(x); $('#goP').alt = `${x.t}. ${x.u}`; $('#goK').hidden = $('#goNames').hidden = $('#goHide').hidden = !!x.w; $('#goK').replaceChildren(...(x.w ? [] : [keySvg(x)])); $('#goK').scrollLeft = 0; $('#goK').parentElement.classList.toggle('one', !!x.w); $('#goL').classList.toggle('plain', !!x.w);
   const ol = $('#goL'); ol.innerHTML = '';
-  x.l.forEach((n, k) => { const li = el('li'), s = el('span', hide ? 'cov' : '', n); li.value = k + 1; li.append(s); li.onclick = () => s.classList.toggle('cov', false); ol.append(li); });
+  x.l.forEach((n, k) => { const li = el('li'), s = el('span', hide && !x.w ? 'cov' : '', n); li.value = k + 1; li.append(s); li.onclick = () => s.classList.toggle('cov', false); ol.append(li); });
   // Current names for older terms used by the author (the author's text itself is left unchanged). Hidden during self-test.
   const nt = $('#goN'); nt.innerHTML = ''; nt.hidden = hide || !(x.n && x.n.length);
   nt.hidden = hide || !((x.n && x.n.length) || x.k);
   if (!nt.hidden && x.k) nt.append(el('p', '', t('gal_latin')));
   if (!nt.hidden && x.n && x.n.length) { nt.append(el('b', '', t('gal_terms'))); const ul = el('ul'); for (const [o, n] of x.n) { const li = el('li'); li.append(el('i', '', o), ' → ', el('span', '', n)); ul.append(li); } nt.append(ul); }
   $('#goNames').classList.toggle('on', nm.all() && !hide); $('#goHide').textContent = t(hide ? 'gal_show' : 'gal_hide'); $('#goHide').classList.toggle('on', hide);
-  $('#goSrc').textContent = `Bassett Collection, ${x.b}${x.m ? ` (= ${x.m})` : ''}`; $('#goSrc').href = `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
+  $('#goSrc').textContent = x.w ? `Anatomist90, Wikimedia Commons: ${x.w}` : `Bassett Collection, ${x.b}${x.m ? ` (= ${x.m})` : ''}`; $('#goSrc').href = x.w ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.w.replace(/ /g, '_'))}` : `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
+  $('#goLic').textContent = x.w ? 'CC BY-SA 3.0' : 'CC BY-SA 4.0'; $('#goLic').href = `https://creativecommons.org/licenses/by-sa/${x.w ? '3.0' : '4.0'}/`;
   o.scrollTop = 0; for (const n of [i + 1, i - 1]) if (list[n]) new Image().src = img(list[n]);
 }
 // ---- key drawing with the names written beside its numbers
@@ -133,4 +134,4 @@ function bind() {
   });
 }
 // opens one photograph by its number (used by the library)
-export async function openPhoto(b) { await openGal(); F.r = F.s = F.q = ''; $('#galQ').value = ''; filters(); apply(); const i = list.findIndex((x) => x.b === b); if (i >= 0) show(i); }
+export async function openPhoto(b) { await openGal(); F.r = F.s = F.q = F.c = ''; $('#galQ').value = ''; filters(); apply(); const i = list.findIndex((x) => x.b === b); if (i >= 0) show(i); }

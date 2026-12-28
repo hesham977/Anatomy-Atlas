@@ -1,0 +1,118 @@
+!shoulder|Shoulder joint|Right shoulder joint of the male model. The capsule is hidden at the start: switch it on in the list. The head of the humerus is much larger than its shallow socket, so the muscles hold it in place.|front,side:-90,back,med:70|gh|85
+scap|^right scapula$|#e6dcc6|Scapula|The glenoid cavity faces laterally and a little forwards. The acromion and the coracoid process form a roof over the joint.
+hum|^right humerus$|#efe6d2|Humerus|Its head looks upwards, medially and backwards. Only about a third of it touches the socket at any time.
+clav|^right clavicle$|#d9cba8|Clavicle|It holds the shoulder away from the trunk and passes the weight of the arm to the sternum.
+lab|glenoid labrum|#7fb7d6|Glenoid labrum|Ring of fibrocartilage that deepens the glenoid cavity. It is torn in front and below in most anterior dislocations (Bankart lesion).
+caps|capsule of right glenohumeral|#c9d6e2|Articular capsule|Loose sleeve from the rim of the glenoid to the anatomical neck. Its lower fold is the weakest part.|off
+ghl|glenohumeral ligament|#4fa3c7|Glenohumeral ligaments|Superior, middle and inferior bands in the front of the capsule. The inferior one is the most important in abduction and lateral rotation.
+chl|coracohumeral ligament|#57c7a5|Coracohumeral ligament|From the root of the coracoid process to the tubercles. It strengthens the top of the capsule.
+cal|coraco-acromial ligament|#e0a84f|Coraco-acromial ligament|Joins the two processes into an arch that stops the head from moving upwards.
+thl|transverse humeral ligament|#b58fd6|Transverse humeral ligament|Bridges the intertubercular sulcus and holds the tendon of the long head of biceps.
+bic|long head of right biceps brachii|#c9573f|Long head of biceps brachii|Its tendon arises from the supraglenoid tubercle, crosses the joint inside the capsule and leaves through the sulcus.
+ssp|^right supraspinatus|#d9705f|Supraspinatus|Starts abduction and presses the head into the socket. Its tendon is the one most often torn.
+isp|^right infraspinatus|#c2604f|Infraspinatus|Lateral rotator behind the joint, supplied by the suprascapular nerve.
+tmi|^right teres minor|#a94d42|Teres minor|Lateral rotator below infraspinatus, supplied by the axillary nerve.
+ssc|^right subscapularis|#e08a78|Subscapularis|Covers the front of the joint and turns the arm medially. It is supplied by the subscapular nerves.|off
+burs|right (subacromial|subdeltoid) bursa|#6fd0d8|Subacromial and subdeltoid bursa|Lets the tendon of supraspinatus slide under the acromion. It does not communicate with the joint unless the tendon is torn.
+!elbow|Elbow joint|Right elbow of the male model. Three joints share one capsule: humero-ulnar, humeroradial and proximal radio-ulnar.|front,side:-90,back,med:80|el|55
+hum|^right humerus$|#efe6d2|Humerus|The capitulum meets the radius and the trochlea meets the ulna. The medial epicondyle is larger than the lateral one.
+rad|^right radius$|#d9c79a|Radius|The upper surface of its head turns on the capitulum, and its rim turns in the anular ligament.
+uln|^right ulna$|#e2d0a8|Ulna|The trochlear notch grips the trochlea like a spanner, so this joint is a hinge.
+caps|capsule of right elbow|#c9d6e2|Articular capsule|Thin in front and behind, so that the elbow can bend. Fluid in the joint lifts the fat pads, which is seen on a lateral radiograph.|off
+ucl|^right ulnar collateral ligament$|#4fa3c7|Ulnar collateral ligament|Fan from the medial epicondyle to the coronoid process and olecranon. The ulnar nerve lies on its posterior part.
+rcl|^right radial collateral ligament$|#57c7a5|Radial collateral ligament|From the lateral epicondyle to the anular ligament, not to the radius itself.
+ann|ligament of right radius|#e0a84f|Anular ligament of radius|Four fifths of a ring around the head of the radius. In small children the head can slip out of it (pulled elbow).
+quad|quadrate ligament|#b58fd6|Quadrate ligament|Short band from the neck of the radius to the ulna, below the radial notch.
+bic|right biceps brachii|#d9705f|Biceps brachii|Its tendon ends on the radial tuberosity, so it flexes the elbow and supinates the forearm.|off
+bra|^right brachialis|#c2604f|Brachialis|Chief flexor of the elbow in every position. It ends on the coronoid process and tuberosity of the ulna.|off
+un|^right ulnar nerve$|#f2c84b|Ulnar nerve|Behind the medial epicondyle it lies directly on the bone, where it can be bruised or stretched.
+rn|deep branch of right radial nerve|#ffe08a|Deep branch of radial nerve|Winds around the neck of the radius through supinator to the back of the forearm.
+mn|^right median nerve$|#d8a92e|Median nerve|Lies medial to the brachial artery in the cubital fossa.
+ba|^right brachial artery|#e2453c|Brachial artery|Divides into the radial and ulnar arteries at the level of the neck of the radius.
+!wrist|Wrist and carpal tunnel|Right wrist of the male model from the palm. Nine tendons and the median nerve pass under the flexor retinaculum.|front,back,side:-90,below:0:-50|wr|52
+rad|^right radius$|#d9c79a|Radius|Meets the scaphoid and lunate bones.
+uln|^right ulna$|#e2d0a8|Ulna|Its head is separated from the carpal bones by the articular disc.
+sca|^right scaphoid|#f0d9a0|Scaphoid|The carpal bone that is broken most often. Its blood enters at the far end, so the near part may die.
+lun|^right lunate|#cfe0b8|Lunate|The carpal bone that is dislocated most often. It can press on the median nerve.
+tri|^right triquetr|#b8d8d0|Triquetral bone|Three-sided bone that carries the pisiform on its palmar surface.
+pis|^right pisiform|#d8b8d0|Pisiform|Sesamoid bone in the tendon of flexor carpi ulnaris.
+tzm|^right trapezium|#f0b89a|Trapezium|Forms the saddle joint with the first metacarpal.
+tzd|^right trapezoid|#e8c8e0|Trapezoid|Wedge between the trapezium and the capitate, at the base of the second metacarpal.
+cap|^right capitate|#a8c4e8|Capitate|The largest carpal bone, in the centre of the wrist. It ossifies first.
+ham|^right hamate|#c8c0f0|Hamate|Its hook is one of the four pillars of the carpal tunnel and bounds the ulnar canal.
+mc|^right (first|second|third|fourth|fifth) metacarpal|#e6dcc6|Metacarpal bones|The first one is free to move, the second and third are almost fixed.
+fr|flexor retinaculum of right wrist|#6fb7c9|Flexor retinaculum|Roof of the carpal tunnel, from the scaphoid and trapezium to the pisiform and hamate. It is cut to free the median nerve.
+mn|^right median nerve$|#f2c84b|Median nerve|Lies directly below the retinaculum. Pressure here gives numbness of the lateral three and a half digits and weakness of the thenar muscles.
+fds|right flexor digitorum superficialis|#d9705f|Flexor digitorum superficialis|Four tendons in two rows: those to the middle and ring fingers lie in front.
+fdp|^right flexor digitorum profundus|#b54a3e|Flexor digitorum profundus|Four tendons side by side on the floor of the tunnel.
+fpl|^right flexor pollicis longus|#e59a5f|Flexor pollicis longus|Its tendon has its own sheath, the radial bursa.
+un|^right ulnar nerve$|#ffe08a|Ulnar nerve|Passes in front of the retinaculum, beside the pisiform, and not through the tunnel.
+ua|^right ulnar artery|#e2453c|Ulnar artery|Lies lateral to the nerve and forms most of the superficial palmar arch.
+!hip|Hip joint|Right hip joint of the male model. The capsule is hidden at the start. The ligaments wind around the neck and become tight when the thigh is extended.|front,side:-90,back,med:75|hip|80
+hb|^right hip bone$|#e6dcc6|Hip bone|The acetabulum is formed by the ilium, ischium and pubis. Its notch faces downwards.
+fem|^right femur$|#efe6d2|Femur|The neck makes an angle of about 125 degrees with the shaft and is turned forwards by about 10 to 15 degrees.
+lab|acetabular labrum|#7fb7d6|Acetabular labrum|Ring of fibrocartilage that grips the head beyond its equator.
+tal|transverse acetabular ligament|#57c7a5|Transverse acetabular ligament|Bridges the acetabular notch. Vessels enter the joint below it.
+caps|capsule of right hip|#c9d6e2|Articular capsule|Reaches the intertrochanteric line in front but only the middle of the neck behind.|off
+ilf|part of right iliofemoral|#4fa3c7|Iliofemoral ligament|The strongest ligament of the body. It has the shape of an inverted Y and stops the trunk from falling backwards.
+pbf|pubofemoral ligament|#e0a84f|Pubofemoral ligament|Below and in front. It limits abduction.
+isf|ischiofemoral ligament|#b58fd6|Ischiofemoral ligament|Behind the joint. It is the weakest of the three.
+psoas|^right (psoas major|iliacus)$|#d9705f|Iliopsoas|Chief flexor of the hip. Its tendon crosses the front of the joint and ends on the lesser trochanter.|off
+obt|^right obturator internus|#c2604f|Obturator internus|Turns around the lesser sciatic notch and runs behind the joint to the greater trochanter.
+sci|^right sciatic nerve$|#f2c84b|Sciatic nerve|Lies directly behind the joint on the short rotators, so it is hurt in posterior dislocation.
+fn|^right femoral nerve$|#ffe08a|Femoral nerve|Lies in front of iliopsoas, lateral to the artery.
+fa|^right femoral artery|#e2453c|Femoral artery|Lies in front of the head of the femur, where its pulse can be felt against the bone.
+mcf|right medial circumflex femoral|#b8332c|Medial circumflex femoral artery|Main source of the head of the femur through the retinacular branches on the neck.
+!knee|Knee joint|Right knee of the male model. The capsule, muscles and fat pad can be switched on in the list.|front,side:-90,back,med:80|kn|62
+fem|^right femur$|#efe6d2|Femur|The medial condyle is longer, so the femur turns medially at the end of extension and locks the knee.
+tib|^right tibia$|#e2d0a8|Tibia|Its two condyles are nearly flat, and the menisci fit them to the femur.
+fib|^right fibula$|#d9c79a|Fibula|It takes no part in the knee joint but receives the fibular collateral ligament and biceps femoris.
+pat|^right patella$|#f4ead0|Patella|Largest sesamoid bone. It moves the tendon of quadriceps forwards and increases its power.
+mm|right medial meniscus|#4fa3c7|Medial meniscus|C-shaped and joined to the tibial collateral ligament. It is less mobile and torn more often.
+lm|right lateral meniscus|#57c7a5|Lateral meniscus|Nearly a ring. It is joined to popliteus and moves more freely.
+acl|^right anterior cruciate|#e2a03a|Anterior cruciate ligament|From the lateral condyle forwards to the tibia. It stops the tibia from sliding forwards.
+pcl|^right posterior cruciate|#c9573f|Posterior cruciate ligament|From the medial condyle backwards to the tibia. It is stronger and stops the tibia from sliding backwards.
+tcl|right tibial collateral|#b58fd6|Tibial (medial) collateral ligament|Broad flat band. Its deep part joins the medial meniscus.
+fcl|right fibular collateral|#8f7fe0|Fibular (lateral) collateral ligament|Round cord that stands free from the capsule and the lateral meniscus.
+mfl|right (anterior|posterior) meniscofemoral|#f0c0d8|Meniscofemoral ligaments|Run in front of and behind the posterior cruciate ligament from the lateral meniscus to the medial condyle. They are not present in every knee.
+tl|transverse ligament of right knee|#7fd0c4|Transverse ligament of knee|Joins the front ends of the menisci.
+pl|^right rectus femoris$|#f0b89a|Patellar ligament|End of the quadriceps tendon, from the patella to the tibial tuberosity. Tapping it tests L3 and L4.
+opl|(oblique|arcuate) popliteal ligament|#a9c6d6|Oblique and arcuate popliteal ligaments|Strengthen the back of the capsule. The oblique one comes from the tendon of semimembranosus.|off
+qt|^right (rectus femoris|vastus (medialis|lateralis|intermedius))$|#c2604f|Quadriceps femoris|Its four parts end on the patella. It is the only strong extensor of the knee.|off
+pop|^right popliteus|#d9705f|Popliteus|Unlocks the extended knee by turning the femur laterally on the fixed tibia.
+fat|infrapatellar fat pad|#f2dc8a|Infrapatellar fat pad|Fat behind the patellar ligament, outside the synovial membrane.|off
+bur|right suprapatellar bursa|#6fd0d8|Suprapatellar bursa|Continues the joint cavity upwards behind quadriceps, so fluid collects here.
+caps|capsule of right knee|#c9d6e2|Articular capsule|Thin and missing in front, where the tendon of quadriceps, the patella and the patellar ligament take its place.|off
+!ankle|Ankle and foot joints|Right ankle and hindfoot of the male model. Dorsiflexion and plantarflexion take place at the ankle, inversion and eversion below the talus.|front,side:-90,back,med:85|an|92
+tib|^right tibia$|#e2d0a8|Tibia|Its medial malleolus and lower surface form two walls of the mortise.
+fib|^right fibula$|#d9c79a|Fibula|The lateral malleolus reaches lower than the medial one, so sprains in eversion are rarer.
+tal|^right talus$|#f0d9a0|Talus|Its trochlea is wider in front, so the joint is most stable in dorsiflexion. No muscle is attached to it.
+cal|^right calcaneus$|#efe6d2|Calcaneus|Largest tarsal bone. Its sustentaculum supports the talus.
+nav|navicular.*right|right navicular|#cfe0b8|Navicular bone|Its tuberosity on the medial side receives tibialis posterior.
+cub|^right cuboid|#b8d8d0|Cuboid bone|Grooved below by the tendon of fibularis longus.
+cun|right (medial|intermediate|lateral) cuneiform|#d8b8d0|Cuneiform bones|Three wedges that help to form the transverse arch.
+mt|right (first|second|third|fourth|fifth) metatarsal|#e6dcc6|Metatarsal bones|The second one is held between the cuneiform bones and breaks in long marches.
+atf|right anterior talofibular|#e2453c|Anterior talofibular ligament|The weakest of the lateral ligaments and the first to tear in an inversion sprain.
+cfl|right calcaneofibular|#e08a2e|Calcaneofibular ligament|Runs down and back to the calcaneus. It tears after the anterior talofibular ligament.
+ptf|right posterior talofibular|#e0c84f|Posterior talofibular ligament|Strong and nearly horizontal. It tears only in dislocation.
+del|right (tibionavicular|tibiocalcaneal|posterior tibiotalar|anterior tibiotalar)|#4fa3c7|Deltoid (medial) ligament|Strong fan from the medial malleolus. The bone often breaks before it tears.
+spr|right plantar calcaneonavicular|#57c7a5|Plantar calcaneonavicular (spring) ligament|Carries the head of the talus and keeps up the medial arch.
+int|talocalcaneal interosseous|#b58fd6|Interosseous talocalcaneal ligament|Fills the tarsal sinus and binds the two bones.
+lpl|long plantar ligament of right|right long plantar|#7fd0c4|Long plantar ligament|From the calcaneus to the cuboid and the metatarsals. It supports the lateral arch.
+ach|^right (soleus|calcaneal tendon)|calcaneal tendon|#c2604f|Soleus and calcaneal tendon|The strongest tendon of the body. It ends on the back of the calcaneus.|off
+tp|^right tibialis posterior|#d9705f|Tibialis posterior|Passes behind the medial malleolus and holds up the medial arch.
+!tmj|Temporomandibular joint|Right temporomandibular joint of the male model. A disc divides the joint: the head turns below it and slides forwards with it above.|side:-90,front,med:90,below:-60:-35|jaw|58
+tem|^right temporal bone$|#e6dcc6|Temporal bone|The mandibular fossa and, in front of it, the articular tubercle form the upper surface of the joint.
+man|^mandible$|#efe6d2|Mandible|Its head leaves the fossa and slides on to the tubercle when the mouth opens.
+sph|^sphenoid bone$|#d9cba8|Sphenoid bone|Its spine holds the sphenomandibular ligament, and its lateral pterygoid plate gives both pterygoid muscles.
+disc|disc of right temporomandibular|#4fa3c7|Articular disc|Plate of fibrous tissue. If it slips forwards, the joint clicks or locks.
+caps|capsule of right temporomandibular|#c9d6e2|Articular capsule|Loose above the disc and tighter below it.|off
+ltl|lateral temporomandibular|#57c7a5|Lateral ligament|Strengthens the capsule on the outer side and stops the head from moving backwards.
+sml|sphenomandibular ligament|#e0a84f|Sphenomandibular ligament|From the spine of the sphenoid to the lingula. It is a landmark for the block of the inferior alveolar nerve.
+stl|stylomandibular ligament|#b58fd6|Stylomandibular ligament|From the styloid process to the angle. It parts the parotid from the submandibular gland.
+lpt|right lateral pterygoid|#d9705f|Lateral pterygoid|Draws the head and the disc forwards and so opens the mouth.
+mpt|right medial pterygoid|#c2604f|Medial pterygoid|Closes the mouth together with masseter. The two form a sling around the angle.
+tps|^right temporalis|#e08a78|Temporalis|Closes the mouth. Its horizontal posterior fibres draw the mandible back.|off
+mas|right masseter|#a94d42|Masseter|Strong closer of the mouth, easily felt when the teeth are clenched.|off
+v3|right mandibular nerve|#f2c84b|Mandibular nerve|Supplies the four muscles of mastication and the joint.
+ian|right inferior alveolar nerve|#ffe08a|Inferior alveolar nerve|Enters the mandibular foramen and supplies the lower teeth.

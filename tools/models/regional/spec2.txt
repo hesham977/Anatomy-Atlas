@@ -1,0 +1,125 @@
+!brplex|Brachial plexus|Right brachial plexus of the male model, seen from the front. Five roots form three trunks, six divisions, three cords and the nerves of the upper limb. The clavicle and first rib can be hidden in the list.|front,side:-60,back,above:-20:50|@cords|105
+bone|^right (clavicle|scapula|first rib|second rib)$|#cfc4a8|Clavicle, scapula and upper ribs|The trunks lie above the clavicle, the divisions behind it and the cords below it.
+vert|^(fifth|sixth) cervical vertebra|^seventh cervical|^first thoracic vertebra$|^fourth cervical vertebra$|#e6dcc6|Vertebrae C4 to T1|The roots leave the canal through the intervertebral foramina. Each cervical root leaves above the vertebra of the same number, and C8 leaves below C7.
+hum|^right humerus$|#e2d6bc|Humerus|The axillary nerve turns around its surgical neck and the radial nerve around its shaft.
+roots|^roots of right brachial plexus|#f7e36b|Roots (C5 to T1)|Anterior rami between scalenus anterior and scalenus medius. They give the dorsal scapular and long thoracic nerves.
+ts|^superior trunk of right brachial|#ffb84d|Superior trunk|C5 and C6. Its tear at birth gives Erb palsy, with the arm in the waiter's tip position.
+tm|^middle trunk of right brachial|#ff8f4d|Middle trunk|C7 alone.
+ti|^inferior trunk of right brachial|#ff6b5a|Inferior trunk|C8 and T1. It lies on the first rib and is damaged by a cervical rib or an upward pull (Klumpke palsy).
+ad|^anterior division of .* right brachial|#8fd6ff|Anterior divisions|They go to the lateral and medial cords and supply the flexor side of the limb.
+pd|^posterior division of .* right brachial|#b0a0ff|Posterior divisions|All three join in the posterior cord and supply the extensor side.
+cords|^lateral cord of right|#4fa3e0|Lateral cord|C5 to C7. Gives the lateral pectoral nerve, the musculocutaneous nerve and the lateral root of the median nerve.
+cm|^medial cord of right|#3fc7a0|Medial cord|C8 and T1. Gives the ulnar nerve, the medial root of the median nerve and the medial skin nerves of the arm and forearm.
+cp|^posterior cord of right|#8f6fe0|Posterior cord|C5 to T1. Gives the axillary, radial, thoracodorsal and subscapular nerves.
+mc|^right musculocutaneous nerve$|#7fd0f0|Musculocutaneous nerve|Pierces coracobrachialis, supplies the flexors of the arm and ends as the lateral cutaneous nerve of the forearm.
+mn|^right median nerve$|#ffd23f|Median nerve|Formed by two roots in front of the axillary artery. It gives no branches to muscles in the arm.
+un|^right ulnar nerve$|#57e0b0|Ulnar nerve|Runs behind the medial epicondyle to the forearm and hand.
+ax|^right axillary nerve$|#e07fd6|Axillary nerve|Passes through the quadrangular space to deltoid and teres minor.
+rn|^right radial nerve$|#c58fff|Radial nerve|Largest branch. It supplies all the extensors of the arm and forearm.
+lt|^right long thoracic nerve$|#f09a8a|Long thoracic nerve|C5 to C7, on the surface of serratus anterior. Its loss gives a winged scapula.
+ss|^right suprascapular nerve$|#f0c08a|Suprascapular nerve|From the superior trunk to supraspinatus and infraspinatus.
+aa|^right (axillary artery|subclavian artery)|#d8362e|Subclavian and axillary arteries|The cords are named after their position around the second part of the axillary artery.
+!lsplex|Lumbosacral plexus|Right lumbar and sacral plexus of the male model. Psoas major is hidden at the start, because the lumbar plexus forms inside it.|front,side:-70,back,above:-20:40|@hip|185
+hip|^right hip bone$|#e6dcc6|Hip bone|The greater and lesser sciatic foramina lie behind it.
+spine|^(first|second|third|fourth|fifth) lumbar vertebra$|^sacrum and coccyx$|#d9cba8|Lumbar vertebrae and sacrum|The sacral plexus lies in front of piriformis on the sacrum.
+fem|^right femur$|#efe6d2|Femur|The sciatic nerve runs behind it to the popliteal fossa.
+pso|^right psoas major$|#c2604f|Psoas major|The femoral nerve appears at its lateral border, the obturator nerve at its medial border and the genitofemoral nerve on its front.|off
+pir|^right piriformis$|#d98a78|Piriformis|Key to the gluteal region: the superior gluteal nerve leaves above it, the other nerves below it.
+ih|^right (iliohypogastric|ilio-inguinal) nerve$|#8fd6ff|Iliohypogastric and ilio-inguinal nerves|L1. They supply the lower abdominal wall. The ilio-inguinal nerve passes through the superficial inguinal ring.
+gf|right genitofemoral nerve$|#7fe0c4|Genitofemoral nerve|L1 and L2. The genital branch supplies cremaster.
+fn|^right femoral nerve$|#ffd23f|Femoral nerve|L2 to L4. It enters the thigh lateral to the artery and supplies quadriceps.
+ob|right obturator nerve$|#ff9d4d|Obturator nerve|L2 to L4. It leaves the pelvis through the obturator canal and supplies the adductors.
+lst|^right lumbosacral trunk$|#f09a8a|Lumbosacral trunk|L4 and L5. It joins the lumbar to the sacral plexus over the ala of the sacrum.
+sci|^right sciatic nerve$|#f7e36b|Sciatic nerve|L4 to S3. The thickest nerve of the body. It supplies the hamstrings and everything below the knee except the saphenous area.
+sg|^right superior gluteal nerve$|#c58fff|Superior gluteal nerve|L4 to S1. Supplies gluteus medius, gluteus minimus and tensor fasciae latae.
+ig|^right inferior gluteal nerve$|#e07fd6|Inferior gluteal nerve|L5 to S2. Supplies gluteus maximus.
+pu|^right pudendal nerve$|#57b8ff|Pudendal nerve|S2 to S4. It turns around the ischial spine into the perineum.
+pc|right posterior femoral cutaneous nerve$|#b0d66b|Posterior cutaneous nerve of the thigh|S1 to S3. Supplies the skin of the back of the thigh and the lower buttock.
+!heart|Heart valves and coronary arteries|Heart of the male model. The walls are transparent, so the four valves and the chambers can be seen. The coronary arteries lie on the surface.|front,side:90,back,below:0:-50|@all|0
+wv|^wall of ventricle$|#c9655a|Wall of the ventricles|The left wall is about three times thicker than the right one. Its muscle receives blood mainly in diastole.|o25
+wa|^wall of (right|left) atrium$|#d98a80|Walls of the atria|Thin walls. The left atrium forms the base of the heart in front of the oesophagus.|o25
+rv|^cavity of right ventricle$|#5a7fd0|Cavity of the right ventricle|Crescent-shaped in section. It pumps blood into the pulmonary trunk.|off
+lv|^cavity of left ventricle$|#e07a6a|Cavity of the left ventricle|Round in section. It pumps blood into the aorta.|off
+ra|^cavity of right atrium$|#7f9fe0|Cavity of the right atrium|Receives the two venae cavae and the coronary sinus.|off
+la|^cavity of left atrium$|#f0a090|Cavity of the left atrium|Receives the four pulmonary veins.|off
+mv|leaflet of mitral valve|#ffd23f|Mitral valve|Two cusps, anterior and posterior. It is heard best at the apex.
+tv|leaflet of tricuspid valve|#8fe07a|Tricuspid valve|Anterior, posterior and septal cusps. It is heard at the lower left border of the sternum.
+av|cusp of aortic valve|#ff9d4d|Aortic valve|Three semilunar cusps. The coronary arteries arise above the right and left cusps. It is heard in the second right space.
+pv|cusp of pulmonary valve|#7fd0ff|Pulmonary valve|Three semilunar cusps, the highest valve of the heart. It is heard in the second left space.
+rca|(trunk|branch|artery).*right coronary|#e2322a|Right coronary artery and branches|Runs in the coronary sulcus. In most people it gives the posterior interventricular artery and the arteries of both nodes.
+lad|anterior (interventricular|descending) branch of left coronary|#ff5f8a|Anterior interventricular artery|Supplies the front of both ventricles, the front two thirds of the septum and the apex. It is blocked most often.
+cx|circumflex branch of left coronary|#c93fd0|Circumflex artery|Turns to the left in the coronary sulcus and supplies the left atrium and the lateral wall of the left ventricle.
+!larynx|Larynx|Larynx of the male model with its cartilages, ligaments and muscles. The thyroid cartilage is transparent to show the vocal ligaments.|front,side:-90,back,above:0:60|@cc|52
+hy|^hyoid bone$|#efe6d2|Hyoid bone|The larynx hangs from it by the thyrohyoid membrane. It lies at C3.
+ep|^epiglottis$|#f2d58a|Epiglottis|Leaf of elastic cartilage. It bends over the inlet during swallowing.
+tc|^thyroid cartilage$|#8fc4dc|Thyroid cartilage|Two plates that meet at a sharper angle in men. Its upper notch lies at C4.|o45
+cc|^cricoid cartilage$|#6fa8c9|Cricoid cartilage|The only complete ring of the airway. It lies at C6, where the larynx becomes the trachea.
+ar|arytenoid cartilage$|#ffb84d|Arytenoid cartilages|Small pyramids on the cricoid lamina. Their turning opens and closes the glottis.
+co|(corniculate|cuneiform) cartilage$|#ffe08a|Corniculate and cuneiform cartilages|Small nodules in the aryepiglottic folds.
+vl|vocal ligament$|#ffffff|Vocal ligaments|Free upper edges of the conus elasticus, from the thyroid cartilage to the vocal processes.
+pca|posterior crico-?arytenoid$|#e2453c|Posterior cricoarytenoid|The only muscle that opens the glottis. When both are paralysed, the airway is blocked.
+lca|lateral crico-?arytenoid$|#d9705f|Lateral cricoarytenoid|Closes the glottis by turning the arytenoids medially.
+ta|^(right|left) thyro-arytenoid$|(right|left) vocalis$|#c2604f|Thyro-arytenoid and vocalis|Shorten and relax the vocal fold. Vocalis changes the tension of its parts.
+ia|(transverse|oblique) arytenoid$|#e08a78|Transverse and oblique arytenoid|Bring the arytenoids together and close the back of the glottis.
+ct|part of (right|left) cricothyroid$|#f0a04f|Cricothyroid|Tenses the vocal folds and raises the pitch. It is the only laryngeal muscle supplied by the external laryngeal nerve.
+thm|thyrohyoid membrane$|median thyrohyoid ligament|#c9d6e2|Thyrohyoid membrane|The internal laryngeal nerve and superior laryngeal vessels pierce it.|o45
+tr|^trachea$|#a9c6d6|Trachea|Begins at C6 below the cricoid cartilage.
+!brtree|Bronchial tree|Trachea and segmental bronchi of the male model, each segment in its own colour. The lungs are transparent.|front,side:-80,back,side2:80|@all|0
+lungs|lobe of (right|left) lung$|#e8b8b0|Lungs|Three lobes on the right and two on the left.|o14
+tr|^trachea$|#a9c6d6|Trachea|Divides at the level of the sternal angle (T4 to T5). The ridge inside is the carina.
+rmb|^right main bronchus$|#6fa8c9|Right main bronchus|Wider, shorter and steeper than the left, so inhaled objects usually enter it.
+lmb|^left main bronchus$|#8f9fd8|Left main bronchus|About 5 cm long. It passes below the aortic arch and in front of the oesophagus.
+r1|^right apical segmental|#f05a5a|Right apical segment (S1)|Upper lobe, in the apex of the lung.
+r2|^right posterior segmental|#f08a4a|Right posterior segment (S2)|Upper lobe. Fluid collects here when the patient lies on the right side.
+r3|^right anterior segmental|#f0c04a|Right anterior segment (S3)|Upper lobe, behind the upper ribs in front.
+r4|^lateral segmental|#b8d84a|Middle lobe: lateral segment (S4)|Middle lobe of the right lung.
+r5|^medial segmental|#6fc85a|Middle lobe: medial segment (S5)|Lies against the right border of the heart. When it is full, this border disappears on the radiograph.
+r6|^right superior segmental|#4ac8a0|Right superior segment (S6)|Lower lobe. The first place for aspirated fluid when the patient lies on the back.
+rb|^right (medial|anterior|lateral|posterior) basal segmental|#4ab0d8|Right basal segments (S7 to S10)|Medial, anterior, lateral and posterior segments on the diaphragm.
+l12|^left (apical|posterior) segmental|#5a7ff0|Left apicoposterior segment (S1+2)|The two segments often share one bronchus.
+l3|^left anterior segmental|#9a6ff0|Left anterior segment (S3)|Upper lobe of the left lung.
+l45|lingular bronchial|#d06fe0|Lingula: superior and inferior segments (S4, S5)|Part of the left upper lobe that corresponds to the middle lobe.
+l6|^left superior segmental|#f06fb0|Left superior segment (S6)|Lower lobe of the left lung.
+lb|^left (anteromedial|lateral|posterior) basal segmental|#c8a0a0|Left basal segments (S7 to S10)|The anterior and medial segments often share one bronchus (anteromedial).
+!livseg|Liver segments and vessels|Liver of the male model with the areas drained by the hepatic veins. Hide the segments one by one to see the portal vein, arteries, bile ducts and hepatic veins inside.|front,above:0:55,back,below:0:-60|@all|0
+s2|^hepatovenous segment II$|#f0a04a|Segment II|Left lateral part, above.|o55
+s3|^hepatovenous segment III$|#f0d04a|Segment III|Left lateral part, below.|o55
+s4|^hepatovenous segment IV$|#a8d84a|Segment IV|Between the falciform ligament and the plane of the middle hepatic vein. Its lower part is the quadrate lobe.|o55
+s1|^caudate lobe of liver$|#ff7a6a|Segment I (caudate lobe)|Receives blood from both sides and drains directly into the inferior vena cava.
+s5|^hepatovenous segment V$|#4ac88a|Segment V|Right part, in front and below, beside the gallbladder.|o55
+s6|^hepatovenous segment VI$|#4ab8d8|Segment VI|Right part, behind and below, near the kidney.|o55
+s7|^hepatovenous segment VII$|#5a8ff0|Segment VII|Right part, behind and above.|o55
+s8|^hepatovenous segment VIII$|#a07ff0|Segment VIII|Right part, in front and above, under the diaphragm.|o55
+pv|portal vein|branch of (right|left) portal vein|#4a63d8|Portal vein and branches|Brings about three quarters of the blood of the liver. A branch goes to the middle of each segment.
+ha|hepatic artery|#e2322a|Hepatic arteries|Bring about one quarter of the blood but half of the oxygen.
+bd|biliary tree|hepatic duct|bile duct|^cystic duct$|#3fae4a|Bile ducts|The right and left hepatic ducts join at the porta hepatis. After the cystic duct joins, the bile duct begins.
+gb|^gallbladder$|#7fc84a|Gallbladder|Lies in its fossa between segments IV and V. Its artery is found in the cystohepatic triangle.
+hv|hepatic vein|#7fb0ff|Hepatic veins|Right, middle and left veins run between the segments and open into the inferior vena cava.
+!pancr|Pancreas, duodenum and spleen|Organs around the head of the pancreas in the male model. The stomach is hidden at the start.|front,side:80,back,below:0:-45|@pan|105
+sto|^stomach$|#e8a898|Stomach|Lies in front of the pancreas. The omental bursa separates the two.|off
+duo|^duodenum$|#f0c08a|Duodenum|C-shaped loop around the head of the pancreas. The bile and pancreatic ducts open into its second part.
+pan|^pancreas$|parenchyma of pancreas|#f2dc7a|Pancreas|Head, neck, body and tail. It lies behind the peritoneum across L1 and L2.|o60
+pd|pancreatic duct|#ffffff|Pancreatic duct|Runs through the whole gland and usually joins the bile duct at the ampulla.
+bd|bile duct|^cystic duct$|#3fae4a|Bile duct|Passes behind the first part of the duodenum and then behind or through the head of the pancreas.
+gb|^gallbladder$|#7fc84a|Gallbladder|Its stones may block the ampulla and cause pancreatitis.
+spl|^spleen$|#a0506a|Spleen|The tail of the pancreas reaches its hilum in the splenorenal ligament.
+ct|^celiac trunk$|#e2322a|Coeliac trunk|Leaves the aorta at T12 and divides into the left gastric, splenic and common hepatic arteries.
+sa|^splenic artery$|#ff6a4a|Splenic artery|Winds along the upper border of the pancreas.
+gda|gastroduodenal artery|#f0408a|Gastroduodenal artery|Runs behind the first part of the duodenum, where an ulcer can open it.
+pda|pancreaticoduodenal artery|#ff9ac0|Pancreaticoduodenal arteries|Join the coeliac trunk and the superior mesenteric artery around the head of the pancreas.
+sma|^(trunk of )?superior mesenteric artery$|#c93a2a|Superior mesenteric artery|Leaves the aorta at L1 behind the neck of the pancreas and passes in front of the uncinate process.
+pv|^hepatic portal vein$|^splenic vein$|^superior mesenteric vein$|#4a63d8|Portal, splenic and superior mesenteric veins|The portal vein begins behind the neck of the pancreas.
+!willis|Arterial circle of the brain|Arteries at the base of the brain in the male model. The circle joins the carotid and the vertebral supply, but it is complete in only a part of all people.|below:0:-75,front,side:-90,back|@bas|58
+bs|^(pons|midbrain|medulla oblongata)$|#d8c8b8|Brain stem|The basilar artery lies in the groove on the front of the pons.|o30
+ica|internal carotid artery$|#e2322a|Internal carotid arteries|Leave the cavernous sinus and divide into the anterior and middle cerebral arteries.|r
+aca|anterior cerebral artery$|#ff9d4d|Anterior cerebral arteries|Supply the medial surface of the hemispheres, with the leg area.
+aco|^anterior communicating artery$|#ffe04a|Anterior communicating artery|Joins the two anterior cerebral arteries. It is the most frequent place of aneurysms.
+mca|(insular|sphenoid) part of (right|left) middle cerebral|#ff5f8a|Middle cerebral arteries|Run in the lateral sulcus and supply most of the outer surface. They are blocked most often in stroke.
+pco|^(right|left) posterior communicating artery$|#8fe07a|Posterior communicating arteries|Join the carotid with the posterior cerebral artery. The oculomotor nerve lies beside them.
+pca|(pre|post)communicating part of (right|left) posterior cerebral|#4ac8d8|Posterior cerebral arteries|End branches of the basilar artery for the occipital lobe and the lower temporal lobe.
+sca|^(right|left) superior cerebellar artery$|branch of (right|left) superior cerebellar artery$|#5a8ff0|Superior cerebellar arteries|The oculomotor nerve leaves the brain stem between this artery and the posterior cerebral artery.
+bas|^basilar artery$|#c93fd0|Basilar artery|Formed by the two vertebral arteries at the lower border of the pons.
+pon|pontine artery$|#d8a0f0|Pontine arteries|Short branches into the pons.
+aic|^anterior inferior cerebellar artery$|#a07ff0|Anterior inferior cerebellar arteries|Usually give the artery of the labyrinth.
+pic|posterior inferior cerebellar artery$|#7f8fd8|Posterior inferior cerebellar arteries|Largest branches of the vertebral arteries. Their block gives the lateral medullary syndrome.
+va|^(right|left) vertebral artery$|#b8332c|Vertebral arteries|Enter the skull through the foramen magnum.

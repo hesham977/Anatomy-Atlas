@@ -94,7 +94,7 @@ Because 3.0 and 4.0 are different reference bodies, these organs are an approxim
 ## Female body (Human Reference Atlas)
 The **Female** body (`data-female/`) comes from the **Human Reference Atlas (HRA) 3D Reference Object Library**, "3D Reference Organ Set for United, Female", **version 1.10**
 (file `3d-vh-f-united.glb`, published 2026-06-15 on the HRA page), licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-- Dataset DOI: https://doi.org/10.48539/HBM637.DWBM.744
+- Dataset DOI: https://doi.org/10.48539/HBM637.DWBM.744 (on 28 December 2026 the DOI did not open at HuBMAP; the library that holds it: https://humanatlas.io/3d-reference-library)
 - Creators listed on the HRA page: Kristen Browne and Heidi Schlehlein; project lead Katy Boerner; internal reviewers Bruce W. Herr II and Ellen M. Quardokus; publisher HuBMAP, funded by the U.S. National Institutes of Health (OT2OD033756, OT2OD026671).
 - Library: https://humanatlas.io/3d-reference-library (organ entries are also listed on https://3d.nih.gov/collections/40)
 - The organs were built from the Visible Human Dataset of the U.S. National Library of Medicine (Spitzer V, Whitlock DG, 2002); the brain structures come from the Allen brain reference atlas (Ding SL, et al. 2016) and were mirrored and resized to fit the body.
@@ -392,3 +392,18 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - ui108: in the real ear (specimen ZETA) the three bony ampullae are now parts of their own, divided where the measured width of each canal falls from about 2 mm; the oval window follows the edge of the base of the stapes; the elliptical and spherical recesses are marked by position; the superior ligament of the malleus is drawn in (`tools/ear/add108.py`).
 - ui108: spinal cord drawing with the intermediomedial nucleus, lateral intermediate substance and reticular process; more names in common use in `altnames.js`; names in `tools/i18n/names108.py`.
 - ui108 review: every new point was seen on both bodies and its distance to its structure measured; wrong or doubtful other names were taken out of `altnames.js`.
+
+### Labelled dissection photographs from Wikimedia Commons (ui109)
+- Files: `data-gal/img/w001.webp` to `w418.webp` (411 pictures). Author: **Anatomist90**, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each picture names its file on Commons; the full list is `tools/commons/sources.json`.
+- Changes: taken in the standard size of 960 pixels and stored as WebP. The pictures, with the names and marks printed in them, are otherwise unchanged. They stay under CC BY-SA 3.0.
+- Selection: 2,275 files of this author were compared; copies of the same photograph with another name highlighted, pictures without names, drawings, pictures with names in other languages and pictures with a name that looked wrong or was cut off were left out. This was done on overview sheets with the help of an AI assistant.
+- The list of names beside a picture was read from it by a program and holds only terms known to this atlas, so it can be shorter than the names in the picture. Older terms are shown with today's name in the box "Current terminology".
+
+### Enlarged regional models and circulation (ui109)
+- `data-les/model-*.bin.gz` for shoulder, elbow, wrist, hip, knee, ankle, tmj, brplex, lsplex, heart, larynx, brtree, livseg, pancr, willis, basal, orbit, testis, femorg, pharynx and cnbase: parts of the male and female bodies of this atlas, cut, reduced and enlarged. They keep the licences of their sources above: BodyParts3D (CC BY 4.0), Z-Anatomy (CC BY-SA 4.0), Human Reference Atlas (CC BY 4.0) and shapes drawn for this atlas. A model that holds parts of Z-Anatomy is under CC BY-SA 4.0 as a whole. Scripts: `tools/models/regional/`.
+- `data-les/model-flow.bin.gz`, `model-flow-d.bin.gz`: heart, arteries and veins of BodyParts3D (CC BY 4.0), reduced, with the way along the vessels computed for this atlas.
+
+### Questions, cases, stations and objectives (ui109)
+- `data-qbank/`, `data-les/objectives.json`: written for this atlas with the help of an AI assistant; no text of a book, course or other atlas was copied.
+- `data-qbank/img/*.webp`: pictures of the enlarged models with one part in orange (licence as for the models).
+- ui109 review: the questions, cases, objectives and model texts were read again; seven photographs with a wrong or unclear label were left out.

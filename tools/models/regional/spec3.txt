@@ -1,0 +1,92 @@
+!basal|Ventricles and basal nuclei|Deep parts of the brain in the male model with the hemispheres taken away. The ventricles are filled spaces, like a cast.|side:-90,front,above:0:75,back|@all|0
+lv|^(right|left) lateral ventricle$|#5ab8e8|Lateral ventricles|Frontal horn, body, atrium, occipital and temporal horn. Each one opens into the third ventricle.
+v3|^third ventricle$|#4a8fe0|Third ventricle|Narrow slit between the two thalami.
+aq|^cerebral aqueduct$|#7f6fe8|Cerebral aqueduct|Narrowest passage of the cerebrospinal fluid. Its block widens the third and lateral ventricles.
+v4|^fourth ventricle$|#4ac8c0|Fourth ventricle|Between the pons and medulla in front and the cerebellum behind. Its three openings lead to the subarachnoid space.
+cau|^(right|left) caudate nucleus$|#f0a04a|Caudate nucleus|Follows the lateral ventricle with its head, body and tail. It shrinks in Huntington disease.
+put|^(right|left) putamen$|#e8705a|Putamen|Forms the striatum with the caudate nucleus. It is the usual place of bleeding in high blood pressure.
+gp|^(right|left) globus pallidus$|#f2dc7a|Globus pallidus|Its inner part is the main exit of the basal nuclei to the thalamus.
+th|^(right|left) thalamus$|#8fd06a|Thalamus|Relay of all senses except smell on the way to the cortex.
+am|^(right|left) amygdala$|#d06fe0|Amygdala|Lies in front of the temporal horn. It takes part in fear and emotion.
+hip|^(right|left) hippocampus$|#f06fb0|Hippocampus|In the floor of the temporal horn. It is needed to form new memories.
+fx|^(right|left) fornix of forebrain$|#ffffff|Fornix|Arched bundle from the hippocampus to the mamillary body.
+hy|^hypothalamus$|#c8a0a0|Hypothalamus|Floor and lower wall of the third ventricle. It controls the pituitary gland, temperature, hunger and thirst.
+bs|^(pons|midbrain|medulla oblongata)$|#d8c8b8|Brain stem|Midbrain, pons and medulla oblongata.|o45
+!orbit|Orbit|Right orbit of the male model with its muscles and nerves. The roof and the lateral wall are transparent. Hide the muscles in the list to see the nerves.|front,side:-90,above:0:75,med:70|@eye|36
+bone|^(frontal bone|sphenoid bone|ethmoid bone)$|^right (maxilla|zygomatic bone|lacrimal bone|palatine bone)$|#e6dcc6|Walls of the orbit|Seven bones. The medial wall is the thinnest, but the floor breaks most often after a blow.|o22
+eye|^right (sclera|cornea)$|#f4f4f0|Eyeball|Outer coat: the white sclera and the clear cornea in front.
+iris|^right iris$|#6a9fb8|Iris|Coloured ring with two muscles that change the size of the pupil.
+sr|^right superior rectus$|#e2604f|Superior rectus|Turns the eye up, and in when it looks straight ahead. Oculomotor nerve.
+ir|^right inferior rectus$|#c94a3f|Inferior rectus|Turns the eye down. It is caught in fractures of the floor.
+mr|^right medial rectus$|#f08a6a|Medial rectus|Turns the eye in. It is the strongest of the four.
+lr|^right lateral rectus$|#a83a34|Lateral rectus|Turns the eye out. It is supplied by the abducens nerve.
+so|^right superior oblique$|#e8a04a|Superior oblique|Runs through the trochlea and turns the eye down when it looks in. Trochlear nerve.
+io|^right inferior oblique$|#f0c04a|Inferior oblique|Arises from the front of the floor and turns the eye up when it looks in.
+lps|^right levator palpebrae|#d06f8a|Levator palpebrae superioris|Lifts the upper eyelid. When it is paralysed, the lid hangs down (ptosis).
+on|^right optic nerve$|#ffe04a|Optic nerve|Leaves through the optic canal with the ophthalmic artery. It is covered by all the meninges.
+n3|branch of right oculomotor nerve$|#8fe07a|Oculomotor nerve|Upper and lower branches enter through the common tendinous ring.
+n4|^right trochlear nerve$|#4ac8a0|Trochlear nerve|Passes above the ring to superior oblique.
+fr|^right frontal nerve$|^right supratrochlear nerve$|^right supra-?orbital nerve|#4ab8e8|Frontal nerve|Lies directly below the roof and ends as the supra-orbital and supratrochlear nerves.
+nc|^right (nasociliary|infratrochlear|long ciliary|short ciliary) nerve$|#a07ff0|Nasociliary and ciliary nerves|Sensory nerves of the eyeball. They are the afferent limb of the corneal reflex.
+cg|^right ciliary ganglion$|#ff5f8a|Ciliary ganglion|Parasympathetic relay for the sphincter of the pupil and the ciliary muscle.
+lg|^right lacrimal gland$|#d8b86a|Lacrimal gland|In the upper lateral corner. Its secretory fibres come from the facial nerve through the pterygopalatine ganglion.
+ls|^right (lacrimal sac|nasolacrimal duct|lacrimal canaliculus)$|#5ab8c8|Lacrimal passages|Tears pass through the canaliculi, sac and duct to the inferior meatus of the nose.
+oa|^right ophthalmic artery|#e2322a|Ophthalmic artery|First branch of the internal carotid artery after the cavernous sinus. Its central retinal branch is an end artery.
+!testis|Testis and spermatic cord|Right testis, epididymis and duct of the male model.|front,side:-90,back,med:80|@te|60
+te|^right testis$|#f0d8c0|Testis|Hangs in the scrotum, where it is about 2 to 3 degrees cooler than the body.
+eh|^right head of epididymis$|#e8a04a|Head of epididymis|Receives the efferent ductules from the testis.
+eb|^right body of epididymis$|#f0c04a|Body of epididymis|Lies on the back of the testis. The sinus of the epididymis parts it from the testis on the lateral side.
+et|^right tail of epididymis$|#d8d04a|Tail of epididymis|Stores the sperms and continues as the ductus deferens.
+at|^right appendix of testis$|#d06f8a|Appendix of testis|Small remnant of the paramesonephric duct. When it twists, it imitates torsion of the testis.
+dd|^right ductus deferens$|#f4f4f0|Ductus deferens|Feels like a cord behind the vessels. It is cut in a vasectomy.
+ta|^right testicular artery$|#e2322a|Testicular artery|Branch of the abdominal aorta at L2.
+da|^right artery to ductus deferens$|#ff8a5a|Artery of ductus deferens|Joins the testicular artery and may keep the testis alive when that artery is tied.
+pp|^right pampiniform venous plexus$|#4a63d8|Pampiniform plexus|Network of veins that cools the arterial blood. Its widening is a varicocele, usually on the left.
+gn|^right genital branch of genitofemoral nerve$|#f7e36b|Genital branch of genitofemoral nerve|Supplies cremaster and is the motor limb of the cremasteric reflex.
+!femorg|Female internal genital organs|Uterus, tubes, ovaries and vagina of the female model. The bladder and rectum show their relations.|front,side:-90,back,above:0:55|@ut|80|f
+ut|^(fundus|body|isthmus) of uterus$|#e08a7a|Uterus|Fundus, body and isthmus. It is normally bent forwards over the bladder.
+cx|^uterine cervix$|#f0b090|Cervix of uterus|Its lower part projects into the vagina. Cancer usually starts where the two kinds of epithelium meet.
+tu|uterine tube: (isthmus|ampulla|infundibulum)$|#f0c86a|Uterine tubes|Isthmus, ampulla and infundibulum. Fertilisation takes place in the ampulla, where most ectopic pregnancies lie as well.
+fi|fimbriae of uterine tube$|#ffe8a0|Fimbriae|Sweep over the ovary at ovulation. One of them is attached to it.
+ov|^(right|left) ovary$|#ffffff|Ovaries|Lie on the side wall of the pelvis in front of the ureter.
+ol|^(right|left) ovarian ligament$|#7fd0c4|Ovarian ligament|Joins the ovary to the uterus below the tube.
+sl|suspensory ligament of ovary$|#e2453c|Suspensory ligament of ovary|Fold of peritoneum that carries the ovarian vessels. The ureter lies close behind it.
+rl|round ligament of uterus$|#4fa3c7|Round ligament of uterus|Passes through the inguinal canal to the labium majus.
+us|uterosacral ligament$|#b58fd6|Uterosacral ligaments|Hold the cervix back towards the sacrum.
+bl|broad ligament of uterus$|#c9d6e2|Broad ligament|Double fold of peritoneum over the uterus and tubes.|o40
+va|^vagina$|#d97aa0|Vagina|Its posterior fornix touches the recto-uterine pouch.
+bla|urinary bladder|^trigone|#f0dc8a|Urinary bladder|Lies in front of the uterus and below its body.|o60
+ur|^(right|left) ureter$|#ff9d4d|Ureters|Pass below the uterine artery about 1 to 2 cm beside the cervix.
+ua|uterine artery$|#c9201a|Uterine arteries|Branches of the internal iliac arteries. They cross above the ureters.
+re|^rectum$|#c8a090|Rectum|Lies behind the vagina and the recto-uterine pouch.|o60
+!cnbase|Cranial nerves at the base of the skull|Right cranial nerves of the male model from the brain stem to their openings, with the bones cut above. Turn the model and hide the brain stem to follow each nerve.|above:0:70,side:-90,front,back|@bs|58
+bone|^(sphenoid bone|occipital bone|ethmoid bone)$|^(right|left) temporal bone$|#e6dcc6|Base of the skull|Three fossae with the openings of the nerves.|o55
+bs|^(pons|midbrain|medulla oblongata)$|#d8c8b8|Brain stem|All nerves from III to XII leave it. Only the trochlear nerve leaves it from behind.
+n2|^right optic nerve \(CN|#ffe04a|Optic nerve (II)|Optic canal.
+n3|^right oculomotor nerve \(CN|#8fe07a|Oculomotor nerve (III)|Superior orbital fissure. It moves the eye, lifts the lid and narrows the pupil.
+n4|^right trochlear nerve \(CN|#4ac8a0|Trochlear nerve (IV)|Superior orbital fissure. The thinnest nerve, with the longest way inside the skull.
+n5|^right trigeminal nerve \(CN|#4ab8e8|Trigeminal nerve (V)|Its three divisions leave by the superior orbital fissure, foramen rotundum and foramen ovale.
+n6|^right abducens nerve \(CN|#a07ff0|Abducens nerve (VI)|Superior orbital fissure. Raised pressure in the skull often affects it first.
+n7|^right facial nerve \(CN|#ff9d4d|Facial nerve (VII)|Internal acoustic meatus, facial canal and stylomastoid foramen.
+n8|^right vestibulocochlear nerve \(CN|#ff5f8a|Vestibulocochlear nerve (VIII)|Internal acoustic meatus. A schwannoma in the angle presses on it and on the facial nerve.
+n9|^right glossopharyngeal nerve \(CN|#f0c04a|Glossopharyngeal nerve (IX)|Jugular foramen. It supplies the back third of the tongue and stylopharyngeus.
+n10|^right vagus nerve \(CN|#e2453c|Vagus nerve (X)|Jugular foramen. It supplies the palate, pharynx, larynx and the organs down to the left colic flexure.
+n11|^right accessory nerve \(CN|#7fd06a|Accessory nerve (XI)|Enters by the foramen magnum and leaves by the jugular foramen for sternocleidomastoid and trapezius.
+n12|^right hypoglossal nerve \(CN|#d06fe0|Hypoglossal nerve (XII)|Hypoglossal canal. In a lesion the tongue turns to the weak side.
+!pharynx|Pharynx and soft palate|Muscles of the pharynx and palate of the male model, with the tongue, hyoid bone and larynx. The wall is open in front towards the nose, mouth and larynx.|back,side:-90,front,above:0:60|@sc|78
+sc|superior pharyngeal constrictor$|#d9705f|Superior constrictor|From the pterygoid hamulus, the pterygomandibular raphe and the mandible to the pharyngeal raphe behind.
+mdc|middle pharyngeal constrictor$|#c2604f|Middle constrictor|Fan from the horns of the hyoid bone. It overlaps the superior constrictor.
+ic|inferior pharyngeal constrictor$|#a94d42|Inferior constrictor|From the thyroid and cricoid cartilages. Its lowest fibres (cricopharyngeus) close the entrance of the oesophagus.
+sty|(right|left) stylopharyngeus$|#f0a04a|Stylopharyngeus|Passes between the superior and middle constrictors. It is the only muscle supplied by the glossopharyngeal nerve.
+sap|(right|left) salpingopharyngeus$|#f0d04a|Salpingopharyngeus|From the cartilage of the auditory tube to the wall of the pharynx. It helps to open the tube.
+ppg|(right|left) palatopharyngeus$|#8fd06a|Palatopharyngeus|Forms the posterior arch of the fauces behind the tonsil and lifts the pharynx.
+lvp|levator veli palatini$|#4ac8a0|Levator veli palatini|Lifts the soft palate and closes the nasopharynx during swallowing. Vagus nerve.
+tvp|tensor veli palatini$|#4ab8e8|Tensor veli palatini|Turns around the hamulus, tenses the palate and opens the auditory tube. Mandibular nerve.
+tong|^tongue$|#e08a90|Tongue|Its root forms the front wall of the oropharynx.
+hy|^hyoid bone$|#efe6d2|Hyoid bone|Moves up and forwards in swallowing with the larynx.
+man|^mandible$|#e6dcc6|Mandible|Gives part of the superior constrictor behind the last molar.|o30
+sph|^sphenoid bone$|#d9cba8|Sphenoid bone|The hamulus of its medial pterygoid plate is the pulley of tensor veli palatini.|o45
+ep|^epiglottis$|#f2d58a|Epiglottis|Stands behind the tongue. The two valleculae lie between them.
+tc|^thyroid cartilage$|#8fc4dc|Thyroid cartilage|The piriform fossa lies between it and the inlet of the larynx.
+cc|^cricoid cartilage$|#6fa8c9|Cricoid cartilage|The pharynx ends at its lower border, at C6.
+oes|^esophagus$|#d8b090|Oesophagus|Begins at C6 as the narrowest part of the gut after the appendix.

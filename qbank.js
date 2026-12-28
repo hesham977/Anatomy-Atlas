@@ -1,10 +1,12 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { json } from './net.js?v=ui108';
-import { t, dn } from './i18n.js?v=ui108';
+import { json } from './net.js?v=ui109';
+import { t, dn } from './i18n.js?v=ui109';
+import { figure, notice } from './ospe.js?v=ui109';
 
 const $ = (s) => document.querySelector(s);
-const DIR = 'data-qbank/', VER = 'q4';
+const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };
+const DIR = 'data-qbank/', VER = 'q5';
 let INDEX = null, CASES = null, api = null;
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,8 +32,18 @@ export function qbLang() {
   if (CASES) csList();
   if ($('#quizMode .on')?.dataset.m === 'case') $('#quizStart').textContent = t('cs_random');
   if (!INDEX) return;
-  for (const b of $('#qbSets').children) { const s = INDEX.sets.find(x => x.id === b.dataset.s); b.textContent = `${t('qs_' + s.id)} (${s.n})`; }
+  for (const b of $('#qbSets').children) { const s = INDEX.sets.find(x => x.id === b.dataset.s); b.textContent = `${t('qs_' + s.id)} (${s.n})`; const pre = PRE[s.id], d = Object.keys(LOG).filter((i) => i.replace(/\d+$/, '') === pre).length; if (d) { const g = document.createElement('small'); g.className = 'qdone'; g.textContent = ` ${Math.min(100, Math.round(d / s.n * 100))}%`; b.append(g); } }
   if ($('#qbCard') && !$('#qbCard').hidden) render();
+}
+
+/* what has been answered, kept in this browser only: id -> 1 right, 0 wrong */
+let LOG = {}; try { LOG = JSON.parse(localStorage.getItem('atlas.qbank') || '{}'); } catch { /* storage closed */ }
+const note = (id, ok) => { if (!id) return; LOG[id] = ok ? 1 : 0; try { localStorage.setItem('atlas.qbank', JSON.stringify(LOG)); } catch { /* storage closed */ } };
+// a round is mixed from 30 % knowledge, 30 % pictures, 30 % clinical and 10 % advanced questions; new and missed questions come first
+const kind = (q) => ({ recall: 1, image: 1, clinical: 1, advanced: 1 })[q.type] ? q.type : /year-old|patient|\b(man|woman|child|baby|boy|girl|player|injur|fractur|surgeon|surgery)/i.test(q.stem) ? 'clinical' : 'recall';
+function blend(all, len) {
+  const box = { recall: [], image: [], clinical: [], advanced: [] }, out = []; for (const q of shuffle(all)) box[kind(q)].push(q); for (const k in box) box[k].sort((a, b) => (LOG[a.id] ?? -1) - (LOG[b.id] ?? -1));
+  for (const [k, s] of [['recall', .3], ['image', .3], ['clinical', .3], ['advanced', .1]]) out.push(...box[k].splice(0, Math.round(len * s))); const rest = Object.values(box).flat().sort((a, b) => (LOG[a.id] ?? -1) - (LOG[b.id] ?? -1)); while (out.length < len && rest.length) out.push(rest.shift()); return shuffle(out.slice(0, len));
 }
 
 /* session */
@@ -40,7 +52,7 @@ export async function qbStart(len) {
   const sets = await Promise.all(ids.map(id => get(INDEX.sets.find(s => s.id === id).file)));
   const all = sets.flatMap(s => s.questions);
   S.case = null;
-  S.list = shuffle(all).slice(0, len); S.i = 0; S.score = 0; S.missed = [];
+  S.list = blend(all, len); S.i = 0; S.score = 0; S.missed = [];
   $('#qbEnd').hidden = true; $('#qbCard').hidden = false;
   next();
 }
@@ -82,7 +94,7 @@ function render() {
   $('#qbScore').textContent = t('score', S.score);
   $('#qbCase').hidden = !S.case;
   if (S.case) { $('#qbCaseT').textContent = `${t('cs_case', CASES.indexOf(S.case) + 1)} · ${S.case.title}`; $('#qbCaseS').textContent = S.case.scenario; }
-  $('#qbStem').textContent = q.stem;
+  $('#qbStem').textContent = q.stem; const im = $('#qbImg'); im.hidden = !q.img; if (q.img) { if (im.dataset.q !== q.id) { im.dataset.q = q.id; im.replaceChildren(figure(q.img)); } } else { im.dataset.q = ''; im.replaceChildren(); }
   const box = $('#qbOpts'); box.innerHTML = '';
   S.order.forEach((k) => {
     const b = document.createElement('button'); b.textContent = q.options[k]; b.dataset.k = k;
@@ -93,7 +105,9 @@ function render() {
   const fb = $('#qbFb');
   if (S.answered) {
     const ok = S.picked === q.answer;
-    fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b><p>${esc(q.explanation)}</p>`;
+    fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b><p>${esc(q.explanation)}</p>${q.why ? `<b class="qwhy">${esc(t('qb_why'))}</b><ul class="qwhy">${S.order.filter((k) => k !== q.answer).map((k) => `<li><b>${esc(q.options[k])}</b> ${esc(q.why[k])}</li>`).join('')}</ul>` : ''}`;
+    if (q.why || (S.case && +S.case.id.slice(1) > 40)) { const r = notice(); if (r) fb.append(r); }
+    if (q.model) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_model'); g.onclick = () => { location.hash = ''; location.hash = 'model=' + q.model; }; fb.appendChild(g); } else if (q.img?.b) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_photo'); g.onclick = () => { location.hash = ''; location.hash = 'photo=' + q.img.b; }; fb.appendChild(g); }
     if (q.links && q.links.length) {
       const s3 = document.createElement('button'); s3.className = 'link'; s3.textContent = t('qb_show3d');
       s3.onclick = () => api.showByName(q.links);
@@ -107,7 +121,7 @@ function answer(k) {
   if (S.answered) return;
   const q = S.list[S.i];
   S.answered = true; S.picked = k;
-  if (k === q.answer) S.score++; else S.missed.push(q);
+  note(q.id, k === q.answer); if (k === q.answer) S.score++; else S.missed.push(q);
   render();
   $('#qbFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }

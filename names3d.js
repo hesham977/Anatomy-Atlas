@@ -1,7 +1,7 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-import * as nm from './namemode.js?v=ui108';
+import * as nm from './namemode.js?v=ui109';
 const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
 let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); }
@@ -113,7 +113,7 @@ function measure() {
 export function draw() {
   if (!svg) return; lay = [];
   if (!items.length || !live() || C.busy()) { if (svg.childNodes.length) svg.replaceChildren(); return; }
-  const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), phone = w <= 760, v = new C.THREE.Vector3(), fs0 = phone ? 9.5 : w < 1100 ? 11.5 : 13;
+  const w = C.canvas.clientWidth, h = C.canvas.clientHeight, box = C.area(), phone = w <= 760, v = new C.THREE.Vector3(), K = +getComputedStyle(document.documentElement).getPropertyValue('--lbl') || 1, fs0 = (phone ? 9.5 : w < 1100 ? 11.5 : 13) * K;
   const cx = Math.max(box.l + 60, Math.min(box.r - 60, (ext.l + ext.r) / 2)), scr = (p) => { v.copy(p).project(C.camera); return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, z: v.z }; };
   let P = items.map(e => ({ e, a: e.at.map(a => scr(a.p)).filter(q => q.z < 1 && q.x > box.l && q.x < box.r && q.y > Math.min(box.tl, box.tr) - 14 && q.y < box.b + 14) })).filter(q => q.a.length);
   const min = phone ? 14 : 18.5, capS = { 1: Math.max(3, Math.floor((box.b - box.tr) / min) + 1), '-1': Math.max(3, Math.floor((box.b - box.tl) / min) + 1) };
@@ -127,7 +127,7 @@ export function draw() {
   for (let n = 0; n < 40 && !one; n++) { const a = cols[1].length > cols['-1'].length ? 1 : -1, B = cols[a], S = cols[-a]; if (B.length - S.length < 2 || S.length >= capS[-a]) break; let j = 0; B.forEach((q, i) => { if (Math.abs(q.x - cx) < Math.abs(B[j].x - cx)) j = i; }); if (Math.abs(B[j].x - cx) > (ext.r - ext.l) * 0.28 && B.length <= capS[a]) break; S.push(B.splice(j, 1)[0]); }
   for (const s of [1, -1]) {
     let L = cols[s]; const top = s > 0 ? box.tr : box.tl; if (L.length > capS[s]) L = L.sort((a, b) => a.e.rank - b.e.rank).slice(0, capS[s]); L.sort((a, b) => a.y - b.y); if (!L.length) continue;
-    const RH = Math.min(phone ? 17 : 23, Math.max(min, (box.b - top) / Math.max(1, L.length - 1))), fs = Math.min(fs0, RH * 0.63);
+    const RH = Math.min((phone ? 17 : 23) * K, Math.max(min, (box.b - top) / Math.max(1, L.length - 1))), fs = Math.min(fs0, RH * 0.63);
     const y = L.map(q => q.y); for (let it = 0; it < 80; it++) { for (let i = 1; i < y.length; i++) { const o = RH - (y[i] - y[i - 1]); if (o > 0) { y[i - 1] -= o / 2; y[i] += o / 2; } } if (y[0] < top) y[0] = top; if (y.at(-1) > box.b) y[y.length - 1] = box.b; }
     if (y[0] < top) y[0] = top; for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + RH - 0.3);
     if (y.at(-1) > box.b) { y[y.length - 1] = box.b; for (let i = y.length - 2; i >= 0; i--) y[i] = Math.min(y[i], y[i + 1] - RH + 0.3); }
