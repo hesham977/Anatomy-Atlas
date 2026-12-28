@@ -1,12 +1,12 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { json } from './net.js?v=ui109';
-import { t, dn } from './i18n.js?v=ui109';
-import { figure, notice } from './ospe.js?v=ui109';
+import { json } from './net.js?v=ui110';
+import { t, dn } from './i18n.js?v=ui110';
+import { figure, notice, radLink } from './ospe.js?v=ui110';
 
 const $ = (s) => document.querySelector(s);
 const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };
-const DIR = 'data-qbank/', VER = 'q5';
+const DIR = 'data-qbank/', VER = 'q6';
 let INDEX = null, CASES = null, api = null;
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -107,7 +107,7 @@ function render() {
     const ok = S.picked === q.answer;
     fb.innerHTML = `<b class="${ok ? 'ok' : 'bad'}">${esc(ok ? t('correct') : t('qb_wrong', q.options[q.answer]))}</b><p>${esc(q.explanation)}</p>${q.why ? `<b class="qwhy">${esc(t('qb_why'))}</b><ul class="qwhy">${S.order.filter((k) => k !== q.answer).map((k) => `<li><b>${esc(q.options[k])}</b> ${esc(q.why[k])}</li>`).join('')}</ul>` : ''}`;
     if (q.why || (S.case && +S.case.id.slice(1) > 40)) { const r = notice(); if (r) fb.append(r); }
-    if (q.model) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_model'); g.onclick = () => { location.hash = ''; location.hash = 'model=' + q.model; }; fb.appendChild(g); } else if (q.img?.b) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_photo'); g.onclick = () => { location.hash = ''; location.hash = 'photo=' + q.img.b; }; fb.appendChild(g); }
+    if (q.rad) fb.append(radLink(q.rad)); else if (q.model) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_model'); g.onclick = () => { location.hash = ''; location.hash = 'model=' + q.model; }; fb.appendChild(g); } else if (q.img?.b) { const g = document.createElement('button'); g.className = 'link'; g.textContent = t('os_photo'); g.onclick = () => { location.hash = ''; location.hash = 'photo=' + q.img.b; }; fb.appendChild(g); }
     if (q.links && q.links.length) {
       const s3 = document.createElement('button'); s3.className = 'link'; s3.textContent = t('qb_show3d');
       s3.onclick = () => api.showByName(q.links);

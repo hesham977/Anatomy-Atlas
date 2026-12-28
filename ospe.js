@@ -1,20 +1,22 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* OSPE: timed stations as in a practical examination. A station shows a dissection photograph with its numbered drawing, or an enlarged model with one part in orange, and asks one or two questions.
    No answer is shown before the end; then every station is explained. Data: data-qbank/ospe.json (tools/qbank). Results stay in this browser. */
-import { json } from './net.js?v=ui109';
-import { t } from './i18n.js?v=ui109';
+import { json } from './net.js?v=ui110';
+import { t } from './i18n.js?v=ui110';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null && a[q] !== false) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let ALL = null, el = null, U = {}, R = null, tick = 0; const F = { n: 10, s: 60, reg: '' };
 const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const notice = () => null;
 const rv = () => [notice()].filter(Boolean);
+// the same study in the Radiology atlas
+export const radLink = (u) => h('a', { cls: 'link', href: `https://hesham977.github.io/Virtual-Radiology-Atlas/#scene=${u}` }, t('rad_nav') + ' ↗');
 // the picture of a question: also used by the question bank
 export function figure(img) {
   if (img.m) return h('figure', { cls: 'qfig' }, h('img', { src: `data-qbank/img/${img.m}-${img.k}.webp`, alt: t('os_alt') }));
   const dir = 'data-gal/img/', box = h('div', { cls: 'qkey' }, h('img', { src: `${dir}${img.q || img.b}k.webp`, alt: t('os_alt') })); if (img.p) box.append(h('i', { cls: 'qring', style: `left:${img.p[0] * 100}%;top:${img.p[1] * 100}%` }));
   return h('figure', { cls: 'qfig two' }, h('img', { src: `${dir}${img.f || img.b}.webp`, alt: t('os_alt') }), box);
 }
-export async function open() { ALL ||= (await json('data-qbank/ospe.json?v=q5')).stations; if (!el) build(); el.hidden = false; document.body.classList.add('lib'); history.replaceState(null, '', '#ospe'); setup(); }
+export async function open() { ALL ||= (await json('data-qbank/ospe.json?v=q6')).stations; if (!el) build(); el.hidden = false; document.body.classList.add('lib'); history.replaceState(null, '', '#ospe'); setup(); }
 export function close() { if (!el) return; clearInterval(tick); el.hidden = true; document.body.classList.remove('lib'); if (/^#ospe/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
 export function langChanged() { if (!el) return; const was = !el.hidden; clearInterval(tick); el.remove(); el = null; if (was) open(); }
 function build() {
@@ -43,6 +45,6 @@ function result() {
   try { const b = JSON.parse(localStorage.getItem('atlas.ospe')); if (!b || ok / all > b.ok / b.all) localStorage.setItem('atlas.ospe', JSON.stringify({ ok, all })); } catch { /* storage closed */ }
   U.main.replaceChildren(h('div', { cls: 'osT' }, h('b', { cls: 'osR' }, t('score', `${ok} / ${all}`)), h('button', { type: 'button', cls: 'gold', onclick: setup }, t('os_again'))), ...rv(),
     ...R.L.map((s, i) => h('article', { cls: 'osA' }, h('h3', {}, `${i + 1}. ${s.name}`), figure(s.img), h('div', { dir: 'ltr' }, ...s.q.map((q, k) => { const a = R.ans[i][k]; return h('div', {}, h('p', {}, q.stem), h('ul', {}, ...q.options.map((o, j) => h('li', { cls: j === q.answer ? 'ok' : j === a ? 'bad' : '' }, h('b', {}, `${j === q.answer ? '✓' : j === a ? '✗' : '–'} ${o}`), ' ', h('small', {}, q.why[j]))))); })),
-      s.model ? h('button', { type: 'button', cls: 'link', onclick: () => { close(); location.hash = 'model=' + s.model; } }, t('os_model')) : h('button', { type: 'button', cls: 'link', onclick: () => { close(); location.hash = 'photo=' + s.img.b; } }, t('os_photo')))));
+      s.rad ? radLink(s.rad) : s.img.m && !s.model ? null : s.model ? h('button', { type: 'button', cls: 'link', onclick: () => { close(); location.hash = 'model=' + s.model; } }, t('os_model')) : h('button', { type: 'button', cls: 'link', onclick: () => { close(); location.hash = 'photo=' + s.img.b; } }, t('os_photo')))));
   U.main.scrollTop = 0;
 }

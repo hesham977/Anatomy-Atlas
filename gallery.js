@@ -1,20 +1,20 @@
-/* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend, and labelled photographs by Anatomist90 (Wikimedia Commons, CC BY-SA 3.0; tools/commons).
+/* Dissection gallery: photographs from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its original numbered key drawing and legend, and labelled photographs by Anatomist90 (Wikimedia Commons, CC BY-SA 3.0; tools/commons), and specimens and bones by other authors on Wikimedia Commons (x.a author, x.lic and x.lu licence).
    Data: data-gal/index.json + data-gal/img/<n>.webp (photo) and <n>k.webp (key), packaged by tools/build_gallery.py.
    data-gal/keys.json: where every number stands on each key drawing [W, H, then number, x, y, half width, side (0 left, 1 right, 2 top, 3 bottom)], so the names can be written beside the numbers. The drawing itself is unchanged. */
-import { json } from './net.js?v=ui109';
-import { t } from './i18n.js?v=ui109';
-import * as nm from './namemode.js?v=ui109';
-const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g4', PAGE = 48;
+import { json } from './net.js?v=ui110';
+import { t } from './i18n.js?v=ui110';
+import * as nm from './namemode.js?v=ui110';
+const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g5', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, KEYS = null, list = [], shown = 0, cur = -1, hide = false;
-const F = { r: '', s: '', q: '', c: '' }, SRC = { b: 'Bassett Collection', w: 'Anatomist90' };   // c: collection. Photographs of the second one (x.w = file name) carry their names in the picture and have no numbered drawing
+const F = { r: '', s: '', q: '', c: '' }, SRC = { b: 'Bassett Collection', w: 'Anatomist90', o: 'Wikimedia Commons' };   // c: collection. Photographs of the second one (x.w = file name) carry their names in the picture and have no numbered drawing
 const img = (x, k = '') => `${DIR}img/${(k ? x.q : x.p) || x.b}${k}.webp?v=${VER}`;   // p / q: clearer copy of the same photo / drawing
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export async function openGal() {
   if (!ALL) {
-    [ALL, KEYS] = await Promise.all([json(`${DIR}index.json?v=${VER}`), json(`${DIR}keys.json?v=${VER}`).catch(() => ({}))]); for (const x of ALL) { x.x = norm([x.b, x.m || '', x.t, x.u, x.d, ...x.g, ...x.l].join(' ')); if (x.x.includes('lateral cutaneous nerve of the thigh')) x.x += ' lateral femoral cutaneous nerve'; }
+    [ALL, KEYS] = await Promise.all([json(`${DIR}index.json?v=${VER}`), json(`${DIR}keys.json?v=${VER}`).catch(() => ({}))]); for (const x of ALL) { x.x = norm([x.b, x.m || '', x.a || '', x.t, x.u, x.d, ...x.g, ...x.l].join(' ')); if (x.x.includes('lateral cutaneous nerve of the thigh')) x.x += ' lateral femoral cutaneous nerve'; }
     bind(); $('#galCount').textContent = ALL.length;
   }
   filters(); apply();
@@ -35,7 +35,7 @@ function filters() {
   mk($('#galR'), 'r', R.map(r => [r, t('gr_' + r.toLowerCase().replace(/ /g, '_'))]));
   mk($('#galS'), 's', TOPICS.map(s => [s, t('gs_' + s)])); if (ALL.some((x) => x.w)) mk($('#galC'), 'c', Object.entries(SRC));
 }
-const hit = (x, f) => (!f.r || x.r.includes(f.r)) && (!f.s || x.s.includes(f.s)) && (!f.c || (f.c === 'w') === !!x.w) && (!f.q || f.q.split(/\s+/).every(w => x.x.includes(w)));
+const hit = (x, f) => (!f.r || x.r.includes(f.r)) && (!f.s || x.s.includes(f.s)) && (!f.c || f.c === (x.a ? 'o' : x.w ? 'w' : 'b')) && (!f.q || f.q.split(/\s+/).every(w => x.x.includes(w)));
 function apply() {
   list = ALL.filter(x => hit(x, F)); shown = 0; galClose();
   $('#galGrid').innerHTML = ''; $('#galN').textContent = t('gal_n', list.length); $('#galScroll').scrollTop = 0; more();
@@ -61,8 +61,8 @@ function show(i) {
   if (!nt.hidden && x.k) nt.append(el('p', '', t('gal_latin')));
   if (!nt.hidden && x.n && x.n.length) { nt.append(el('b', '', t('gal_terms'))); const ul = el('ul'); for (const [o, n] of x.n) { const li = el('li'); li.append(el('i', '', o), ' → ', el('span', '', n)); ul.append(li); } nt.append(ul); }
   $('#goNames').classList.toggle('on', nm.all() && !hide); $('#goHide').textContent = t(hide ? 'gal_show' : 'gal_hide'); $('#goHide').classList.toggle('on', hide);
-  $('#goSrc').textContent = x.w ? `Anatomist90, Wikimedia Commons: ${x.w}` : `Bassett Collection, ${x.b}${x.m ? ` (= ${x.m})` : ''}`; $('#goSrc').href = x.w ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.w.replace(/ /g, '_'))}` : `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
-  $('#goLic').textContent = x.w ? 'CC BY-SA 3.0' : 'CC BY-SA 4.0'; $('#goLic').href = `https://creativecommons.org/licenses/by-sa/${x.w ? '3.0' : '4.0'}/`;
+  $('#goSrc').textContent = x.w ? `${x.a || 'Anatomist90'}, Wikimedia Commons: ${x.w}` : `Bassett Collection, ${x.b}${x.m ? ` (= ${x.m})` : ''}`; $('#goSrc').href = x.w ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.w.replace(/ /g, '_'))}` : `https://lane.stanford.edu/biomed-resources/bassett/bassettView.html?bn=${x.b}`;
+  $('#goLic').textContent = x.lic || (x.w ? 'CC BY-SA 3.0' : 'CC BY-SA 4.0'); $('#goLic').href = x.lu || (x.a ? $('#goSrc').href : `https://creativecommons.org/licenses/by-sa/${x.w ? '3.0' : '4.0'}/`);
   o.scrollTop = 0; for (const n of [i + 1, i - 1]) if (list[n]) new Image().src = img(list[n]);
 }
 // ---- key drawing with the names written beside its numbers

@@ -65,7 +65,8 @@ for s,m,ms,j in PLAN:
         v=M[x][f]; k=nb(v) if f==2 else v.lower()
         if f==2 and clash(v,val): continue
         if not short(v,110) or any(k in z or z in k for z in seen): continue
-        if f!=2 and len(set(re.findall(r'[a-z]{5,}',k))&set(re.findall(r'[a-z]{5,}',val.lower())))>=2: continue
+        GW=set('surface border upper lower outer inner front lateral medial anterior posterior superior inferior process bodies cartilage cartilages spine tuberosity'.split())
+        if f!=2 and ((set(re.findall(r'[a-z]{5,}',k))&set(re.findall(r'[a-z]{5,}',val.lower())))-GW or len(set(re.findall(r'[a-z]{5,}',k))&set(re.findall(r'[a-z]{5,}',val.lower())))>=2): continue
         seen.add(k); o.append((x,v))
         if len(o)==3: break
     if len(o)<3: continue

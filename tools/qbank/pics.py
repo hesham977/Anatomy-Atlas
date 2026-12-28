@@ -1,6 +1,6 @@
 # picture questions (type image) and OSPE stations
-GA=json.load(open(W+'data-gal/index.json')); KY=json.load(open(W+'data-gal/keys.json')); GA=[g for g in GA if not g.get('src')]
-BADL=re.compile(r'\(|\d|cut|edge|margin of diss|reflect|region|area|probe|pin|portion|line of|surface|and|structures|skin|fat|hair|section|opened|removed|tissue|fascia|unlabel|not |space|layer|remains|branches|stump|\?|;|,|/|remnant|left|right|upper|lower|hand|foot|shoulder$|thigh$|leg$|neck$|eye$|ear$|nose$|lip$',re.I)
+GA=json.load(open(W+'data-gal/index.json')); KY=json.load(open(W+'data-gal/keys.json')); GA=[g for g in GA if not g.get('w') and g['b'] not in('45-1','47-2')]
+BADL=re.compile(r'latex|location|position|origin|insertion|fibers|\(|\d|cut|edge|margin of diss|reflect|region|area|probe|pin|portion|line of|surface|and|structures|skin|fat|hair|section|opened|removed|tissue|fascia|unlabel|not |space|layer|remains|branches|stump|\?|;|,|/|remnant|left|right|upper|lower|hand|foot|shoulder$|thigh$|leg$|neck$|eye$|ear$|nose$|lip$',re.I)
 RS={'Head':'head','Neck':'neck','Thorax':'thorax','Abdomen':'abdomen','Pelvis':'pelvis','Back':'back','Upper Limb':'upper_limb','Lower Limb':'lower_limb','Brain':'neuro','Upper Extremity':'upper_limb','Lower Extremity':'lower_limb','Central Nervous System':'neuro'}
 print('regions',Counter(r for g in GA for r in g['r']) if 'Counter' in globals() else '')
 def pos(b,n):
@@ -90,4 +90,5 @@ for z in OS:
             if len(o)==3: break
         q.append(dict(stem='Which nerve supplies this muscle?',**pack([(nice(z['m'][2]),'Correct. Action: '+z['m'][3][0].lower()+z['m'][3][1:]+'.')]+o)))
     ST.append(dict(img=z['img'],reg=z['reg'],name=z['opts'][0][0],q=q,note=z['ex']))
+exec(open(Q+'radq.py').read())
 json.dump({'stations':[{'id':f'S{i+1:03d}',**s} for i,s in enumerate(ST)]},open(W+'data-qbank/ospe.json','w'),ensure_ascii=False,separators=(',',':')); print('stations',len(ST),Counter(s['reg'] for s in ST))

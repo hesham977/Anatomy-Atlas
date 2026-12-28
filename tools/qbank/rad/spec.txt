@@ -1,0 +1,71 @@
+# study plane window set | label regex | name | fact
+ct_s0777 ax soft digestive|^Liver$|Liver|Largest gland of the body. In the portal phase of contrast it is bright and even, and its veins stand out in it.
+ct_s0617 ax soft digestive|^Spleen$|Spleen|Lies along ribs 9 to 11 on the left, behind the stomach. It enhances in stripes in the arterial phase.
+ct_s0617 ax soft digestive|^Pancreas$|Pancreas|Its body and tail lie directly in front of the splenic vein, which leads the eye to it.
+ct_s0777 ax soft digestive|^Gallbladder$|Gallbladder|Dark sac filled with fluid on the lower surface of the liver. Its wall is normally thinner than 3 mm.
+ct_s0777 ax soft digestive|^Stomach$|Stomach|Often shows a level between air and fluid when the patient lies on the back. It lies in front of the pancreas.
+ct_s0617 ax soft digestive|^Duodenum$|Duodenum|Curves around the head of the pancreas, and its third part crosses between the aorta and the superior mesenteric artery.
+ct_s0790 cor soft digestive|^Colon$|Colon|Large bowel with haustra, gas and stool. It frames the coils of the small intestine.
+ct_s0617 cor soft digestive|portal vein and its|Portal vein and its branches|Forms behind the neck of the pancreas and brings about three quarters of the blood of the liver.
+ct_s0617 ax soft digestive|^Celiac trunk$|Celiac trunk|First branch to the gut. It leaves the aorta at about T12 and divides like the wings of a seagull.
+ct_s0617 ax soft digestive|^Splenic vein$|Splenic vein|Runs behind the body of the pancreas and joins the superior mesenteric vein.
+ct_s0777 ax soft urogenital|^Right kidney$|Right kidney|Its cortex enhances before its medulla. It lies a little lower than the one of the other side because of the liver.
+ct_s0777 ax soft urogenital|^Left suprarenal|Left suprarenal gland|Thin gland shaped like a Y or a lambda, in front of the upper pole of the kidney and behind the splenic vessels.
+ct_s0119 ax soft urogenital|^Urinary bladder$|Urinary bladder|Holds fluid close to water in density. Contrast in it settles at the back when the patient lies on the back.
+ct_s0119 ax soft urogenital|^Prostate$|Prostate|Lies below the bladder, in front of the rectum and behind the pubic symphysis.
+ct_s0617 ax soft urogenital|^Left renal vein$|Left renal vein|Passes between the aorta and the superior mesenteric artery to the inferior vena cava.
+ct_s0777 cor soft urogenital|^Left kidney$|Left kidney|Its hilum lies at about L1. The tail of the pancreas and the spleen touch its front.
+ct_s0119 sag soft urogenital|^Urinary bladder$|Urinary bladder|Holds fluid close to water in density. Contrast in it settles at the back when the patient lies on the back.
+ct_s0777 ax soft cardio|^Aorta$|Aorta|Round vessel in front of the left side of the vertebral bodies. It divides at L4.
+ct_s0777 ax soft cardio|^Inferior vena cava$|Inferior vena cava|Lies on the right side of the vertebral bodies. Its shape changes with breathing.
+ct_s0777 ax soft cardio|^Superior vena cava$|Superior vena cava|Lies on the right of the ascending aorta. Dense contrast from an arm vein often gives streaks here.
+ct_s0777 ax soft cardio|^Pulmonary veins$|Pulmonary veins|Usually four vessels that open into the back of the left atrium.
+ct_s0777 ax soft cardio|^Left auricle|Left auricle (left atrial appendage)|Pouch beside the pulmonary trunk. Clots form here in atrial fibrillation.
+mr_hvsmr27 ax mri cardio|^Left ventricle$|Left ventricle|Its wall is about three times thicker than the wall of its neighbour. It forms the apex.
+mr_hvsmr27 ax mri cardio|^Right ventricle$|Right ventricle|Lies directly behind the sternum and forms most of the front surface of the heart.
+mr_hvsmr27 ax mri cardio|^Left atrium$|Left atrium|Highest and most posterior chamber. It lies in front of the oesophagus.
+mr_hvsmr27 ax mri cardio|^Right atrium$|Right atrium|Forms the right border of the heart and receives the two venae cavae.
+mr_hvsmr27 ax mri cardio|^Pulmonary trunk|Pulmonary trunk|Begins in front of the aorta and divides below its arch into a right and a left artery.
+ct_s0617 sag soft cardio|^Superior mesenteric artery$|Superior mesenteric artery|Leaves the front of the aorta at L1 and runs down at a sharp angle to it.
+ct_s0790 ax soft cardio|^Left brachiocephalic vein$|Left brachiocephalic vein|Crosses behind the manubrium in front of the branches of the aortic arch.
+ct_s0777 ax lung resp|^Middle lobe of right lung$|Middle lobe of the right lung|Touches the right border of the heart. When it is airless, this border disappears on the chest radiograph.
+ct_s0777 ax lung resp|^Superior lobe of left lung$|Upper lobe of the left lung|Contains the lingula and lies in front of the oblique fissure.
+ct_s0790 ax lung resp|^Inferior lobe of right lung$|Lower lobe of the right lung|Lies behind the oblique fissure and rests on the diaphragm. Aspirated fluid often collects in its superior segment.
+ct_s0777 ax soft resp|^Trachea and main|Trachea|Kept open by cartilages shaped like a C that are missing at the back. It divides at T4 to T5.
+ct_s0115 cor lung resp|^Left main bronchus$|Left main bronchus|About 5 cm long. It passes below the aortic arch and is more horizontal than the one of the other side.
+ct_s0115 cor lung resp|^Bronchus intermedius$|Bronchus intermedius|Continues beyond the upper lobe bronchus and divides for the middle and lower lobes.
+ct_s0777 ax soft thorax|^Esophagus$|Oesophagus|Lies behind the trachea and the left atrium, directly in front of the vertebral column.
+ct_s0777 ax soft thorax|^Sternum$|Sternum|Its angle marks the second costal cartilages and the level of T4 to T5.
+ct_s0777 ax bone upper_limb|^Left scapula$|Scapula|Its body lies over ribs 2 to 7, and its cavity faces the head of the humerus.
+ct_s0777 ax soft lower_limb|^Left gluteus maximus$|Gluteus maximus|Largest and most superficial muscle of the buttock. It extends the hip.
+ct_s0777 ax soft lower_limb|^Left gluteus medius$|Gluteus medius|Holds the pelvis level in walking. The safe injection is made into its upper lateral part.
+ct_s0777 ax soft lower_limb|^Left iliopsoas$|Iliopsoas|Passes in front of the hip joint to the lesser trochanter and bends the hip.
+ct_s0777 ax soft neck|^Thyroid gland$|Thyroid gland|Bright on CT even without contrast because it holds iodine. It lies beside the trachea.
+ct_s0021 ax soft neck|^Left sternocleidomastoid$|Sternocleidomastoid|Covers the carotid sheath and divides the neck into an anterior and a posterior triangle.
+ct_s0021 ax soft neck|^Left internal jugular vein$|Internal jugular vein|Lies lateral to the common carotid artery in the carotid sheath and is usually wider than the artery.
+ct_s0021 ax soft neck|^Left common carotid artery$|Common carotid artery|Lies medial to the large vein in its sheath and divides at about C3 to C4.
+ct_s0021 ax soft neck|^Left scalenus anterior$|Scalenus anterior|The roots of the brachial plexus appear behind it, and the subclavian vein passes in front of it.
+ct_s0617 ax soft abdomen|^Left rectus abdominis$|Rectus abdominis|Strap muscle beside the linea alba, inside a sheath made by the three flat muscles.
+ct_s0617 ax soft abdomen|^Left quadratus lumborum$|Quadratus lumborum|Lies behind the kidney, between the iliac crest and rib 12.
+ct_s0617 ax soft abdomen|^Left psoas major$|Psoas major|Lies beside the lumbar vertebrae. The ureter runs down on it.
+ct_s0617 ax soft abdomen|^Left external oblique$|External oblique|Outermost of the three flat muscles. Its fibres run downwards and forwards.
+ct_s0777 sag bone back|^Second lumbar vertebra|Lumbar vertebra|Large body without facets for ribs. In adults the spinal cord usually ends at the level of L1 to L2.
+ct_s0777 sag bone back|^Sacrum and coccyx$|Sacrum and coccyx|Five fused segments that carry the promontory, with a small tail bone below.
+ct_s0777 ax bone back|^Axis|Axis (C2)|Carries the dens, around which the vertebra above turns.
+mr_t17t ax mri neuro|^Left caudate nucleus$|Caudate nucleus|Bulges into the lateral wall of the frontal horn. It shrinks in Huntington disease.
+mr_t17t ax mri neuro|^Left putamen$|Putamen|Lateral part of the lentiform nucleus, medial to the external capsule.
+mr_t17t ax mri neuro|^Left thalamus$|Thalamus|Forms the lateral wall of the third ventricle and relays all senses except smell.
+mr_t17t cor mri neuro|^Left hippocampus$|Hippocampus|Lies in the floor of the temporal horn. It shrinks early in Alzheimer disease.
+mr_t17t sag mri neuro|^Corpus callosum|Corpus callosum|Largest bundle that joins the two hemispheres. It forms the roof of the lateral ventricles.
+mr_t17t sag mri neuro|^Pons$|Pons|Broad middle part of the brain stem in front of the fourth ventricle.
+mr_t17t sag mri neuro|^Fourth ventricle$|Fourth ventricle|Diamond-shaped space between the brain stem and the cerebellum. It has three openings.
+mr_t17t ax mri neuro|^Left lateral ventricle$|Lateral ventricle|Dark on T1 because it holds cerebrospinal fluid. It opens into the third ventricle.
+mr_t17t cor mri neuro|^Left amygdaloid body$|Amygdaloid body|Lies in front of the temporal horn, near the uncus.
+mr_knsag sag mri joints|^Anterior cruciate ligament$|Anterior cruciate ligament|Dark band that rises from the front of the tibia to the lateral condyle of the femur.
+mr_knsag sag mri joints|^Posterior cruciate ligament$|Posterior cruciate ligament|Thick dark band, curved like a hockey stick, from the medial condyle to the back of the tibia.
+mr_knsag sag mri joints|^Patellar ligament$|Patellar ligament|Dark band from the patella to the tibial tuberosity.
+mr_knsag sag mri joints|^Infrapatellar fat pad$|Infrapatellar fat pad|Lies behind the ligament below the patella, outside the synovial membrane.
+mr_kncor cor mri joints|^Medial meniscus$|Medial meniscus|Dark triangle joined to the tibial collateral ligament. It is less mobile and tears more often.
+mr_kncor cor mri joints|^Lateral meniscus$|Lateral meniscus|Dark triangle that is nearly a full ring and moves more freely.
+mr_kncor cor mri joints|^Tibial collateral ligament$|Tibial collateral ligament|Long flat band on the medial side of the joint.
+mr_spd190 sag mri back|dural sac|Vertebral canal and dural sac|Bright on T2 because of the cerebrospinal fluid. The cauda equina floats in it.

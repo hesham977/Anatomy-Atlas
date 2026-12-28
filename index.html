@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
 <script src="guard.js?v=1"></script>
-<script src="early.js?v=ui109"></script>
+<script src="early.js?v=ui110"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui109">
+<link rel="stylesheet" href="style.css?v=ui110">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -49,13 +49,13 @@
   <div class="top3d six">
     <button id="tabExplore" class="b3d on"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.800" r="2.300"/><path d="M12 8v7M6 9.500c4 1.200 8 1.200 12 0M12 15l-3 6M12 15l3 6"/></svg><span data-i18n="b_explore">Explore in 3D</span></button>
     <button id="lesOpen" class="b3d emr"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1.300 5.500-1 8 .7 2.500-1.700 5-2 8-.7V18c-3-1.200-5.500-1-8 .7-2.500-1.700-5-1.900-8-.7zM12 6.200v12.500"/></svg><span data-i18n="lectures">Lectures</span></button>
-    <button id="tabGal" class="b3d gar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">1879</i></button>
+    <button id="tabGal" class="b3d gar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="8.500" cy="10" r="1.600"/><path d="m4 17 5-4 3 2 4-5 4 5"/></svg><span data-i18n="gal">Dissection photos</span><i id="galCount">1941</i></button>
     <button id="secBtn" class="b3d gar"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6.500"/><circle cx="12" cy="14.800" r="1.700"/><path d="M8.300 9.800c1.300 1.400 1.300 2.800 0 4M15.700 9.800c-1.300 1.400-1.300 2.800 0 4"/></svg><span data-i18n="sec">Real body sections</span><i>CT</i></button>
     <button id="skinBtn" class="b3d tea"><svg viewBox="0 0 24 24"><path d="M8 3h8l2 6-2 12H8L6 9z"/><path d="M6.500 8h11M6.700 12h10.600M7.300 16h9.400"/></svg><span data-i18n="derm">Dermatomes</span></button>
     <button id="modBtn" class="b3d cop"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/></svg><span data-i18n="models">Enlarged models</span><i>30</i></button>
     <button id="moreBtn" class="b3d emr" aria-haspopup="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M16.800 13.500v7M13.300 17h7"/></svg><span data-i18n="more">More</span></button>
     <button id="tabQuiz" class="b3d ame"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="b_quiz">Find it quiz</span></button>
-    <button id="goQb" class="b3d tea"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>1000</i></button>
+    <button id="goQb" class="b3d tea"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2M12 17.2v.1"/></svg><span data-i18n="mode_mcq">Question bank</span><i>1035</i></button>
     <button id="goCs" class="b3d cop"><svg viewBox="0 0 24 24"><path d="M6 3H4.5v5a4.5 4.5 0 0 0 9 0V3H12M9 12.500V15a5 5 0 0 0 10 0v-1.500"/><circle cx="19" cy="11" r="2.300"/></svg><span data-i18n="mode_case">Clinical cases</span><i>100</i></button>
   </div>
   <button id="dispBtn" class="icon" data-i18n-title="dp_title" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="17" r="2"/></svg></button>
@@ -220,7 +220,7 @@
     <h4 data-i18n="gal_col">Collection</h4>
     <div class="chips" id="galC"></div>
     <p class="hint" data-i18n="gal_about"></p>
-    <p class="hint">Photographs, key drawings and legends: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection of Stereoscopic Images of Human Anatomy</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; one image of each stereo pair, converted to WebP. Labelled photographs: <a href="https://commons.wikimedia.org/wiki/User:Anatomist90" target="_blank" rel="noopener">Anatomist90</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+    <p class="hint">Photographs, key drawings and legends: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection of Stereoscopic Images of Human Anatomy</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; one image of each stereo pair, converted to WebP. Labelled photographs: <a href="https://commons.wikimedia.org/wiki/User:Anatomist90" target="_blank" rel="noopener">Anatomist90</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Specimens and bones: other authors on Wikimedia Commons; the author and licence stand under each photograph.</p>
   </section>
 
   <section id="radPanel" hidden>
@@ -252,7 +252,7 @@
 
   <div id="stats" hidden></div>
   <footer>
-    <p>Checked against standard reference textbooks. The four atlases (Anatomy, Histology, Embryology, Radiology) are updated continuously; our goal is a scientific accuracy of 98&nbsp;%.</p>
+    <p>Checked against standard reference textbooks. The four atlases (Anatomy, Histology, Embryology, Radiology) are updated continuously.</p>
     <p>&copy; 2026 Prof. Hesham N. Mustafa. Interface, software and the adapted female bone, cartilage and muscle models. Underlying anatomical data remain the property of their owners under the licences below.</p>
     <p>Added muscles (abdominal wall, face, mastication, back): <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, fitted to this body.</p>
     <p>Dissection photos: <a href="https://lane.stanford.edu/biomed-resources/bassett/" target="_blank" rel="noopener">Bassett Collection</a>, Lane Medical Library, Stanford University, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
@@ -392,8 +392,8 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui109"></script>
-<script type="module" src="account.js?v=ui109"></script>
+<script type="module" src="app.js?v=ui110"></script>
+<script type="module" src="account.js?v=ui110"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>

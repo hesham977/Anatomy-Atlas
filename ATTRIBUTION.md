@@ -399,6 +399,82 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - Selection: 2,275 files of this author were compared; copies of the same photograph with another name highlighted, pictures without names, drawings, pictures with names in other languages and pictures with a name that looked wrong or was cut off were left out. This was done on overview sheets with the help of an AI assistant.
 - The list of names beside a picture was read from it by a program and holds only terms known to this atlas, so it can be shorter than the names in the picture. Older terms are shown with today's name in the box "Current terminology".
 
+### Photographs of specimens and bones by other authors (ui110)
+- Files `data-gal/img/o01.webp` to `o62.webp`, from Wikimedia Commons. Changes: taken in the standard size of 960 pixels or less and stored as WebP. Each stays under its own licence. Titles and names were written for this atlas.
+
+| Picture | File on Commons | Author | Licence |
+|---|---|---|---|
+| o01 | [Steinhardt Museum of Natural History 2025-05-31 IZE-192.jpg](https://commons.wikimedia.org/wiki/File:Steinhardt_Museum_of_Natural_History_2025-05-31_IZE-192.jpg) | MathKnight | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o02 | [2017-04-29-IMG 6888-Skull (Cut out).jpg](https://commons.wikimedia.org/wiki/File:2017-04-29-IMG_6888-Skull_%28Cut_out%29.jpg) | Grey Geezer, edited by MagentaGreen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o03 | [Human Skull.jpg](https://commons.wikimedia.org/wiki/File:Human_Skull.jpg) | Sujit kumar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o04 | [Crane suture metopique 01 04 2012 2.jpg](https://commons.wikimedia.org/wiki/File:Crane_suture_metopique_01_04_2012_2.jpg) | Vassil | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| o05 | [Skullfront.png](https://commons.wikimedia.org/wiki/File:Skullfront.png) | Xerto | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o06 | [Human Skull Anatomy.jpg](https://commons.wikimedia.org/wiki/File:Human_Skull_Anatomy.jpg) | Lokeshmanikanta 22 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o07 | [Female(R),Male(L) Cranium,Inf. norm.JPG](https://commons.wikimedia.org/wiki/File:Female%28R%29%2CMale%28L%29_Cranium%2CInf._norm.JPG) | Realmastery | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o08 | [Skull inner surface.jpg](https://commons.wikimedia.org/wiki/File:Skull_inner_surface.jpg) | Matthew S. Cain (Mattcain) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o09 | [0.4.MHNT.ANT.1996.04 Crane Humaine éclaté à la Beauchêne.jpg](https://commons.wikimedia.org/wiki/File:0.4.MHNT.ANT.1996.04_Crane_Humaine_%C3%A9clat%C3%A9_%C3%A0_la_Beauch%C3%AAne.jpg) | Didier Descouens | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o10 | [3381250812 75bb40a1d3 oCraneEclaté.jpg](https://commons.wikimedia.org/wiki/File:3381250812_75bb40a1d3_oCraneEclat%C3%A9.jpg) | Otis Historical Archives, National Museum of Health and Medicine | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| o11 | [Cranium - mandibula (cropped).jpg](https://commons.wikimedia.org/wiki/File:Cranium_-_mandibula_%28cropped%29.jpg) | MAKY.OREL | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| o12 | [Humanbraaiin.jpg](https://commons.wikimedia.org/wiki/File:Humanbraaiin.jpg) | Miserlou | Public domain |
+| o13 | [Rechterhelft Brein.jpg](https://commons.wikimedia.org/wiki/File:Rechterhelft_Brein.jpg) | Leo 0607 51 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o14 | [Brain autopsy bottom view.jpg](https://commons.wikimedia.org/wiki/File:Brain_autopsy_bottom_view.jpg) | Jensflorian | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o15 | [Human brain arachnoid.JPG](https://commons.wikimedia.org/wiki/File:Human_brain_arachnoid.JPG) | John A. Beal, PhD, LSU Health Sciences Center Shreveport | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| o16 | [Human brain frontal (coronal) section.JPG](https://commons.wikimedia.org/wiki/File:Human_brain_frontal_%28coronal%29_section.JPG) | John A. Beal, PhD, LSU Health Sciences Center Shreveport | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| o17 | [Human brain left dissected midsagittal view description 2.JPG](https://commons.wikimedia.org/wiki/File:Human_brain_left_dissected_midsagittal_view_description_2.JPG) | John A. Beal, PhD, LSU Health Sciences Center Shreveport | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| o18 | [Human cerebrum lateral view, a part of temporal lobe resected description.JPG](https://commons.wikimedia.org/wiki/File:Human_cerebrum_lateral_view%2C_a_part_of_temporal_lobe_resected_description.JPG) | John A. Beal, PhD, LSU Health Sciences Center Shreveport | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| o19 | [Human brain section.jpg](https://commons.wikimedia.org/wiki/File:Human_brain_section.jpg) | Bozonhiggsa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o20 | [Human Brain Dissected.jpg](https://commons.wikimedia.org/wiki/File:Human_Brain_Dissected.jpg) | Hikmet Gümüş | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o21 | [Human brain preserved in formaldehyde.jpg](https://commons.wikimedia.org/wiki/File:Human_brain_preserved_in_formaldehyde.jpg) | Maksym Kozlenko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o22 | [Human.Brain.jpg](https://commons.wikimedia.org/wiki/File:Human.Brain.jpg) | Arina.Kotova | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| o23 | [Cross-section of brain prepared by William Macewen, c.1900, Hunterian Museum.jpg](https://commons.wikimedia.org/wiki/File:Cross-section_of_brain_prepared_by_William_Macewen%2C_c.1900%2C_Hunterian_Museum.jpg) | Stephencdickson | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o24 | [Human brain and spinal cord.jpg](https://commons.wikimedia.org/wiki/File:Human_brain_and_spinal_cord.jpg) | Z22 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o25 | [Human spinal cord anterior view.jpg](https://commons.wikimedia.org/wiki/File:Human_spinal_cord_anterior_view.jpg) | John A. Beal, PhD, LSU Health Sciences Center Shreveport | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| o26 | [Rückenmark - 4738.jpg](https://commons.wikimedia.org/wiki/File:R%C3%BCckenmark_-_4738.jpg) | Amada44 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o27 | [Atlante (C1).JPG](https://commons.wikimedia.org/wiki/File:Atlante_%28C1%29.JPG) | Gliu. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o28 | [Atlante (C1) inf.JPG](https://commons.wikimedia.org/wiki/File:Atlante_%28C1%29_inf.JPG) | Gliu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o29 | [Epistrofeo front.JPG](https://commons.wikimedia.org/wiki/File:Epistrofeo_front.JPG) | Gliu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o30 | [Epistrofeo.JPG](https://commons.wikimedia.org/wiki/File:Epistrofeo.JPG) | Gliu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o31 | [Cervical vertebrae.jpg](https://commons.wikimedia.org/wiki/File:Cervical_vertebrae.jpg) | علاء | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o32 | [Thoracic vertebrae2.jpg](https://commons.wikimedia.org/wiki/File:Thoracic_vertebrae2.jpg) | علاء | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o33 | [Lumbar vertebrae2.jpg](https://commons.wikimedia.org/wiki/File:Lumbar_vertebrae2.jpg) | علاء | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o34 | [Lungs cast preparation.jpg](https://commons.wikimedia.org/wiki/File:Lungs_cast_preparation.jpg) | Tiia Monto | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o35 | [Homo sapiens skeleton.jpg](https://commons.wikimedia.org/wiki/File:Homo_sapiens_skeleton.jpg) | Tiia Monto | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o36 | [Human-Skeleton.jpg](https://commons.wikimedia.org/wiki/File:Human-Skeleton.jpg) | Sklmsta | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| o37 | [Skeletons in Buffalo Museum of Science - IMG 3851.JPG](https://commons.wikimedia.org/wiki/File:Skeletons_in_Buffalo_Museum_of_Science_-_IMG_3851.JPG) | Daderot | Public domain |
+| o38 | [An open stomach.jpg](https://commons.wikimedia.org/wiki/File:An_open_stomach.jpg) | Israel Collado | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o39 | [Human kidneys.jpg](https://commons.wikimedia.org/wiki/File:Human_kidneys.jpg) | علاء | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o40 | [Human coccyx - 4691.jpg](https://commons.wikimedia.org/wiki/File:Human_coccyx_-_4691.jpg) | Amada44 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o41 | [Anatomy of the Bone 279.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_279.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o42 | [Anatomy of the Bone 283.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_283.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o43 | [Anatomy of the Bone 284.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_284.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o44 | [Sagittal section of a uterus - 1.jpg](https://commons.wikimedia.org/wiki/File:Sagittal_section_of_a_uterus_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o45 | [Longitudinal section of a uterus - 1.jpg](https://commons.wikimedia.org/wiki/File:Longitudinal_section_of_a_uterus_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o46 | [Longitudinal section of a uterine neck - 1.jpg](https://commons.wikimedia.org/wiki/File:Longitudinal_section_of_a_uterine_neck_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o47 | [Human placenta 002.jpeg](https://commons.wikimedia.org/wiki/File:Human_placenta_002.jpeg) | lunar caustic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| o48 | [Plazenta Plastination.jpg](https://commons.wikimedia.org/wiki/File:Plazenta_Plastination.jpg) | Reckmann | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| o49 | [Anatomy of the Bone 290.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_290.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o50 | [Anatomy of the Bone 286.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_286.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o51 | [Anatomy of the Bone 288.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_288.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o52 | [Anatomy of the Bone 298.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_298.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o53 | [Anatomy of the Bone 291.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_291.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o54 | [Anatomy of the Bone 294.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_294.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o55 | [Anatomy of the Bone 293.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_293.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o56 | [Anatomy of the Bone 301.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_301.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o57 | [Anatomy of the Bone 308.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_308.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o58 | [Anatomy of the Bone 305.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_305.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o59 | [Anatomy of the Bone 303.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_303.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o60 | [Anatomy of the Bone 306.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_306.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| o61 | [Human hip bone texture.jpg](https://commons.wikimedia.org/wiki/File:Human_hip_bone_texture.jpg) | Patrick Siemer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| o62 | [Em - Homo sapiens - 40.jpg](https://commons.wikimedia.org/wiki/File:Em_-_Homo_sapiens_-_40.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+### CT and MRI pictures of questions and stations (ui110)
+- `data-qbank/img/ct_*.webp`, `mr_*.webp`: single slices of the data sets used in the [Virtual Radiology Atlas](https://hesham977.github.io/Virtual-Radiology-Atlas/), cut to size, with one structure outlined in orange and side letters added. Script: `tools/qbank/rad/`.
+- `ct_*`: *TotalSegmentator CT dataset* v3.0.0, Wasserthal J, et al., University Hospital Basel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), https://doi.org/10.1148/ryai.230024
+- `mr_hvsmr27`: HVSMR-2.0, Pace DF, et al. 2024, https://doi.org/10.1038/s41597-024-03469-9, CC BY 4.0
+- `mr_spd190`: SPIDER, van der Graaf JW, et al. 2024, https://doi.org/10.1038/s41597-024-03090-w, CC BY 4.0
+- `mr_t17t`: Lüsebrink F, et al. 2021, https://doi.org/10.1038/s41597-021-00923-w, CC0
+- `mr_knsag`, `mr_kncor`: Open Knee, generation 1, Erdemir A, Sibole S, et al., Cleveland Clinic, https://simtk.org/projects/openknee, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); these pictures stay under CC BY-SA 3.0.
+
 ### Enlarged regional models and circulation (ui109)
 - `data-les/model-*.bin.gz` for shoulder, elbow, wrist, hip, knee, ankle, tmj, brplex, lsplex, heart, larynx, brtree, livseg, pancr, willis, basal, orbit, testis, femorg, pharynx and cnbase: parts of the male and female bodies of this atlas, cut, reduced and enlarged. They keep the licences of their sources above: BodyParts3D (CC BY 4.0), Z-Anatomy (CC BY-SA 4.0), Human Reference Atlas (CC BY 4.0) and shapes drawn for this atlas. A model that holds parts of Z-Anatomy is under CC BY-SA 4.0 as a whole. Scripts: `tools/models/regional/`.
 - `data-les/model-flow.bin.gz`, `model-flow-d.bin.gz`: heart, arteries and veins of BodyParts3D (CC BY 4.0), reduced, with the way along the vessels computed for this atlas.
@@ -407,3 +483,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - `data-qbank/`, `data-les/objectives.json`: written for this atlas with the help of an AI assistant; no text of a book, course or other atlas was copied.
 - `data-qbank/img/*.webp`: pictures of the enlarged models with one part in orange (licence as for the models).
 - ui109 review: the questions, cases, objectives and model texts were read again; seven photographs with a wrong or unclear label were left out.
+- ui110: `data-les/bk.json` (lectures of the back and vertebral column), 35 questions and 35 stations on CT and MRI pictures, and the titles of the photographs `o01` to `o62` were written for this atlas with the help of an AI assistant.
