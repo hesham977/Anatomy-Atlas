@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A small stage of its own for skin maps and enlarged models: one scene, a list of parts, names on both sides, "test me" and "find it".
    A model is { title, note, parts: [{ id, n, c, d, at:[x,y,z] | [[x,y,z],…] }], root: THREE.Object3D, hit(face, object) -> part id, paint(part ids lit, ids hidden), views, credit } */
-import { notice } from './ospe.js?v=ui112';
+import { notice } from './ospe.js?v=ui113';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui112';
-import * as nm from './namemode.js?v=ui112';
+import { t, dn, tx } from './i18n.js?v=ui113';
+import * as nm from './namemode.js?v=ui113';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -47,7 +47,7 @@ async function use(id) {
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
 // a view is [azimuth, height, distance, target]
-function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0] = v, a = az * Math.PI / 180, b = up * Math.PI / 180, asp = cv.clientHeight ? cv.clientWidth / cv.clientHeight : cam.aspect || 1.4, k = M?.flat ? Math.max(d, 1.05 * M.flat / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : d * Math.max(1, 1.12 / asp), T = new THREE.Vector3(tx, ty, tz), Q = new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(k).add(T); ctl.minDistance = d * .12; ctl.maxDistance = Math.max(k * 1.2, d * 2.6); if (now) { cam.position.copy(Q); ctl.target.copy(T); ctl.update(); fly = null; } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: Q, t1: T, s: performance.now() }; dirty = true; }
+function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0, slim = 0] = v, a = az * Math.PI / 180, b = up * Math.PI / 180, asp = cv.clientHeight ? cv.clientWidth / cv.clientHeight : cam.aspect || 1.4, k = slim ? Math.max(d, 1.05 * slim / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : M?.flat ? Math.max(d, 1.05 * M.flat / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : d * Math.max(1, 1.12 / asp), T = new THREE.Vector3(tx, ty, tz), Q = new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(k).add(T); ctl.minDistance = d * .12; ctl.maxDistance = Math.max(k * 1.2, d * 2.6); if (now) { cam.position.copy(Q); ctl.target.copy(T); ctl.update(); fly = null; } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: Q, t1: T, s: performance.now() }; dirty = true; }
 function sync() {
   const sl = U.menu.querySelector('select'); if (sl) sl.value = cur;
   for (const b of U.menu.querySelectorAll('button')) { const i = tabs().find((q) => q.id === b.dataset.v); b.classList.toggle('on', i.on ? i.on(cur) : i.id === cur); }
@@ -55,7 +55,7 @@ function sync() {
 }
 function light() { M.paint(new Set([pick, quiz ? null : hot].filter(Boolean)), off); dirty = true; }
 function list() {
-  U.list.replaceChildren(...M.parts.map((p) => h('li', { 'data-id': p.id }, h('button', { type: 'button', cls: 'st3p', onclick: () => choose(p.id, true), onmouseenter: () => { if (!quiz) { hot = p.id; light(); } }, onmouseleave: () => { hot = null; light(); } }, h('i', { style: `background:${p.c}` }), h('span', {}, full(p))),
+  U.list.replaceChildren(...M.parts.map((p) => h('li', { 'data-id': p.id }, h('button', { type: 'button', cls: 'st3p', 'aria-label': full(p), onclick: () => choose(p.id, true), onmouseenter: () => { if (!quiz) { hot = p.id; light(); } }, onmouseleave: () => { hot = null; light(); } }, h('i', { style: `background:${p.c}` }), h('span', {}, full(p))),
     h('button', { type: 'button', cls: 'icon tiny', title: t('st_hide'), 'aria-label': t('st_hide'), onclick: () => { off.has(p.id) ? off.delete(p.id) : off.add(p.id); paintList(); light(); } }, svg(ICON.eye)))));
 }
 function paintList() { for (const li of U.list.children) { li.classList.toggle('on', li.dataset.id === pick); li.classList.toggle('off', off.has(li.dataset.id)); } }

@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Display: light, contrast and shine of the 3D picture, size of the names, and two ways of working: "simple" hides the tools a beginner does not need, "teaching" leaves the body, large names and a pointer for the screen of a lecture room. Kept in this browser. */
-import { t } from './i18n.js?v=ui112';
-const DEF = { light: 100, contrast: 100, shine: 50, label: 100, fine: 100, mode: '' }, KEY = 'atlas.display', $ = (s) => document.querySelector(s);
+import { t } from './i18n.js?v=ui113';
+const DEF = { light: 100, contrast: 100, shine: 50, label: 100, names: 100, fine: 100, mode: '' }, KEY = 'atlas.display', $ = (s) => document.querySelector(s);
 let C, S = { ...DEF }, box = null, dot = null;
 try { S = { ...DEF, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* storage closed */ }
 export function init(ctx) { C = ctx; apply(); way(); $('#dispBtn').onclick = (e) => { e.stopPropagation(); toggle(); }; addEventListener('pointerdown', (e) => { if (box && !box.hidden && !box.contains(e.target) && !e.target.closest('#dispBtn')) toggle(false); }); addEventListener('keydown', (e) => { if (e.key === 'Escape' && box && !box.hidden) { toggle(false); $('#dispBtn').focus(); } }); }
 function apply() {
-  const b = document.documentElement, was = b.dataset.way || ''; wayPaint(); C.fine?.(S.fine / 100); C.light(S.light / 100); C.shine(S.shine / 50); $('#gl').style.filter = S.contrast === 100 ? '' : `contrast(${S.contrast / 100})`; document.documentElement.style.setProperty('--lbl', S.label / 100 * (S.mode === 'teach' ? 1.3 : 1));
+  const b = document.documentElement, was = b.dataset.way || ''; wayPaint(); C.fine?.(S.fine / 100); C.dens?.(S.names / 100); C.light(S.light / 100); C.shine(S.shine / 50); $('#gl').style.filter = S.contrast === 100 ? '' : `contrast(${S.contrast / 100})`; document.documentElement.style.setProperty('--lbl', S.label / 100 * (S.mode === 'teach' ? 1.3 : 1));
   if (S.mode) b.dataset.way = S.mode; else delete b.dataset.way; if (was !== S.mode) dispatchEvent(new Event('resize')); pointer(S.mode === 'teach'); C.redraw();
 }
 // the choice between the student view and the full view stands at the top of the panel
@@ -18,7 +18,7 @@ function toggle(v) { if (!box) make(); box.hidden = v === undefined ? !box.hidde
 function make() {
   box = document.createElement('div'); box.id = 'dispBox'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', t('dp_title')); const H = document.createElement('b'); H.textContent = t('dp_title'); box.append(H);
   const seg = document.createElement('div'); seg.className = 'dpM'; for (const [m, k] of [['', 'dp_full'], ['simple', 'dp_simple'], ['teach', 'dp_teach']]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t(k); b.dataset.m = m; b.onclick = () => { S.mode = m; save(); paint(); }; seg.append(b); } box.append(seg);
-  for (const [k, a, z] of [['light', 40, 180], ['contrast', 70, 160], ['shine', 0, 100], ['label', 80, 170], ['fine', 0, 300]]) { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); s.textContent = t('dp_' + k); i.type = 'range'; i.min = a; i.max = z; i.step = 5; i.dataset.k = k; i.oninput = () => { S[k] = +i.value; save(); }; l.append(s, i); box.append(l); }
+  for (const [k, a, z] of [['light', 40, 180], ['contrast', 70, 160], ['shine', 0, 100], ['label', 80, 170], ['names', 40, 160], ['fine', 0, 300]]) { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); s.textContent = t('dp_' + k); i.type = 'range'; i.min = a; i.max = z; i.step = 5; i.dataset.k = k; i.oninput = () => { S[k] = +i.value; save(); }; l.append(s, i); box.append(l); }
   const r = document.createElement('button'); r.type = 'button'; r.className = 'link'; r.textContent = t('dp_reset'); r.onclick = () => { S = { ...DEF }; save(); paint(); }; box.append(r); document.body.append(box); paint();
 }
 function paint() { for (const i of box.querySelectorAll('input')) i.value = S[i.dataset.k]; for (const b of box.querySelectorAll('.dpM button')) { b.classList.toggle('on', b.dataset.m === S.mode); b.setAttribute('aria-pressed', String(b.dataset.m === S.mode)); } }

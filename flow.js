@@ -2,9 +2,9 @@
 /* Circulation: the vessels of the male body with the blood moving in them. Every corner of the vessels carries its way along the vessel tree from the heart
    (data-les/model-flow-d.bin.gz, written by tools/models/regional/flow.py), so the bands run outwards in the arteries and back to the heart in the veins. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui112';
-import { t } from './i18n.js?v=ui112';
-import { shape } from './models3d.js?v=ui112';
+import { bytes } from './net.js?v=ui113';
+import { t } from './i18n.js?v=ui113';
+import { shape } from './models3d.js?v=ui113';
 const VER = 'f2', X = new THREE.Color();
 // name, colour, text, direction of the flow (1 away from the heart, -1 towards the heart or the liver)
 const P = {
@@ -31,7 +31,7 @@ export async function load() {
   }
   let run = !matchMedia('(prefers-reduced-motion: reduce)').matches, sp = 1, last = 0;
   M = { title: '', fresh: true, root, parts, note: 'The bright bands show the direction of the blood. Their speed is not to scale: blood takes about one minute for the whole way at rest. The vessels end where they become too small for the model; the capillaries lie between the arteries and the veins.',
-    views: { v_front: [0, 4, 33, 0, 0, 0], v_back: [180, 4, 33, 0, 0, 0], gr_thorax: [-14, 6, 9, 0, 4.4, 0], gr_abdomen: [0, 4, 9.500, 0, 2.6, 0], gr_head: [-38, 6, 9, 0, 6.9, 0] },
+    views: { v_front: [0, 4, 36, 0, -1.1, 0, 7.4], v_back: [180, 4, 36, 0, -1.1, 0, 7.4], gr_thorax: [-14, 6, 9, 0, 4.4, 0], gr_abdomen: [0, 4, 9.500, 0, 2.6, 0], gr_head: [-38, 6, 9, 0, 6.9, 0] },
     credit: 'Vessels: BodyParts3D, The Database Center for Life Science (CC BY 4.0), reduced; way along the vessels computed for this atlas. Texts: this atlas.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; for (const o of root.children) { const k = o.userData.k, m = mats[k], on = lit.has(k); o.visible = !off.has(k); m.color.set(P[k][1]); m.userData.l.value = on ? 1 : 0; if (any && !on) m.color.lerp(X.set('#4b4a4c'), .55); } },
     tick: (now) => { const d = Math.min(.1, (now - last) / 1000 || 0); last = now; if (!run) return false; U.uT.value = (U.uT.value + d * sp) % 1e4; return true; },

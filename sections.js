@@ -1,8 +1,8 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui112';
-import { t, dn } from './i18n.js?v=ui112';
+import { json, bytes } from './net.js?v=ui113';
+import { t, dn } from './i18n.js?v=ui113';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };

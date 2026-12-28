@@ -4,8 +4,10 @@ import json,sys
 S=json.load(open(sys.argv[1]+'/data-embryo/structures.json'))['S']
 o={s['id']:[s['en'],s['ar'],s['h'][0] if s.get('h') else '',s['h'][1] if s.get('h') else '',s['r'][0] if s.get('r') else '',s['r'][1] if s.get('r') else ''] for s in S}
 R=[ # first match wins; the name is in lower case, without the side
+('hindbrain',r'nucle(us|i) of (the )?(left |right )?(trigeminal|abducens|facial|vestibulocochlear|glossopharyngeal|vagus|hypoglossal) nerve'),('spinalcord',r'coccygeal (spinal )?nerve'),('genitalia',r'vestibule of (the )?vagina|mons pubis'),
+('brain',r'gyrus|sulcus of'),('genitalia',r'greater vestibular|bulb of (the )?vestibule|vestibular bulb'),('hindbrain',r'vestibular nucle|vestibulospinal|falx cerebelli'),
 ('liver',r'(surface|impression|lobe|hilum) of (the )?liver'),('spleen',r'(surface|hilum) of (the )?spleen'),('colon',r'flexure of (the )?colon|(splenic|hepatic) flexure'),('larynx',r'conus elasticus'),('skin',r'\bhair\b'),
-('testis',r'(appendix|tunica|process).*(testis|epididymis|vaginalis)'),('prostate',r'prostatic utricle|utricle of prost'),
+('testis',r'^seminal|(appendix|tunica|process).*(testis|epididymis|vaginalis)'),('prostate',r'prostatic utricle|utricle of prost'),
 ('ventricles',r'lateral ventricle|third ventricle|fourth ventricle|cerebral aqueduct|choroid plexus|interventricular foramen|ventricular system|septum pellucidum|central canal'),
 ('hindbrain',r'cerebell|\bpons\b|pontine|medulla oblongata|midbrain|brain ?stem|vermis|(?<!seminal )colliculus|cerebral peduncle|tegmentum|\bolive\b|dentate nucleus|substantia nigra|red nucleus'),
 ('pituitary',r'pituitar|hypophys|infundibulum of (the )?(neuro|hypo)|diaphragma sellae'),
@@ -35,7 +37,7 @@ R=[ # first match wins; the name is in lower case, without the side
 ('spinalcord',r'spinal cord|(dorsal|ventral) root of|^(left |right )?[ctls]\d+ spinal nerve|segment of cord|conus medullaris|filum|cauda equina|denticulate'),
 ('ganglia',r'gangli|sympathetic|cranial nerve|\b(oculomotor|trochlear|trigeminal|abducent|facial|vagus|glossopharyngeal|hypoglossal|accessory|olfactory) nerve'),
 ('brain',r'\bbrain\b|cerebr|gyrus|sulcus of|cortex|thalam|corpus callosum|hippocamp|insula|putamen|caudate|pallid|capsule of brain|internal capsule|fornix|amygdal|\blobe\b|cuneus|operculum'),
-('pharynx',r'phary|hyoid|styloid process|stylo(hyoid|pharyng|gloss)|digastric'),
+('pharynx',r'phary|^hyoid|stylohyoid|styloid process|stylo(hyoid|pharyng|gloss)|digastric'),
 ('vertebrae',r'vertebra|\batlas\b|\baxis\b|sacrum|coccy|intervertebral|odontoid|dens\b|spinous process'),('ribs',r'\brib\b|\bribs\b|costal cart|sternum|manubrium|xiphoid'),
 ('skull',r'skull|frontal bone|parietal bone|occipital bone|temporal bone|sphenoid|\bmaxilla\b|mandible|zygomatic bone|fontanel|suture|clivus|petrous|mastoid (process|air|cells)'),
 ('hip',r'hip joint|hip bone|acetabul|ilium|ischium|pubi[cs]|\bknee joint|glenohumeral|elbow joint|synovial'),
@@ -46,8 +48,9 @@ TAIL = r"""];
 // a vessel, nerve, muscle or node is only linked where that chapter is about it
 const ONLY = { muscles: ['tongue', 'palate', 'pharynx', 'larynx', 'eye', 'diaphragm', 'anal', 'middleear', 'heart'], arteries: ['aorta', 'pulmonary', 'heart'], veins: ['veins', 'pulmonary', 'heart'], nerves: ['ganglia', 'spinalcord', 'brain', 'hindbrain'], lymph: ['lymph', 'spleen', 'thymus'], fascia: ['mesentery', 'pleura'], joints: ['hip', 'vertebrae', 'ribs', 'skull', 'larynx'], variants: [], photo: [], marks: [], micro: [], skin: ['skin', 'breast'] };
 export const embOf = (n, g) => {
-  if (/neuron:|→/.test(n)) return null; const s = n.toLowerCase(), q = R.find(([, r]) => r.test(s)), k = q ? q[0] : null;
-  if (ONLY[g]) return ONLY[g].includes(k) ? k : g === 'muscles' ? 'muscle' : null; return k || (g === 'brain' ? 'brain' : null);
+  if (/neuron:|→/.test(n)) return null; const s = n.toLowerCase(), b = s.replace(/\s*\([^)]*\)/g, '').trim(), q = R.find(([, r]) => r.test(s)), vas = /arter|vein|sinus\b|cistern/.test(b), nv = /nerve$|nerve with /.test(b) && !/nucle/.test(b);   // vessels and nerves of the brain have no place in the chapter on the brain itself
+  const k = g === 'lymph' && /\bnodes?\b/.test(s) ? 'lymph' : !q ? null : /^(brain|hindbrain)$/.test(q[0]) && (vas || nv) ? (nv ? 'ganglia' : null) : q[0];
+  if (ONLY[g]) return ONLY[g].includes(k) ? k : g === 'muscles' ? 'muscle' : null; return k || (g !== 'brain' || vas ? null : nv ? 'ganglia' : 'brain');
 };
 """
 open('embwords.js','w').write("// 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0\n/* Structure -> chapter of the Embryology Atlas, with the lecture of the Histology Atlas and the scene of the Radiology Atlas for the same organ. Written by tools/embwords.py */\nexport const EMB = "+json.dumps(o,ensure_ascii=False,separators=(',',':'))+";\nconst R = ["+',\n'.join(f"['{k}', /{r}/]" for k,r in R)+TAIL)

@@ -488,3 +488,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - ui109 review: the questions, cases, objectives and model texts were read again; seven photographs with a wrong or unclear label were left out.
 - ui110: `data-les/bk.json` (lectures of the back and vertebral column), 35 questions and 35 stations on CT and MRI pictures, and the titles of the photographs `o01` to `o62` were written for this atlas with the help of an AI assistant.
 - ui111: `embwords.js` (links to the Embryology Atlas) uses the list of structures of the author's own Virtual Embryology Atlas.
+- ui113: `tissuewords.js` (which page of the Histology Atlas belongs to a structure) and `data-les/go.json` (links in the card of a structure, written by `tools/golinks.py`) were written for this atlas with the help of an AI assistant.

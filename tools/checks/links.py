@@ -17,6 +17,10 @@ for f,s in T.items():
         for m in re.findall(r'url\(["\']?([^)"\']+)',s):
             if not m.startswith(('data:','#')): need(m,f)
 G=json.load(open('data-gal/index.json')); B={x['b'] for x in G}
+for r in json.load(open('data-les/go.json'))['rows']:                                   # links in the card of a structure (tools/golinks.py)
+    if r[1]:
+        n+=1
+        if r[2] not in B: bad.append(('data-les/go.json','photo '+r[2]))
 for x in G:
     need(f"data-gal/img/{x.get('p') or x['b']}.webp",'gallery')
     if not x.get('w'): need(f"data-gal/img/{x.get('q') or x['b']}k.webp",'gallery key')
