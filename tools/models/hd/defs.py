@@ -97,3 +97,7 @@ MO['vano']=dict(t="Vulva: variations and anomalies|Vulve : variations et anomali
 if __name__=='__main__':
     for k,m in MO.items(): assert m['t'].count('|')==12,(k,m['t'].count('|')); assert len({p[0] for p in m['p']})==len(m['p']),k
     print({k:len(m['p']) for k,m in MO.items()})
+
+# the depth of the openings: closed dark-red ends behind the vaginal orifice, so that the boards are not seen through
+DEP=('dep',"Vagina, continuing inwards","#5e1522","Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.","المهبل، ممتدًا إلى الداخل","خلف الفتحة يتجه المهبل لأعلى وللخلف حتى عنق الرحم. النموذج مقطوع هنا.")
+for _k in('fgm','clit','vano'): MO[_k]['p']=list(MO[_k]['p'])+[DEP]

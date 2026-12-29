@@ -40,6 +40,15 @@ def load(k):
                 if k=='clit' and not any(str(a)[:2]=='c_' for a in set(l)): cc=q[0][q[1]].mean(1)-[62,-47,0]; l[(np.abs(cc[:,0])<3.2+.12*(cc[:,1]-18))&(cc[:,1]>18)&(cc[:,1]<34)&(cc[:,2]>-6)]='c_age'
                 known={p[0] for p in MO[k]['p']}
                 for i,v,f,n in split(q[0].astype(float),q[1].astype(int),np.array([a if a in known else FB.get(a,'lma') if FB.get(a) in known else 'lma' for a in l],object),62000): D.setdefault(i,[]).append((v,f,n))
+        if k in('fgm','clit','vano'):
+            from sdf import trimesh as tm
+            for q in pickle.load(open(k+'.pkl','rb')):
+                if len(q)==4: continue
+                V0,F0,l0=np.asarray(q[0],float),np.asarray(q[1],int),np.array(q[2],object); cc=V0[F0].mean(1); zb=V0[:,2].min()
+                for tag in('vag','uro','f_o'):
+                    sel=(l0==tag)&(cc[:,2]<zb+3.2)
+                    if sel.sum()<8: continue
+                    b=cc[sel]; lo_,hi_=b.min(0),b.max(0); e=tm.creation.icosphere(subdivisions=3); e.apply_scale([(hi_[0]-lo_[0])/2+1.1,(hi_[1]-lo_[1])/2+1.1,.45]); e.apply_translation([(hi_[0]+lo_[0])/2,(hi_[1]+lo_[1])/2,zb+.5]); D.setdefault('dep',[]).append((np.array(e.vertices),np.array(e.faces),np.array(e.vertex_normals))); print(k,tag,b.mean(0).round(1),(hi_-lo_).round(1))
         for i,L in D.items():
             o=0;V=[];F=[];N=[]
             for v,f,n in L: V.append(v);F.append(f+o);N.append(n);o+=len(v)

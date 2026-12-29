@@ -500,3 +500,4 @@ The author's legends are shown with these corrections (single labels in `tools/f
 ## Check against the indexes of the textbooks (ui119)
 
 - The lectures were compared with the indexes of the standard reference textbooks. Thirteen topics were added (fractures of the face, cardiac cycle, imaging and surgery of the breast, fractures of the hand, painful shoulder and elbow, injuries of the thigh and leg, deformities of the foot, blocked arteries, gait, healing of bone, and the lecture *Skin and fascia*). Texts and tables: original.
+- ui122: Body guide (`bodymap.js`, `bodytext.js`, `tools/bodyguide/`). The body is the same as in the rest of the atlas (Z-Anatomy and BodyParts3D, CC BY-SA; the other sources are listed above). The texts on pain, referred pain, red flags, muscles and organs were written for this atlas with the help of an AI assistant; nothing was copied from another site. For learning, not for diagnosis.

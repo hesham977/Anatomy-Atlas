@@ -1,7 +1,7 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-import * as nm from './namemode.js?v=ui121';
+import * as nm from './namemode.js?v=ui122';
 const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
 let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); for (const ev of ['pointermove', 'pointerdown']) addEventListener(ev, (e) => { if (lay.length && (ev === 'pointerdown' || !e.buttons)) hot([e.clientX, e.clientY]); }, { passive: true }); }
@@ -41,6 +41,7 @@ const FINE = /branch|tributary|segmental|segment |digital|perforating|metacarpal
 const MAJOR = /^(arch of aorta|ascending aorta|descending (thoracic )?aorta|abdominal aorta|pulmonary trunk|brachiocephalic trunk|(left|right) (brachiocephalic vein|pulmonary artery)|common carotid|internal carotid|subclavian|axillary|brachial|radial artery|ulnar artery|common iliac|external iliac|internal iliac|femoral|deep femoral|popliteal|anterior tibial (artery|vein)|posterior tibial (artery|vein)|fibular|renal|celiac trunk|superior mesenteric|dorsalis pedis|superior vena cava|inferior vena cava|internal jugular|cephalic|basilic|median cubital|great saphenous|small saphenous|hepatic portal|splenic|wall of)/i;
 const NERVE = /^(sciatic|femoral|tibial|common fibular|deep fibular|superficial fibular|median|ulnar|radial|musculocutaneous|axillary|vagus|intercostal|phrenic|obturator|saphenous|sural|superior gluteal|pudendal|long thoracic|lateral femoral cutaneous|medial plantar) nerve|^sympathetic trunk|^intercostal nerves/i;
 const CORD = [[/cauda equina/, 'Cauda equina'], [/ganglion/, 'Dorsal root ganglia'], [/^(dorsal|ventral) root/i, (n) => /^d/i.test(n) ? 'Dorsal roots' : 'Ventral roots'], [/spinal nerve$/, 'Spinal nerves'], [/segment/, 'Spinal cord']];
+export const label = (p) => nameOf(p, false, false);
 function nameOf(p, far, mid) {
   if (C.lang() !== 'en') { const d = C.dn(p.n); if (d !== p.n) { const m = / \([^()]*\)$/.exec(d), keep = KEEP.test(p.n) || !/\b(left|right)\b/i.test(p.n); return [keep || !m ? d : d.slice(0, m.index), keep ? '' : /\bleft\b/i.test(p.n) ? 'l' : 'r']; } }
   const [t, s] = baseName(p.n);
@@ -61,7 +62,7 @@ export function tick(now, idle) {
   if (wasBusy) { wasBusy = false; invalidate(); }
   if (due && now > due && idle) { due = 0; measure(); }
 }
-function widest(grp, W, H, nG) {   // centre of the widest visible place of every group (chamfer distance)
+export function widest(grp, W, H, nG) {   // centre of the widest visible place of every group (chamfer distance)
   const d = new Float32Array(W * H), best = Array.from({ length: nG }, () => [0, 0, 0, 0]);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, c = grp[i]; if (!c) continue; if (!x || !y || x === W - 1) { d[i] = 0.5; continue; }
     d[i] = Math.min((grp[i - 1] === c ? d[i - 1] : -0.5) + 1, (grp[i - W] === c ? d[i - W] : -0.5) + 1, (grp[i - W - 1] === c ? d[i - W - 1] : -0.9) + 1.41, (grp[i - W + 1] === c ? d[i - W + 1] : -0.9) + 1.41); }

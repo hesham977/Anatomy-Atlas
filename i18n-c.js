@@ -336,6 +336,7 @@ const A = {
   mg_brain: "Brain in detail|Encéphale en détail|Encéfalo en detalle|Encéfalo em detalhe|Gehirn im Detail|المخ بالتفصيل|脑的细节|脳の詳細|뇌 상세|मस्तिष्क विस्तार से|Encefalo in dettaglio|Beyin ayrıntılı|Não chi tiết",
   mg_female: "Female genital organs in detail|Organes génitaux féminins en détail|Genitales femeninos en detalle|Genitais femininos em detalhe|Weibliche Geschlechtsorgane im Detail|الجهاز التناسلي للأنثى بالتفصيل|女性生殖器详解|女性生殖器の詳細|여성 생식기관 상세|स्त्री जननांग विस्तार से|Genitali femminili in dettaglio|Kadın genital organları ayrıntılı|Cơ quan sinh dục nữ chi tiết",
   mg_rest: "All other models|Tous les autres modèles|Los demás modelos|Todos os outros modelos|Alle übrigen Modelle|باقي النماذج|其他模型|その他のモデル|그 밖의 모델|अन्य सभी मॉडल|Tutti gli altri modelli|Diğer modeller|Các mô hình khác",
+  guide: "Where does it hurt?|Où avez-vous mal ?|¿Dónde duele?|Onde dói?|Wo tut es weh?|أين الألم؟|哪里疼？|どこが痛い？|어디가 아픈가요?|कहाँ दर्द है?|Dove fa male?|Nereniz ağrıyor?|Đau ở đâu?",
   // end detailed
 };
 const L = ['en', 'fr', 'es', 'pt', 'de', 'ar', 'zh', 'ja', 'ko', 'hi', 'it', 'tr', 'vi'];

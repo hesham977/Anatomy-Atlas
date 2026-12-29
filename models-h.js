@@ -173,6 +173,7 @@ export const MH = {
     uro: ["External urethral orifice", '#c4455e', "Between the clitoris and the vaginal orifice, 2 to 3 cm behind the glans. This is where a catheter enters.", { r: .42, wet: 1 }],
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
+    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
   fgm: { key: 'm_fgm', g: 'female', note: "For recognition and care of affected women. Left to right: unaltered, type I, type II, type III, all healed. Type IV is every other harmful procedure, such as pricking or burning. It has no health benefit and is a violation of human rights. WHO asks health workers never to perform it; it is a crime in Egypt and many other countries.", credit: C4, start: [], views: { v_front: [0, -3, 54, 0, 0, 0], v_angle: [28, -18, 54, 0, 0, 0] }, parts: {
     gla: ["Unaltered vulva: glans of the clitoris", '#d2556f', "The only part of the clitoris that is seen outside; usually 3 to 7 mm wide. Very rich in sensory endings of the dorsal nerve (pudendal nerve). The body, crura and bulbs lie deep.", { r: .42, wet: 1 }],
@@ -186,6 +187,7 @@ export const MH = {
     vag: ["Vaginal orifice", '#a83a4c', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
     per: ["Perineum (over the perineal body)", '#cfa088', "Skin between the vulva and the anus. The perineal body lies deep to it. An episiotomy is cut here.", { r: .5 }],
+    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
   uano: { key: 'm_uano', g: 'female', note: "Seen from the front, with the front half cut away. They come from failed formation, fusion or resorption of the Müllerian ducts. Always look at the kidneys too.", credit: C5, start: [], views: { v_front: [0, 3, 54.56, 0, 0, 0], v_angle: [26, 16, 61.65, 0, 0, 0] }, parts: {
     u_nor: ["Normal uterus", '#a62f3c', "The two paramesonephric (Müllerian) ducts have joined, and the wall between them is gone.", { r: .5 }],
@@ -234,5 +236,6 @@ export const MH = {
     uro: ["External urethral orifice", '#c4455e', "Between the clitoris and the vaginal orifice, 2 to 3 cm behind the glans. This is where a catheter enters.", { r: .42, wet: 1 }],
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
+    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
 };

@@ -12,6 +12,7 @@ for k,m in MO.items():
         x='{ r: .5 }' if p[0] not in WET else '{ r: .42, wet: 1 }'
         if p[0]=='vel' : x='{ r: .5, o: .75 }'
         if p[0] in('rest','base','skin','s_gap','ped'): x='{ r: .55, noq: 1 }' if p[0]!='ped' else '{ r: .6 }'
+        if p[0]=='dep': x='{ r: .42, wet: 1, noq: 1 }'
         o.append(f"    {p[0]}: [{J(p[1])}, '{p[2]}', {J(p[3])}, {x}],")
     o.append('  } },')
 o.append('};'); open(R+'models-h.js','w').write('\n'.join(o)+'\n')
