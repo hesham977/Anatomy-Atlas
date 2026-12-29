@@ -1,0 +1,31 @@
+!breast|Breast|Left breast of a woman, a sculpted model of the Human Reference Atlas. Fat is drawn transparent.|front,front:40:0,front:-50:0,side2|20977_3d-vh-f-mammary-gland-l.glb
+fat|fat|#f2dc8a|Fat|Gives the breast most of its size. It lies between and in front of the lobes, but not under the nipple.|o22
+lob|mammary_lobes|#f0a08a|Mammary lobes|15 to 20 lobes, arranged round the nipple like the segments of an orange. Most cancers arise in the terminal duct lobular units, about half of them in the upper lateral quadrant.
+duc|main_lactiferous_ducts|#f7f0dc|Lactiferous ducts|One for each lobe. They run towards the nipple.
+sin|lactiferous_sinuses|#8fc4dc|Lactiferous sinuses|Described as wider ends of the ducts under the areola. Ultrasound of nursing women does not show them clearly.
+lig|suspensory_ligaments|#b58fd6|Suspensory ligaments|Bands from the skin to the deep fascia. A tumour that pulls on them dimples the skin.|o55
+are|areola_L|#c98a6a|Areola|Dark ring of skin. It darkens more in pregnancy.
+tub|areolar_tubercles|#a86a4a|Areolar tubercles|Glands that keep the areola supple during feeding.
+nip|nipple|#d98a8c|Nipple|Lies at about the fourth intercostal space (T4 dermatome) in a woman who has not been pregnant.
+!placent|Placenta at term|Full-term placenta, a sculpted model of the Human Reference Atlas, seen from the side of the fetus.|front,front:-50:20,back,side|20985_VH_F_Placenta.glb
+amn|amnion|#c9d6e2|Amnion|Smooth membrane that covers the fetal surface and the cord.|o25
+cho|chorionic_plate|#e08a78|Chorionic plate|Fetal side. The large vessels run in it before they enter the villi.|o60
+bas|basal_plate|#a94d42|Basal plate|Maternal side, formed by the decidua and trophoblast. It is divided into 15 to 20 cotyledons.
+ves|placenta_vessels|#d85a9a|Chorionic vessels|Branches of the umbilical vessels. Fetal and maternal blood do not mix.
+cor|umbilical_cord|#e8d8b0|Umbilical cord|About 50 to 60 cm long. Wharton jelly protects its vessels.|o35
+uv|umbilical_vein|#d2403a|Umbilical vein|Single at term. It carries oxygenated blood to the fetus.
+ua1|umbilical_artery_|#4a6fc4|Umbilical arteries|Two. They bring blood low in oxygen from the internal iliac arteries of the fetus. A single artery can go with malformations.
+!mouth|Mouth and salivary glands|Mouth of the female body of the Human Reference Atlas with the three pairs of large salivary glands.|front,front:-45:10,side,below:0:-60|22826_3d-vh-f-mouth.glb
+tee|set_of_(upper|lower)_jaw_teeth|#f7f4ea|Teeth|32 in the full permanent set. The upper teeth are supplied by the maxillary and the lower ones by the mandibular nerve.
+gin|gingiva_of|ginviva_of|#d98a8c|Gingiva|Mucosa fixed to the alveolar bone.
+hp|hard_palate|#e6dcc6|Hard palate|Formed by the maxillae and the palatine bones.
+sp|soft_palate|#e8a0a0|Soft palate|Movable fold that closes the nasopharynx in swallowing.
+dt|dorsal_tongue|posterior_part|ventral_tongue|#e07a80|Tongue|The sulcus terminalis divides the oral from the pharyngeal part.
+cp|circumvallate_papillae|#f0d04a|Vallate papillae|8 to 12 large papillae in front of the sulcus terminalis, with many taste buds. Glossopharyngeal nerve.
+fp|fungiform_papillae|#f0a040|Fungiform papillae|Red points on the tip and sides, with taste buds. Chorda tympani.
+fl|mouth_floor|#c9707a|Floor of the mouth|The ducts of the submandibular glands open here, on both sides of the frenulum of the tongue.
+bm|buccal_mucosa|#f0b0a8|Mucosa of the cheek|The parotid duct opens opposite the upper second molar.|o30
+fr|frenulum_of|#fff0b0|Frenula of the lips|Folds in the midline between the lips and the gums.
+par|parotid_gland|#f2d58a|Parotid glands|Largest salivary glands, purely serous. The facial nerve divides inside them; mumps makes them swell.
+sm|submandibular_gland|#f0b040|Submandibular glands|Give most of the saliva at rest.
+sl|sublingual_gland|#a8d04a|Sublingual glands|Lie under the mucosa of the floor of the mouth, mostly mucous.

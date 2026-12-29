@@ -1,0 +1,274 @@
+!palm|Palm of the hand|Right palm of the male model. The palmar aponeurosis is hidden at the start. Switch off one layer after the other to go deeper.|front,front:-35:0,back,med|pa|78
+bon|^right (scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate|(first|second|third|fourth|fifth) metacarpal bone)$|phalanx of right (thumb|index|middle|ring|little)|#e6dcc6|Bones of the hand|Eight carpal bones, five metacarpals and fourteen phalanges.
+apo|palmar fascia of right hand|^right palmaris longus|#d8e2ea|Palmar aponeurosis and palmaris longus|Strong sheet under the skin of the palm. When it shortens, the ring and little fingers bend (Dupuytren contracture).|off
+fr|flexor retinaculum of right wrist|#8fc4dc|Flexor retinaculum|Roof of the carpal tunnel. The median nerve and nine tendons pass under it.
+apb|^right abductor pollicis brevis|#e08a78|Abductor pollicis brevis|Thenar muscle. It is tested for the median nerve by lifting the thumb away from the palm.
+fpb|head of right flexor pollicis brevis|#d9705f|Flexor pollicis brevis|Thenar muscle with two heads, supplied by the median and often also by the ulnar nerve.
+opp|^right opponens pollicis|#b8584a|Opponens pollicis|Turns the thumb to meet the other fingers. Median nerve.
+adp|head of right adductor pollicis|#f0a040|Adductor pollicis|Pulls the thumb to the palm. Ulnar nerve; if it is weak, the patient bends the thumb to hold a paper (Froment sign).
+hyp|(abductor|flexor|opponens) digiti minimi( brevis)? of right hand|#c2604f|Hypothenar muscles|Abductor, flexor and opponens of the little finger. Deep branch of the ulnar nerve.
+fds|flexor digitorum superficialis|#6fb0d8|Tendons of flexor digitorum superficialis|Lie in front of the deep tendons and end on the middle phalanges.
+fdp|^right flexor digitorum profundus|^right flexor pollicis longus|#4f8fc0|Tendons of flexor digitorum profundus and flexor pollicis longus|End on the distal phalanges.
+lum|lumbricals of right hand|#f0a08a|Lumbricals|Bend the knuckles and straighten the fingers. The lateral two are supplied by the median and the medial two by the ulnar nerve.
+int|interossei of right hand|#8f4338|Interossei|Palmar ones bring the fingers together and dorsal ones spread them. Ulnar nerve.
+spa|^right superficial palmar arterial arch$|common palmar digital artery|proper palmar digital artery|#d2403a|Superficial palmar arch and digital arteries|Mainly from the ulnar artery. It lies at the level of the outstretched thumb.
+dpa|^right deep palmar arch$|^right palmar metacarpal artery$|^right arteria (princeps|radialis)|#e8716a|Deep palmar arch|Mainly from the radial artery, about a finger's breadth nearer the wrist.
+med|^right median nerve$|palmar digital branches of right median nerve|#ecc94b|Median nerve and its digital branches|Skin of the lateral three and a half fingers. It is pressed in carpal tunnel syndrome.
+uln|^right ulnar nerve$|(superficial|deep) branch of right ulnar nerve|palmar digital branches of right ulnar nerve|#a8e05a|Ulnar nerve and its branches|Passes in front of the flexor retinaculum, beside the pisiform. A lesion gives a claw hand.
+!forant|Forearm: flexor side|Front of the right forearm of the male model. Hide the superficial muscles one by one in the list to see the deep ones.|front,front:-40:0,med,side|fo|150
+rad|^right radius$|#d9c79a|Radius|Turns round the ulna in pronation.
+uln|^right ulna$|#e2d0a8|Ulna|Stays nearly still when the hand is turned.
+iom|interosseous membrane of right forearm|#8fc4dc|Interosseous membrane|Passes the load of the hand from the radius to the ulna.
+pt|head of right pronator teres|#e08a78|Pronator teres|Superficial layer. Turns the palm downwards. Median nerve.
+fcr|^right flexor carpi radialis|#d9705f|Flexor carpi radialis|Superficial layer. The radial pulse is felt lateral to its tendon.
+pl|^right palmaris longus|#f0a08a|Palmaris longus|Superficial layer. Missing in about one person in seven; its tendon is used as a graft.
+fcu|head of right flexor carpi ulnaris|#c2604f|Flexor carpi ulnaris|Superficial layer. It covers the ulnar artery and nerve, and the ulnar nerve supplies it.
+fds|flexor digitorum superficialis|#c9573f|Flexor digitorum superficialis|Middle layer. Bends the proximal interphalangeal joints. Median nerve.
+fdp|^right flexor digitorum profundus|#a94d42|Flexor digitorum profundus|Deep layer. Its lateral half is supplied by the anterior interosseous and its medial half by the ulnar nerve.
+fpl|^right flexor pollicis longus|#8f4338|Flexor pollicis longus|Deep layer. The only muscle that bends the tip of the thumb.
+pq|^right pronator quadratus|#7a3a30|Pronator quadratus|Deepest muscle, just above the wrist. Anterior interosseous nerve.
+brd|^right brachioradialis|#b8584a|Brachioradialis|Bends the elbow. It lies on the front but is supplied by the radial nerve.
+ra|^right radial artery$|#e8716a|Radial artery|Runs under brachioradialis and becomes superficial above the wrist.
+ua|^right ulnar artery$|^right (common|anterior) interosseous artery$|#d2403a|Ulnar and anterior interosseous arteries|The ulnar artery passes deep to pronator teres and then lies beside the ulnar nerve.
+med|^right median nerve$|anterior interosseous nerve of right forearm|#ecc94b|Median and anterior interosseous nerves|The median nerve runs between the superficial and the deep flexor. If the anterior interosseous nerve fails, the patient cannot make an O with thumb and index finger.
+un|^right ulnar nerve$|#a8e05a|Ulnar nerve|Runs under flexor carpi ulnaris and supplies it and the medial half of the deep flexor.
+srn|superficial branch of right radial nerve|#d8e05a|Superficial branch of the radial nerve|Only sensory. It runs under brachioradialis to the back of the hand.
+!forpost|Forearm: extensor side|Back of the right forearm of the male model. All these muscles are supplied by the radial nerve and its branches.|back,back:215:0,side,back:180:-25|fo|150
+rad|^right radius$|#d9c79a|Radius|The dorsal tubercle turns the tendon of extensor pollicis longus.
+uln|^right ulna$|#e2d0a8|Ulna|Its back border can be felt along its whole length.
+hum|^right humerus$|#efe6d2|Humerus|The common extensor origin is on the lateral epicondyle; pain there is tennis elbow.
+anc|^right anconeus|#f0a08a|Anconeus|Small muscle behind the elbow that helps triceps.
+ecr|^right extensor carpi radialis (longus|brevis)|#e08a78|Extensor carpi radialis longus and brevis|Bend the wrist back and to the radial side. They work every time the hand grips.
+ed|^right extensor digitorum$|#c9573f|Extensor digitorum|Straightens the medial four fingers.
+edm|^right extensor digiti minimi|#d9705f|Extensor digiti minimi|Own extensor of the little finger.
+ecu|head of right extensor carpi ulnaris|#b8584a|Extensor carpi ulnaris|Bends the wrist to the ulnar side.
+sup|^right supinator|#a94d42|Supinator|Deep layer. The deep branch of the radial nerve passes between its two heads and can be pressed there.
+apl|^right abductor pollicis longus|#f0a040|Abductor pollicis longus|Front border of the anatomical snuffbox, with extensor pollicis brevis.
+epb|^right extensor pollicis brevis|#e8c060|Extensor pollicis brevis|Shares a sheath with abductor pollicis longus. Inflammation there is de Quervain disease.
+epl|^right extensor pollicis longus|#8f4338|Extensor pollicis longus|Back border of the anatomical snuffbox. The scaphoid lies in its floor.
+ei|^right extensor indicis|#7a3a30|Extensor indicis|Lets the index finger point alone.
+er|extensor retinaculum of right wrist|#8fc4dc|Extensor retinaculum|Holds the tendons in six compartments at the back of the wrist.
+pin|posterior interosseous nerve of right forearm|deep branch of right radial nerve|#ecc94b|Posterior interosseous nerve|Continues the deep branch of the radial nerve. A lesion gives finger drop without loss of feeling.
+pia|^right posterior interosseous artery$|#d2403a|Posterior interosseous artery|Reaches the back above the interosseous membrane.
+!armreg|Arm|Right arm of the male model. Two compartments: flexors in front, supplied by the musculocutaneous nerve, and extensors behind, supplied by the radial nerve.|front,back,side,med|ar|150
+hum|^right humerus$|#efe6d2|Humerus|A fracture of the shaft can hurt the radial nerve in its groove.
+sca|^right scapula$|#e6dcc6|Scapula|Both heads of biceps and the long head of triceps arise from it.
+bl|long head of right biceps brachii|#c9573f|Biceps: long head|Arises from the supraglenoid tubercle inside the joint.
+bs|short head of right biceps brachii|#e08a78|Biceps: short head|Arises from the coracoid process. Biceps is the strongest supinator when the elbow is bent.
+cb|^right coracobrachialis|#f0a040|Coracobrachialis|Pierced by the musculocutaneous nerve.
+bra|^right brachialis|#b8584a|Brachialis|Strongest flexor of the elbow.
+tl|long head of right triceps brachii|#a94d42|Triceps: long head|Arises from the infraglenoid tubercle and separates the quadrangular from the triangular space.
+tla|lateral head of right triceps brachii|#d98a78|Triceps: lateral head|Arises above the radial groove.
+tm|medial head of right triceps brachii|#8f4338|Triceps: medial head|Lies deep and arises below the radial groove.
+ba|^right brachial artery$|#d2403a|Brachial artery|Runs on the medial side and then to the front of the elbow. It can be pressed against the humerus.
+pba|^right deep brachial artery$|#e8716a|Deep brachial artery|Runs with the radial nerve in the groove.
+bv|^right (medial brachial|basilic|cephalic) vein$|#4a6fc4|Veins of the arm|The cephalic vein is lateral. The basilic vein is medial and joins the brachial veins.
+med|^right median nerve$|#ecc94b|Median nerve|Crosses in front of the artery from lateral to medial. It gives no muscle branch in the arm.
+un|^right ulnar nerve$|#a8e05a|Ulnar nerve|Goes to the back compartment in the middle of the arm and passes behind the medial epicondyle.
+rn|^right radial nerve$|#f0a0c0|Radial nerve|Winds behind the humerus. A lesion here gives wrist drop.
+mc|^right musculocutaneous nerve$|#5ad0a0|Musculocutaneous nerve|Runs between biceps and brachialis and ends as the lateral cutaneous nerve of the forearm.
+!thighpost|Back of the thigh|Back of the right thigh of the male model with the hamstrings and the sciatic nerve.|back,back:215:0,side,med|tp|205
+hip|^right hip bone$|#e6dcc6|Hip bone|The hamstrings arise from the ischial tuberosity, on which we sit.
+fem|^right femur$|#efe6d2|Femur|The linea aspera on its back gives attachment to many muscles of the thigh.
+bfl|long head of right biceps femoris|#c9573f|Biceps femoris: long head|Arises with semitendinosus. Tibial part of the sciatic nerve.
+bfs|short head of right biceps femoris|#e08a78|Biceps femoris: short head|Arises from the femur, so it is not a true hamstring. Common fibular part of the nerve.
+st|^right semitendinosus|#d9705f|Semitendinosus|Long tendon that ends on the medial side of the tibia, in the pes anserinus. It is used to rebuild the cruciate ligament.
+sm|^right semimembranosus$|#a94d42|Semimembranosus|Lies under semitendinosus and strengthens the back of the knee capsule.
+am|^right adductor (magnus|minimus)|#8f4338|Adductor magnus|Its hamstring part is supplied by the tibial part of the sciatic nerve and the rest by the obturator nerve. The femoral vessels pass through the adductor hiatus.
+gmx|^right gluteus maximus|#f0a08a|Gluteus maximus|Covers the upper ends of the hamstrings.|off
+itt|^right iliotibial tract$|#d8e2ea|Iliotibial tract|Thick band of the fascia lata, from the iliac crest to the lateral condyle of the tibia.
+sn|^right sciatic nerve$|#ecc94b|Sciatic nerve|Runs deep to the long head of biceps and divides above the knee.
+tn|^right tibial nerve$|#a8e05a|Tibial nerve|The larger end branch.
+cfn|^right common fibular nerve$|#d8e05a|Common fibular nerve|Follows the edge of biceps to the neck of the fibula.
+pfc|^right posterior femoral cutaneous nerve$|#e0b52e|Posterior femoral cutaneous nerve|Runs under the fascia lata in the midline of the thigh.
+per|^perforating arteries$|^right deep femoral artery$|#d2403a|Deep femoral and perforating arteries|The perforating arteries pass through adductor magnus and supply the hamstrings.
+pop|^right (femoral|popliteal) artery$|#e8716a|Femoral and popliteal arteries|The name changes at the adductor hiatus.
+!legant|Leg: front and lateral side|Right leg of the male model from the front and the lateral side.|front,front:-40:0,side,med|le|205
+tib|^right tibia$|#efe6d2|Tibia|Its medial surface lies directly under the skin, so its fractures are often open.
+fib|^right fibula$|#d9cba8|Fibula|Carries little weight and serves as a bone graft. Its lower end is the lateral malleolus.
+iom|interosseous membrane of right leg|#8fc4dc|Interosseous membrane|Divides the front from the back compartment.
+ta|^right tibialis anterior|#c9573f|Tibialis anterior|Lifts the foot and turns the sole inwards. It is weak in foot drop.
+edl|^right extensor digitorum longus|#e08a78|Extensor digitorum longus|Lifts the lateral four toes.
+ehl|^right extensor hallucis longus|#f0a040|Extensor hallucis longus|Lifts the big toe. Tests the root L5.
+ft|^right fibularis tertius|#f0a08a|Fibularis tertius|Part of extensor digitorum longus that ends on the fifth metatarsal.
+fl|^right fibularis longus|#a94d42|Fibularis longus|Lateral compartment. Its tendon crosses the sole to the base of the first metatarsal.
+fb|^right fibularis brevis|#8f4338|Fibularis brevis|Lateral compartment. It can tear off the base of the fifth metatarsal when the ankle twists.
+ret|extensor retinaculum of right ankle|^right (superior|inferior) fibular retinaculum$|#b8d4e0|Retinacula of the ankle|Hold the tendons against the bones.
+ata|^right anterior tibial artery$|^right dorsalis pedis artery$|#d2403a|Anterior tibial and dorsalis pedis arteries|The pulse of the dorsalis pedis is felt lateral to the tendon of extensor hallucis longus.
+cfn|^right common fibular nerve$|#ecc94b|Common fibular nerve|Winds round the neck of the fibula and divides.
+dfn|^right deep fibular nerve$|#a8e05a|Deep fibular nerve|Supplies the front compartment and the skin between the first two toes.
+sfn|^right superficial fibular nerve$|#d8e05a|Superficial fibular nerve|Supplies the lateral compartment and the skin on the back of the foot.
+gsv|^right great saphenous vein$|#4a6fc4|Great saphenous vein|Passes in front of the medial malleolus, where it can always be found.
+!legpost|Leg: calf|Calf of the right leg of the male model. Gastrocnemius is hidden at the start; hide soleus as well to see the deep layer.|back,back:215:0,med,side|le|205
+tib|^right tibia$|#efe6d2|Tibia|Soleus arises from its soleal line.
+fib|^right fibula$|#d9cba8|Fibula|Flexor hallucis longus arises from it, although it goes to the medial side.
+gc|head of right gastrocnemius|#e07a66|Gastrocnemius|Superficial layer. Crosses the knee and the ankle.|off
+sol|^right soleus|#c9573f|Soleus|Superficial layer. Its veins pump blood upwards, and clots often start in them.
+pla|^right plantaris|#f0a08a|Plantaris|Superficial layer. Its long thin tendon is missing in some people.
+ach|^right calcaneal tendon$|#d8e2ea|Calcaneal tendon|Thickest tendon of the body. It tears most often 2 to 6 cm above the heel; then squeezing the calf does not move the foot.
+pop|^right popliteus|#d98a78|Popliteus|Deep layer, behind the knee.
+fdl|^right flexor digitorum longus|#a94d42|Flexor digitorum longus|Deep layer, on the tibial side.
+fhl|^right flexor hallucis longus|#8f4338|Flexor hallucis longus|Deep layer, on the fibular side. It pushes the body off in walking.
+tp|^right tibialis posterior|#b8584a|Tibialis posterior|Deepest muscle and main support of the medial arch.
+pta|^right posterior tibial artery$|#d2403a|Posterior tibial artery|Its pulse is felt behind the medial malleolus.
+fa|^right fibular artery$|#e8716a|Fibular artery|Runs near the fibula and supplies the lateral compartment.
+ptv|^right posterior tibial vein$|#4a6fc4|Posterior tibial veins|Deep veins of the calf.
+tn|^right tibial nerve$|#ecc94b|Tibial nerve|Supplies the whole calf. It passes behind the medial malleolus and can be pressed in the tarsal tunnel.
+sur|^right sural nerve$|#a8e05a|Sural nerve|Feeling of the lateral side of the foot. It is used for nerve grafts and biopsy.
+ssv|^right small saphenous vein$|#6f9cf5|Small saphenous vein|Runs with the sural nerve behind the lateral malleolus.
+ret|flexor retinaculum of right ankle|#b8d4e0|Flexor retinaculum|Roof of the tarsal tunnel: tibialis posterior, flexor digitorum longus, artery, nerve, flexor hallucis longus.
+!face|Muscles and nerve of the face|Right half of the face of the male model. All the muscles of expression are supplied by the facial nerve.|front:-35:0,front,side,front:-60:20|fc|98
+sku|^frontal bone$|^right (temporal bone|zygomatic bone|maxilla|nasal bone|parietal bone)$|#e6dcc6|Bones of the face and skull|The muscles of expression arise mostly from bone and end in the skin.
+man|^mandible$|#efe6d2|Mandible|Depressor muscles of the lip arise from it.
+fro|frontal belly of right occipitofrontalis|#e08a78|Frontalis|Lifts the eyebrow and wrinkles the forehead. It still works in a stroke, because its nucleus receives fibres from both sides of the brain.
+ooc|part of right orbicularis oculi|#c9573f|Orbicularis oculi|Closes the eye. If it is paralysed the cornea dries.
+oor|orbicularis oris \(right|#d9705f|Orbicularis oris|Closes the lips.
+cor|^right (corrugator supercilii|procerus)|#a94d42|Corrugator supercilii and procerus|Draw the eyebrows together in a frown.
+nas|^right (nasalis|depressor septi nasi)|#f0a08a|Nasalis|Narrows and widens the nostril.
+lev|^right levator (labii superioris( alaeque nasi)?|anguli oris)|#b8584a|Levators of the upper lip and of the angle|Lift the lip and show the canine tooth.
+zyg|^right zygomaticus (major|minor)|#f0a040|Zygomaticus major and minor|Draw the angle of the mouth up and outwards in a smile.
+ris|^right risorius|#e8c060|Risorius|Draws the angle of the mouth sideways.
+dep|^right depressor (anguli oris|labii inferioris)|^right mentalis|#8f4338|Depressors of the mouth and mentalis|Draw the angle and the lower lip down. Mentalis lifts the chin.
+buc|^right buccinator$|#d98a78|Buccinator|Presses the cheek against the teeth. The parotid duct pierces it opposite the upper second molar.
+mas|part of right masseter|#7a3a30|Masseter|Not a muscle of expression: it chews and is supplied by the mandibular nerve.
+fn|^right facial nerve \(vii\)$|#ecc94b|Facial nerve (VII)|Leaves the skull by the stylomastoid foramen. Five groups of branches: temporal, zygomatic, buccal, marginal mandibular and cervical.
+fa|^right (facial|angular|superior labial|inferior labial|transverse facial) artery$|#d2403a|Facial artery and branches|Crosses the edge of the mandible in front of masseter, where its pulse is felt.
+fv|^right (facial|angular) vein$|#4a6fc4|Facial vein|Blood can flow both ways in it, and it joins the ophthalmic veins, so infection of the upper lip can reach the cavernous sinus.
+v|^right (supra-orbital|supratrochlear|mental) nerve$|#a8e05a|Sensory branches of the trigeminal nerve|Feeling of the forehead and the chin.
+!necktri|Neck: triangles, vessels and nerves|Right side of the neck of the male model. Sternocleidomastoid divides it into an anterior and a posterior triangle.|side,front:-50:0,front,back:215:0|ne|88
+ver|^(atlas|axis)$|^(third|fourth|fifth|sixth|seventh) cervical vertebra|#d9cba8|Cervical vertebrae|The carotid artery can be pressed against the transverse process of C6.
+bon|^mandible$|^right clavicle$|^hyoid bone$|^manubrium of sternum$|^right first rib$|#e6dcc6|Bones around the neck|The mandible, the clavicle and the midline border the triangles.
+lar|^thyroid cartilage$|^cricoid cartilage$|^trachea$|#8fc4dc|Larynx and trachea|The common carotid artery divides at the upper border of the thyroid cartilage.
+scm|^right sternocleidomastoid|#c9573f|Sternocleidomastoid|Turns the face to the other side. Accessory nerve.
+tra|(descending|transverse) part of right trapezius|#e08a78|Trapezius|Back border of the posterior triangle.
+dig|belly of right digastric|intermediate tendon of right digastric|#f0a040|Digastric|Its two bellies border the submandibular triangle.
+omo|^right omohyoid|#f0a08a|Omohyoid|Crosses the carotid sheath and divides the triangles further.
+inf|^right (sternohyoid|sternothyroid|thyrohyoid)$|#b8584a|Infrahyoid muscles|Lower the hyoid bone and the larynx. Ansa cervicalis.
+sca|^right scalenus (anterior|medius|posterior)|#a94d42|Scalene muscles|The brachial plexus and the subclavian artery pass between the anterior and the middle one.
+lev|^right (levator scapulae|splenius capitis)|#8f4338|Levator scapulae and splenius capitis|Floor of the posterior triangle.
+cca|^right (common|internal|external) carotid artery$|#d2403a|Carotid arteries|The carotid sinus and body lie at the division of the common carotid.
+sub|^right subclavian artery$|#e8716a|Subclavian artery|Passes behind scalenus anterior over the first rib.
+ijv|^right internal jugular vein$|#4a6fc4|Internal jugular vein|Lateral to the artery in the carotid sheath. Central lines are placed here.
+ejv|^right external jugular vein$|#6f9cf5|External jugular vein|Crosses the surface of sternocleidomastoid. It is full when the pressure in the right atrium is high.
+vag|^right vagus nerve|#ecc94b|Vagus nerve|Lies behind and between the artery and the vein.
+acc|^right accessory nerve|#a8e05a|Accessory nerve|Crosses the posterior triangle just under the fascia and is easily cut in a node biopsy.
+hyp|^right hypoglossal nerve|^right ansa cervicalis|#d8e05a|Hypoglossal nerve and ansa cervicalis|The nerve crosses in front of the internal and external carotid arteries to reach the tongue.
+phr|^right phrenic nerve$|#5ad0a0|Phrenic nerve|Runs down on the front of scalenus anterior.
+bp|(roots|superior trunk|middle trunk|inferior trunk) of right brachial plexus|#f0d890|Roots and trunks of the brachial plexus|Come out between the scalene muscles; the interscalene block is given here.
+nod|right (jugulodigastric node|superficial lateral cervical nodes|inferior deep lateral cervical nodes|supraclavicular nodes|submandibular nodes|submental nodes)|#7bd0c0|Cervical lymph nodes|The jugulodigastric node swells with tonsillitis.
+!subocc|Suboccipital triangle|Suboccipital region of the male model from behind. The superficial muscles are hidden at the start.|back,back:215:0,side,back:180:-25|so|66
+occ|^occipital bone$|#e6dcc6|Occipital bone|The two rectus muscles end on and below the inferior nuchal line, and obliquus superior between the two nuchal lines.
+c1|^atlas$|#d9cba8|Atlas (C1)|Has no body and no spinous process. Nodding takes place between it and the skull.
+c2|^axis$|#efe6d2|Axis (C2)|Turning of the head takes place round its dens.
+rma|rectus capitis posterior major$|#c9573f|Rectus capitis posterior major|Medial border of the triangle, from the spine of C2.
+rmi|rectus capitis posterior minor$|#e08a78|Rectus capitis posterior minor|From the atlas. It lies medial to the major one.
+osu|obliquus capitis superior$|#f0a040|Obliquus capitis superior|Upper lateral border, from the transverse process of C1 to the skull.
+oin|obliquus capitis inferior$|#a94d42|Obliquus capitis inferior|Lower border, from the spine of C2 to the transverse process of C1. It turns the face to its own side.
+ssc|semispinalis capitis$|#b8584a|Semispinalis capitis|Roof of the triangle. The greater occipital nerve pierces it.|off
+spl|splenius capitis$|#d98a78|Splenius capitis|Lies on semispinalis.|off
+tra|descending part of (right|left) trapezius|#f0a08a|Trapezius|Most superficial muscle.|off
+va|vertebral artery$|#d2403a|Vertebral arteries|Lie in the groove on the posterior arch of the atlas, in the floor of the triangle.
+oa|^(right|left) occipital artery$|#e8716a|Occipital arteries|Reach the scalp near the greater occipital nerve.
+nl|^nuchal ligament$|#8fc4dc|Nuchal ligament|From the occipital bone to the spine of C7.
+!lumbar|Lumbar spine and its ligaments|Lumbar vertebrae of the male model with their discs, ligaments and vessels.|side,front,back,side:-60:25|@v3|82
+v3|^third lumbar vertebra$|#efe6d2|Third lumbar vertebra|Large kidney-shaped body and a short broad spinous process.
+ver|^(second|fourth) lumbar vertebra$|#e6dcc6|Second and fourth lumbar vertebrae|A line between the iliac crests crosses L4: the guide for lumbar puncture.
+dis|intervertebral disc of (first|second|third|fourth) lumbar vertebra|#8fc4dc|Intervertebral discs|A ring of fibrocartilage round a soft nucleus. A disc usually bulges back and to the side and presses the root of the vertebra below.
+all|^anterior longitudinal ligament$|#57c7a5|Anterior longitudinal ligament|Broad band in front of the bodies. It stops the spine from bending too far back.
+pll|^posterior longitudinal ligament$|#e0a84f|Posterior longitudinal ligament|Narrow band inside the canal. It is weak at the sides, so discs slip there.
+lf|^ligamenta flava$|#f7d04a|Ligamenta flava|Yellow elastic ligaments between the laminae. A spinal needle meets them last before the epidural space.
+isl|^interspinous ligaments$|^interspinales lumborum$|#b58fd6|Interspinous ligaments and muscles|Between the spinous processes.
+itl|intertransverse ligaments$|#c9d6e2|Intertransverse ligaments|Between the transverse processes.
+mul|^right multifidus lumborum|#a94d42|Multifidus|Main small stabiliser of the lumbar spine.
+pso|^right psoas major|#d98a78|Psoas major|The lumbar plexus is formed inside it.|o45
+ao|^abdominal aorta$|#d2403a|Abdominal aorta|Lies on the bodies and divides at L4.
+ivc|^inferior vena cava$|#4a6fc4|Inferior vena cava|On the right of the aorta.
+la|^lumbar artery$|#e8716a|Lumbar arteries|Four pairs, one round each body.
+sy|sympathetic trunk$|#ecc94b|Sympathetic trunks|Lie on the bodies, along the medial edge of psoas.
+!backm|Deep muscles of the back|Deep back muscles of the male model. The splenius and the serratus muscles are hidden at the start.|back,back:215:0,side,back:180:20|@all|0
+ver|(thoracic|lumbar|cervical) vertebra|^(atlas|axis)$|#e6dcc6|Vertebral column|The deep muscles are supplied segment by segment by the posterior rami.
+sac|^sacrum and coccyx$|(right|left) hip bone$|#d9cba8|Sacrum and hip bones|Erector spinae arises here by one broad tendon.
+rib|^(right|left) [a-z]+ rib$|#e2d0a8|Ribs|Iliocostalis ends on their angles.
+ilc|iliocostalis (lumborum|thoracis|cervicis)$|#c9573f|Iliocostalis|Lateral column of erector spinae.
+lon|longissimus (thoracis|cervicis|capitis)$|#e08a78|Longissimus|Middle and longest column of erector spinae.
+spi|(right|left) spinalis (thoracis|cervicis)$|#f0a040|Spinalis|Medial column of erector spinae, along the spinous processes.
+sem|semispinalis (thoracis|cervicis|capitis)$|#b8584a|Semispinalis|Upper part of the transversospinal group. It makes the two columns at the back of the neck.
+mul|multifidus (lumborum|thoracis|cervicis)$|#a94d42|Multifidus|Second layer of the transversospinal group, thickest in the lumbar part.
+rot|(thoracic|lumbar|cervical) rotator$|^thoracic rotator$|#8f4338|Rotatores|Deepest layer. They feel the position of the spine more than they move it.
+spl|splenius (capitis|cervicis)$|#d98a78|Splenius|Turns the face to its own side.|off
+ser|serratus posterior (superior|inferior)$|#f0a08a|Serratus posterior|Thin muscles of the ribs. Anterior rami supply them, so they are not true back muscles.|off
+lct|levatores costarum (breves|longi)$|#7a3a30|Levatores costarum|Short muscles from the transverse processes to the ribs below.
+!scj|Sternoclavicular and acromioclavicular joints|The clavicle of the male model between its two joints. It is the only bony link of the upper limb to the trunk.|front,front:0:55,front:-40:0,back|sc|92
+man|^manubrium of sternum$|#efe6d2|Manubrium of sternum|The jugular notch lies between the two clavicles.
+cla|^(right|left) clavicle$|#e6dcc6|Clavicles|Break most often where the middle meets the lateral third.
+sca|^right scapula$|#d9cba8|Scapula|Follows the movements of the clavicle.
+rib|^(right|left) first rib$|first costal cartilage$|#e2d0a8|First rib and its cartilage|Joined to the sternum without a cavity.
+cap|capsule of (right|left) sternoclavicular joint|#c9d6e2|Capsule of the sternoclavicular joint|Saddle-shaped joint that moves like a ball and socket.|o45
+dis|disc of (right|left) sternoclavicular joint|disc of right acromioclavicular|#8fc4dc|Articular discs|The disc divides the sternoclavicular joint into two cavities and stops the clavicle from riding over the sternum.
+asl|(anterior|posterior) sternoclavicular ligament$|#4fa3c7|Sternoclavicular ligaments|The posterior one is the stronger.
+icl|interclavicular ligament$|#e0a84f|Interclavicular ligament|Joins the two clavicles over the jugular notch.
+ccl|costoclavicular ligament$|#57c7a5|Costoclavicular ligament|Main anchor of the medial end, to the first rib.
+acl|^right acromioclavicular ligament$|capsule of right acromioclavicular|#b58fd6|Acromioclavicular ligament|Weak. It tears in a fall on the point of the shoulder.
+cor|^right (conoid|trapezoid) ligament$|#f7d04a|Coracoclavicular ligament|Conoid and trapezoid parts. It carries the weight of the arm; if it tears, the clavicle stands up.
+sbc|^right subclavius|#b8584a|Subclavius|Protects the vessels when the clavicle breaks.
+sv|^right subclavian vein$|#4a6fc4|Subclavian vein|Passes in front of scalenus anterior, just behind the clavicle.
+sa|^right subclavian artery$|#d2403a|Subclavian artery|Lies behind the vein.
+!pelvlig|Joints and ligaments of the pelvis|Bony pelvis of the male model with its ligaments.|front:0:15,back,above:0:75,side|@sac|135
+sac|^sacrum and coccyx$|#d9cba8|Sacrum and coccyx|Wedged between the two hip bones. Body weight pushes it forwards, and the ligaments hold it.
+hip|^(right|left) hip bone$|#e6dcc6|Hip bones|Ilium, ischium and pubis meet in the acetabulum.
+l5|^fifth lumbar vertebra$|disc of fifth lumbar|#efe6d2|Fifth lumbar vertebra and its disc|Most disc lesions are at L4/L5 and L5/S1.
+asi|anterior sacro-iliac ligament$|#8fc4dc|Anterior sacro-iliac ligaments|Thin.
+psi|posterior sacro-iliac ligament$|#4fa3c7|Posterior sacro-iliac ligaments|Thick.
+ios|interosseous sacro-iliac ligament$|#b58fd6|Interosseous sacro-iliac ligaments|Among the strongest ligaments of the body.
+il|iliolumbar ligament$|#e0a84f|Iliolumbar ligaments|From L5 to the iliac crest.
+stl|sacrotuberous ligament$|#57c7a5|Sacrotuberous ligaments|Stop the lower end of the sacrum from tilting back.
+ssl|sacrospinous ligament$|#f7d04a|Sacrospinous ligaments|Divide the greater from the lesser sciatic foramen.
+ipl|^inferior pubic ligament$|pubic ligament$|#d85a9a|Pubic ligaments|Strengthen the symphysis. It loosens a little in pregnancy.
+obm|obturator membrane$|#c9d6e2|Obturator membranes|Close the foramen except for the canal of the obturator vessels and nerve.
+ing|inguinal ligament$|#f2a08e|Inguinal ligaments|Lower edge of the external oblique aponeurosis.
+!abdwall|Anterior abdominal wall|Layers of the anterior abdominal wall of the male model. The external and the internal oblique of the right side are hidden at the start, so the layers can be compared with the left side.|front,front:-40:0,front:40:0,back|@ra|165
+eol|^left external oblique|#e07a66|External oblique, left|Largest flat muscle. Fibres run down and medially, like hands in pockets.
+eor|^right external oblique|#e07a66|External oblique, right|Its lower edge is the inguinal ligament.|off
+ior|^right internal oblique|#c9573f|Internal oblique, right|Fibres run up and medially. Above the arcuate line its aponeurosis splits round the rectus.|off
+iol|^left internal oblique|#c9573f|Internal oblique, left|Lies under the external oblique.
+ta|transversus abdominis$|#a94d42|Transversus abdominis|Deepest flat muscle, with fibres that run across. The nerves run between it and the internal oblique.
+ra|rectus abdominis$|#b8584a|Rectus abdominis|Bends the trunk. Three tendinous intersections divide it.
+pyr|pyramidalis$|#f0a040|Pyramidalis|Small muscle in front of the lower rectus, missing in some people.
+la|^linea alba$|#f7f0dc|Linea alba|Union of the aponeuroses in the midline, with few vessels: used for incisions.
+tf|^transversalis fascia$|#b58fd6|Transversalis fascia|Below the arcuate line it is the only layer behind the rectus, apart from the peritoneum.|o30
+sea|superior epigastric artery$|#f0a08e|Superior epigastric arteries|End of the internal thoracic arteries, inside the rectus sheath.
+iea|inferior epigastric artery$|#d2403a|Inferior epigastric arteries|From the external iliac arteries. They meet the superior ones: a way round a blocked aorta.
+iev|inferior epigastric vein$|superior epigastric veins$|#4a6fc4|Epigastric veins|Widen when the vena cava is blocked.
+ner|iliohypogastric nerve$|ilio-inguinal nerve$|intercostal nerves$|subcostal nerve$|#ecc94b|Nerves of the wall|T7 to T12 and L1. T10 supplies the skin of the navel.
+rib|costal cartilage$|xiphoid process|#b8d4e0|Costal cartilages and xiphoid process|Upper border of the wall.
+hip|^(right|left) hip bone$|#e6dcc6|Hip bones|The iliac crest is the lower border.
+!tongue|Tongue and floor of the mouth|Tongue of the male model with its muscles, glands, vessels and nerves. The mandible is drawn transparent.|side,front:-40:10,below:0:-60,back|@ton|54
+ton|^tongue$|#e08a90|Tongue|Front two thirds: touch by the lingual nerve, taste by the chorda tympani. Back third: both by the glossopharyngeal nerve.|o60
+man|^mandible$|#efe6d2|Mandible|Genioglossus arises from its inner side.|o22
+hy|^hyoid bone$|#e6dcc6|Hyoid bone|Holds the root of the tongue.
+gg|genioglossus$|#c9573f|Genioglossus|Pushes the tongue out. If one side is paralysed, the tongue turns to that side.
+hg|hyoglossus$|#a94d42|Hyoglossus|Pulls the tongue down. The nerves run on its outer side and the lingual artery on its inner side.
+gh|geniohyoid$|#e8c060|Geniohyoid|Above mylohyoid. It pulls the hyoid forwards.
+mh|mylohyoid$|#d98a78|Mylohyoid|Muscular floor of the mouth.
+dig|anterior belly of (right|left) digastric|#f0a08a|Digastric: anterior belly|Below mylohyoid.
+sl|sublingual gland$|#f2d58a|Sublingual glands|Smallest of the large salivary glands; many small ducts open under the tongue.
+sm|submandibular gland$|#f0b040|Submandibular glands|Bend round the back edge of mylohyoid. Most salivary stones form in their duct.
+lin|lingual nerve$|#ecc94b|Lingual nerves|Pass under the duct of the submandibular gland.
+hyp|^(right|left) hypoglossal nerve|#a8e05a|Hypoglossal nerves|Supply all the muscles of the tongue except palatoglossus.
+glo|glossopharyngeal nerve|#d8e05a|Glossopharyngeal nerves|Reach the back third.
+la|lingual artery$|#d2403a|Lingual arteries|From the external carotid artery.
+lt|^lingual tonsil$|palatine tonsil$|#c98ad0|Lingual and palatine tonsils|Part of the lymphoid ring at the entrance of the pharynx.
+ep|^epiglottis$|#8fc4dc|Epiglottis|Stands behind the root of the tongue.
+!lymph|Lymph nodes and main ducts|Lymph nodes of the male model on the skeleton, drawn about twice their size. The thoracic duct drains the whole body except the upper right quarter.|front,back,side,front:-35:0|@all|0
+ske|vertebra|tibia$|fibula$|rib$|^sacrum and coccyx$|hip bone$|femur$|clavicle$|scapula$|humerus$|^mandible$|sternum|#d9cba8|Skeleton|Shown for orientation.|o30
+hn|(cervical|submental|submandibular|jugular|jugulodigastric|occipital|mastoid|parotid|auricular|retropharyngeal|supraclavicular|mandibular|buccinator|thyroid) nodes?$|#f0a040|Nodes of the head and neck|All lymph of the head passes through the deep cervical nodes.
+ax|(axillary|interpectoral|infraclavicular|brachial|cubital|supratrochlear) nodes$|#7bd0a0|Nodes of the upper limb and breast|Three quarters of the lymph of the breast goes to the axilla.
+th|(tracheobronchial|intrapulmonary|paratracheal thoracic|brachiocephalic|parasternal|intercostal|juxta-oesophageal|pericardial|prepericardial|diaphragmatic|prevertebral) nodes$|#6fb0d8|Nodes of the chest|The tracheobronchial nodes receive the lymph of the lungs.
+ab|\b(mesenteric|coeliac|colic|gastric|gastro-omental|splenic|pancreatic|pancreaticoduodenal|pyloric|ileocolic|caecal|precaecal|retrocaecal|sigmoid|pararectal|appendicular|cystic|suprapyloric|retropyloric|subpyloric) nodes?$|#e0708a|Nodes of the digestive organs|Lie along the arteries of the bowel.
+lu|(aortic|caval|lumbar|subaortic|pre-aortic|retro-aortic|precaval|retrocaval) nodes$|#b58fd6|Lumbar nodes|Around the aorta and the vena cava. Lymph of the testis or the ovary goes straight here.
+pe|\b(iliac|sacral|obturator|gluteal|vesical|prevesical|postvesical|lacunar) nodes?$|inferior epigastric nodes$|#d8a0f0|Nodes of the pelvis|Along the iliac vessels.
+li|(inguinal|popliteal|tibial|fibular) nodes?$|#a8e05a|Nodes of the lower limb|The superficial inguinal nodes also drain the lower anal canal and the external genitalia.
+td|^thoracic duct$|cisterna chyli|#f7d04a|Thoracic duct and cisterna chyli|Begins in front of L1 to L2 and opens into the left venous angle.
+rd|right lymphatic duct$|#f0e88a|Right lymphatic duct|Drains the right side of the head, the right arm and the right half of the chest.
+vei|superior vena cava$|brachiocephalic vein$|subclavian vein$|internal jugular vein$|#4a6fc4|Great veins|The two ducts open where the internal jugular meets the subclavian vein.
+spl|^spleen$|lobe of thymus$|#8a4a78|Spleen and thymus|The thymus makes T cells in childhood. The spleen filters blood, not lymph.

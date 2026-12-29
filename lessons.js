@@ -1,10 +1,10 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { notice } from './ospe.js?v=ui116';
-import { t } from './i18n.js?v=ui116';
-import * as nm from './namemode.js?v=ui116';
-import * as ext from './ext.js?v=ui116';
+import { notice } from './ospe.js?v=ui119';
+import { t } from './i18n.js?v=ui119';
+import * as nm from './namemode.js?v=ui119';
+import * as ext from './ext.js?v=ui119';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -27,7 +27,7 @@ const FBAD = /\((sup|inf|frontal|trabecular bone)\)|enthesis|perichondrial|nucle
 const FKNEE = /^((medial|lateral) condyle|intercondylar fossa|patellar surface|articular cartilage of distal epiphysis) of (left |right )?femur/i;   // the lower end of the female femur is modelled in pieces
 function boneName(n) { let b = bare(n); if (C.sex() !== 'female') return b; if (FKNEE.test(b)) return 'femur'; if (FBAD.test(b)) return ''; b = b.replace(/^(ilium|ischium|pubis) \(compact bone\)$/, 'hip bone ($1)').replace(/^(cervical|thoracic|lumbar) vertebra c?(\d+)$/, (m, a, k) => `${ORD[k]} ${a} vertebra`).replace(/ \(c[12]\)$/, ''); if (/^intervertebral dis[ck] between the extra/.test(b)) b = 'intervertebral disc of fifth lumbar vertebra (extra)'; if (/^extra lumbar-type vertebra/.test(b)) b = 'fifth lumbar vertebra (extra)'; return b === 'sternum' ? 'body of sternum and xiphoid process' : b; }
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const rich = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^\s*][^*]*)\*/g, '<i>$1</i>');
 
 export function init(ctx) {
   C = ctx;
@@ -43,7 +43,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui116`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui119`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */

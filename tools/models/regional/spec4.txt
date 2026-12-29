@@ -1,0 +1,348 @@
+!axilla|Axilla|Right axilla of the male model, seen from the front. Pectoralis major and minor form its front wall and are hidden at the start: switch them on in the list.|front,front:-40:0,below,side|@axa|95
+scap|^right scapula$|#e6dcc6|Scapula|With subscapularis on it, it forms the posterior wall of the axilla.
+hum|^right humerus$|#efe6d2|Humerus|Its intertubercular sulcus is the narrow lateral wall.
+clav|^right clavicle$|#d9cba8|Clavicle|Front border of the apex. The apex lies between the clavicle, the first rib and the scapula, and leads to the neck.
+rib|^right (first|second|third|fourth|fifth) rib$|#d8ccb0|Ribs 1 to 5|With serratus anterior they form the medial wall.
+sa|right serratus anterior|#b8584a|Serratus anterior|Medial wall. The long thoracic nerve runs down on its surface; a cut nerve gives a winged scapula.
+ssc|^right subscapularis|#d98a78|Subscapularis|Upper part of the posterior wall.
+tma|^right teres major|#a94d42|Teres major|The axillary artery ends at its lower border and becomes the brachial artery.
+lat|^right latissimus dorsi|#c2604f|Latissimus dorsi|With teres major it forms the posterior fold of the axilla.
+pma|pectoralis major|#e07a66|Pectoralis major|Front wall and anterior fold of the axilla.|off
+pmi|^right pectoralis minor|#f0a08a|Pectoralis minor|Crosses the artery and divides it into three parts.|off
+axa|^right axillary artery$|#d2403a|Axillary artery|From the lateral border of the first rib to the lower border of teres major. The cords of the plexus are named after their position around its second part.
+axb|^right (lateral thoracic|subscapular|thoracodorsal|circumflex scapular|anterior circumflex humeral|posterior circumflex humeral|superior thoracic) artery$|#e8716a|Branches of the axillary artery|One branch from the first part, two from the second and three from the third.
+axv|^right axillary vein$|#4a6fc4|Axillary vein|Lies medial to the artery and overlaps it when the arm is raised.
+cords|(lateral|medial|posterior) cord of right brachial plexus|#f0d04a|Cords of the brachial plexus|Lateral, medial and posterior to the second part of the artery.
+nerv|^right (median|ulnar|musculocutaneous|radial|axillary) nerve$|#e0b52e|Terminal branches of the plexus|Musculocutaneous, median, ulnar, radial and axillary nerves. The axillary nerve leaves through the quadrangular space.
+ltn|^right long thoracic nerve$|#a8e05a|Long thoracic nerve|From C5 to C7, for serratus anterior. It can be hurt when axillary nodes are removed.
+tdn|^right thoracodorsal nerve$|#5ad0a0|Thoracodorsal nerve|Runs with its artery to latissimus dorsi.
+nod|right (anterior|central|apical|lateral|posterior) axillary nodes|#7bd0c0|Axillary lymph nodes|Five groups. The anterior group receives most of the lymph of the breast; the apical group receives from all the others.
+!cubital|Cubital fossa|Right cubital fossa of the male model. From lateral to medial it holds the tendon of biceps, the brachial artery and the median nerve.|front,front:-35:0,side,med|el|62
+hum|^right humerus$|#efe6d2|Humerus|The base of the fossa is a line between its two epicondyles.
+rad|^right radius$|#d9c79a|Radius|The biceps tendon ends on its tuberosity.
+uln|^right ulna$|#e2d0a8|Ulna|Brachialis ends on its tuberosity and coronoid process.
+bic|(long|short) head of right biceps brachii|#c9573f|Biceps brachii|Its tendon is the lateral of the three main contents. The aponeurosis protects the artery and the median nerve under the vein.
+bra|^right brachialis|#d9705f|Brachialis|Forms the floor of the fossa with supinator.
+brd|^right brachioradialis|#b8584a|Brachioradialis|Lateral border. The radial nerve lies between it and brachialis.
+pt|head of right pronator teres|#e08a78|Pronator teres|Medial border. The median nerve leaves the fossa between its two heads.
+sup|^right supinator|#8f4338|Supinator|Floor of the fossa. The deep branch of the radial nerve passes through it.
+ba|^right brachial artery$|#d2403a|Brachial artery|Lies medial to the tendon, where it is heard with the stethoscope when blood pressure is taken. It divides at the neck of the radius.
+ra|^right (radial|ulnar) artery$|#e8716a|Radial and ulnar arteries|The two end branches. The ulnar artery is the larger.
+rec|^right (radial recurrent|anterior ulnar recurrent|posterior ulnar recurrent|superior ulnar collateral|inferior ulnar collateral|radial collateral|middle collateral) artery$|#f2a08e|Arteries round the elbow|They join branches from above and below the joint, so blood can pass when the brachial artery is blocked.
+cub|^right median cubital vein$|#6f9cf5|Median cubital vein|Joins the cephalic to the basilic vein over the fossa. It is the usual site for taking blood.
+veins|^right (cephalic|basilic) vein$|#4a6fc4|Cephalic and basilic veins|The cephalic vein is lateral and the basilic vein medial. Both lie in the superficial fascia.
+med|^right median nerve$|#ecc94b|Median nerve|The most medial of the main contents. It can be hurt in a supracondylar fracture.
+rn|^right radial nerve$|deep branch of right radial nerve|superficial branch of right radial nerve|#d8e05a|Radial nerve|Divides in front of the lateral epicondyle into a superficial and a deep branch.
+un|^right ulnar nerve$|#a8d04a|Ulnar nerve|Not in the fossa: it passes behind the medial epicondyle.
+nod|right cubital nodes|#7bd0c0|Cubital lymph nodes|Lie by the basilic vein above the medial epicondyle and swell with infections of the ulnar side of the hand.
+!finger|Middle finger: tendons and pulleys|Right middle finger of the male model. The pulleys hold the flexor tendons against the bones; without them the tendons would stand away like the string of a bow.|side,front,back,med|@px|75
+mc|^right third metacarpal bone$|#e6dcc6|Third metacarpal bone|Its head is the knuckle.
+px|^proximal phalanx of right middle finger$|#efe6d2|Proximal phalanx|The A2 pulley is fixed to its middle.
+mp|^middle phalanx of right middle finger$|#e2d0a8|Middle phalanx|The superficial tendon ends on its sides. The A4 pulley is fixed to its middle.
+dp|^distal phalanx of right middle finger$|#d9c79a|Distal phalanx|The deep tendon ends on the front of its base and the extensor tendon on the back of it.
+fds|flexor digitorum superficialis|#c9573f|Flexor digitorum superficialis|Splits over the proximal phalanx, lets the deep tendon pass and ends on the middle phalanx. It bends the proximal interphalangeal joint.
+fdp|^right flexor digitorum profundus|#e08a78|Flexor digitorum profundus|The only muscle that bends the distal joint. If it is torn off, the finger tip cannot be bent (jersey finger).
+exp|extensor expansion of right middle finger|#6fb0d8|Extensor expansion|Hood over the back of the finger. Lumbricals and interossei pull on it, bend the knuckle and straighten the other joints.
+ed|^right extensor digitorum$|^right extensor digitorum |#4f8fc0|Extensor digitorum|Its central slip goes to the middle phalanx. If the slip is torn, a boutonnière deformity follows.
+a1|a1 annular pulley of right middle finger|#f2d58a|A1 pulley|Over the metacarpophalangeal joint. A thick tendon catches here in trigger finger.
+a24|a[24] annular pulley of right middle finger|#f0b040|A2 and A4 pulleys|Over the shafts of the bones. They matter most and are kept or repaired in surgery.
+a35|a[35] annular pulley of right middle finger|#f7e3b0|A3 and A5 pulleys|Small pulleys over the two interphalangeal joints.
+cr|c[123] cruciform pulley of right middle finger|#d8c06a|Cruciform pulleys|Thin crossed fibres that fold when the finger is bent.
+lum|lumbricals of right hand|#b8584a|Lumbricals|Arise from the deep tendons and end in the radial side of the expansion.|off
+!femtri|Femoral triangle|Right femoral triangle of the male model. From lateral to medial: nerve, artery, vein, and then the lymph vessels in the femoral canal. Sartorius is hidden at the start.|front,front:-40:0,med,side|ft|135
+hip|^right hip bone$|#e6dcc6|Hip bone|The inguinal ligament runs from the anterior superior iliac spine to the pubic tubercle.
+fem|^right femur$|#efe6d2|Femur|Its head lies behind the artery, so the artery can be pressed against it to stop bleeding.
+il|^right inguinal ligament$|#8fc4dc|Inguinal ligament|Base of the triangle. The femoral pulse is felt below its middle.
+sar|^right sartorius|#e08a78|Sartorius|Lateral border. Lower down it covers the adductor canal.|off
+adl|^right adductor longus|#c2604f|Adductor longus|Its medial edge is the medial border of the triangle.
+ili|^right (iliacus|psoas major)|#b8584a|Iliopsoas|Lateral part of the floor. The femoral nerve lies on it.
+pec|^right pectineus|#d9705f|Pectineus|Medial part of the floor, behind the femoral vein.
+rf|^right rectus femoris|^right vastus (medialis|lateralis|intermedius)|#a94d42|Quadriceps femoris|Bends the thigh through rectus femoris and straightens the knee. It is supplied by the femoral nerve.
+gra|^right gracilis|^right adductor (brevis|magnus)|#8f4338|Gracilis, adductor brevis and adductor magnus|Medial muscles of the thigh, supplied mainly by the obturator nerve.
+eia|^right external iliac artery$|#f0685c|External iliac artery|Becomes the femoral artery behind the inguinal ligament.
+fa|^right femoral artery$|#d2403a|Femoral artery|Enters at the middle of the base and leaves at the apex for the adductor canal. It is used for catheters to the heart.
+pfa|^right deep femoral artery$|right (medial|lateral) circumflex femoral artery$|#e8716a|Deep femoral artery and circumflex arteries|Main supply of the thigh. The medial circumflex artery feeds the head of the femur.
+fv|^right femoral vein$|^right external iliac vein$|#4a6fc4|Femoral vein|Medial to the artery under the ligament. It is found one finger medial to the pulse.
+gsv|^right great saphenous vein$|#6f9cf5|Great saphenous vein|Passes through the saphenous opening and ends in the femoral vein.
+fn|^right femoral nerve$|anterior cutaneous branches of right femoral nerve|#ecc94b|Femoral nerve|Lies lateral to the artery, outside the femoral sheath.
+sap|^right saphenous nerve$|#a8e05a|Saphenous nerve|Longest branch of the femoral nerve. It follows the artery into the adductor canal and gives feeling to the medial side of the leg.
+lfc|^right lateral femoral cutaneous nerve$|#d8e05a|Lateral femoral cutaneous nerve|Passes near the anterior superior iliac spine. Pressure on it gives burning of the lateral thigh (meralgia paraesthetica).
+nod|right (superomedial superficial|superolateral superficial|inferior superficial) inguinal nodes|right (proximal|intermediate) deep inguinal node|#7bd0c0|Inguinal lymph nodes|Receive lymph from the lower limb, the external genitalia, the lower anal canal and the skin below the navel.
+!poplit|Popliteal fossa|Right popliteal fossa of the male model, seen from behind. From the skin inwards: tibial nerve, popliteal vein, popliteal artery.|back,back:215:0,side,med|kn|88
+fem|^right femur$|#efe6d2|Femur|Its popliteal surface is the upper part of the floor. In a supracondylar fracture the lower piece can cut the artery.
+tib|^right tibia$|#e6dcc6|Tibia|Below the plateau the artery passes in front of soleus.
+fib|^right fibula$|#d9cba8|Fibula|The common fibular nerve winds round its neck.
+pl|^right popliteus|#d98a78|Popliteus|Lower part of the floor. It unlocks the straight knee by turning the femur laterally on the fixed tibia.
+bf|head of right biceps femoris|#b8584a|Biceps femoris|Upper lateral border. The common fibular nerve follows its edge.
+sm|^right semimembranosus|#c9573f|Semimembranosus|Upper medial border with semitendinosus. A bursa beside it can swell to a Baker cyst.
+st|^right semitendinosus|#e08a78|Semitendinosus|Its round tendon lies on semimembranosus.
+gc|head of right gastrocnemius|#a94d42|Gastrocnemius|Its two heads form the lower borders.
+sol|^right soleus|#8f4338|Soleus|The vessels and the tibial nerve pass under its tendinous arch.
+pan|^right plantaris|#f0a08a|Plantaris|Small belly with a long thin tendon that is used for grafts.
+pa|^right popliteal artery$|#d2403a|Popliteal artery|The deepest structure, close to the joint. Its pulse is felt with the knee bent.
+gen|right .*genicular artery$|#e8716a|Genicular arteries|Five branches that form a network round the knee.
+at|^right (anterior tibial|posterior tibial|fibular) artery$|#f2a08e|Arteries of the leg|The popliteal artery ends as the anterior and posterior tibial arteries. The fibular artery is a branch of the posterior one.
+pv|^right popliteal vein$|#4a6fc4|Popliteal vein|Lies between the artery and the nerve.
+ssv|^right small saphenous vein$|#6f9cf5|Small saphenous vein|Climbs behind the lateral malleolus and up the calf, and ends in the popliteal vein.
+tn|^right (sciatic|tibial) nerve$|#ecc94b|Sciatic and tibial nerves|The sciatic nerve divides at the top of the fossa. The tibial nerve runs down its middle.
+cfn|^right common fibular nerve$|#a8e05a|Common fibular nerve|Easily hurt at the neck of the fibula; the result is foot drop.
+nod|right (deep|superficial) popliteal nodes|#7bd0c0|Popliteal lymph nodes|Receive lymph from the lateral side of the foot and from the knee.
+!gluteal|Gluteal region|Right gluteal region of the male model from behind. Gluteus maximus and medius are hidden at the start; piriformis is the key to everything below them.|back,back:215:0,side|@pir|105
+hip|^right hip bone$|#e6dcc6|Hip bone|Injections are given in its upper lateral part, away from the sciatic nerve.
+sac|^sacrum and coccyx$|#d9cba8|Sacrum and coccyx|Piriformis arises from the front of the sacrum.
+fem|^right femur$|#efe6d2|Femur|Most short muscles of the region end on or near the greater trochanter.
+gmx|^right gluteus maximus|#e07a66|Gluteus maximus|Strong extensor of the thigh, used to stand up and climb. Inferior gluteal nerve.|off
+gmd|^right gluteus medius|#c9573f|Gluteus medius|Holds the pelvis level while the other foot is off the ground. If it is weak, the pelvis drops to the other side (Trendelenburg sign).|off
+gmi|^right gluteus minimus|#d98a78|Gluteus minimus|Lies under gluteus medius and works with it. Superior gluteal nerve.
+pir|^right piriformis|#f0a040|Piriformis|Leaves through the greater sciatic foramen. The superior vessels and nerve come out above it and all the others below it.
+gem|^right gemellus (superior|inferior)|#a94d42|Gemelli|Two small muscles above and below the tendon of obturator internus.
+oi|^right obturator internus|#b8584a|Obturator internus|Turns round the lesser sciatic notch and rotates the thigh laterally.
+qf|^right quadratus femoris|#8f4338|Quadratus femoris|Square muscle between the ischial tuberosity and the femur.
+stl|sacrotuberous ligament|#8fc4dc|Sacrotuberous ligament|With the sacrospinous ligament it turns the two notches into foramina.
+ssl|sacrospinous ligament|#57c7a5|Sacrospinous ligament|From the ischial spine to the sacrum. The pudendal nerve crosses behind its lateral end.
+sn|^right sciatic nerve$|#ecc94b|Sciatic nerve|Thickest nerve of the body, L4 to S3. It comes out below piriformis and runs midway between the tuberosity and the trochanter.
+sgn|^right superior gluteal nerve$|#a8e05a|Superior gluteal nerve|For gluteus medius and minimus and for tensor fasciae latae.
+ign|^right inferior gluteal nerve$|#d8e05a|Inferior gluteal nerve|For gluteus maximus.
+pfc|^right posterior femoral cutaneous nerve$|#e0b52e|Posterior femoral cutaneous nerve|Feeling of the back of the thigh.
+pud|^right pudendal nerve$|#f7e3b0|Pudendal nerve|Leaves the pelvis, crosses the ischial spine and enters the perineum. It is blocked at the spine in labour.
+ga|^right (superior|inferior) gluteal artery$|#d2403a|Gluteal arteries|Branches of the internal iliac artery, above and below piriformis.
+gv|^right (superior|inferior) gluteal vein$|#4a6fc4|Gluteal veins|Drain to the internal iliac vein.
+!sole|Sole of the foot|Sole of the right foot of the male model, seen from below. The plantar aponeurosis is hidden at the start. Switch off one layer after the other to go deeper.|below:0:-85,below:60:-60,med,side|an|0
+bon|^right (calcaneus|talus|cuboid bone)|cuneiform bone|navicular bone of right|metatarsal bone|phalanx of right (big|second|third|fourth|little) toe|#e6dcc6|Bones of the foot|Three arches carry the weight: medial, lateral and transverse.
+ses|sesamoid bone of right foot|#f7f0dc|Sesamoid bones|Two bones under the head of the first metatarsal. The tendon of flexor hallucis longus runs between them.
+apo|^right plantar aponeurosis$|#d8e2ea|Plantar aponeurosis|Strong band from the calcaneus to the toes. It tightens when the toes are bent back; pain at its heel end is plantar fasciitis.|off
+abh|^right abductor hallucis|#c9573f|Abductor hallucis|Layer 1. The plantar vessels and nerves enter the sole under it.
+fdb|^right flexor digitorum brevis|#e08a78|Flexor digitorum brevis|Layer 1. Its tendons split like those of the superficial flexor of the fingers.
+adm|abductor digiti minimi of right foot|#d9705f|Abductor digiti minimi|Layer 1, along the lateral border.
+fdl|^right flexor digitorum longus|#6fb0d8|Tendons of flexor digitorum longus|Layer 2. They cross the tendon of flexor hallucis longus.
+fhl|^right flexor hallucis longus|#4f8fc0|Tendon of flexor hallucis longus|Layer 2. It supports the medial arch and pushes off the big toe.
+qp|^right quadratus plantae|#b8584a|Quadratus plantae|Layer 2. It straightens the oblique pull of flexor digitorum longus.
+lum|lumbrical of right foot|#f0a08a|Lumbricals|Layer 2. The first is supplied by the medial plantar nerve and the others by the lateral one.
+fhb|head of right flexor hallucis brevis|#a94d42|Flexor hallucis brevis|Layer 3. The two sesamoid bones lie in its tendons.
+adh|head of right adductor hallucis|#8f4338|Adductor hallucis|Layer 3. Its oblique and transverse heads support the transverse arch.
+fdm|flexor digiti minimi brevis of right foot|#c2604f|Flexor digiti minimi brevis|Layer 3.
+int|(plantar|dorsal) interosse.* of right foot|#7a3a30|Interossei|Layer 4. Plantar ones bring the toes together and dorsal ones spread them, with the second toe as the axis.
+fl|^right fibularis longus|^right tibialis posterior|#57c7a5|Tendons of fibularis longus and tibialis posterior|Layer 4. They cross the sole from opposite sides and hold the transverse arch.
+lpl|^right long plantar ligament$|#8fc4dc|Long plantar ligament|From the calcaneus to the metatarsals. It supports the lateral arch.
+spr|^right plantar calcaneonavicular ligament$|#b58fd6|Plantar calcaneonavicular ligament|The spring ligament. It carries the head of the talus; if it gives way the arch falls.
+mpn|^right medial plantar nerve$|digital branches of right medial plantar nerve|#ecc94b|Medial plantar nerve|Like the median nerve in the hand: skin of the medial three and a half toes.
+lpn|^right lateral plantar nerve$|digital branches of right lateral plantar nerve|#a8e05a|Lateral plantar nerve|Like the ulnar nerve in the hand: most small muscles of the sole.
+art|^right (medial plantar|lateral plantar) artery$|^right plantar arch$|^right superficial medial plantar artery$|#d2403a|Plantar arteries and plantar arch|The arch comes mainly from the lateral plantar artery and joins the dorsalis pedis artery.
+!inguinal|Inguinal canal|Right inguinal canal of the male model. The external oblique is hidden at the start, so that the cord can be seen on its way from the deep ring to the scrotum.|front,front:-40:0,med,above:0:55|ig|112
+hip|^(right|left) hip bone$|#e6dcc6|Hip bones|The pubic tubercle is the landmark: an inguinal hernia comes out above and medial to it, a femoral hernia below and lateral to it.
+il|^right inguinal ligament$|#8fc4dc|Inguinal ligament|Lower edge of the external oblique aponeurosis and floor of the canal.
+eo|^right external oblique|#e07a66|External oblique|Its aponeurosis is the front wall. The superficial ring is a gap in it.|off
+io|^right internal oblique|#c9573f|Internal oblique|Front wall in the lateral part, and roof. It gives the cremaster muscle to the cord.|o45
+ta|^right transversus abdominis|#b8584a|Transversus abdominis|Forms the roof with the internal oblique. Together they end as the conjoint tendon.|o45
+ra|^right rectus abdominis|#a94d42|Rectus abdominis|Its lateral edge is the medial border of the inguinal triangle.
+tf|^transversalis fascia$|#b58fd6|Transversalis fascia|Back wall of the canal. The deep ring is an opening in it.|o30
+dd|^right ductus deferens$|#f0e0a0|Ductus deferens|Enters at the deep ring and runs to the back of the bladder. It feels like a hard cord.
+tes|^right testis$|^(head|body|tail) of right epididymis$|#e6b8a0|Testis and epididymis|The testis came down through the canal before birth and took its vessels with it.
+pam|right pampiniform venous plexus|^right testicular vein$|#4a6fc4|Pampiniform plexus and testicular vein|Cools the blood of the artery. Wide veins here are a varicocele.
+tar|^right testicular artery$|#d2403a|Testicular artery|From the abdominal aorta.
+iea|^right inferior epigastric artery$|#f0685c|Inferior epigastric artery|The key vessel: an indirect hernia begins lateral to it and a direct hernia medial to it.
+iev|^right external iliac (artery|vein)$|#8a6fc4|External iliac vessels|Pass under the inguinal ligament to the thigh.
+iin|^right ilio-inguinal nerve$|#ecc94b|Ilio-inguinal nerve|Runs in the canal beside the cord to the skin of the scrotum and the medial thigh.
+gfn|genital branch of right genitofemoral nerve|#a8e05a|Genital branch of the genitofemoral nerve|Enters at the deep ring and supplies cremaster.
+!mpelvis|Male pelvic organs|Pelvic organs of the male model. The right hip bone is hidden at the start, so the organs are seen from the side.|side,front,back,side:-60:25|@pro|92
+hipr|^right hip bone$|#e6dcc6|Right hip bone|Its inner side carries obturator internus.|off
+hipl|^left hip bone$|#e6dcc6|Left hip bone|The pubic symphysis lies in front of the bladder.
+sac|^sacrum and coccyx$|#d9cba8|Sacrum and coccyx|The rectum follows its curve.
+bl|^urinary bladder$|#e8c98a|Urinary bladder|Lies behind the pubis when empty and rises above it when full.
+ur|^(right|left) ureter$|#f2e08a|Ureters|Pass under the ductus deferens and open at the upper corners of the trigone.
+uth|^urethra$|#fff0b0|Urethra|Prostatic, membranous and spongy parts. The membranous part is the least able to widen.
+pro|^prostate$|#c98a5a|Prostate|Below the bladder, round the first part of the urethra. Cancer usually starts in the peripheral zone at its back, which can be felt through the rectum.
+sv|seminal vesicle|#e0a84f|Seminal vesicles|Give most of the volume of the semen. They lie behind the bladder, above the prostate.
+dd|ductus deferens$|#f7e8c0|Ductus deferens and ampullae|The ampulla joins the duct of the seminal vesicle to form the ejaculatory duct.
+bg|bulbo-urethral gland|#7bd0a0|Bulbo-urethral glands|Lie beside the membranous urethra. Their clear fluid comes first and washes the urethra.
+rec|^rectum$|^descending and sigmoid colon$|#c9807a|Rectum and sigmoid colon|The rectum begins at S3 and lies behind the prostate and the bladder.
+eas|external anal sphincter|#a94d42|External anal sphincter|Voluntary muscle, supplied by the pudendal nerve.
+cc|corpora cavernosa of penis|#b86a6a|Corpora cavernosa|Two bodies that fill with blood in erection. Their crura are fixed to the ischiopubic rami.
+cs|corpus spongiosum of penis|glans penis|#d99a9a|Corpus spongiosum and glans|Surrounds the spongy urethra and ends as the glans.
+la|(pubococcygeus|puborectalis|iliococcygeus)|#c2604f|Levator ani|Floor of the pelvis. Puborectalis pulls the rectum forwards and keeps the angle that holds stool.|o55
+iia|internal iliac artery$|internal pudendal artery$|obturator artery$|#d2403a|Internal iliac artery and branches|Supplies the pelvic organs, the gluteal region and the perineum.
+nv|pelvic splanchnic nerves|inferior hypogastric|#ecc94b|Pelvic splanchnic nerves and pelvic plexus|Parasympathetic fibres from S2 to S4 for the bladder and for erection. They lie beside the prostate and are spared in surgery when possible.
+!pelfloor|Pelvic floor|Muscles of the pelvic floor of the male model, seen from below and from above. They close the outlet of the pelvis like a hammock.|below:0:-80,above:0:80,back:180:-20,front|@la1|100
+hip|^(right|left) hip bone$|#e6dcc6|Hip bones|The tendinous arch of levator ani runs over obturator internus from the pubis to the ischial spine.
+sac|^sacrum and coccyx$|#d9cba8|Sacrum and coccyx|Coccygeus and the raphe of levator ani end on the coccyx.
+la1|puborectalis|#f0a040|Puborectalis|Sling round the back of the anorectal junction. It relaxes in defaecation, and the angle opens.
+la2|pubococcygeus|#e07a66|Pubococcygeus|Middle part of levator ani, from the pubis to the coccyx. It is the part most often torn in childbirth.
+la3|iliococcygeus|#c9573f|Iliococcygeus|Thin lateral part of levator ani, from the tendinous arch.
+coc|coccygeus$|#a94d42|Coccygeus|Lies on the sacrospinous ligament and completes the floor behind.
+pir|piriformis$|#b8584a|Piriformis|Back wall of the pelvis. It leaves through the greater sciatic foramen.
+oi|obturator internus$|#d98a78|Obturator internus|Side wall of the pelvis and of the ischio-anal fossa.
+eas|external anal sphincter|#8f4338|External anal sphincter|Joins puborectalis at the top. Inferior rectal branch of the pudendal nerve.
+rec|^rectum$|#c9807a|Rectum|Passes through the floor and becomes the anal canal.
+pro|^prostate$|#c98a5a|Prostate|Rests on the front part of levator ani.
+uth|^urethra$|#fff0b0|Urethra|Passes through the gap in front, the urogenital hiatus.
+bul|corpora cavernosa of penis|corpus spongiosum of penis|#d99a9a|Roots of the penis|Lie below the floor, in the superficial perineal pouch.
+stl|sacrotuberous ligament|#8fc4dc|Sacrotuberous ligaments|Back borders of the perineum.
+ssl|sacrospinous ligament|#57c7a5|Sacrospinous ligaments|Lie behind coccygeus.
+arc|tendinous arch of (left|right) levator|#e2f0f8|Tendinous arch of levator ani|Thickened fascia of obturator internus from which iliococcygeus arises.
+pud|pudendal nerve$|#ecc94b|Pudendal nerves|S2 to S4. Supply the perineum, the external sphincters and part of the pelvic floor.
+!coeliac|Stomach, spleen and coeliac trunk|Stomach and the three branches of the coeliac trunk in the male model. The liver is hidden at the start.|front,back,side,front:0:45|@sto|112
+sto|^stomach$|#e0a08a|Stomach|Fundus, body and pyloric part. The lesser curvature faces right and upwards.
+oes|^esophagus$|#c9807a|Oesophagus|Passes the diaphragm at T10 and joins the stomach at the cardia.
+duo|^duodenum$|#d9b06a|Duodenum|Its first part is the usual place of a duodenal ulcer. An ulcer of the back wall can open the gastroduodenal artery.
+pan|^pancreas$|#f2d58a|Pancreas|Lies behind the stomach, across L1 and L2.
+spl|^spleen$|#8a4a78|Spleen|Against ribs 9 to 11 on the left. It is not felt when it is normal.
+liv|^liver$|#9a5a44|Liver|Its left lobe covers a part of the stomach.|off
+ao|^abdominal aorta$|#f0685c|Abdominal aorta|Gives the coeliac trunk at T12, just below the diaphragm.
+ct|^celiac trunk$|#d2403a|Coeliac trunk|Short artery of the foregut. It divides into the left gastric, splenic and common hepatic arteries.
+lga|^(left|right) gastric artery$|#f0a040|Gastric arteries|Meet along the lesser curvature. The left one comes from the coeliac trunk and the right one from the hepatic artery.
+spa|^splenic artery$|#e8716a|Splenic artery|Winds along the upper border of the pancreas. It gives the short gastric and the left gastro-omental arteries.
+cha|^common hepatic artery$|^hepatic artery proper$|hepatic artery$|#d85a9a|Common and proper hepatic arteries|Go to the liver in the free edge of the lesser omentum, with the bile duct and the portal vein.
+gda|gastroduodenal artery|^(anterior|posterior) superior pancreaticoduodenal artery$|#b03060|Gastroduodenal artery|Runs down behind the first part of the duodenum.
+gea|gastro-epiploic artery|#f2a08e|Gastro-omental arteries|Meet along the greater curvature. The right one comes from the gastroduodenal and the left one from the splenic artery.
+pv|^hepatic portal vein$|^splenic vein$|#4a6fc4|Portal and splenic veins|The portal vein is formed behind the neck of the pancreas by the splenic and superior mesenteric veins.
+gv|^(left|right) (gastric|gastroepiploic) vein$|#6f9cf5|Gastric veins|Drain to the portal system. The left gastric vein meets oesophageal veins; in portal hypertension these become varices.
+vag|vagus nerve|#ecc94b|Vagus nerves|The left one comes to the front of the stomach and the right one to its back. They increase acid and movement.
+!colon|Large intestine and its arteries|Large intestine of the male model with the two mesenteric arteries. The small intestine is hidden at the start.|front,back,side,side2|@all|0
+asc|^ascending colon$|#d9a07a|Caecum and ascending colon|Fixed to the back wall on the right.
+tra|^transverse colon$|#e6b48a|Transverse colon|Hangs on its mesocolon and is the most mobile part.
+des|^descending and sigmoid colon$|#c98a68|Descending and sigmoid colon|The sigmoid colon has a mesentery and can twist (volvulus). It is the commonest site of diverticula.
+rec|^rectum$|#b8766a|Rectum|The taeniae spread and join at its beginning.
+app|^vermiform appendix$|#e0503a|Appendix|Arises where the three taeniae meet. Its base is under McBurney's point.
+ile|^terminal ileum$|ileocecal junction|#f0cba0|Terminal ileum and ileocaecal junction|Common place of Crohn disease. Vitamin B12 and bile salts are absorbed here.
+smi|(jejunum|proximal part of ileum|middle part of ileum)$|#f2dcc0|Jejunum and ileum|About 6 metres long and hung on the mesentery.|off
+tae|taenia (libera|mesocolica|omentalis)|#f7f0dc|Taeniae coli|Three bands of the longitudinal muscle. They are shorter than the bowel and gather it into haustra.
+ao|^abdominal aorta$|#f0685c|Abdominal aorta|Gives the superior mesenteric artery at L1 and the inferior one at L3.
+sma|superior mesenteric artery$|#d2403a|Superior mesenteric artery|Artery of the midgut, from the duodenum to two thirds along the transverse colon.
+smb|^(ileocolic|middle colic) artery$|^right colic artery$|#f0a040|Ileocolic, right colic and middle colic arteries|Go to the caecum, the ascending and the transverse colon.
+ap|^appendicular artery$|#f7d04a|Appendicular artery|An end artery in the meso-appendix. If it is blocked in appendicitis, the appendix dies.
+ima|^inferior mesenteric artery$|#b03060|Inferior mesenteric artery|Artery of the hindgut.
+imb|^left colic artery$|^sigmoid artery$|^superior rectal artery$|branch of left colic artery$|#e8716a|Left colic, sigmoid and superior rectal arteries|The superior rectal artery is the end of the inferior mesenteric artery.
+mar|^marginal artery of colon$|#d85a9a|Marginal artery|Joins the two mesenteric arteries along the colon. It is weakest at the left flexure, where ischaemia is common.
+mv|^(superior|inferior) mesenteric vein$|^hepatic portal vein$|^splenic vein$|#4a6fc4|Mesenteric and portal veins|The inferior vein usually ends in the splenic vein, the superior one forms the portal vein.
+!biliary|Biliary tree and gallbladder|Bile ducts of the male model. The liver is drawn nearly transparent.|front,back,side,below:0:-40|@gb|72
+liv|^liver$|#9a5a44|Liver|Makes about 600 to 1000 ml of bile a day.|o18
+gb|^gallbladder$|#6fb06a|Gallbladder|Stores and thickens bile. Its fundus meets the wall at the tip of the 9th costal cartilage.
+cd|^cystic duct$|#a8d04a|Cystic duct|Joins the common hepatic duct. A stone stuck in it causes cholecystitis.
+chd|^common hepatic duct and bile duct$|#c8e06a|Common hepatic duct and bile duct|The bile duct runs behind the duodenum and through the head of the pancreas. A stone or a tumour here causes jaundice.
+hd|^(right|left) hepatic duct$|#e0f08a|Right and left hepatic ducts|Leave the liver at the porta hepatis and join just below it.
+seg|hepatic biliary tree$|duct of caudate lobe|#f2f7c0|Segmental ducts|Follow the branches of the portal vein into the segments.
+pd|^pancreatic duct$|^pancreatic duct tree$|#f0b040|Pancreatic duct|Usually joins the bile duct at the major duodenal papilla.
+duo|^duodenum$|#d9b06a|Duodenum|Bile enters the second part, about 8 to 10 cm from the pylorus.
+pan|^pancreas$|#f2d58a|Pancreas|Its head surrounds the end of the bile duct.
+pv|^hepatic portal vein$|trunk of (right|left) portal vein$|^(right|left) portal vein$|#4a6fc4|Portal vein|Lies behind the bile duct and the hepatic artery.
+ha|^common hepatic artery$|^hepatic artery proper$|trunk of (right|left) hepatic artery$|#d2403a|Hepatic arteries|The proper hepatic artery lies to the left of the bile duct. The right branch gives the cystic artery in the cystohepatic triangle.
+gda|gastroduodenal artery|#e8716a|Gastroduodenal artery|Lies near the bile duct behind the duodenum.
+ivc|^inferior vena cava$|#5a49c9|Inferior vena cava|Lies behind the portal vein, separated from it by the omental foramen.
+cn|^cystic node$|#7bd0c0|Cystic lymph node|Lies at the neck of the gallbladder and guides the surgeon to the cystic artery.
+!retrop|Kidneys and posterior abdominal wall|Retroperitoneal organs of the male model. The muscles behind the kidneys form the bed on which they lie.|front,back,side,side2|@kid|150
+kid|kidney$|#a8564a|Kidneys|From T12 to L3. The right one lies a little lower, under the liver.
+ure|ureter$|#f2e08a|Ureters|Run down on psoas major. Stones stop at three narrow places: the junction with the renal pelvis, the brim of the pelvis and the wall of the bladder.
+sup|suprarenal gland|#f0a040|Suprarenal glands|Cap the kidneys, with their own fascia. The right one touches the inferior vena cava.
+ao|^abdominal aorta$|#d2403a|Abdominal aorta|From T12 to L4, where it divides. Most aneurysms lie below the renal arteries.
+cia|common iliac artery$|#e8716a|Common iliac arteries|Begin at L4.
+ra|renal artery$|#f0685c|Renal arteries|Leave at L1 to L2. The right one is longer and passes behind the inferior vena cava.
+ivc|^inferior vena cava$|common iliac vein$|#4a6fc4|Inferior vena cava and common iliac veins|Begins at L5 and passes the diaphragm at T8.
+rv|renal vein$|#6f9cf5|Renal veins|The left one is longer and crosses in front of the aorta, under the superior mesenteric artery.
+tv|testicular (artery|vein)$|#8a6fc4|Testicular vessels|Cross in front of the ureters. The left vein ends in the renal vein, so varicocele is commoner on the left.
+sma|^celiac trunk$|trunk of superior mesenteric artery$|^inferior mesenteric artery$|#f2a08e|Unpaired branches of the aorta|Coeliac trunk, superior and inferior mesenteric arteries, for the foregut, midgut and hindgut.
+pso|psoas major$|#b8584a|Psoas major|Strongest flexor of the thigh. Pus from a lumbar vertebra can follow it to the groin.
+ql|quadratus lumborum|#d98a78|Quadratus lumborum|Lies lateral to psoas and fixes the 12th rib.
+il|^(right|left) iliacus$|^(right|left) iliacus |#c9573f|Iliacus|Joins psoas and ends on the lesser trochanter.
+dia|^diaphragm$|#a94d42|Diaphragm|Its crura arise from the lumbar vertebrae on both sides of the aorta.|o35
+sp|lumbar vertebra$|twelfth (thoracic vertebra|rib)$|eleventh rib$|^right (eleventh|twelfth) rib$|#e6dcc6|Lumbar vertebrae and lower ribs|The 12th rib crosses the back of the kidney; the pleura comes down to it.
+ner|subcostal nerve|iliohypogastric nerve$|ilio-inguinal nerve$|genitofemoral nerve$|lateral femoral cutaneous nerve$|femoral nerve$|obturator nerve$|#ecc94b|Branches of the lumbar plexus|The genitofemoral nerve pierces psoas, the obturator nerve comes out at its medial and the others at its lateral edge.
+!diaph|Diaphragm and its openings|Diaphragm of the male model with the structures that pass through it. T8: vena cava; T10: oesophagus; T12: aorta.|front:0:25,above:0:80,below:0:-60,back|@dia|165
+dia|^diaphragm$|#c9573f|Diaphragm|Main muscle of breathing in. The phrenic nerve from C3 to C5 is its motor nerve.|o75
+ivc|^inferior vena cava$|#4a6fc4|Inferior vena cava|Passes the central tendon at T8, with branches of the right phrenic nerve. The opening is stretched when the muscle contracts.
+oes|^esophagus$|#e0a08a|Oesophagus|Passes the muscle at T10 with the vagal trunks. The stomach can slide up here (hiatal hernia).
+ao|^descending thoracic aorta$|^abdominal aorta$|^descending aorta$|#d2403a|Aorta|Passes behind the median arcuate ligament at T12, so it is not pressed when the muscle contracts.
+td|^thoracic duct$|cisterna chyli|#7bd0a0|Thoracic duct|Passes with the aorta and carries lymph from most of the body.
+az|^azygos vein$|^hemiazygos vein$|#6f9cf5|Azygos and hemiazygos veins|Enter the chest by the aortic opening or through the crura.
+phr|phrenic nerve$|#ecc94b|Phrenic nerves|If one is cut, its half of the diaphragm stands high and moves the wrong way.
+vag|vagus nerve|#a8e05a|Vagus nerves|Pass with the oesophagus as the anterior and posterior trunks.
+spl|splanchnic nerve$|#d8e05a|Greater splanchnic nerves|Pierce the crura and end in the coeliac ganglia.
+pa|(inferior|superior) phrenic arter|musculophrenic artery$|#e8716a|Phrenic and musculophrenic arteries|The inferior phrenic arteries are the first branches of the abdominal aorta.
+rib|^(right|left) (sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) rib$|^(right|left) (seventh|eighth|ninth|tenth) costal cartilage$|#e6dcc6|Ribs 6 to 12|The muscle arises from the lower six ribs and their cartilages.|o55
+ver|^(tenth|eleventh|twelfth) thoracic vertebra$|^(first|second|third) lumbar vertebra$|#d9cba8|Vertebrae T10 to L3|The right crus arises from L1 to L3 and the left one from L1 to L2.
+xi|^xiphoid process$|^body of sternum$|#efe6d2|Body of sternum and xiphoid process|Give the small sternal part of the muscle.
+!chestwall|Intercostal space|Part of the right chest wall of the male model. In the costal groove lie, from above down, vein, artery and nerve, so a needle goes in just above the upper border of a rib. The external layer is hidden at the start.|side,front:-35:0,back:215:0,med|@r5|82
+r5|^right fifth rib$|#efe6d2|Fifth rib|A typical rib: head with two facets, neck, tubercle, angle and shaft.
+rib|^right (third|fourth|sixth|seventh) rib$|#e6dcc6|Ribs 3, 4, 6 and 7|Ribs break most often in front of the angle.
+cc|^right (third|fourth|fifth|sixth|seventh) costal cartilage$|#b8d4e0|Costal cartilages|Hyaline cartilage that makes the chest elastic.
+st|^body of sternum$|#d9cba8|Sternum|The second cartilage meets it at the sternal angle.
+ver|^(third|fourth|fifth|sixth|seventh) thoracic vertebra$|#e2d0a8|Thoracic vertebrae|The head of a rib meets two bodies, its tubercle the transverse process.
+ei|external intercostal muscle|#e07a66|External intercostal muscles|Fibres run down and forwards. They lift the ribs in breathing in.|off
+ii|internal intercostal muscle|#b8584a|Internal intercostal muscles|Fibres run down and backwards. They lower the ribs in forced breathing out.|o55
+in|innermost intercostal muscle|#8f4338|Innermost intercostal muscles|The vessels and the nerve run between them and the internal layer.
+sa|^right serratus anterior|#d98a78|Serratus anterior|Covers the side of the chest.|off
+tt|^right transversus thoracis|#a94d42|Transversus thoracis|Lies behind the sternum and the internal thoracic artery.
+ia|posterior intercostal arter|#d2403a|Posterior intercostal arteries|From the aorta, except the first two. In coarctation they widen and notch the ribs.
+ita|^right internal thoracic artery$|#f0685c|Internal thoracic artery|Runs down beside the sternum and gives the anterior intercostal arteries. It is used for coronary bypass.
+iv|intercostal vein|^right internal thoracic vein$|#4a6fc4|Intercostal and internal thoracic veins|The posterior veins go to the azygos vein.
+inn|^right intercostal nerves$|#ecc94b|Intercostal nerves|Anterior rami of T1 to T11. T4 supplies the skin at the nipple and T10 the skin at the navel.
+sy|^right sympathetic trunk$|#a8e05a|Sympathetic trunk|Runs over the heads of the ribs.
+!mediast|Mediastinum|Great vessels, trachea and oesophagus of the male model. The heart is drawn as its outer walls.|front,back,side2,side|@arc|125
+hrt|^wall of (ventricle|left atrium|right atrium)$|#b8584a|Heart|Lies in the middle mediastinum, two thirds of it to the left of the midline.|o60
+asc|^ascending aorta$|#d2403a|Ascending aorta|Gives the two coronary arteries.
+arc|^arch of aorta$|#e8504a|Arch of the aorta|Begins and ends at the level of the sternal angle (T4/T5).
+br|^brachiocephalic trunk$|common carotid artery$|subclavian artery$|#f0a08e|Branches of the arch|Brachiocephalic trunk, left common carotid and left subclavian arteries.
+dao|^descending thoracic aorta$|^descending aorta$|#c03a34|Descending thoracic aorta|Runs down in the posterior mediastinum, first on the left, then in front of the spine.
+pt|^pulmonary trunk$|^(right|left) pulmonary artery$|#4f8fd0|Pulmonary trunk and arteries|Divides under the arch. A large embolus here blocks both lungs.
+la|^ligamentum arteriosum$|#f7f0dc|Ligamentum arteriosum|Remains of the ductus arteriosus. The left recurrent nerve turns round the arch beside it.
+svc|^superior vena cava$|#3a5ab0|Superior vena cava|Formed by the two brachiocephalic veins. A tumour that presses it makes the face and arms swell.
+bcv|brachiocephalic vein$|#5f84d8|Brachiocephalic veins|The left one is longer and crosses in front of the arteries of the arch.
+az|^azygos vein$|#6f9cf5|Azygos vein|Arches over the root of the right lung to the superior vena cava.
+tr|^trachea$|main bronchus$|#8fc4dc|Trachea and main bronchi|The trachea divides at T4/T5. The right bronchus is wider and steeper, so inhaled bodies go there.
+oes|^esophagus$|#e0a08a|Oesophagus|Behind the trachea and then behind the left atrium.
+vag|vagus nerve|#ecc94b|Vagus nerves|Pass behind the roots of the lungs.
+rln|recurrent laryngeal nerve$|#f0e88a|Recurrent laryngeal nerves|The left one turns under the arch of the aorta. A tumour there causes hoarseness.
+phr|phrenic nerve$|#a8e05a|Phrenic nerves|Pass in front of the roots of the lungs.
+td|^thoracic duct$|#7bd0a0|Thoracic duct|Climbs between the aorta and the azygos vein and ends at the left venous angle.
+thy|lobe of thymus|#f2d0b0|Thymus|Large in childhood, later mostly fat.|off
+!thyroid|Thyroid gland|Thyroid and parathyroid glands of the male model with their vessels and nerves.|front,back,side,side2|@thy|52
+thy|^thyroid gland$|#c98a6a|Thyroid gland|Two lobes and an isthmus over tracheal rings 2 to 4. It moves up in swallowing.
+par|parathyroid gland$|#f7d04a|Parathyroid glands|Usually four, on the back of the lobes. Losing them in surgery lowers the blood calcium.
+tc|^thyroid cartilage$|#8fc4dc|Thyroid cartilage|The gland is tied to the larynx by its fascia.
+cc|^cricoid cartilage$|#6fa8c9|Cricoid cartilage|Lies above the isthmus, at C6.
+tr|^trachea$|#b8d4e0|Trachea|A large gland can press it.
+oes|^esophagus$|#e0a08a|Oesophagus|Behind the trachea.
+hy|^hyoid bone$|#efe6d2|Hyoid bone|The thyroglossal duct passed close to it, so its middle part is removed with a thyroglossal cyst.
+cta|superior thyroid artery$|#f0a040|Superior thyroid arteries|First branches of the external carotid arteries. The external laryngeal nerve runs with them.
+ita|inferior thyroid artery$|#e8716a|Inferior thyroid arteries|From the thyrocervical trunk. The recurrent laryngeal nerve crosses them near the gland.
+ca|common carotid artery$|#d2403a|Common carotid arteries|Lie at the sides of the lobes.
+tct|thyrocervical trunk$|subclavian artery$|#f2a08e|Subclavian artery and thyrocervical trunk|The trunk arises from the first part of the artery.
+ijv|internal jugular vein$|#4a6fc4|Internal jugular veins|Take the superior and middle thyroid veins. The inferior veins go to the brachiocephalic veins.
+stv|superior thyroid vein$|#6f9cf5|Superior thyroid veins|Drain the upper poles.
+rln|recurrent laryngeal nerve$|#ecc94b|Recurrent laryngeal nerves|Climb in the groove between trachea and oesophagus. If one is cut the voice becomes hoarse.
+eln|external laryngeal nerve$|#a8e05a|External laryngeal nerves|Supply cricothyroid. If hurt, high notes are lost.
+vag|vagus nerve|#d8e05a|Vagus nerves|Lie between the carotid artery and the jugular vein.
+sth|(sternothyroid|sternohyoid)$|#b8584a|Sternohyoid and sternothyroid|Cover the gland in front.|off
+!nose|Nasal cavity and paranasal sinuses|Nose and sinuses of the male model. The sinuses are the air spaces, drawn as solid bodies.|front,side,back,front:-35:10|@con|62
+con|inferior nasal concha$|#f0a08e|Inferior nasal conchae|Separate bones. The nasolacrimal duct opens below them.
+eth|^ethmoid bone$|#e0b88a|Ethmoid bone|Gives the superior and middle conchae, the cribriform plate and the upper part of the septum.
+vom|^vomer$|#c9a06a|Vomer|Back and lower part of the septum.
+sep|^septal nasal cartilage$|#8fc4dc|Septal cartilage|Front part of the septum. Blood under its lining must be drained, or the cartilage dies.
+ala|(major alar|lateral nasal) cartilage$|#b8d4e0|Cartilages of the nose|Keep the nostrils open.
+nas|nasal bone$|#efe6d2|Nasal bones|The bones of the face that break most often.
+max|maxilla$|palatine bone$|#e6dcc6|Maxillae and palatine bones|Form the floor and much of the side wall.|o35
+fro|^frontal bone$|^sphenoid bone$|#d9cba8|Frontal and sphenoid bones|Roof and back of the nose.|o20
+ms|maxillary sinus$|#6fb0d8|Maxillary sinuses|The largest. The opening lies high, in the middle meatus, so they drain badly when the head is upright.
+fs|frontal sinus$|#57c7a5|Frontal sinuses|Drain to the middle meatus.
+es|ethmoidal cells$|#b58fd6|Ethmoidal cells|Anterior and middle cells open in the middle meatus and posterior ones in the superior meatus. Infection can pass to the orbit.
+ss|sphenoidal sinus$|#e0708a|Sphenoidal sinuses|Open above the superior concha. The pituitary gland lies above them and is reached through them.
+nld|nasolacrimal duct$|lacrimal sac$|#a8d04a|Lacrimal sac and nasolacrimal duct|Carry tears to the inferior meatus.
+spa|(sphenopalatine artery|nasal branches of|septal branches of (right|left) (sphenopalatine|anterior ethmoidal|posterior ethmoidal))|#d2403a|Arteries of the nasal cavity|From the sphenopalatine and ethmoidal arteries. They meet on the front of the septum, where most nosebleeds start.
+ade|pharyngeal tonsil|#f2d58a|Pharyngeal tonsil|Lies in the roof of the nasopharynx. When large it is called adenoids and blocks the nose.
+!mastic|Muscles of mastication|Right infratemporal region of the male model. Masseter and temporalis are hidden at the start to show the pterygoid muscles, the maxillary artery and the mandibular nerve.|side,side:-60:0,front:-30:0,below|@lp|58
+man|^mandible$|#efe6d2|Mandible|Drawn transparent, because the region lies on the inner side of its ramus.|o35
+tem|^right temporal bone$|#e6dcc6|Temporal bone|The head of the mandible moves in its mandibular fossa.
+sph|^sphenoid bone$|#d9cba8|Sphenoid bone|Its greater wing is the roof of the region; the foramen ovale and spinosum open here.
+zyg|^right zygomatic bone$|^right maxilla$|#e2d0a8|Zygomatic bone and maxilla|Front border of the region.|o35
+tmp|^right temporalis|#e07a66|Temporalis|Closes the mouth, and its back fibres pull the mandible backwards.|off
+mas|part of right masseter|#c9573f|Masseter|Strong closing muscle, felt when the teeth are clenched.|off
+mp|^right medial pterygoid|#b8584a|Medial pterygoid|Closes the mouth from the inner side of the ramus.
+lp|head of right lateral pterygoid|#f0a040|Lateral pterygoid|The only one of the four that opens the mouth: it pulls the head of the mandible and the disc forwards.
+bu|^right buccinator|#d98a78|Buccinator|Keeps food between the teeth. It is a muscle of the face, supplied by the facial nerve.
+max|^right maxillary artery$|#d2403a|Maxillary artery|End branch of the external carotid artery. It supplies the deep face, the teeth and the nose.
+mma|^right middle meningeal artery$|#f0685c|Middle meningeal artery|Enters the skull by the foramen spinosum. If torn at the pterion it causes an extradural haematoma.
+eca|^right external carotid artery$|^right superficial temporal artery$|#e8716a|External carotid and superficial temporal arteries|The temporal pulse is felt in front of the ear.
+v3|division of right mandibular nerve|^right (buccal|mental) nerve$|#f0d04a|Mandibular nerve (V3)|Leaves by the foramen ovale and supplies all the muscles of mastication.
+ian|^right inferior alveolar nerve$|#a8e05a|Inferior alveolar nerve|Enters the mandibular foramen. It is blocked here for work on the lower teeth.
+lin|^right lingual nerve$|#5ad0a0|Lingual nerve|Feeling of the front two thirds of the tongue. It lies close to the lower wisdom tooth.
+cht|^right chorda tympani$|#e0708a|Chorda tympani|Branch of the facial nerve. It joins the lingual nerve and carries taste and fibres for two salivary glands.
+tmj|capsule of right temporomandibular|disc of right temporomandibular|#8fc4dc|Temporomandibular joint|The disc divides it into two spaces: gliding above and turning below.

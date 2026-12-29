@@ -1,4 +1,4 @@
-import { tb } from './i18n.js?v=ui116';
+import { tb } from './i18n.js?v=ui119';
 // Tractology: text for every pathway. Written for this atlas; the order of the neurons, the crossings and the endings were compared with reference books of neuroanatomy.
 export const ORDC = ['', '#2f8fff', '#ffb000', '#ff3d6e', '#35d07f'], ORDN = ['', '1st', '2nd', '3rd', '4th'];
 const I2 = 'Interneuron in the grey matter of the cord (short)', L3 = 'Anterior horn cell (lower motor neuron) → anterior root → spinal nerve → **muscle**', TH = '**VPL nucleus of thalamus** → internal capsule (posterior limb) → **postcentral gyrus**';
