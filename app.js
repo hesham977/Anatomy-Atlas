@@ -5,18 +5,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic, tb } from './i18n.js?v=ui120';
-import * as sec from './brainsec.js?v=ui120';
-import { TRACTS, card } from './tracts.js?v=ui120';
-import * as xsec from './cordsec.js?v=ui120';
-import * as figs from './neurofig.js?v=ui120';
-import * as net from './net.js?v=ui120';
-import * as names3 from './names3d.js?v=ui120';
-import * as les from './lessons.js?v=ui120';
-import * as nm from './namemode.js?v=ui120';
-import * as ext from './ext.js?v=ui120';
-import * as study from './study.js?v=ui120';
-import { unpack } from './meshz.js?v=ui120';
+import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic, tb } from './i18n.js?v=ui121';
+import * as sec from './brainsec.js?v=ui121';
+import { TRACTS, card } from './tracts.js?v=ui121';
+import * as xsec from './cordsec.js?v=ui121';
+import * as figs from './neurofig.js?v=ui121';
+import * as net from './net.js?v=ui121';
+import * as names3 from './names3d.js?v=ui121';
+import * as les from './lessons.js?v=ui121';
+import * as nm from './namemode.js?v=ui121';
+import * as ext from './ext.js?v=ui121';
+import * as study from './study.js?v=ui121';
+import { unpack } from './meshz.js?v=ui121';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -120,7 +120,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261228ui120';
+const DATA_VER = '20261228ui121';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -1010,10 +1010,10 @@ const viewsOf = (m) => VSUB[`${m}:${sec.getZoom()}`] || BVIEWS[m];
 const HDV = { cbl: [['cbhd', 'Detailed model'], ['cbsec', 'Section in the midline']], stem: [['sthd', 'Detailed model']], nerves: [['sthd', 'Detailed model']], nuc: [['sthd', 'Detailed model']], r_vul: [['vulhd', 'Detailed model']], r_ute: [['femhd', 'Detailed model'], ['uano', 'Anomalies']], r_uts: [['femhd', 'Detailed model'], ['uano', 'Anomalies']], r_ova: [['femhd', 'Detailed model']] };
 function hdPick(box, g) {
   const s = document.createElement('select'); s.className = 'hd'; s.setAttribute('aria-label', tb('More detailed models')); s.append(new Option(tb('More detailed models'), ''));
-  import('./models-h.js?v=ui120').then(({ MH }) => { for (const k in MH) if (MH[k].g === g) s.append(new Option(t(MH[k].key), k)); if (g === 'female') s.append(new Option(tb('Virtual microscope') + ' ↗', 'his')); });
+  import('./models-h.js?v=ui121').then(({ MH }) => { for (const k in MH) if (MH[k].g === g) s.append(new Option(t(MH[k].key), k)); if (g === 'female') s.append(new Option(tb('Virtual microscope') + ' ↗', 'his')); });
   s.onchange = () => { const v = s.value; s.value = ''; if (v === 'his') open('https://hesham977.github.io/Virtual-Histology-Atlas/#slides=organs_reproductive', '_blank', 'noopener'); else if (v) location.hash = 'model=' + v; }; box.append(s);
 }
-let tmap = null; const tmLoad = () => (tmap ??= import('./tractmap.js?v=ui120')), tractMap = (k) => tmLoad().then((m) => m.open(k)).catch(showError);
+let tmap = null; const tmLoad = () => (tmap ??= import('./tractmap.js?v=ui121')), tractMap = (k) => tmLoad().then((m) => m.open(k)).catch(showError);
 function brainBar() {
   xsec.close(); figs.close();
   const m = sec.getMode(), M = $('#bbModes'), V = $('#bbViews'); M.replaceChildren(); V.replaceChildren();
@@ -1306,7 +1306,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { const L = quiz.lesson, go = L && L.next && quiz.score / quiz.list.length >= 0.6; await leaveQuiz(); if (L) { setTab('explore'); return go ? L.next() : L.back(); } setTab('quiz'); };
 $('#endRetry').onclick = async () => { if (quiz.lesson) { const L = quiz.lesson; await leaveQuiz(); return L.again(); } const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui120').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui121').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1363,7 +1363,7 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui120').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui121').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
   else if (r) location.href = 'https://hesham977.github.io/Virtual-Radiology-Atlas/';
 }
 $('#tabExplore').onclick = () => setTab('explore');
@@ -1377,20 +1377,20 @@ $('#goCs').onclick = () => openQuiz('case');
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 // Real body sections (Visible Human Male photographs with CT), loaded on first use
-let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui120').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui121').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
 $('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
 // skin maps and enlarged models share one small stage
-let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui120'), import('./skinmap.js?v=ui120'), import('./models3d.js?v=ui120'), import('./xray.js?v=ui120'), import('./attach.js?v=ui120'), import('./flow.js?v=ui120')]).then(([st, sk, md, xr, at, fl]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), flow: () => st.show(fl.menu(), 'body'), xray: (id) => st.show(xr.menu(), id), attach: (id) => st.show(at.menu(), id), plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui121'), import('./skinmap.js?v=ui121'), import('./models3d.js?v=ui121'), import('./xray.js?v=ui121'), import('./attach.js?v=ui121'), import('./flow.js?v=ui121')]).then(([st, sk, md, xr, at, fl]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), flow: () => st.show(fl.menu(), 'body'), xray: (id) => st.show(xr.menu(), id), attach: (id) => st.show(at.menu(), id), plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
 // movements, library, learning path and the body in cubes: each is loaded on first use
 const lazy = (load) => { let p = null; return () => (p ??= load().catch((e) => { p = null; throw e; })); };
-const motLoad = lazy(() => import('./motion.js?v=ui120').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
+const motLoad = lazy(() => import('./motion.js?v=ui121').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
   male: async () => { if (sex !== 'male') await loadBody('male'); return sex === 'male'; }, fit: (b, d, stay, side, free) => { if (!stay) fitBox(b, d, side, free); },
   enter: () => { if (les.active()) les.close(); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } hidden.clear(); sun.castShadow = false; $('#side').classList.add('closed'); resize(); },
   leave: (quiet) => { sun.castShadow = true; tipEl.hidden = true; canvas.style.cursor = ''; if (innerWidth > 760) $('#side').classList.remove('closed'); resize(); refreshAll(); if (!quiet) setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); } }); return (mot = m); }));
-const libLoad = lazy(() => import('./library.js?v=ui120').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
-const pathLoad = lazy(() => import('./path.js?v=ui120').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
-const cubeLoad = lazy(() => import('./cubes.js?v=ui120').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
-const ospeLoad = lazy(() => import('./ospe.js?v=ui120'));
+const libLoad = lazy(() => import('./library.js?v=ui121').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
+const pathLoad = lazy(() => import('./path.js?v=ui121').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
+const cubeLoad = lazy(() => import('./cubes.js?v=ui121').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
+const ospeLoad = lazy(() => import('./ospe.js?v=ui121'));
 const alone = async (k) => { $('#moreMenu').hidden = true; for (const [q, f, v] of [['library', libLoad, '#libView'], ['path', pathLoad, '#pathView'], ['cubes', cubeLoad, '#cubeView'], ['ospe', ospeLoad, '#osView']]) if (q !== k && $(v) && !$(v).hidden) (await f()).close(); if (k !== 'move' && mot?.active()) mot.close(); if (stage && !/^#(skin|model|xray|attach|plate|flow)=/.test(location.hash) && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
 if (ext.WEB) document.querySelector('#moreMenu [data-k=xray]')?.remove();
 const MORE_ITEMS = { plate: () => stLoad().then((m) => m.plate()), attach: () => stLoad().then((m) => m.attach()), xray: () => stLoad().then((m) => m.xray()), move: () => motLoad().then((m) => m.open('shoulder')), library: () => libLoad().then((m) => m.open()), path: () => pathLoad().then((m) => m.open()), cubes: () => cubeLoad().then((m) => m.open()), ospe: () => ospeLoad().then((m) => m.open()), flow: () => stLoad().then((m) => m.flow()) };
@@ -1404,7 +1404,7 @@ if (location.protocol === 'app:') $('#secBtn').remove(); else { const secHash = 
 if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
 // light, contrast, shine, size of names, simple and teaching view (display.js)
-let shineK = 1; const dispLoad = import('./display.js?v=ui120').then((m) => { m.init({ dens: (k) => { densK = k; names3.invalidate(); }, fine: (k) => { fatK = k; names3.invalidate(); }, light: (k) => { lightK = k; renderer.toneMappingExposure = expo(); }, shine: (k) => { shineK = k; for (const m2 of mats3d()) { m2.userData.r0 ??= m2.roughness; m2.roughness = Math.min(1, Math.max(.12, m2.userData.r0 + (1 - k) * .3)); } }, redraw: markDirty }); return m; }).catch(showError);
+let shineK = 1; const dispLoad = import('./display.js?v=ui121').then((m) => { m.init({ dens: (k) => { densK = k; names3.invalidate(); }, fine: (k) => { fatK = k; names3.invalidate(); }, light: (k) => { lightK = k; renderer.toneMappingExposure = expo(); }, shine: (k) => { shineK = k; for (const m2 of mats3d()) { m2.userData.r0 ??= m2.roughness; m2.roughness = Math.min(1, Math.max(.12, m2.userData.r0 + (1 - k) * .3)); } }, redraw: markDirty }); return m; }).catch(showError);
 function mats3d() { const s = new Set(); body.traverse((o) => { if (o.isMesh && o.material?.roughness !== undefined) s.add(o.material); }); return s; }
 
 /* ---------------------------------------------------------------- loop */

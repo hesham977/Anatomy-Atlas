@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui120';
-import { t } from './i18n.js?v=ui120';
-import { MB } from './models-b.js?v=ui120';
-import { MC } from './models-c.js?v=ui120';
-import { MH } from './models-h.js?v=ui120';
-import { here } from './ext.js?v=ui120';
+import { bytes } from './net.js?v=ui121';
+import { t } from './i18n.js?v=ui121';
+import { MB } from './models-b.js?v=ui121';
+import { MC } from './models-c.js?v=ui121';
+import { MH } from './models-h.js?v=ui121';
+import { here } from './ext.js?v=ui121';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -39,13 +39,13 @@ async function load(id) {
   for (const [k, g] of geo) {
     const q = D.parts[k]; if (!q) continue; const x = q[3] || {};
     const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
-    parts.push({ id: k, n: q[0], c: q[1], d: q[2], at: H.at[k], noq: x.noq });
+    parts.push({ id: k, n: q[0], c: q[1], d: q[2], at: x.back && typeof H.at[k][0] !== 'number' ? H.at[k].filter((a) => !(a[5] > .5)) : H.at[k], noq: x.noq });
   }
   const ord = Object.keys(D.parts); parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
   
   const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui120')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui121')).addCut(out, rgb); }
   return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });

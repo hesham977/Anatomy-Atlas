@@ -2,7 +2,7 @@
 /* Chest X-ray: two normal radiographs (Mikael Häggström, Wikimedia Commons, CC0) with names, borders and short texts written for this atlas.
    Places are in percent of the picture. a: [x, y]; l: a border that is drawn as a line. Only what can be told with certainty on these two films is named. */
 import * as THREE from 'three';
-import { t } from './i18n.js?v=ui120';
+import { t } from './i18n.js?v=ui121';
 const A = '#ff7a6b', V = '#7fa8ff', H = '#ffb35c', L = '#7fe0d0', B = '#f4e2b0', D = '#9fe07a', G = '#d9a8ff';
 const X = {
   pa: { key: 'xr_pa', f: 'cxr-pa', w: 1929, h: 2207, note: 'Normal chest, posteroanterior view, a woman standing. The film is read as if she faced you: Dx = her right, Sin = her left.', parts: {

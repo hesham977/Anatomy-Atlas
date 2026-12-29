@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* One pathway at a time, as a simple diagram: the levels from the cortex to the cord, a line for every neuron, a circle at its cell body and a mark where it crosses.
    Seen from the front, so the right side of the body is on the left of the picture. x: distance from the midline, y: level. */
-import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui120';
-import { tb, t } from './i18n.js?v=ui120';
+import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui121';
+import { tb, t } from './i18n.js?v=ui121';
 const NS = 'http://www.w3.org/2000/svg';
 const CX = 78, TH = 196, MB = 312, PO = 412, MU = 512, ML = 596, CC = 698, CL = 806;
 // neuron: [order, points, label of the cell body, side of the label, options]
@@ -34,7 +34,8 @@ const F = {
   vsn: { n: [[1, [[-236, MU - 30], [-160, MU - 24], [-66, MU - 14]], 'Vestibular ganglion', -1, { c: 1 }], [2, [[-60, MU - 14], [0, PO + 14], [40, PO - 10], [52, MB], [68, TH + 12]], 'Vestibular nuclei', -1, { l: [-104, MU + 16] }], [2, [[-60, MU - 14], [-40, PO], [-52, MB], [-68, TH + 12]], '', -1, { c: 0 }], [3, [[70, TH + 8], [112, TH - 16], [156, TH - 52]], 'Ventral posterior nuclei of thalamus', 1], [3, [[-70, TH + 8], [-112, TH - 16], [-156, TH - 52]], '', 1]], x: [0, PO + 14], e: ['Vestibular cortex', 156, TH - 52] },
 };
 const LV = [['Cerebral cortex', CX], ['Internal capsule and thalamus', TH], ['Midbrain', MB], ['Pons', PO], ['Upper medulla', MU], ['Lower medulla', ML], ['Spinal cord: cervical', CC], ['Spinal cord: lumbar', CL]];
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Arabic text with a Latin name inside it keeps its order
+const esc = (s) => (/[\u0600-\u06ff]/.test(s) ? `\u202b${s}\u202c` : String(s)).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // a smooth line through the points
 function curve(p) { let d = `M${p[0]}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c, k = .16; d += `C${b[0] + (c[0] - a[0]) * k} ${b[1] + (c[1] - a[1]) * k} ${c[0] - (e[0] - b[0]) * k} ${c[1] - (e[1] - b[1]) * k} ${c[0]} ${c[1]}`; } return d; }
 function ground(q) {

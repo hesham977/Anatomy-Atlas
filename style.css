@@ -940,3 +940,5 @@ body:is(.rad,.gal) #waySeg{display:none}
 #stView .st3s{max-width:min(460px,44vw)}
 .tm text{stroke:none;fill:#fff} .tm .lv{fill:#cbbfae;font-weight:600} .tm .no{fill:#000} .tm .cb2,.tm .en,.tm .vft{stroke:#0b0d11} .tm .en{fill:#ffe9a8}
 #brainBar button.dg:not(.on){color:#f0cd8f} #bbViews button.dg{border:1px solid #e4c07e;border-radius:999px;font-weight:700}
+/* laptop screens: the pathway takes the whole height, so that its names can be read */
+@media (min-width:861px) and (max-height:760px){ .tmS{position:relative;padding:2px 8px} .tmS .sseg{position:absolute;inset-inline-start:10px;top:10px;z-index:1;flex-direction:column;align-items:stretch;background:none;border:0;gap:6px} .tmN{position:absolute;inset-inline-start:10px;bottom:8px;width:128px;text-align:start} .tm text{font-size:22px} .tm .lv{font-size:19px} .tm .no{font-size:15px} .tm .cb2,.tm .en,.tm .vft{font-size:22px} .tm .vft{font-size:17px} .tmS svg{overflow:visible} .tm .lv[x="-452"]{transform:translateX(-100px)} .tm header{padding:5px 12px} .tm aside{width:310px} }

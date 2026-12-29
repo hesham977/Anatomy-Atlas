@@ -51,7 +51,7 @@ export const MH = {
   sthd: { key: 'm_sthd', g: 'brain', note: "Midbrain green, pons blue, medulla orange. The cerebellum is removed, so its three peduncles are cut and the floor of the fourth ventricle is open.", credit: C1, start: [], views: { v_front: [0, 2, 57.94, 0, 0, 0], v_back: [180, 14, 60.05, 0, 0, 0], v_side: [90, 4, 59.02, 0, 0, 0], v_angle: [35, 12, 61.46, 0, 0, 0], v_close: [180, 28, 36.79, -0.0, -3.23, -0.0] }, parts: {
     crus: ["Crus cerebri", '#7fc08d', "Middle three fifths: corticospinal and corticonuclear fibres. Medial and lateral fifths: corticopontine fibres.", { r: .5 }],
     mteg: ["Midbrain (interpeduncular fossa and side)", '#5f9f72', "Between the crura lies the interpeduncular fossa, where the oculomotor nerves come out.", { r: .5 }],
-    sc: ["Superior colliculus", '#4f9d68', "Visual reflexes. Sends its brachium to the lateral geniculate body.", { r: .5 }],
+    sc: ["Superior colliculus", '#4f9d68', "Visual reflexes. Sends its brachium to the lateral geniculate body.", { r: .5, back: 1 }],
     ic: ["Inferior colliculus", '#8fd0a0', "Relay of the auditory pathway. Sends its brachium to the medial geniculate body.", { r: .5 }],
     brs: ["Brachium of superior colliculus", '#c8e6c0', "Fibres of the optic tract to the superior colliculus and pretectal area.", { r: .5 }],
     bri: ["Brachium of inferior colliculus", '#e2f0b8', "Auditory fibres to the medial geniculate body.", { r: .5 }],
@@ -141,7 +141,7 @@ export const MH = {
     ure: ["Ureter", '#f0d23c', "Passes below the uterine artery. It is at risk in hysterectomy.", { r: .5 }],
     epo: ["Epoophoron", '#8e6fc0', "Remains of the mesonephric tubules in the mesosalpinx.", { r: .5 }],
   } },
-  hymen: { key: 'm_hymen', g: 'female', note: "Upper row: normal forms. Lower row: congenital variants that may need treatment. The form of the hymen cannot show whether a woman has had intercourse: WHO states that virginity testing has no scientific basis.", credit: C3, start: [], views: { v_front: [0, -4, 40.77, 0, 0, 0], v_angle: [28, -20, 41.97, 0, 0, 0], v_top: [0, 38, 42.81, 0, 0, 0] }, parts: {
+  hymen: { key: 'm_hymen', g: 'female', note: "Upper row: normal forms. Lower row: congenital variants that may need treatment. The form of the hymen cannot show whether a woman has had intercourse: WHO states that virginity testing has no scientific basis.", credit: C3, start: [], views: { v_front: [0, -4, 47, 0, 0, 0], v_angle: [28, -20, 48, 0, 0, 0], v_top: [0, 38, 42.81, 0, 0, 0] }, parts: {
     h_ann: ["Annular hymen", '#f6c9c4', "Normal. A ring around the whole opening. The commonest form in newborns.", { r: .5 }],
     h_cre: ["Crescentic (semilunar) hymen", '#f6c9c4', "Normal. No tissue in front, towards the urethra. Common in childhood.", { r: .5 }],
     h_fim: ["Fimbriated hymen", '#f6c9c4', "Normal. The edge is folded like a fringe. The folds are not tears.", { r: .5 }],
@@ -174,7 +174,7 @@ export const MH = {
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
   } },
-  fgm: { key: 'm_fgm', g: 'female', note: "For recognition and care of affected women. Left to right: unaltered, type I, type II, type III, all healed. Type IV is every other harmful procedure, such as pricking or burning. It has no health benefit and is a violation of human rights. WHO asks health workers never to perform it; it is a crime in Egypt and many other countries.", credit: C4, start: [], views: { v_front: [0, -3, 40.65, 0, 0, 0], v_angle: [28, -18, 41.45, 0, 0, 0] }, parts: {
+  fgm: { key: 'm_fgm', g: 'female', note: "For recognition and care of affected women. Left to right: unaltered, type I, type II, type III, all healed. Type IV is every other harmful procedure, such as pricking or burning. It has no health benefit and is a violation of human rights. WHO asks health workers never to perform it; it is a crime in Egypt and many other countries.", credit: C4, start: [], views: { v_front: [0, -3, 54, 0, 0, 0], v_angle: [28, -18, 54, 0, 0, 0] }, parts: {
     gla: ["Unaltered vulva: glans of the clitoris", '#d2556f', "The only part of the clitoris that is seen outside; usually 3 to 7 mm wide. Very rich in sensory endings of the dorsal nerve (pudendal nerve). The body, crura and bulbs lie deep.", { r: .42, wet: 1 }],
     f_1: ["Type I: scar in place of the glans and hood", '#f3e3dc', "Partial or total removal of the clitoral glans, of the hood, or both. The deep body and crura of the clitoris remain.", { r: .5 }],
     f_2: ["Type II: scar in place of the glans and labia minora", '#f3e3dc', "Partial or total removal of the glans and the labia minora, with or without the labia majora.", { r: .5 }],
