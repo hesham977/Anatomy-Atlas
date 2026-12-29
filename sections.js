@@ -1,8 +1,8 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with the CT of the same body and a map that knows the structure under every point.
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui119';
-import { t, dn } from './i18n.js?v=ui119';
+import { json, bytes } from './net.js?v=ui120';
+import { t, dn } from './i18n.js?v=ui120';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
@@ -149,7 +149,7 @@ function tags(v, S, k) {
     let y = 20; if (!q.set) for (const z of q) { z.t = Math.max(y, z.y); y = z.t + lh; } let lim = r ? v.H - 16 : v.H - U.loc.offsetHeight - 26; if (!q.set) for (const z of [...q].reverse()) { z.t = Math.min(z.t, lim); lim = z.t - lh; }
     for (const z of q) {
       const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? v.W - 8 : 8, max = small ? v.W * .4 : Math.max(212, Math.min(330, v.W * .23)); let s = txt; if (g.measureText(s).width > max) { const e2 = /\s*[(（][^()（）]{1,16}[)）]$/.exec(txt)?.[0] || '', m2 = max - g.measureText('…' + e2).width; s = txt.slice(0, txt.length - e2.length); while (g.measureText(s).width > m2 && s.length > 5) s = s.slice(0, -1); s += '…' + e2; } const w = g.measureText(s).width;
-      const e = r ? x - w - 6 : x + w + 6; g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.5)'; g.lineWidth = on ? 1.6 : .9; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -12 : 12), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = L()[z.id].c; g.beginPath(); g.arc(z.x, z.y, on ? 4 : 2.8, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = .8; g.stroke();
+      const e = r ? x - w - 6 : x + w + 6; g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.5)'; g.lineWidth = on ? 1.6 : .9; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -12 : 12), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = L()[z.id].c; nm.head(g, z.x, z.y, e + (r ? -12 : 12), z.t, on ? 12 : 9); g.strokeStyle = '#000'; g.lineWidth = .8; g.stroke();
       g.textAlign = r ? 'right' : 'left'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, z.t); g.fillStyle = cov ? '#e4c07e' : on ? '#ffe9a8' : '#fff'; g.fillText(s, x, z.t); hits.push({ id: z.id, x0: Math.min(x, e), x1: Math.max(x, e), y0: z.t - lh / 2, y1: z.t + lh / 2 });
     }
   });

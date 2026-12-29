@@ -1,10 +1,10 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { notice } from './ospe.js?v=ui119';
-import { t } from './i18n.js?v=ui119';
-import * as nm from './namemode.js?v=ui119';
-import * as ext from './ext.js?v=ui119';
+import { notice } from './ospe.js?v=ui120';
+import { t } from './i18n.js?v=ui120';
+import * as nm from './namemode.js?v=ui120';
+import * as ext from './ext.js?v=ui120';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -43,7 +43,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui119`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui120`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
@@ -149,7 +149,7 @@ function pic(k) {
   const out = []; if (clean) for (const q of spots) out.push(`<circle class="sp" cx="${(q.x - card).toFixed(1)}" cy="${(q.y - top).toFixed(1)}" r="${phone ? 3 : 4}"/>`);
   else if (Math.abs(L[0].length - L[1].length) > 3) { const [a, b] = L[0].length > L[1].length ? [0, 1] : [1, 0]; L[a].sort((p, q) => a ? p.x - q.x : q.x - p.x); while (L[a].length > L[b].length + 1) L[b].push(L[a].shift()); }
   if (!clean) L.forEach((g, s) => { g.sort((a, b) => a.y - b.y); const st = Math.min(fs * 1.75, h / Math.max(1, g.length)); let y = 0; g.forEach((q, i) => { q.t = Math.max(q.y, i ? y + st : fs); y = q.t; }); const over = y - (h - 3); if (over > 0) for (let i = g.length - 1, m = h - 3; i >= 0; i--) { g[i].t = Math.min(g[i].t, m); m = g[i].t - st; }
-    const e = s ? l + w + 14 : l - 14; for (const q of g) { const f = Math.min(fs, (col - 16) / (q.n.length * 0.55)); picNames.push(q.n); const cv = nm.covered(q.n); out.push(`<path d="M${e.toFixed(1)} ${(q.t - 4).toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${phone ? 2 : 3}"/><text x="${(s ? e + 5 : e - 5).toFixed(1)}" y="${q.t.toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${s ? 'start' : 'end'}"${cv ? ` class="tq" data-q="${esc(q.n)}"` : ''}>${cv ? '? ? ?' : esc(q.n)}</text>`); } }); if (nm.test()) nm.count(picNames);
+    const e = s ? l + w + 14 : l - 14; for (const q of g) { const f = Math.min(fs, (col - 16) / (q.n.length * 0.55)); picNames.push(q.n); const cv = nm.covered(q.n); out.push(`<path d="M${e.toFixed(1)} ${(q.t - 4).toFixed(1)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}"/>${nm.tip({ x: q.x, y: q.y, X: e, Y: q.t - 4 })}<text x="${(s ? e + 5 : e - 5).toFixed(1)}" y="${q.t.toFixed(1)}" font-size="${f.toFixed(1)}" text-anchor="${s ? 'start' : 'end'}"${cv ? ` class="tq" data-q="${esc(q.n)}"` : ''}>${cv ? '? ? ?' : esc(q.n)}</text>`); } }); if (nm.test()) nm.count(picNames);
   el.style.cssText = `left:${card}px;top:${top}px;width:${sw}px;height:${bot - top}px`;
   el.innerHTML = `<img src="${x.f}?v=${C.ver}" alt="${esc(x.t)}" style="left:${l}px;width:${w}px;height:${h}px"><svg style="width:${sw}px;height:${h}px" viewBox="0 0 ${sw} ${h}">${out.join('')}</svg><p>${esc(x.t)} · <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.c)}</a></p>`;
 }

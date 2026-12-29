@@ -2,13 +2,15 @@
    hover: the picture is clean, a name appears only under the pointer (or the finger)
    all:   every name stands beside the picture
    test:  the names are covered; the reader uncovers them one by one */
-import { t } from './i18n.js?v=ui119';
+import { t } from './i18n.js?v=ui120';
 const KEY = 'atlas.names', subs = [];
-let mode = 'hover', back = 'hover', bar = null, total = 0;
+let mode = 'all', back = 'all', bar = null, total = 0;
 const seen = new Set();
 try { const m = localStorage.getItem(KEY); if (m === 'all' || m === 'hover') mode = back = m; } catch { /* storage blocked */ }
 export const get = () => mode;
 export const hover = () => mode === 'hover';
+export const tip = (l) => { const a = Math.atan2(l.y - l.Y, l.x - l.X), q = (d, r) => `${(l.x - Math.cos(a + d) * r).toFixed(1)} ${(l.y - Math.sin(a + d) * r).toFixed(1)}`; return `<path class="tip" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${q(.42, 9)}L${q(-.42, 9)}Z"/>`; };   // the head of the arrow, on the structure
+export function head(g, x, y, X, Y, r = 9) { const a = Math.atan2(y - Y, x - X); g.beginPath(); g.moveTo(x, y); for (const d of [.42, -.42]) g.lineTo(x - Math.cos(a + d) * r, y - Math.sin(a + d) * r); g.closePath(); g.fill(); }
 export const all = () => mode === 'all';
 export const test = () => mode === 'test';
 export const on = () => mode !== 'hover';                               // names are drawn beside the picture

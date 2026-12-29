@@ -493,6 +493,9 @@ The author's legends are shown with these corrections (single labels in `tools/f
 - ui114: the Arabic names of 1,585 structures (`tools/i18n/fix.json`) were written for this atlas with the help of an AI assistant.
 - ui115: the Arabic words of the detailed brain and reproductive views (names, buttons, notes, pathway cards) were written for this atlas with the help of an AI assistant.
 - ui119: the Arabic origin, insertion, nerve and action of the muscles were written for this atlas with the help of an AI assistant.
+- ui120: **detailed models and pathway diagrams**
+  - `model-cbhd` and `model-cbsec`: made from the surface of a human cerebellum published by Sereno M.I., Diedrichsen J., Tachrount M., Testa-Silva G., d'Arceuil H., De Zeeuw C. (2020), *The human cerebellum has almost 80% of the surface area of the neocortex*, PNAS 117:19538–19543, data at https://mri.sdsu.edu/sereno/cereb, CC BY 4.0. Changes: filled, smoothed, simplified, cut and coloured. The lobules were fitted from the probabilistic atlas of Diedrichsen J. and others (2009), NeuroImage 46:39–46, https://github.com/DiedrichsenLab/cerebellar_atlases, CC BY.
+  - `model-sthd`, `vulhd`, `femhd`, `hymen`, `hymrep`, `clit`, `fgm`, `uano`, `gano`, `vano` and `tractmap.js`: original shapes, drawings and texts written for this atlas with the help of an AI assistant (`tools/models/hd/`). No picture of another work was copied. The types of female genital mutilation follow the World Health Organization; the anomalies of the uterus follow the ASRM classification of 2021.
 
 ## Check against the indexes of the textbooks (ui119)
 

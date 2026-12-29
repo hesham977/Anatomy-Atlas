@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A small stage of its own for skin maps and enlarged models: one scene, a list of parts, names on both sides, "test me" and "find it".
    A model is { title, note, parts: [{ id, n, c, d, at:[x,y,z] | [[x,y,z],…] }], root: THREE.Object3D, hit(face, object) -> part id, paint(part ids lit, ids hidden), views, credit } */
-import { notice } from './ospe.js?v=ui119';
+import { notice } from './ospe.js?v=ui120';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui119';
-import * as nm from './namemode.js?v=ui119';
+import { t, dn, tx } from './i18n.js?v=ui120';
+import * as nm from './namemode.js?v=ui120';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -51,7 +51,7 @@ function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0, slim = 0] = v, a
 function sync() {
   const sl = U.menu.querySelector('select'); if (sl) sl.value = cur;
   for (const b of U.menu.querySelectorAll('button')) { const i = tabs().find((q) => q.id === b.dataset.v); b.classList.toggle('on', i.on ? i.on(cur) : i.id === cur); }
-  U.bN.classList.toggle('on', names && !test); U.bT.classList.toggle('on', test); U.bQ.classList.toggle('on', !!quiz); el.classList.toggle('hush', !!quiz || test); paintList(); light();
+  U.bN.classList.toggle('on', names && !test); U.bN.textContent = t(names && !test ? 'nm_off' : 'nm_show'); U.bT.classList.toggle('on', test); U.bQ.classList.toggle('on', !!quiz); el.classList.toggle('hush', !!quiz || test); paintList(); light();
 }
 function light() { M.paint(new Set([pick, quiz ? null : hot].filter(Boolean)), off); dirty = true; }
 function list() {
@@ -67,7 +67,9 @@ function card() { const c = U.card; c.hidden = !pick || !!quiz || test; if (c.hi
 let rest = 0, last = 0, blocked = new Set(); const seenAt = new THREE.Vector3(1e9, 0, 0);
 function occl() { const b = new Set(); for (const p of M.parts) { const a = best(p); if (!a) continue; v4.copy(a.p).sub(cam.position); const d = v4.length(); ray.set(cam.position, v4.normalize()); ray.far = d - (M.eps || .012); if (ray.intersectObject(M.occ || M.root, false).length) b.add(p.id); } ray.far = Infinity; blocked = b; }
 const anchors = (p) => (p._a ||= (typeof p.at[0] === 'number' ? [p.at] : p.at).map((a) => ({ p: new THREE.Vector3(a[0], a[1], a[2]), n: a.length > 3 ? [a[3], a[4], a[5]] : null })));
-function best(p, any) { let b = null, bs = -9; for (const a of anchors(p)) { let s = 0; if (a.n) { v3.copy(cam.position).sub(a.p).normalize(); s = v3.x * a.n[0] + v3.y * a.n[1] + v3.z * a.n[2]; if (s < .12 && !any) continue; } if (s > bs) { bs = s; b = a; } } return b; }
+// detailed models: the points were measured from each of their views, so only the points of the view that is nearest to the camera are used
+function toView() { M._v ||= Object.values(M.views).map(([a, u]) => { a *= Math.PI / 180; u *= Math.PI / 180; return [Math.sin(a) * Math.cos(u), Math.sin(u), Math.cos(a) * Math.cos(u)]; }); v3.copy(cam.position).sub(ctl.target).normalize(); let d = -1; for (const q of M._v) d = Math.max(d, v3.x * q[0] + v3.y * q[1] + v3.z * q[2]); return Math.max(.3, d - .06); }
+function best(p, any) { const lim = M.strict && !any ? toView() : 0; if (lim) { v4.copy(v3); let b = null, bs = lim; for (const a of anchors(p)) if (a.n) { const s = v4.x * a.n[0] + v4.y * a.n[1] + v4.z * a.n[2]; if (s > bs) { bs = s; b = a; } } return b; } let b = null, bs = -9; for (const a of anchors(p)) { let s = 0; if (a.n) { v3.copy(cam.position).sub(a.p).normalize(); s = v3.x * a.n[0] + v3.y * a.n[1] + v3.z * a.n[2]; if (s < .12 && !any) continue; } if (s > bs) { bs = s; b = a; } } return b; }
 function tags(W, H) {
   hits = []; g.clearRect(0, 0, W, H); if (quiz && !M.dots) return; const A = [[], []], bare = !!quiz || (!names && !test), small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
   for (const p of M.parts) { if (off.has(p.id) || blocked.has(p.id)) continue; const a = best(p); if (!a) continue; v4.copy(a.p).applyMatrix4(M.root.matrixWorld).project(cam); if (v4.z > 1) continue; const x = (v4.x + 1) / 2 * W, y = (1 - v4.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) continue; A[x < W / 2 ? 0 : 1].push({ id: p.id, x, y, c: p.c }); }
@@ -78,7 +80,7 @@ function tags(W, H) {
     let y = 18; for (const z of q) { z.t = Math.max(y, z.y); y = z.t + lh; } let lim = H - 16; for (const z of [...q].reverse()) { z.t = Math.min(z.t, lim); lim = z.t - lh; }
     for (const z of q) {
       const cov = test && !seen.has(z.id), txt = cov ? '?' : nameOf(z.id), on = z.id === hot || z.id === pick, x = r ? W - 10 : 10, max = small ? W * .38 : Math.min(330, W * .31); let s = txt; while (g.measureText(s).width > max && s.length > 5) s = s.slice(0, -2); if (s !== txt) s += '…'; const w = g.measureText(s).width, e = r ? x - w - 6 : x + w + 6;
-      g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.42)'; g.lineWidth = on ? 1.6 : 1; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -14 : 14), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = z.c; g.beginPath(); g.arc(z.x, z.y, on ? 4.500 : 3.200, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 1; g.stroke();
+      g.strokeStyle = on ? '#ffe9a8' : 'rgba(255,255,255,.72)'; g.lineWidth = on ? 1.8 : 1.1; g.beginPath(); g.moveTo(e, z.t); g.lineTo(e + (r ? -14 : 14), z.t); g.lineTo(z.x, z.y); g.stroke(); g.fillStyle = on ? '#ffe9a8' : '#fff'; nm.head(g, z.x, z.y, e + (r ? -14 : 14), z.t, small ? 7 : on ? 12 : 9.5); g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = .8; g.stroke(); g.fillStyle = z.c; g.fillRect(r ? x + 2 : x - 8, z.t - fs * .38, 5, fs * .76);
       g.textAlign = r ? 'right' : 'left'; g.lineWidth = 3.500; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, z.t); g.fillStyle = cov ? '#e4c07e' : on ? '#ffe9a8' : '#fff'; g.fillText(s, x, z.t); hits.push({ id: z.id, x0: Math.min(x, e), x1: Math.max(x, e), y0: z.t - lh / 2, y1: z.t + lh / 2 });
     }
   });

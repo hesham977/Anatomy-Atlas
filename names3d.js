@@ -1,7 +1,7 @@
 /* Names with leader lines on the 3D pictures of the body systems (skeleton, muscles, vessels, organs ...).
    The names follow the view: every structure that can be seen is measured on the screen, the line ends on its widest visible part,
    and smaller structures get their names when the picture is enlarged. The detailed brain and reproductive views have their own names (brainsec.js). */
-import * as nm from './namemode.js?v=ui119';
+import * as nm from './namemode.js?v=ui120';
 const live = () => nm.on() || !!C?.only?.();                              // in the clean picture only the bony points that were asked for are named
 let C, svg, due = 0, items = [], ext = null, rt = null, mat = null, lay = [], wasBusy = true;
 export function init(ctx) { C = ctx; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'sysLabels'; document.body.appendChild(svg); for (const ev of ['pointermove', 'pointerdown']) addEventListener(ev, (e) => { if (lay.length && (ev === 'pointerdown' || !e.buttons)) hot([e.clientX, e.clientY]); }, { passive: true }); }
@@ -141,7 +141,7 @@ export function draw() {
     L.forEach((q, i) => lay.push({ t: T[i].a.join(' '), a: T[i].a, t0: q.e.text, id: q.id, f: T[i].f, c: q.e.col, x: q.x, y: q.y, X, Y: y[i], s }));
   }
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = lay.map(l => { const p = `d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"`; return `<path class="o" ${p}/><path class="l" ${p}/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/>`; }).join('')
+  svg.innerHTML = lay.map(l => { const p = `d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"`; return `<path class="o" ${p}/><path class="l" ${p}/>${nm.tip(l)}`; }).join('')
     + lay.map(l => nm.covered(l.t0) ? nm.cover(l, esc) : `${few ? plate(l) : ''}<rect x="${(l.s > 0 ? l.X + 1 : l.X - 9).toFixed(1)}" y="${(l.Y - 5).toFixed(1)}" width="8" height="10" rx="2.5" fill="${l.c}"/><text x="${(l.X + l.s * 14).toFixed(1)}" y="${(l.Y + l.f * 0.35).toFixed(1)}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${l.a.length > 1 ? l.a.map((t, i) => `<tspan x="${(l.X + l.s * 14).toFixed(1)}" y="${(l.Y + l.f * (i ? 0.88 : -0.14)).toFixed(1)}">${esc(t)}</tspan>`).join('') : esc(l.t)}</text>`).join('');
   hot(hotAt, true);
   if (nm.test()) nm.count(names());
@@ -159,6 +159,6 @@ export function hot(at, same) {     // same: the names were drawn again; the one
 }
 export function drawOn(g, k, white) {                  // the same names on the saved image
   g.save(); g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
-  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; g.beginPath(); g.arc(l.x * k, l.y * k, 2.6 * k, 0, 7); g.fill(); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; if (nm.covered(l.t0)) g.fillText('?', (l.X + l.s * 14) * k, l.Y * k); else l.a.forEach((t, i) => g.fillText(t, (l.X + l.s * 14) * k, (l.Y + (l.a.length > 1 ? (i - 0.5) * l.f * 1.02 : 0)) * k)); }
+  for (const l of lay) { g.strokeStyle = white ? '#333' : '#fff'; g.lineWidth = k; g.beginPath(); g.moveTo(l.x * k, l.y * k); g.lineTo((l.X - l.s * 2) * k, l.Y * k); g.stroke(); g.fillStyle = white ? '#111' : '#fff'; nm.head(g, l.x * k, l.y * k, (l.X - l.s * 2) * k, l.Y * k, 9 * k); g.fillStyle = l.c; g.fillRect((l.s > 0 ? l.X + 1 : l.X - 9) * k, (l.Y - 5) * k, 8 * k, 10 * k); g.fillStyle = white ? '#111' : '#fff'; g.font = `600 ${l.f * k}px system-ui,sans-serif`; g.textAlign = l.s > 0 ? 'left' : 'right'; if (nm.covered(l.t0)) g.fillText('?', (l.X + l.s * 14) * k, l.Y * k); else l.a.forEach((t, i) => g.fillText(t, (l.X + l.s * 14) * k, (l.Y + (l.a.length > 1 ? (i - 0.5) * l.f * 1.02 : 0)) * k)); }
   g.restore();
 }

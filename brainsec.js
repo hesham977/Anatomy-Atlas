@@ -2,9 +2,9 @@
    1. Section: the cut face of the brain is drawn from a 0.5 mm label volume (Allen Human Reference Atlas 3D, 2020, CC BY 4.0), so every nucleus, capsule and gyrus
       has its own clean area with a name and a leader line. The three planes are the brain's own axial, coronal and sagittal planes.
    2. Names: on the whole brain, the structures that are visible from the current side are named the same way. */
-import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui119';
-import * as nm from './namemode.js?v=ui119';
-import { tb } from './i18n.js?v=ui119';
+import { TRACTS, tractOf, ORDC, ORDN } from './tracts.js?v=ui120';
+import * as nm from './namemode.js?v=ui120';
+import { tb } from './i18n.js?v=ui120';
 let C = null;                                         // three.js objects and helpers handed over by app.js
 let D = null, vol = null, loading = null;             // description, label volume
 let hiL = 0, quads = [], tex = null, cv = null, cur = null;    // cut face
@@ -595,7 +595,7 @@ export function draw() {
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   if (nm.test()) nm.count(names());
-  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><circle cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="2.6"/>${nm.covered(l.t) ? nm.cover(l, esc) : `<rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : l.k ? ' class="cr"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(bi(l.t))}</text>`}`).join('')
+  svg.innerHTML = lay.map(l => `<path class="o" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/><path class="l" d="M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${(l.X - l.s * 2).toFixed(1)} ${l.Y.toFixed(1)}"/>${nm.tip(l)}${nm.covered(l.t) ? nm.cover(l, esc) : `<rect x="${l.s > 0 ? l.X + 1 : l.X - 9}" y="${l.Y - 5}" width="8" height="10" rx="2.5" fill="${css(l.c)}"/><text${l.u ? ' class="u"' : l.k ? ' class="cr"' : ''} x="${l.X + l.s * 14}" y="${l.Y + l.f * 0.35}" font-size="${l.f.toFixed(1)}" text-anchor="${l.s > 0 ? 'start' : 'end'}">${esc(bi(l.t))}</text>`}`).join('')
     + DOT() + (cur ? marks(w, h) : '');
 }
 // phones: numbers on the picture and the names in a list below it

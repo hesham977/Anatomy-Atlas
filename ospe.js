@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* OSPE: timed stations as in a practical examination. A station shows a dissection photograph with its numbered drawing, or an enlarged model with one part in orange, and asks one or two questions.
    No answer is shown before the end; then every station is explained. Data: data-qbank/ospe.json (tools/qbank). Results stay in this browser. */
-import { json } from './net.js?v=ui119';
-import { t } from './i18n.js?v=ui119';
+import { json } from './net.js?v=ui120';
+import { t } from './i18n.js?v=ui120';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null && a[q] !== false) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let ALL = null, el = null, U = {}, R = null, tick = 0; const F = { n: 10, s: 60, reg: '' };
 const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

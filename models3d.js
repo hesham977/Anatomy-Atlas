@@ -1,11 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui119';
-import { t } from './i18n.js?v=ui119';
-import { MB } from './models-b.js?v=ui119';
-import { MC } from './models-c.js?v=ui119';
-import { here } from './ext.js?v=ui119';
+import { bytes } from './net.js?v=ui120';
+import { t } from './i18n.js?v=ui120';
+import { MB } from './models-b.js?v=ui120';
+import { MC } from './models-c.js?v=ui120';
+import { MH } from './models-h.js?v=ui120';
+import { here } from './ext.js?v=ui120';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -18,7 +19,7 @@ const M = {
   gut: { key: 'm_gut', note: 'Block of the wall of the jejunum. The front face is cut through all the layers, and through the first row of villi. Cells, vessels and nerve cells are drawn larger than they are.', views: { v_front: [0, 6, 27, 0, -.8, 0], v_angle: [-30, 26, 30, 0, -.8, -2], v_close: [4, 6, 12, .5, 1.200, 0], v_top: [-20, 62, 32, 0, 0, -3] }, parts: {
     epi: ['Epithelium of the villi', '#e6a08f', 'Single layer of tall absorbing cells with microvilli (the brush border).', { r: .4, wet: 1 }], goblet: ['Goblet cells', '#6fb7c9', 'Make the mucus that protects the surface. Their number rises towards the large intestine.', { r: .3, front: 1 }], lp: ['Lamina propria', '#f0cdb6', 'Loose connective tissue that forms the core of the villi, with vessels, lymphocytes and plasma cells.', { r: .6 }], crypt: ['Intestinal glands (crypts)', '#c9788a', 'Simple tubes between the bases of the villi. Stem cells near their base renew the whole epithelium in a few days.', { r: .45 }], paneth: ['Paneth cells', '#d9a33c', 'At the bottom of the crypts. They release lysozyme and defensins against bacteria.', { r: .4, front: 1 }], lacteal: ['Lacteal and lymphatic vessels', '#8fbf6a', 'Blind lymphatic vessel in the middle of each villus. It takes up absorbed fat as chylomicrons.', { r: .35, front: 1 }], art: ['Arteries', '#d23c36', 'Branches of the superior mesenteric artery. They form a plexus in the submucosa and send an arteriole to each villus.', { r: .3, front: 1 }], vein: ['Veins', '#4c70c6', 'Carry absorbed sugar and amino acids to the portal vein and the liver.', { r: .3, front: 1 }], cap: ['Capillaries of the villus', '#b04a86', 'Dense net just below the epithelium.', { r: .35, front: 1 }], mm: ['Muscularis mucosae', '#b2564f', 'Thin layer of smooth muscle, the deep border of the mucosa. It moves the villi.', { r: .5 }], sub: ['Submucosa', '#ecdcb9', 'Strong connective tissue with the larger vessels and the submucosal plexus. In the duodenum it also holds the duodenal glands.', { r: .7 }], meiss: ['Submucosal (Meissner) plexus', '#e8c53e', 'Nerve cells that control the glands and the blood flow of the mucosa.', { r: .4, front: 1 }], circ: ['Circular muscle layer', '#a8443f', 'Inner layer of the muscular coat. Its contraction narrows the lumen.', { r: .5 }], auer: ['Myenteric (Auerbach) plexus', '#f0b429', 'Between the two muscle layers; it drives peristalsis. It is missing in the narrow segment of Hirschsprung disease (in the large intestine).', { r: .4, front: 1 }], long: ['Longitudinal muscle layer', '#bb5a4e', 'Outer layer of the muscular coat. Its contraction shortens the bowel.', { r: .5 }], sero: ['Serosa', '#b9cfd3', 'Visceral peritoneum: a flat mesothelium on a little connective tissue.', { r: .2, wet: 1 }] } },
 };
-Object.assign(M, MC, MB);
+const REST = { ...M, ...MC, ...MB }; for (const k in M) delete M[k]; Object.assign(M, MH, REST);   // the detailed models stand first
 const cache = {};
 // the shapes of one file: [part, geometry] in the order of the file
 export async function shape(file) {
@@ -42,10 +43,10 @@ async function load(id) {
   }
   const ord = Object.keys(D.parts); parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
   
-  const out = { title: '', fresh: id in MC, note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
+  const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui119')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui120')).addCut(out, rgb); }
   return out;
 }
-export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });
+export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });
 export const MODELS = M;

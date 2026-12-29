@@ -1,9 +1,9 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
-import * as nm from './namemode.js?v=ui119';
-import { VAR } from './variants.js?v=ui119';
-import { SH } from './neuroshape.js?v=ui119';
-import { LV as CORD } from './cordsec.js?v=ui119';
+import * as nm from './namemode.js?v=ui120';
+import { VAR } from './variants.js?v=ui120';
+import { SH } from './neuroshape.js?v=ui120';
+import { LV as CORD } from './cordsec.js?v=ui120';
 const BLUE = '#5b9be0', RED = '#e0574c', ORA = '#ee9a45', VIO = '#a274dc', TEAL = '#3fb4a8', GRN = '#62b56a', YEL = '#d9bf3c', PINK = '#e07aa0', GREY = '#a99a8c', WM = '#f6ecd8', GM = '#c9a08c', INK = '#2a211c', SKY = '#a9d4f5';
 const split = (t) => { if (t.length <= 27) return [t]; const m = t.length / 2; let b = -1; for (let i = 0; i < t.length; i++) if (t[i] === ' ' && Math.abs(i - m) < Math.abs(b - m)) b = i; const a = t.indexOf(' → '); if (a > 0 && Math.abs(a - m) < t.length * 0.3) b = a; return b > 0 ? [t.slice(0, b), t.slice(b + 1)] : [t]; };
 const f1 = (v) => +v.toFixed(2);
@@ -424,7 +424,7 @@ function render(F, W, H, phone) {
     const relax = (N) => { for (let it = 0; it < N; it++) { for (let i = 1; i < n; i++) { const d = (hs(i) + hs(i - 1)) / 2 - (y[i] - y[i - 1]); if (d > 0) { y[i - 1] -= d / 2; y[i] += d / 2; } } y[0] = Math.max(y[0], hs(0) / 2); y[n - 1] = Math.min(y[n - 1], H - hs(n - 1) / 2); } }; relax(400);
     const cr = (i, j) => { const x = s > 0 ? Math.max(A[i].X, A[j].X) : Math.min(A[i].X, A[j].X), f = (e, yy) => e.Y + (yy - e.Y) * (x - e.X) / (lx - e.X); return (f(A[i], y[i]) - f(A[j], y[j])) * (y[i] - y[j]) < 0; };
     for (let it = 0; it < 40; it++) { let ch = false; for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) if (cr(i, j)) { [A[i], A[j]] = [A[j], A[i]]; ch = true; } if (!ch) break; } relax(200);
-    A.forEach((q, i) => { const L = T.get(q), f = Math.min(fs, Math.max(8.5, (s > 0 ? W - lx - 20 : lx - 20) / (Math.max(...L.map(z => z.length)) * 0.545))), tx = lx + s * 15, b = y[i] + f * 0.35 - (L.length - 1) * f * 0.56; o += `<g class="nl"><circle class="ht" cx="${f1(q.X)}" cy="${f1(q.Y)}" r="10"/><path class="o" d="M${f1(q.X)} ${f1(q.Y)}L${lx} ${f1(y[i])}"/><path class="l" d="M${f1(q.X)} ${f1(q.Y)}L${lx} ${f1(y[i])}"/><circle cx="${f1(q.X)}" cy="${f1(q.Y)}" r="2.6"/><rect x="${s > 0 ? lx + 2 : lx - 10}" y="${f1(y[i] - 5)}" width="8" height="10" rx="2.5" fill="${q.c}"/><text font-size="${f1(f)}" text-anchor="${s > 0 ? 'start' : 'end'}" class="nm" font-weight="600">${L.map((z, j) => `<tspan x="${tx}" y="${f1(b + j * f * 1.12)}">${esc(z)}</tspan>`).join('')}</text></g>`; });
+    A.forEach((q, i) => { const L = T.get(q), f = Math.min(fs, Math.max(8.5, (s > 0 ? W - lx - 20 : lx - 20) / (Math.max(...L.map(z => z.length)) * 0.545))), tx = lx + s * 15, b = y[i] + f * 0.35 - (L.length - 1) * f * 0.56; o += `<g class="nl"><circle class="ht" cx="${f1(q.X)}" cy="${f1(q.Y)}" r="10"/><path class="o" d="M${f1(q.X)} ${f1(q.Y)}L${lx} ${f1(y[i])}"/><path class="l" d="M${f1(q.X)} ${f1(q.Y)}L${lx} ${f1(y[i])}"/>${nm.tip({ x: q.X, y: q.Y, X: lx, Y: y[i] })}<rect x="${s > 0 ? lx + 2 : lx - 10}" y="${f1(y[i] - 5)}" width="8" height="10" rx="2.5" fill="${q.c}"/><text font-size="${f1(f)}" text-anchor="${s > 0 ? 'start' : 'end'}" class="nm" font-weight="600">${L.map((z, j) => `<tspan x="${tx}" y="${f1(b + j * f * 1.12)}">${esc(z)}</tspan>`).join('')}</text></g>`; });
   }
   return { svg: `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(ox)} ${f1(oy)})"><g transform="scale(${k.toFixed(4)})">${g.s}</g>${inner(k)}</g><g class="nmz">${o}</g></svg>`, list: g.lab };
 }
