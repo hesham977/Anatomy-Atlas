@@ -1,0 +1,2 @@
+# Carpal and tarsal bones
+`m4.py`: bones in place with ligaments (`carpl`, `tarsl`); each ligament is laid over the bones between two points and is taut over the gaps. `m5.py`: bones moved apart with the muscle areas of `data-les/attach` and the joint surfaces (`carpm`, `tarsm`). Both use `base.py`, `parts.py` and `m2.py` of `../vertebrae`; `../vertebrae/pack.py b` writes the files. `d.txt`, `e.txt`, `ui2.txt`: names and texts in 13 languages; `wire2.py` put them into the atlas once (do not run it again).

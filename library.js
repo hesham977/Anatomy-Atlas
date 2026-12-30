@@ -2,7 +2,7 @@
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
 import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui122';
-import { MODELS } from './models3d.js?v=ui125';
+import { MODELS } from './models3d.js?v=ui127';
 import { FILMS } from './xray.js?v=ui122';
 import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui122';
 import { ALT } from './altnames.js?v=ui122';

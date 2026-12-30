@@ -23,5 +23,10 @@ def pack(id,P,budget,hide=()):
         o[2]=np.array(A_); print(o[0],len(z.faces),len(A_),end=' | ')
     print('scale',k); sdf.pack(id,out,A+'data-les')
 if __name__=='__main__':
-    import m1,m2,m3
-    pack('cvj',m1.build(),110000,('occp','c1p','c2p','pao','tec')); pack('vlig',m2.build(),120000,('cap',)); pack('vtype',m3.build(),130000)
+    import sys; w=sys.argv[1:]
+    if not w or 'v' in w:
+        import m1,m2,m3
+        pack('cvj',m1.build(),110000,('occp','c1p','c2p','pao','tec')); pack('vlig',m2.build(),120000,('cap',)); pack('vtype',m3.build(),130000)
+    if not w or 'b' in w:
+        import m4,m5
+        pack('carpm',m5.carp(),110000); pack('carpl',m4.wrist(),110000,('fr',)); pack('tarsm',m5.tars(),120000); pack('tarsl',m4.foot(),120000)

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { bytes, json } from './net.js?v=ui122';
 import { t, dn, tb, lang, latinOf } from './i18n.js?v=ui122';
-const VER = 'a7', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
+const VER = 'a8', RED = '#e0322b', BLUE = '#2f6fe4', cache = {}; let MUS = null;
 const S = (v, d, up = 6) => ({ v, d, up });
 // bones: key of the title, distance of the camera (mm), views: [azimuth, height]
 const B = {

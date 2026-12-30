@@ -72,6 +72,9 @@ ADD = [
  ('cerv', 'Longissimus cervicis', 'i', C('Sixth'), ('at', (-26.2, -12.8, 18), (-.65, 0, -.75), 9, (1, 1, 1))),
  ('cerv', 'Iliocostalis cervicis', 'i', C('Fifth'), ('at', (-27.4, -1.6, 21.6), (-.65, 0, -.75), 11, (1, 1, 1))),
  ('cerv', 'Iliocostalis cervicis', 'i', C('Sixth'), ('at', (-29.2, -14, 19.6), (-.65, 0, -.75), 11, (1, 1, 1))),
+ # deep head of flexor pollicis brevis: trapezoid and capitate (Gray 42e, ch. 51)
+ ('hand', 'Flexor pollicis brevis, deep head', 'o', 'Right trapezoid', ('at', (3.6, 58.3, -25), (0, .1, 1), 20, (1, 1, 1))),
+ ('hand', 'Flexor pollicis brevis, deep head', 'o', 'Right capitate', ('at', (10.6, 61.5, -27), (-.1, .1, 1), 18, (1, 1, 1))),
 ]
 # areas that ran too far along the rib: transversus abdominis belongs to the costal cartilages 7 to 12, the diaphragm to the cartilages and the ends of the ribs
 CLEAR = [('ribs', m, 'o', R(n + ' rib')) for m in ('Transversus abdominis', 'Diaphragm') for n in ('eighth', 'ninth', 'tenth')]

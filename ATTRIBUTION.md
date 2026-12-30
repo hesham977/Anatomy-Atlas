@@ -504,6 +504,10 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Added: semispinalis cervicis on the transverse processes of T1 to T6, longissimus capitis on C4 to C7 and T1 to T5, longissimus cervicis on T1 to T5 and C2 to C6.
   - Moved: iliocostalis cervicis on C5 and C6 from the articular process to the posterior tubercle.
   - Position and size of these small areas are schematic.
+- ui127: **Carpal and tarsal bones** (`tools/models/smallbones/`, `data-les/model-carpm`, `model-carpl`, `model-tarsm`, `model-tarsl`)
+  - Bones: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0. Muscle areas: Z-Anatomy, CC BY-SA 4.0, corrected and completed as described under ui99 to ui125; the two models with muscles are CC BY-SA 4.0.
+  - Ligaments and joint surfaces: drawn or computed for this atlas on these bones; width, thickness and borders are schematic. No figure was copied. Facts compared with Gray's Anatomy (42nd ed., ch. 50, 51, 78, 79) and Moore (9th ed.).
+  - Muscle attachments: deep head of flexor pollicis brevis added on the trapezoid and capitate.
 - ui125: **Joints and ligaments of the vertebrae; typical and atypical vertebrae** (`tools/models/vertebrae/`, `data-les/model-cvj`, `model-vlig`, `model-vtype`)
   - Bones, discs and vertebral arteries: BodyParts3D 4.0, (c) The Database Center for Life Science, CC BY 4.0, in the smooth form of the attachment pages (CC BY-SA 4.0).
   - Ligaments, membranes, joint capsules and articular facets: drawn for this atlas from points on these bones; thickness and borders are schematic. No figure was copied.

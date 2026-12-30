@@ -6,6 +6,6 @@ Order: `dump.mjs` (bones, muscles and areas of the atlas to raw files), `zexp.py
 
 `paint.py`: areas drawn as outlines on fixed pictures of the bones; `pg.py <file> <views>` makes these pictures.
 
-`split.py`: every bone alone. Finds the separate bones inside the packed groups (forearm, hand, foot, skull, vertebrae, ribs, leg) and writes `data-les/attach/single.json`: 97 bones, with the triangles and label places of each.
+`split.py`: every bone alone. Finds the separate bones inside the packed groups (forearm, hand, foot, skull, vertebrae, ribs, leg) and writes `data-les/attach/single.json`: 98 bones, with the triangles and label places of each.
 
 `add.py`: areas that were missing on one bone, added to the packed files (carried over from the neighbouring bone, or set on a named place), and areas taken off (`CLEAR`). Run `split.py` after it.

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { bytes } from './net.js?v=ui122';
 import { t } from './i18n.js?v=ui122';
 import { MB } from './models-b.js?v=ui122';
-import { MC } from './models-c.js?v=ui125';
+import { MC } from './models-c.js?v=ui127';
 import { MH } from './models-h.js?v=ui122';
 import { here } from './ext.js?v=ui122';
 const VER = 'e8';
