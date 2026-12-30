@@ -13,4 +13,4 @@ ui115: keys that begin with `b:` in `fix.json` are the words of the detailed bra
 
 ui119: the `b:` keys also hold the origin, insertion, nerve and action of the muscles (`data-les/muscles.json`, `attach.js`).
 
-December 2026: all texts of the enlarged models are in Arabic; the models of the female organs are also in French, Spanish, Portuguese, German, Chinese and Hindi; all texts of all models are also in French, Spanish, Portuguese, German, Chinese and Italian; the names of the parts and the notes also in Hindi (all in `fix.json`). Not yet read by a native-speaking doctor.
+December 2026: all texts of the enlarged models are in Arabic; the models of the female organs are also in French, Spanish, Portuguese, German, Chinese and Hindi; all texts of all models are also in French, Spanish, Portuguese, German, Chinese, Italian, Turkish, Japanese, Korean, Vietnamese and Hindi (all in `fix.json`). Not yet read by a native-speaking doctor.
