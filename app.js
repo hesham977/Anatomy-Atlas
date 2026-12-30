@@ -904,10 +904,10 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   busy: () => brainOn || quiz.active || mot?.active() || !manifest || document.body.classList.contains('rad') || document.body.classList.contains('gal') || !$('#quizPanel').hidden,
   area: () => {
     const w = innerWidth, h = innerHeight, wide = w > 760, rtl = document.documentElement.dir === 'rtl', big = document.body.classList.contains('bigView'), open = wide && !big && !$('#side').classList.contains('closed'), pad = open ? $('#side').offsetWidth + 24 : 10;
-    const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, low = h < 481 && w > h, vb = sb && wide && !low, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = low ? null : R('#sliceAxis'), T2 = !low && (sb || sa) ? Math.max(T, (vb ? 0 : sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
-    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st ? st.top - 14 : h - 24, wide && R('#disBar') ? R('#disBar').top - 14 : h, hi && wide ? hi.top - 8 : h, lc && !wide && !low ? lc.top - 10 : h, inf && !wide && !low && inf.top > h * 0.3 ? inf.top - 10 : h); if (low && sb) { if (sb.left < w / 2) l = Math.max(l, sb.right + 8); else r = Math.min(r, sb.left - 8); } if (wide || low) for (const q of [vb && sb, inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
+    const R = (q) => { const e = $(q), b = e && !e.hidden ? e.getBoundingClientRect() : null; return b && b.height ? b : null; }, sb = R('#sceneBar'), st = R('#studyBar'), hi = R('#hints'), inf = R('#info'), lc = R('#lesCard'), lb = R('#lesBar'), cp = R('#cmp'), sl = R('#sliceCtl'), pd = big ? R('#pad') : null, low = h < 481 && w > h, vb = sb && wide && !low, stL = vb && st, T = lb ? lb.bottom + 22 : (big ? 0 : $('#top').offsetHeight) + 18, sa = low ? null : R('#sliceAxis'), T2 = !low && (sb || sa) ? Math.max(T, (vb ? 0 : sb?.bottom || 0) + 20, (sa?.bottom || 0) + 16) : T;
+    let l = rtl ? 10 : pad, r = w - (rtl ? pad : lb && wide ? 50 : 12), b = Math.min(st && !stL ? st.top - 14 : h - (stL ? 38 : 24), wide && R('#disBar') ? R('#disBar').top - 14 : h, hi && wide && !stL ? hi.top - 8 : h, lc && !wide && !low ? lc.top - 10 : h, inf && !wide && !low && inf.top > h * 0.3 ? inf.top - 10 : h); if (low && sb) { if (sb.left < w / 2) l = Math.max(l, sb.right + 8); else r = Math.min(r, sb.left - 8); } if (wide || low) for (const q of [vb && sb, inf, lc, cp, sl, pd, sl && R('#sLabel')]) if (q) { if (q.left > w * 0.55) r = Math.min(r, q.left - 12); else if (q.right < w * 0.45 && q.right > l) l = q.right + 12; }
     if (!wide && sl) { if (sl.left > w / 2) r = Math.min(r, sl.left - 6); else l = Math.max(l, sl.right + 6); }      // phone: names keep clear of the slice slider
-    const by = low ? h : Math.min(...(wide ? ['#zBig'] : ['#mCenter', '#mBig']).map((q) => { const y = R(q)?.top; return y > h / 2 ? y : h; })) - 14, e = Math.max(Math.min(b, by), T2 + 120); return { l, r, [rtl ? 'bl' : 'br']: e, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120), low: T2, bar: wide && sb && !vb ? [sb.left, sb.right] : null };
+    const by = low || stL ? h : Math.min(...(wide ? ['#zBig'] : ['#mCenter', '#mBig']).map((q) => { const y = R(q)?.top; return y > h / 2 ? y : h; })) - 14, e = Math.max(Math.min(b, by), T2 + 120); return { l, r, [rtl ? 'bl' : 'br']: e, tl: wide && !rtl && !sa ? T : T2, tr: wide && rtl && !sa ? T : T2, b: Math.max(b, T2 + 120), low: T2, bar: wide && sb && !vb ? [sb.left, sb.right] : null };
   } });
 // lectures: the topics of the course as ready 3D pictures (lessons.js, data-les)
 let lesBack = null;
@@ -1417,10 +1417,10 @@ function mats3d() { const s = new Set(); body.traverse((o) => { if (o.isMesh && 
 function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
   camera.fov = w < h ? 44 : 32;
-  const shift = (w > 760 && !$('#side').classList.contains('closed') && $('#side').offsetWidth) ? $('#side').offsetWidth / 2 - 5 : 0;   // keep the body centred beside the panel
+  const shift = (w > 760 && !$('#side').classList.contains('closed') && $('#side').offsetWidth) ? $('#side').offsetWidth / 2 - 5 - ($('#sceneBar').offsetWidth || 0) / 2 : 0;   // keep the body centred beside the panel
   // fit the body between the top bar (two rows; on a phone also the scene bar) and the view controls at the bottom
-  const big = document.body.classList.contains('bigView'), ph = w <= 760, low = h < 481 && w > h, top = big ? 14 : $('#top').offsetHeight + (low ? 4 : ph ? 46 : brainOn ? 60 : 20), bot = big ? 14 : low ? 4 : ph ? 58 : 78;
-  camera.zoom = w < h ? Math.max(0.5, Math.min(1, (h - top - bot) / (h * 0.68))) : Math.max(0.6, Math.min(big ? 1.15 : 1, (h - top - bot) / (h * 0.845)));
+  const big = document.body.classList.contains('bigView'), ph = w <= 760, low = h < 481 && w > h, top = big ? 14 : $('#top').offsetHeight + (low ? 4 : ph ? 46 : brainOn ? 60 : 12), bot = big ? 14 : low ? 4 : ph ? 58 : brainOn ? 78 : 16;
+  camera.zoom = w < h ? Math.max(0.5, Math.min(1, (h - top - bot) / (h * 0.68))) : Math.max(0.6, Math.min(big || !brainOn ? 1.15 : 1, (h - top - bot) / (h * 0.845)));
   const dy = -Math.round((top - bot) / 2 - h * 0.015);
   const cardW = w > 760 && (study.only() || study.view()) && !$('#info').hidden ? $('#info').offsetWidth / 2 + 8 : 0;   // a bone that is studied turns around itself in the free part beside the card
   camera.setViewOffset(w, h, (shift - cardW) * (document.documentElement.dir === 'rtl' ? 1 : -1), dy, w, h);
@@ -1616,12 +1616,12 @@ function centerView() {
 }
 const M_TXT = { c: ['Center', 'Centrer', 'Centrar', 'Centralizar', 'Zentrieren', 'توسيط', '居中', '中央へ', '가운데로', 'बीच में', 'Centra', 'Ortala', 'Căn giữa'], x: ['Exit', 'Quitter', 'Salir', 'Sair', 'Beenden', 'خروج', '退出', '終了', '나가기', 'बाहर', 'Esci', 'Çık', 'Thoát'] };
 function phoneTools() {
-  const i = Math.max(0, ['en', 'fr', 'es', 'pt', 'de', 'ar', 'zh', 'ja', 'ko', 'hi', 'it', 'tr', 'vi'].indexOf(lang())), big = document.body.classList.contains('bigView'); $('#mCenter b').textContent = M_TXT.c[i]; $('#mBig b').textContent = big ? M_TXT.x[i] : t('big_view'); for (const q of ['#mCenter', '#mBig']) $(q).setAttribute('aria-label', $(q + ' b').textContent);
+  const i = Math.max(0, ['en', 'fr', 'es', 'pt', 'de', 'ar', 'zh', 'ja', 'ko', 'hi', 'it', 'tr', 'vi'].indexOf(lang())), big = document.body.classList.contains('bigView'); $('#mCenter b').textContent = $('#zCen b').textContent = $('#zCen').title = M_TXT.c[i]; $('#mBig b').textContent = big ? M_TXT.x[i] : t('big_view'); for (const q of ['#mCenter', '#mBig']) $(q).setAttribute('aria-label', $(q + ' b').textContent);
   const h = innerHeight; let b = 0; for (const q of ['#studyBar', '#info', '#lesCard', '#trCard', '#nmBar', '#sliceAxis', '#disBar']) { const e = $(q), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.height && r.top > h * 0.3 && r.bottom > h * 0.8) b = Math.max(b, h - r.top); }
   $('#mTools').style.bottom = `calc(${Math.round(b + 10)}px + ${b ? '0px' : 'env(safe-area-inset-bottom, 0px)'})`;
 }
 { const seen = new ResizeObserver(phoneTools); for (const q of ['#studyBar', '#info', '#lesCard', '#nmBar', '#sliceAxis', '#disBar']) if ($(q)) seen.observe($(q)); new MutationObserver(phoneTools).observe(document.body, { attributes: true, attributeFilter: ['class'] }); new MutationObserver(phoneTools).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); addEventListener('resize', phoneTools); }
-$('#mCenter').onclick = centerView;
+$('#mCenter').onclick = $('#zCen').onclick = centerView;
 $('#mBig').onclick = () => { bigView(!document.body.classList.contains('bigView')); phoneTools(); setTimeout(centerView, 350); };
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('bigView')) bigView(false, false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('bigView')) bigView(false); });

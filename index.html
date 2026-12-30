@@ -21,7 +21,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
-<link rel="stylesheet" href="top.css?v=t2">
+<link rel="stylesheet" href="top.css?v=t3">
 </head>
 <body>
 <canvas id="gl" aria-label="3D anatomy viewer"></canvas>
@@ -357,6 +357,7 @@
   <button id="zOut" class="icon" data-i18n-title="zoom_out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="zIn" class="icon" data-i18n-title="zoom_in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
   <button id="zBig" class="icon wide" data-i18n-title="big_view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><b data-i18n="big_view">Full screen</b></button>
+  <button id="zCen" class="icon wide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><b>Center</b></button>
   <button id="zReset" class="icon" data-i18n-title="reset_view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
 </div>
 
@@ -398,7 +399,7 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui122"></script>
+<script type="module" src="app.js?v=ui123"></script>
 <script type="module" src="account.js?v=t1"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
