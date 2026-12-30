@@ -1,6 +1,6 @@
 # SHA-256 of content files, baseline 25 December 2026; lessons.js, data-les/muscles.json and data-les/marks-*.json updated 26 December 2026; sections, names in all languages, skin maps and models 27 December 2026; named points of the bones, bone plates and body regions 27 December 2026; finer parts, points and names (ui105) 27 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
 195fb16e0989aaa918717b2e3e57f118b3515f46e9e088432f69b7dd3eee0bf4  account.js
-ee62645ac3518403654c499eaaa9f3241d7abf6e1f93d8c33a91c99a3be51578  attach.js
+3364840e1e2d9bf03915cc206a73d24facd9d74ab74b97d9187e45f4965c96c5  attach.js
 a1bd1b5f8fabec5791f88d14982c49d080af6b197305bcd0d67ca1a2fe25b3c0  bodymap.js
 e10484454ce043a1af85982710cdf7674744a994519d17692b946b59ef04918f  bodytext.js
 fd9ebbea5e605aaaca6cf53fc3291153ea6a939c6cb624304b5a2278c2339b09  cordsec.js
@@ -12,8 +12,8 @@ f0922171016df29e10d39ee20581756522f2dde5800150c24893bb22ced5d0ea  data-female/fa
 1cc8aca8cf4fac0d7f78e02aa6001395b664d9be7080e4401ad726be40085bcc  data-female/skeletal_d.bin.gz
 868259b1e6f441ffca208ab7322fd9760a4db9434d554781d2aecb44ca1848b0  data-les/abd.json
 8da0a1cd21257aadb13d8d0dfbb037025c178616acbf024b2518fbc5f34cb54b  data-les/attach/atlas.bin.gz
-3d0adba80a338c6e6402414fb4c971dbbe0cf732e659531c915ffac5eb257cbe  data-les/attach/axis.bin.gz
-780fa9bb3d2ecb0595d9f5804ce09131705f820fac6deeeec296032010cb52ce  data-les/attach/cerv.bin.gz
+1faa838e63a5bc66d5e8ce650357d09b18be30feada24e146a56969ef2d63cbe  data-les/attach/axis.bin.gz
+c8dfde2fa7728d9103cf648e3f5c9321735f2c26dc4568458b5434e44be1a1bd  data-les/attach/cerv.bin.gz
 46d2f443f018d334038865dcfaebc07c0d473bf8016de7844701504ab2035ea1  data-les/attach/clavicle.bin.gz
 1cf9092d06c4ba48dd9dfefd60024dac904a213314e80bb716e623dcf70ad8be  data-les/attach/femur.bin.gz
 942e7a4afd13432e3d8ed14e29381094c2f809259cd41391933888307afb1e6a  data-les/attach/foot.bin.gz
@@ -28,10 +28,10 @@ c0f7e3ed049a001991478ec5fd27e8eb1c53db08388b3552185194fc51b0d5c4  data-les/attac
 61210934d483024d32f918d7a45687e4d3a6fed419f05c0a52a6bfc225931a9c  data-les/attach/ribs.bin.gz
 e0de7a29b30f7c6f42f4ad666dea285cb3cdd52e59ad57b1f8c18d01d1c2ff5a  data-les/attach/sacrum.bin.gz
 562b5a7417a558f9d39e190f2b3ae748fc516438320c1a40826e96be43f783e6  data-les/attach/scapula.bin.gz
-08f6a60abcc28c9f0faadf762a61e5e804f2e4942064e7e8d175e79656bda465  data-les/attach/single.json
+199844f641909b650e7be2103afe6728d9d345d28db2d1524319fcde99a9ca4f  data-les/attach/single.json
 1ab1ef1dfb51bba173dae17f2ef5dcbfcfe25c55209a529b17278440007703c6  data-les/attach/skull.bin.gz
 e1554b8ffacd20dabd3d28114a909f33361e4492638f46419f735b02c15cbddc  data-les/attach/sternum.bin.gz
-0d081e675865a5737854e6676014268ce3e90e2d79191bafb3b0847c5338a0fa  data-les/attach/thor.bin.gz
+05821ade0e1a4eb66d41957723d61c0f6294841199f7cf313474fecbd4b28072  data-les/attach/thor.bin.gz
 bf4425eb009f7f6881d5c51e1a7560625fafa96fa94f4ebd172db75cdbf72cc7  data-les/cvs.json
 0e5594e27b36a2c3f79c1474ff7eff254d8fe55726bccc667d996ee1eef34a9a  data-les/gen.json
 09a98a7917ec855d073d669782d242718a6f62fb98b03401241ff04f7e03cf9f  data-les/hn.json

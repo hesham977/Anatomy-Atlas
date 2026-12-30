@@ -500,6 +500,10 @@ The author's legends are shown with these corrections (single labels in `tools/f
 ## Check against the indexes of the textbooks (ui119)
 
 - The lectures were compared with the indexes of the standard reference textbooks. Thirteen topics were added (fractures of the face, cardiac cycle, imaging and surgery of the breast, fractures of the hand, painful shoulder and elbow, injuries of the thigh and leg, deformities of the foot, blocked arteries, gait, healing of bone, and the lecture *Skin and fascia*). Texts and tables: original.
+- ui125: **Muscle attachments, long muscles of the neck and back** (`tools/attach/add.py`); levels compared with Gray's Anatomy (42nd ed., ch. 46), no text or figure copied
+  - Added: semispinalis cervicis on the transverse processes of T1 to T6, longissimus capitis on C4 to C7 and T1 to T5, longissimus cervicis on T1 to T5 and C2 to C6.
+  - Moved: iliocostalis cervicis on C5 and C6 from the articular process to the posterior tubercle.
+  - Position and size of these small areas are schematic.
 - ui124: **Muscle attachments, third review, bone by bone** (`tools/attach/add.py`)
   - The muscles on each bone shown alone were compared again with Gray's Anatomy (42nd ed.; muscles of the neck, back, thorax, abdomen, leg, foot and jaw) and Moore (9th ed.). Books were used for checking only; no text or figure was copied.
   - Added, 32 areas that were missing on one bone: extensor digitorum longus on the lateral condyle of the tibia; tibialis posterior on the sustentaculum tali, cuboid, intermediate cuneiform and third and fourth metatarsals; extensor digitorum longus and brevis on the middle phalanges of the third and fourth toes (the brevis reaches the bone through the tendons of the longus); flexor carpi radialis on the third metacarpal; iliacus on the lateral part of the sacrum; superficial head of medial pterygoid on the maxilla and palatine bone; scalene muscles, longus capitis and splenius cervicis on C2 to C5; iliocostalis thoracis on C7 and ribs 8, 11 and 12; splenius capitis on T3; diaphragm on rib 8; iliocostalis cervicis on ribs 3 to 6; levatores costarum on ribs 1, 2 and 12.

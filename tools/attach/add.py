@@ -44,9 +44,39 @@ ADD = [
  ('skull', 'Medial pterygoid', 'o', 'Right maxilla', ('at', (-28, -70, 40), (-.5, 0, -1), 34, (1, .7, 1))),
  ('skull', 'Medial pterygoid', 'o', 'Right palatine', ('at', (-24, -72, 41), (-.3, 0, -1), 20, (1, 1, 1))),
  ('sacrum', 'Iliacus', 'o', 'Sacrum', ('at', (-51, 47, 14), (0, .6, .8), 130, (.6, 1.2, 1.2))),
+ # long muscles of the back on the transverse processes, from medial to lateral: semispinalis cervicis, longissimus capitis, longissimus cervicis (Gray 42e, ch. 46)
+ ('thor', 'Semispinalis cervicis', 'o', T_('First'), ('at', (-26, 157, 9), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Semispinalis cervicis', 'o', T_('Second'), ('at', (-25, 142, -2.5), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Semispinalis cervicis', 'o', T_('Third'), ('at', (-22.2, 117, -13.6), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Semispinalis cervicis', 'o', T_('Fourth'), ('at', (-24, 95.5, -24), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Semispinalis cervicis', 'o', T_('Fifth'), ('at', (-24.5, 69, -31.8), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Semispinalis cervicis', 'o', T_('Sixth'), ('at', (-25.5, 40, -36), (-.25, 0, -1), 14, (1, 1, 1))),
+ ('thor', 'Longissimus capitis', 'o', T_('First'), ('at', (-31.3, 154.8, 8.5), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus capitis', 'o', T_('Second'), ('at', (-30.5, 139.3, -6), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus capitis', 'o', T_('Third'), ('at', (-28.8, 112.5, -15.5), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus capitis', 'o', T_('Fourth'), ('at', (-30, 91, -26.5), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus capitis', 'o', T_('Fifth'), ('at', (-28.6, 65, -34.2), (-0.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus cervicis', 'o', T_('First'), ('at', (-35.2, 155.5, 9), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus cervicis', 'o', T_('Second'), ('at', (-34, 140, -5.5), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus cervicis', 'o', T_('Third'), ('at', (-31.7, 119.7, -14), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus cervicis', 'o', T_('Fourth'), ('at', (-33.3, 99, -26), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('thor', 'Longissimus cervicis', 'o', T_('Fifth'), ('at', (-33.3, 72.8, -31.5), (-.25, 0, -1), 11, (1, 1, 1))),
+ ('cerv', 'Longissimus capitis', 'o', C('Fourth'), ('at', (-24.7, 14, 11.5), (-.75, 0, -.65), 14, (1, 1, 1))),
+ ('cerv', 'Longissimus capitis', 'o', C('Fifth'), ('at', (-24.6, -2.5, 10.5), (-.75, 0, -.65), 14, (1, 1, 1))),
+ ('cerv', 'Longissimus capitis', 'o', C('Sixth'), ('at', (-23.6, -12.5, 8), (-.75, 0, -.65), 14, (1, 1, 1))),
+ ('cerv', 'Longissimus capitis', 'o', C('Seventh'), ('at', (-25.5, -23, 9.5), (-.75, 0, -.65), 14, (1, 1, 1))),
+ ('axis', 'Longissimus cervicis', 'i', 'Axis', ('at', (-20.5, -7, 6.5), (-.7, -.2, -.65), 9, (1, 1, 1))),
+ ('cerv', 'Longissimus cervicis', 'i', C('Third'), ('at', (-25, 28.5, 14.3), (-.65, 0, -.75), 9, (1, 1, 1))),
+ ('cerv', 'Longissimus cervicis', 'i', C('Fourth'), ('at', (-22, 14.5, 19.3), (-.65, 0, -.75), 9, (1, 1, 1))),
+ ('cerv', 'Longissimus cervicis', 'i', C('Fifth'), ('at', (-23.8, -0.5, 19.4), (-.65, 0, -.75), 9, (1, 1, 1))),
+ ('cerv', 'Longissimus cervicis', 'i', C('Sixth'), ('at', (-26.2, -12.8, 18), (-.65, 0, -.75), 9, (1, 1, 1))),
+ ('cerv', 'Iliocostalis cervicis', 'i', C('Fifth'), ('at', (-27.4, -1.6, 21.6), (-.65, 0, -.75), 11, (1, 1, 1))),
+ ('cerv', 'Iliocostalis cervicis', 'i', C('Sixth'), ('at', (-29.2, -14, 19.6), (-.65, 0, -.75), 11, (1, 1, 1))),
 ]
 # areas that ran too far along the rib: transversus abdominis belongs to the costal cartilages 7 to 12, the diaphragm to the cartilages and the ends of the ribs
 CLEAR = [('ribs', m, 'o', R(n + ' rib')) for m in ('Transversus abdominis', 'Diaphragm') for n in ('eighth', 'ninth', 'tenth')]
+# on the articular process instead of the posterior tubercle
+CLEAR2 = [('cerv', 'Iliocostalis cervicis', 'i', C(n)) for n in ('Fifth', 'Sixth')]
 slug = lambda n, r: re.sub(r'[^a-z0-9]+', '_', n.lower()).strip('_') + '_' + r
 
 def dec(g):
@@ -181,10 +211,12 @@ def add(H, G, name, role, bone, how, log=print):
 if __name__ == '__main__':
     for g in dict.fromkeys(a[0] for a in ADD):
         H, G = dec(g); n0 = sum(len(x[2]) for x in G.values())
-        new = 'ui124' not in H.get('rev', '')
-        for a in CLEAR:
-            if a[0] == g and new: clear(H, G, *a[1:])
-        H['rev'] = 'ui124'
+        rev = H.get('rev', '')
+        for r, l in (('ui124', CLEAR), ('ui125', CLEAR2)):
+            for a in l:
+                if a[0] == g and rev < r: clear(H, G, *a[1:])
+        H['rev'] = 'ui125'
         for a in ADD:
             if a[0] == g: add(H, G, *a[1:])
+        if sum(len(x[2]) for x in G.values()) == n0: continue          # nothing new: the file stays as it is
         enc(g, H, G); H2, G2 = dec(g); assert [len(x[2]) for x in G2.values()] == [len(x[2]) for x in G.values()]; print(g, n0, '->', sum(len(x[2]) for x in G2.values()))
