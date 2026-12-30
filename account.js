@@ -46,11 +46,12 @@ function setMode() {
   const reg = mode === 'up';
   $('#auTitle').textContent = t(reg ? 'au_register' : 'au_signin');
   $('#auName').hidden = !reg; $('#auGo').textContent = t(reg ? 'au_create' : 'au_signin');
+  const pw = $('#auPass'); pw.minLength = reg ? 10 : 6; pw.placeholder = reg ? t('au_pass') : t('au_pass').replace(/\s*[(\uff08].*$/, ''); pw.autocomplete = reg ? 'new-password' : 'current-password';   // new accounts: 10 characters (the rule of Firebase); older ones may be shorter
   $('#auSwitch').textContent = t(reg ? 'au_have' : 'au_new'); $('#auForgot').hidden = reg;
 }
 function err(e) {
   const c = (e && e.code) || '';
-  const k = /invalid-credential|wrong-password|user-not-found/.test(c) ? 'au_bad' : /email-already/.test(c) ? 'au_exists' : /weak-password/.test(c) ? 'au_weak' : /invalid-email/.test(c) ? 'au_bademail' : /popup/.test(c) ? 'au_popup' : 'au_fail';
+  const k = /invalid-credential|wrong-password|user-not-found/.test(c) ? 'au_bad' : /email-already/.test(c) ? 'au_exists' : /weak-password|password-does-not-meet/.test(c) ? 'au_weak' : /invalid-email/.test(c) ? 'au_bademail' : /popup/.test(c) ? 'au_popup' : 'au_fail';
   $('#auMsg').textContent = t(k); $('#auMsg').className = 'bad';
 }
 async function afterSignUp(user) {
