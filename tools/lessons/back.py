@@ -1,4 +1,4 @@
-"""Lectures of the back and vertebral column -> data-les/bk.json. Texts written for this atlas; run from the root of the repository."""
+"""Lectures of the back and vertebral column -> data-les/bk.json. (ui125: a topic on typical and atypical vertebrae and links to three models were added straight into bk.json; tools/models/vertebrae/wire.py.) Texts written for this atlas; run from the root of the repository."""
 import json
 SK={"y":"S","k":1,"x":["=skin|skin of body"],"side":"b"}
 C='=(atlas|axis|[a-z]+ cervical vertebra.*)'; T='=[a-z]+ thoracic vertebra'; L='=[a-z]+ lumbar vertebra'

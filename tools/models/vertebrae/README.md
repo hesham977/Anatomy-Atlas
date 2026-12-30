@@ -1,0 +1,2 @@
+# Joints of the vertebrae, typical and atypical vertebrae
+`dump.mjs` writes bones, discs and arteries of the male body as raw meshes. `m1.py`: skull, atlas and axis (`cvj`); `m2.py`: three typical pairs (`vlig`); `m3.py`: 24 vertebrae side by side (`vtype`); `pack.py` writes `data-les/model-*.bin.gz`. Bones: BodyParts3D (CC BY 4.0), smooth form of `data-les/attach`. The ligaments and capsules are drawn here from points on the bones. `a.txt`, `b.txt`, `c.txt`, `ui.txt`: names and texts in 13 languages; `wire.py` put them into the atlas once (do not run it again).
