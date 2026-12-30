@@ -34,6 +34,16 @@ export async function shape(file) {
   }
   return { H, geo };
 }
+// the vagina behind its opening: a cup of red mucosa with folds, [x, y, z of the rim, half width, half height, depth, part]
+function cup([x, y, z, a, b, d]) {
+  const R = 40, T = 96, p = [], c = [], ix = [];
+  for (let i = 0; i <= R; i++) for (let j = 0; j <= T; j++) {
+    const r = i / R, th = j / T * 2 * Math.PI, f = .05 * d * Math.sin(r * 26 + 1.6 * Math.sin(th * 3)) * r * (1 - r) * 4 + .06 * d * Math.sin(th * 9 + r * 5) * r * r * (1 - r) * 4, q = .50 + .50 * Math.pow(r, 1.3);
+    p.push(x + a * r * Math.cos(th), y + b * r * Math.sin(th), z - d * (1 - r * r) + f); c.push(q, q, q);
+    if (i < R && j < T) { const k = i * (T + 1) + j; ix.push(k, k + T + 1, k + 1, k + 1, k + T + 1, k + T + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
 async function load(id) {
   const D = M[id], { H, geo } = await shape(D.file || id), root = new THREE.Group(), mats = {}, parts = [];
   for (const [k, g] of geo) {
@@ -41,10 +51,15 @@ async function load(id) {
     const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
     parts.push({ id: k, n: q[0], c: q[1], d: q[2], at: x.back && typeof H.at[k][0] !== 'number' ? H.at[k].filter((a) => !(a[5] > .5)) : H.at[k], noq: x.noq });
   }
+  if (D.lumen) {
+    const q = D.parts.vag, m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: .42, clearcoat: .5, clearcoatRoughness: .3, vertexColors: true, side: THREE.DoubleSide });
+    for (const l of D.lumen) { const mesh = new THREE.Mesh(cup(l), m); mesh.userData.k = l[6] || 'vag'; mesh.userData.m = m; root.add(mesh); }
+    if (!parts.some((p) => p.id === 'vag')) parts.push({ id: 'vag', n: q[0], c: q[1], d: q[2], at: D.lumen.filter((l) => !l[6]).map((l) => [l[0], l[1], l[2] - l[5] * .9, 0, 0, 1]) });
+  }
   const ord = Object.keys(D.parts); parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
   
   const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
-    paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
+    paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = o2.userData.m || mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
   if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui122')).addCut(out, rgb); }
   return out;
 }

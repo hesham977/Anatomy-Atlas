@@ -90,7 +90,7 @@ export const MH = {
     n11: ["Accessory nerve (XI)", '#ffe04a', "The spinal rootlets come from the upper cervical cord.", { r: .5 }],
     n12: ["Hypoglossal nerve (XII)", '#ffe04a', "Rootlets between the pyramid and the olive.", { r: .5 }],
   } },
-  vulhd: { key: 'm_vulhd', g: 'female', note: "Adult, seen as in the lithotomy position: front above, back below. The labia are held apart. Hide the pubic hair in the list to see the skin. Forms vary widely; this is one of them.", credit: C2, start: [], views: { v_front: [0, 0, 55.87, 0, 0, 0], v_close: [0, -4, 24.07, 0, 0, 0], v_angle: [35, -18, 63.72, 0, 0, 0], v_below: [0, -42, 56.66, 0, 0, 0] }, parts: {
+  vulhd: { key: 'm_vulhd', g: 'female', note: "Adult, seen as in the lithotomy position: front above, back below. The labia are held apart. Hide the pubic hair in the list to see the skin. Forms vary widely; this is one of them.", credit: C2, lumen: [[0, -0.583, -1.452, 0.955, 1.279, 1.457], [0, 1.861, -1.355, 0.21, 0.388, 0.647, "uro"]], start: [], views: { v_front: [0, 0, 55.87, 0, 0, 0], v_close: [0, -4, 24.07, 0, 0, 0], v_angle: [35, -18, 63.72, 0, 0, 0], v_below: [0, -42, 56.66, 0, 0, 0] }, parts: {
     mon: ["Mons pubis", '#e2b79c', "Pad of fat in front of the pubic symphysis. Coarse hair covers it after puberty.", { r: .5 }],
     hair: ["Pubic hair", '#3a2a22', "Grows at puberty on the mons and the outer side of the labia majora (Tanner stages 2 to 5). In women its upper border is usually nearly straight. Hide it in the list to see the skin.", { r: .5 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
@@ -102,7 +102,7 @@ export const MH = {
     uro: ["External urethral orifice", '#c4455e', "Between the clitoris and the vaginal orifice, 2 to 3 cm behind the glans. This is where a catheter enters.", { r: .42, wet: 1 }],
     par: ["Openings of the paraurethral ducts (Skene)", '#5b6fd0', "One on each side of the urethral orifice. The glands are the counterpart of the prostate.", { r: .5 }],
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
-    vag: ["Vaginal orifice", '#a83a4c', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
+    vag: ["Vaginal orifice", '#c2303f', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
     bar: ["Openings of the greater vestibular glands (Bartholin)", '#2f9f8a', "At about 4 and 8 o'clock, between the hymen and the labium minus. A blocked duct gives a Bartholin cyst.", { r: .5 }],
     fos: ["Vestibular (navicular) fossa", '#cc6f80', "Shallow hollow between the vaginal orifice and the frenulum of the labia minora.", { r: .5 }],
     fou: ["Frenulum of the labia minora (fourchette)", '#c98a80', "Fold that joins the labia minora behind. It often tears in the first childbirth.", { r: .5 }],
@@ -141,7 +141,7 @@ export const MH = {
     ure: ["Ureter", '#f0d23c', "Passes below the uterine artery. It is at risk in hysterectomy.", { r: .5 }],
     epo: ["Epoophoron", '#8e6fc0', "Remains of the mesonephric tubules in the mesosalpinx.", { r: .5 }],
   } },
-  hymen: { key: 'm_hymen', g: 'female', note: "Upper row: normal forms. Lower row: congenital variants that may need treatment. The form of the hymen cannot show whether a woman has had intercourse: WHO states that virginity testing has no scientific basis.", credit: C3, start: [], views: { v_front: [0, -4, 47, 0, 0, 0], v_angle: [28, -20, 48, 0, 0, 0], v_top: [0, 38, 42.81, 0, 0, 0] }, parts: {
+  hymen: { key: 'm_hymen', g: 'female', note: "Upper row: normal forms. Lower row: congenital variants that may need treatment. The form of the hymen cannot show whether a woman has had intercourse: WHO states that virginity testing has no scientific basis.", credit: C3, lumen: [[-10.696, 3.304, -0.148, 1.6, 1.739, 1.009], [-3.565, 3.304, -0.148, 1.6, 1.739, 1.009], [3.565, 3.304, -0.148, 1.6, 1.739, 1.009], [10.696, 3.304, -0.148, 1.6, 1.739, 1.009], [-10.696, -4.348, -0.148, 1.6, 1.739, 1.009], [-3.565, -4.348, -0.148, 1.6, 1.739, 1.009], [3.565, -4.348, -0.148, 1.6, 1.739, 1.009]], start: [], views: { v_front: [0, -4, 47, 0, 0, 0], v_angle: [28, -20, 48, 0, 0, 0], v_top: [0, 38, 42.81, 0, 0, 0] }, parts: {
     h_ann: ["Annular hymen", '#f6c9c4', "Normal. A ring around the whole opening. The commonest form in newborns.", { r: .5 }],
     h_cre: ["Crescentic (semilunar) hymen", '#f6c9c4', "Normal. No tissue in front, towards the urethra. Common in childhood.", { r: .5 }],
     h_fim: ["Fimbriated hymen", '#f6c9c4', "Normal. The edge is folded like a fringe. The folds are not tears.", { r: .5 }],
@@ -150,14 +150,16 @@ export const MH = {
     h_mic: ["Microperforate hymen", '#f2b0a0', "Variant. One tiny opening. Menses come out slowly, for many days; infection may follow.", { r: .5 }],
     h_cri: ["Cribriform hymen", '#f2b0a0', "Variant. Many small openings.", { r: .5 }],
     h_imp: ["Imperforate hymen", '#7f8fd8', "Obstruction. No opening: menstrual blood collects behind it and gives a bluish bulge. Primary amenorrhoea with cyclical pain at puberty, sometimes retention of urine.", { r: .5 }],
+    vag: ["Vaginal orifice", '#c2303f', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
     base: ["Vestibule and urethral orifice", '#d99a96', "The urethra opens in front of the vagina, so urine passes normally in every type.", { r: .55, noq: 1 }],
   } },
-  hymrep: { key: 'm_hymrep', g: 'female', note: "Upper row: imperforate hymen, before and after hymenectomy. Lower row: clefts of the hymen, before and after hymenorrhaphy. The result only is shown, not a surgical technique.", credit: C3, start: [], views: { v_front: [0, -4, 56.13, 0, 0, 0], v_angle: [28, -20, 65.63, 0, 0, 0], v_top: [0, 38, 53.96, 0, 0, 0] }, parts: {
+  hymrep: { key: 'm_hymrep', g: 'female', note: "Upper row: imperforate hymen, before and after hymenectomy. Lower row: clefts of the hymen, before and after hymenorrhaphy. The result only is shown, not a surgical technique.", credit: C3, lumen: [[6.833, 6.333, -0.283, 3.067, 3.333, 1.933], [-6.833, -8.333, -0.283, 3.067, 3.333, 1.933], [6.833, -8.333, -0.283, 3.067, 3.333, 1.933]], start: [], views: { v_front: [0, -4, 56.13, 0, 0, 0], v_angle: [28, -20, 65.63, 0, 0, 0], v_top: [0, 38, 53.96, 0, 0, 0] }, parts: {
     h_imp: ["Imperforate hymen", '#7f8fd8', "Obstruction. No opening: menstrual blood collects behind it and gives a bluish bulge. Primary amenorrhoea with cyclical pain at puberty, sometimes retention of urine.", { r: .5 }],
     h_cru: ["After hymenectomy", '#f6c9c4', "Treatment of imperforate hymen. The membrane is opened and the extra tissue removed, best after the tissue has oestrogen (newborn or after puberty). Needle puncture alone is avoided because of the risk of infection.", { r: .5 }],
     h_tor: ["Complete clefts of the hymen", '#f2b0a0', "Clefts that reach the base, here drawn at about 4 and 8 o'clock. Most hymenal injuries heal quickly, often without a scar.", { r: .5 }],
     h_rep: ["Hymenorrhaphy (repair of the hymen)", '#f6c9c4', "The edges of the clefts are brought together with fine absorbable sutures. It has no health benefit apart from the repair of a recent injury. It is ethically disputed and illegal in some countries, such as the United Kingdom.", { r: .5 }],
     stitch: ["Sutures", '#2050c0', "Interrupted, absorbable.", { r: .5 }],
+    vag: ["Vaginal orifice", '#c2303f', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
     base: ["Vestibule and urethral orifice", '#d99a96', "The urethra opens in front of the vagina, so urine passes normally in every type.", { r: .55, noq: 1 }],
   } },
   clit: { key: 'm_clit', g: 'female', note: "Upper row: usual size, enlargement, small size. Lower row: glans covered by the hood, bifid clitoris, absent clitoris. Size varies widely among healthy women.", credit: C2, start: [], views: { v_front: [0, -3, 45.2, 0, 0, 0], v_angle: [30, -18, 56.62, 0, 0, 0], v_side: [62, 0, 50.47, 0, 0, 0] }, parts: {
@@ -173,7 +175,7 @@ export const MH = {
     uro: ["External urethral orifice", '#c4455e', "Between the clitoris and the vaginal orifice, 2 to 3 cm behind the glans. This is where a catheter enters.", { r: .42, wet: 1 }],
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
-    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
+    dep: ["Vagina, continuing inwards", '#9c1a2a', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
   fgm: { key: 'm_fgm', g: 'female', note: "For recognition and care of affected women. Left to right: unaltered, type I, type II, type III, all healed. Type IV is every other harmful procedure, such as pricking or burning. It has no health benefit and is a violation of human rights. WHO asks health workers never to perform it; it is a crime in Egypt and many other countries.", credit: C4, start: [], views: { v_front: [0, -3, 54, 0, 0, 0], v_angle: [28, -18, 54, 0, 0, 0] }, parts: {
     gla: ["Unaltered vulva: glans of the clitoris", '#d2556f', "The only part of the clitoris that is seen outside; usually 3 to 7 mm wide. Very rich in sensory endings of the dorsal nerve (pudendal nerve). The body, crura and bulbs lie deep.", { r: .42, wet: 1 }],
@@ -187,7 +189,7 @@ export const MH = {
     vag: ["Vaginal orifice", '#a83a4c', "Leads into the vagina, which runs upwards and backwards. Its walls normally touch.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
     per: ["Perineum (over the perineal body)", '#cfa088', "Skin between the vulva and the anus. The perineal body lies deep to it. An episiotomy is cut here.", { r: .5 }],
-    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
+    dep: ["Vagina, continuing inwards", '#9c1a2a', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
   uano: { key: 'm_uano', g: 'female', note: "Seen from the front, with the front half cut away. They come from failed formation, fusion or resorption of the Müllerian ducts. Always look at the kidneys too.", credit: C5, start: [], views: { v_front: [0, 3, 54.56, 0, 0, 0], v_angle: [26, 16, 61.65, 0, 0, 0] }, parts: {
     u_nor: ["Normal uterus", '#a62f3c', "The two paramesonephric (Müllerian) ducts have joined, and the wall between them is gone.", { r: .5 }],
@@ -236,6 +238,6 @@ export const MH = {
     uro: ["External urethral orifice", '#c4455e', "Between the clitoris and the vaginal orifice, 2 to 3 cm behind the glans. This is where a catheter enters.", { r: .42, wet: 1 }],
     hym: ["Hymen", '#efb0b4', "Thin fold of mucous membrane just inside the vaginal orifice. Its form varies. See the model of the types of hymen.", { r: .42, wet: 1 }],
     lma: ["Labium majus", '#cf9a80', "Fold of skin filled with fat; the round ligament of the uterus ends in it. It is the counterpart of the scrotum. Lymph drains to the superficial inguinal nodes.", { r: .5 }],
-    dep: ["Vagina, continuing inwards", '#5e1522', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
+    dep: ["Vagina, continuing inwards", '#9c1a2a', "Behind the orifice the vagina runs upwards and backwards to the cervix. The model is cut off here.", { r: .42, wet: 1, noq: 1 }],
   } },
 };
