@@ -21,7 +21,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
-<link rel="stylesheet" href="top.css?v=t1">
+<link rel="stylesheet" href="top.css?v=t2">
 </head>
 <body>
 <canvas id="gl" aria-label="3D anatomy viewer"></canvas>
@@ -83,7 +83,7 @@
   <button type="button" data-k="cubes"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span><b data-i18n="cu_title">Body in cubes</b><small data-i18n="cu_sub"></small></span></button>
 </div>
 <div id="disBar" hidden><span id="disMsg"></span><button id="disUndo" data-i18n="dis_undo">Put back</button><button id="disAll" data-i18n="dis_all">Restore all</button><button id="disEnd" class="gold" data-i18n="dis_end">Done</button></div>
-<div id="sceneBar">
+<div id="sceneBar" class="vert">
   <div class="scn"><small data-i18n="scene">Scene</small><b id="sceneName"></b></div>
   <div id="sceneChips"></div>
   <button id="sliceBtn" class="cmpBtn"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><rect x="6" y="4" width="12" height="16" rx="3"/></svg><span data-i18n="slice_view">Slice view</span></button>

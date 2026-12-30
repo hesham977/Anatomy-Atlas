@@ -5,3 +5,5 @@ Order: `dump.mjs` (bones, muscles and areas of the atlas to raw files), `zexp.py
 `rules.py`: bones and levels of the books, areas on named processes. `lmtest.py`: distance of the areas from the named bony points. `lev.py`: list of the bones of every area. `layer.py -w`: puts corrected areas into the layer of the two 3D bodies.
 
 `paint.py`: areas drawn as outlines on fixed pictures of the bones; `pg.py <file> <views>` makes these pictures.
+
+`split.py`: every bone alone. Finds the separate bones inside the packed groups (forearm, hand, foot, skull, vertebrae, ribs, leg) and writes `data-les/attach/single.json`: 95 bones, with the triangles and label places of each.

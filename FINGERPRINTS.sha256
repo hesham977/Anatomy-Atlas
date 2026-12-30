@@ -1,5 +1,6 @@
 # SHA-256 of content files, baseline 25 December 2026; lessons.js, data-les/muscles.json and data-les/marks-*.json updated 26 December 2026; sections, names in all languages, skin maps and models 27 December 2026; named points of the bones, bone plates and body regions 27 December 2026; finer parts, points and names (ui105) 27 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
-b97bb664cfe7f8af1d2174e5978bf69f01b1990385a9c9737a96353f0690ee16  attach.js
+195fb16e0989aaa918717b2e3e57f118b3515f46e9e088432f69b7dd3eee0bf4  account.js
+8bc5a3e2b0fc7fde8dfdf537b0dbef40d914b65ca958c44a949b5c0daad0105c  attach.js
 a1bd1b5f8fabec5791f88d14982c49d080af6b197305bcd0d67ca1a2fe25b3c0  bodymap.js
 e10484454ce043a1af85982710cdf7674744a994519d17692b946b59ef04918f  bodytext.js
 fd9ebbea5e605aaaca6cf53fc3291153ea6a939c6cb624304b5a2278c2339b09  cordsec.js
@@ -27,6 +28,7 @@ c0f7e3ed049a001991478ec5fd27e8eb1c53db08388b3552185194fc51b0d5c4  data-les/attac
 0ccca1492bac8c771f1b83927d18b7fa07e55bd71bed851e21f67eefceb2f34b  data-les/attach/ribs.bin.gz
 ddc08347f88a5b034f9c9ea9590638491fd9df456ec88ac5e80e5946ec9f473c  data-les/attach/sacrum.bin.gz
 562b5a7417a558f9d39e190f2b3ae748fc516438320c1a40826e96be43f783e6  data-les/attach/scapula.bin.gz
+f2b32ec53a5d41939c0f124936bb21f594047c1eecaf7a21fc72d21ad9d8208c  data-les/attach/single.json
 f7dbbb22fbbac640f33f637c6b9ebd7ff8f2a915ded5b71a062524d27f987833  data-les/attach/skull.bin.gz
 e1554b8ffacd20dabd3d28114a909f33361e4492638f46419f735b02c15cbddc  data-les/attach/sternum.bin.gz
 d6e877ae4aa17f67bc908f2c0cac0902458ddcd1b309ebb3958b2121db9cb4e9  data-les/attach/thor.bin.gz
@@ -833,8 +835,8 @@ e71ad26b77ad733f71870705c3d07cca1bb51f3de5fcea9655dcb1781a185cac  data/txt/zh.js
 5c7919e15492add91baed94d1bc78dfdaaa6e29f27208a88962f4aa7f86da81c  earcut.js
 04c317d265ac8ff297259d2c91ecd7182c985acabfc784ab124addbf9abb8361  ext.js
 7fd2cb275dac25845d365f46ef01797620117a4b8e24e09c07a60ee7a52a1381  histowords.js
-baf0c7722d5ea755901dff9b8f86a0677f64cbc34561038318b8e41e337931f0  i18n-c.js
-aeacc47282a5cb1e870e2210df491c630e092fe8c5e35d191f2253a0391b02d0  i18n-more.js
+f128bdc1bf8cd4482f14aa961a79881e05c29b08eb35da8bfbab2707c96eaacb  i18n-c.js
+b308b7d14cfa378d40590cfb20ceb5fb374bdf46fbb5e276231fea8461c2ffb3  i18n-more.js
 d15d23a877bf0b0c6b09992e13c28e665a888725441637bc5ec654edb6f2e827  lessons.js
 48dda831ee87fdd0a9e261489a45486bacd56619cb27e1d0d9418bd308e6bba2  library.js
 25f468a934fe04956d7b5fd8e0eff5cffcf703b5282857bb5cc105150b240ee6  meshz.js
@@ -852,6 +854,7 @@ bd522066c88464b91a0a17034aee955fe1543916a5857ad2046ddc040af3cdfe  tools/bodyguid
 4ffebb789d6321dc065ec5d52187cbd100dfca61e5c3d508eea3272a4b486972  tools/bodyguide/mus.py
 232c31882374f2760f65efcf4c8ea16d30fe212192ce190c6882158f6689ccbd  tools/bodyguide/org.py
 2be6861355918acd581a5ea87ea6d41f9190838ccb876dd82e7b4caab33d454d  tools/bodyguide/pain.py
+4cc83c0acc62afe48e42b5c06fe153666722d30b4ee3138b32ea777424d50caa  top.css
 b41f1c1b92ef88af9c4e87037c5adb589eeb27bc2100555714c0f2c27accb9e4  tractmap.js
 52ee4cb73c7e8559a0f77d7af6b9575f3d3f72f642efefd104a3f1ddf322a721  tracts.js
 3f9d5094598fdac9832b3ed7fa10f7ee20f65262ec3538046308b9e0b01ce0d8  variants.js
