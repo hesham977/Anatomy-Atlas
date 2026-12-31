@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* One pathway at a time, as a simple diagram: the levels from the cortex to the cord, a line for every neuron, a circle at its cell body and a mark where it crosses.
    Seen from the front, so the right side of the body is on the left of the picture. x: distance from the midline, y: level. */
-import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui134';
-import { tb, t } from './i18n.js?v=ui134';
+import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui135';
+import { tb, t } from './i18n.js?v=ui135';
 const NS = 'http://www.w3.org/2000/svg';
 const CX = 78, TH = 196, MB = 312, PO = 412, MU = 512, ML = 596, CC = 698, CL = 806;
 // neuron: [order, points, label of the cell body, side of the label, options]
@@ -85,7 +85,7 @@ const OLF = (k, q, st) => {
   s += tx2('Nasal mucosa: olfactory receptor neurons', -100, 694) + tx2('Cribriform plate', -104, 553) + tx2('Olfactory bulb: mitral cells', -150, 520) + tx2('Olfactory tract', -60, 418) + tx2('Primary olfactory cortex', 214, 404, 'start', 'en') + tx2('It reaches the cortex without the thalamus', 40, 620);
   return { s, vb: '-460 40 920 760' };
 };
-let el = null, cur = 'dcml', step = 0, names = true, play = true, onClose = null, had = null;
+let el = null, cur = 'dcml', step = 0, names = true, play = !matchMedia('(prefers-reduced-motion: reduce)').matches, onClose = null, had = null;
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
 export const isOpen = () => !!el;
 export function close() { if (!el) return; el.remove(); el = null; document.body.classList.remove('sec'); if (/^#tract=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); had?.focus?.(); onClose?.(cur); }

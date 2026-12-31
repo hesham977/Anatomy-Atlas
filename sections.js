@@ -1,9 +1,10 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
    with a map that knows the structure under every point. The CT of the same bodies is in the Virtual Radiology Atlas (#body).
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui134';
-import { t, dn } from './i18n.js?v=ui134';
-import { WEB } from './ext.js?v=ui134';
+import { json, bytes } from './net.js?v=ui135';
+import { t, dn } from './i18n.js?v=ui135';
+import { WEB } from './ext.js?v=ui135';
+import * as nm from './namemode.js?v=ui135';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
@@ -39,7 +40,7 @@ function build() {
   const seg = (list, get, set) => { const box = h('div', { cls: 'sseg', role: 'group' }); for (const [v, key] of list) box.append(b(t(key), () => { set(v); sync(); }, { 'data-v': v })); (U.segs ||= []).push([box, get]); return box; };
   U.body = seg([['m', 'male'], ['f', 'female']], () => body, (v) => { if (v !== body) { const reg = P === 'a' ? place() : null; show(null, null, v).then(() => { if (reg) go(near('a', reg())); }).catch(C.error); } });
   U.planes = seg(Object.entries(PLANES), () => P, (v) => { P = v; hot = pick = 0; seen.clear(); fit(); go(at[P]); });
-  U.bN = b(t('sec_names'), () => { names = !names; test = false; store('names', names ? 1 : ''); sync(); }); U.bL = b(t('sec_lines'), () => { lines = !lines; sync(); });
+  U.bN = b(t('sec_names'), () => { names = !names; test = false; store('names', names ? 1 : 0); sync(); }); U.bL = b(t('sec_lines'), () => { lines = !lines; sync(); });
   U.bT = b(t('sec_test'), () => { test = !test; names = test; seen.clear(); quiz = null; sync(); }); U.bQ = b(t('sec_quiz'), () => { quiz ? stopQuiz() : startQuiz(); });
   U.reg = h('select', { 'aria-label': t('sec_go'), onchange: (e) => { if (e.target.value === '') return; fit(); if (P === 'a') go(near('a', +e.target.value)); else { level = Math.max(330, Math.min(X.planes[P].h - 330, +e.target.value - X.planes.a.from)); draw(); } e.target.selectedIndex = 0; } }, h('option', { value: '' }, t('sec_go')), ...X.regions.map(([k, v]) => h('option', { value: v }, t('sr_' + k))));
   U.sl = h('input', { type: 'range', min: 0, max: 1, value: 0, 'aria-label': t('sec_level'), oninput: (e) => go(+e.target.value) }); U.pos = h('b', {}, '');
@@ -50,7 +51,7 @@ function build() {
     h('header', {}, h('h2', {}, t('sec')), U.body, U.planes, U.reg, ...(WEB ? [h('button', { type: 'button', onclick: () => window.open(`https://hesham977.github.io/Virtual-Radiology-Atlas/#body=${body === 'f' ? 'f.' : ''}${P}.${pl().n[at[P]]}`, '_blank', 'noopener') }, `CT · ${t('rad_nav')} ↗`)] : []), h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
     h('div', { cls: 'sbody' }, U.stage, h('div', { cls: 'sslide' }, ib('up', 'prev_s', () => go(at[P] - 1)), U.sl, ib('down', 'next_s', () => go(at[P] + 1)), U.pos)),
     h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs: courtesy of the U.S. National Library of Medicine. ${body === 'm' ? 'Organs and abdominal wall: Höhne et al., VOXEL-MAN, CC BY 4.0, changed. ' : ''}${body === 'm' ? 'Arm and shoulder muscles' : 'Arm, shoulder and abdominal wall muscles'}: outlined by hand for this atlas. The rest: automatic outlines (TotalSegmentator, SynthSeg) drawn to the borders seen on the photographs and checked by eye.`));
-  document.body.append(el); names = names || !!store('names'); events(); sync();
+  document.body.append(el); names = store('names') !== '0'; events(); sync();
 }
 function sync() {
   for (const [box, get] of U.segs) for (const b of box.children) b.classList.toggle('on', b.dataset.v === get());

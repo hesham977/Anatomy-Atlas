@@ -1,8 +1,8 @@
 /* Sign-in, registration and public visit counters (Firebase Auth + Firestore, free Spark plan).
    Loaded after the atlas so it never delays the page. The same file is used by the four atlases: they share one
    address, so one sign-in works in all of them. Each atlas has its own counter document (PAGE). */
-import { firebaseConfig } from './firebase-config.js?v=ui134';
-import { t } from './i18n.js?v=ui134';
+import { firebaseConfig } from './firebase-config.js?v=ui135';
+import { t } from './i18n.js?v=ui135';
 const V = '11.0.2', CDN = `https://www.gstatic.com/firebasejs/${V}`;
 const PAGE = document.documentElement.dataset.atlas || 'site', KEY = PAGE === 'site' ? 'atlas.visitor' : 'atlas.visitor.' + PAGE;
 const $ = (s) => document.querySelector(s);

@@ -2,9 +2,9 @@
 /* Circulation: the vessels of the male body with the blood moving in them. Every corner of the vessels carries its way along the vessel tree from the heart
    (data-les/model-flow-d.bin.gz, written by tools/models/regional/flow.py), so the bands run outwards in the arteries and back to the heart in the veins. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui134';
-import { t } from './i18n.js?v=ui134';
-import { shape } from './models3d.js?v=ui134';
+import { bytes } from './net.js?v=ui135';
+import { t } from './i18n.js?v=ui135';
+import { shape } from './models3d.js?v=ui135';
 const VER = 'f2', X = new THREE.Color();
 // name, colour, text, direction of the flow (1 away from the heart, -1 towards the heart or the liver)
 const P = {
