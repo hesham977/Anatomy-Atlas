@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui122';
-import { t } from './i18n.js?v=ui122';
-import { MB } from './models-b.js?v=ui122';
-import { MC } from './models-c.js?v=ui127';
-import { MH } from './models-h.js?v=ui122';
-import { here } from './ext.js?v=ui122';
+import { bytes } from './net.js?v=ui128';
+import { t } from './i18n.js?v=ui128';
+import { MB } from './models-b.js?v=ui128';
+import { MC } from './models-c.js?v=ui128';
+import { MH } from './models-h.js?v=ui128';
+import { here } from './ext.js?v=ui128';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -21,6 +21,8 @@ const M = {
 };
 const REST = { ...M, ...MC, ...MB }; for (const k in M) delete M[k]; Object.assign(M, MH, REST);   // the detailed models stand first
 const cache = {};
+// light that reaches every point (0 to 255, stored behind the triangles) becomes a colour: grooves are dark and warm
+export function shadeIn(gs, u, o) { let v = 0; for (const g of gs) { const n = g.attributes.position.count, c = new Uint8Array(n * 3); for (let i = 0; i < n; i++) { v = v + u[o++] & 255; const a = v / 255, k = Math.min(1, .10 + 1.12 * a); c[i * 3] = 255 * Math.min(1, k + .05 * (1 - a)); c[i * 3 + 1] = 255 * k * (.86 + .14 * a); c[i * 3 + 2] = 255 * k * (.80 + .20 * a); } g.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); } }
 // the shapes of one file: [part, geometry] in the order of the file
 export async function shape(file) {
   const raw = await bytes(`data-les/model-${file}.bin.gz?v=${VER}`), u = raw[0] === 0x1f && raw[1] === 0x8b ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : raw;
@@ -32,6 +34,7 @@ export async function shape(file) {
     let nx = 0; for (let i = 0; i < nt * 3; i++) { let r = 0, s = 0, c; do { c = u[o++]; r |= (c & 127) << s; s += 7; } while (c & 128); idx[i] = r ? nx - r : nx++; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true)); g.setIndex(new THREE.BufferAttribute(idx, 1)); geo.push([k, g]);
   }
+  if (H.ao) shadeIn(geo.map((e) => e[1]), u, o);
   return { H, geo };
 }
 // the vagina behind its opening: a cup of red mucosa with folds, [x, y, z of the rim, half width, half height, depth, part]
@@ -47,8 +50,9 @@ function cup([x, y, z, a, b, d]) {
 async function load(id) {
   const D = M[id], { H, geo } = await shape(D.file || id), root = new THREE.Group(), mats = {}, parts = [];
   for (const [k, g] of geo) {
+    if (k === 'core') { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#1c0f0b' })); m.raycast = () => {}; root.add(m); continue; }
     const q = D.parts[k]; if (!q) continue; const x = q[3] || {};
-    const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
+    const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, vertexColors: !!H.ao, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
     parts.push({ id: k, n: q[0], c: q[1], d: q[2], at: x.back && typeof H.at[k][0] !== 'number' ? H.at[k].filter((a) => !(a[5] > .5)) : H.at[k], noq: x.noq });
   }
   if (D.lumen) {
@@ -60,7 +64,7 @@ async function load(id) {
   
   const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, photos: D.photos, paper: D.paper, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = o2.userData.m || mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui122')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui128')).addCut(out, rgb); }
   return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });

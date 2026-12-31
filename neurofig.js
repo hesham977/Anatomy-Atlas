@@ -1,9 +1,10 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
-import * as nm from './namemode.js?v=ui122';
-import { VAR } from './variants.js?v=ui122';
-import { SH } from './neuroshape.js?v=ui122';
-import { LV as CORD } from './cordsec.js?v=ui122';
+import * as nm from './namemode.js?v=ui128';
+import { VAR } from './variants.js?v=ui128';
+import { SH } from './neuroshape.js?v=ui128';
+import { REAL } from './neuroreal.js?v=ui128';
+import { LV as CORD } from './cordsec.js?v=ui128';
 const BLUE = '#5b9be0', RED = '#e0574c', ORA = '#ee9a45', VIO = '#a274dc', TEAL = '#3fb4a8', GRN = '#62b56a', YEL = '#d9bf3c', PINK = '#e07aa0', GREY = '#a99a8c', WM = '#f6ecd8', GM = '#c9a08c', INK = '#2a211c', SKY = '#a9d4f5';
 const split = (t) => { if (t.length <= 27) return [t]; const m = t.length / 2; let b = -1; for (let i = 0; i < t.length; i++) if (t[i] === ' ' && Math.abs(i - m) < Math.abs(b - m)) b = i; const a = t.indexOf(' → '); if (a > 0 && Math.abs(a - m) < t.length * 0.3) b = a; return b > 0 ? [t.slice(0, b), t.slice(b + 1)] : [t]; };
 const f1 = (v) => +v.toFixed(2);
@@ -429,6 +430,7 @@ function render(F, W, H, phone) {
   return { svg: `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(ox)} ${f1(oy)})"><g transform="scale(${k.toFixed(4)})">${g.s}</g>${inner(k)}</g><g class="nmz">${o}</g></svg>`, list: g.lab };
 }
 for (const f of VAR) { if (!CATS.includes(f.cat)) CATS.push(f.cat); FIG.push(f); }   // the variations share the viewer; arrows and list stay inside their own group
+CATS.unshift(REAL[0].cat); FIG.unshift(...REAL);
 let el = null, cur = 0, page = 'fig', api = {}, back = null;
 export const init = (a) => { api = a; };
 export const isOpen = () => !!el && !el.hidden;
@@ -444,6 +446,13 @@ function ensure() {
 const go = (d) => { const g = FIG[cur].grp; do cur = (cur + d + FIG.length) % FIG.length; while (FIG[cur].grp !== g); draw(); };
 export function open(id) { const i = FIG.findIndex(f => f.id === id); if (i >= 0) cur = i; else if (FIG[cur].grp) cur = 0; page = 'fig'; back = null; ensure(); draw(); }
 export function topics() { page = 'top'; ensure(); draw(); }
+// wheel: closer round the pointer; drag: move; double click: whole drawing
+function zoomable(g) {
+  const o = g.viewBox.baseVal, W = o.width, H = o.height, set = (x, y, k) => { const w = W / k, h = H / k; g.setAttribute('viewBox', `${Math.max(0, Math.min(W - w, x))} ${Math.max(0, Math.min(H - h, y))} ${w} ${h}`); g.style.cursor = k > 1.01 ? 'grab' : ''; }; let d = null;
+  const at = (e) => { const r = g.getBoundingClientRect(), v = g.viewBox.baseVal, k = Math.min(r.width / v.width, r.height / v.height); return [v.x + (e.clientX - r.left - (r.width - v.width * k) / 2) / k, v.y + (e.clientY - r.top - (r.height - v.height * k) / 2) / k, k]; };
+  g.addEventListener('wheel', (e) => { e.preventDefault(); const v = g.viewBox.baseVal, [x, y] = at(e), k0 = W / v.width, k = Math.max(1, Math.min(6, k0 * Math.exp(-e.deltaY * .0016))); set(x - (x - v.x) * k0 / k, y - (y - v.y) * k0 / k, k); }, { passive: false });
+  g.addEventListener('pointerdown', (e) => { const v = g.viewBox.baseVal; if (v.width < W * .99) { d = [e.clientX, e.clientY, v.x, v.y, at(e)[2]]; g.setPointerCapture(e.pointerId); } }); g.addEventListener('pointermove', (e) => { if (d) set(d[2] - (e.clientX - d[0]) / d[4], d[3] - (e.clientY - d[1]) / d[4], W / g.viewBox.baseVal.width); }); g.addEventListener('pointerup', () => { d = null; }); g.addEventListener('dblclick', () => set(0, 0, 1));
+}
 function draw() {
   const ph = innerWidth <= 760;
   if (page === 'top') {
@@ -452,10 +461,10 @@ function draw() {
     if (back) { el.querySelector('.tp').scrollTop = back; } back = null; return;
   }
   const F = FIG[cur];
-  el.innerHTML = `<div class="ct">${back !== null ? '<button data-a="back">‹ Topics</button>' : ''}<button data-a="-1" aria-label="Previous">‹</button><select>${CATS.filter(c => FIG.some(f => f.cat === c && f.grp === F.grp)).map(c => `<optgroup label="${esc(c)}">${FIG.map((f, i) => f.cat === c ? `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(f.title)}</option>` : '').join('')}</optgroup>`).join('')}</select><button data-a="1" aria-label="Next">›</button>${F.head ? '' : `<button data-a="n" class="${nm.all() ? 'on' : ''}">Names</button>`}<button class="x" aria-label="Close">&times;</button></div><div class="cf2"></div><small>${esc(F.note)}</small>`;
+  el.innerHTML = `<div class="ct">${back !== null ? '<button data-a="back">‹ Topics</button>' : ''}<button data-a="-1" aria-label="Previous">‹</button><select>${CATS.filter(c => FIG.some(f => f.cat === c && f.grp === F.grp)).map(c => `<optgroup label="${esc(c)}">${FIG.map((f, i) => f.cat === c ? `<option value="${i}"${i === cur ? ' selected' : ''}>${esc(f.title)}</option>` : '').join('')}</optgroup>`).join('')}</select><button data-a="1" aria-label="Next">›</button>${F.head ? '' : `<button data-a="n" class="${nm.all() ? 'on' : ''}">${nm.all() ? 'Hide names' : 'Show names'}</button>`}<button class="x" aria-label="Close">&times;</button></div><div class="cf2"></div><small>${esc(F.note)}</small>`;
   const box = el.querySelector('.cf2'), r = box.getBoundingClientRect();
   if (F.head) { box.classList.add('tb'); box.innerHTML = `<table><thead><tr>${F.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${F.rows.map(q => `<tr>${q.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`; }
-  else { const f = render(F, Math.round(r.width), Math.round(r.height), ph); box.innerHTML = f.svg + (ph && f.list.length ? `<ol>${f.list.map(q => `<li>${esc(q.t)}</li>`).join('')}</ol>` : ''); box.classList.toggle('hide', !nm.all()); }
+  else { const f = render(F, Math.round(r.width), Math.round(r.height), ph); box.innerHTML = f.svg + (ph && f.list.length ? `<ol>${f.list.map(q => `<li>${esc(q.t)}</li>`).join('')}</ol>` : ''); box.classList.toggle('hide', !nm.all()); if (!ph) zoomable(box.querySelector('svg')); }
   el.querySelector('select').onchange = (e) => { cur = +e.target.value; draw(); };
   el.onclick = (e) => { const b = e.target.closest('button'); if (!b) { const p = e.target.closest('.hide .np'), t = p ? el.querySelectorAll('.cf2 ol li')[+p.dataset.i] : e.target.closest('.hide .nl,.hide li'), z = el.querySelector('.nft'); z?.remove(); if (t && !p) t.classList.toggle('show'); if (p) { t.classList.add('show'); const x = document.createElement('b'), r = p.getBoundingClientRect(); x.className = 'nft'; x.textContent = t.textContent; el.append(x); x.style.left = Math.max(6, Math.min(innerWidth - x.offsetWidth - 6, r.x + r.width / 2 - x.offsetWidth / 2)) + 'px'; x.style.top = Math.max(4, r.y - x.offsetHeight - 6) + 'px'; } return; } if (b.classList.contains('x')) return close(); const a = b.dataset.a; if (a === 'back') return topics(); if (a === 'n') { nm.set(nm.all() ? 'hover' : 'all'); return draw(); } go(+a); };
 }

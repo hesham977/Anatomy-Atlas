@@ -1,17 +1,17 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui122';
-import { MODELS } from './models3d.js?v=ui127';
-import { FILMS } from './xray.js?v=ui122';
-import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui122';
-import { ALT } from './altnames.js?v=ui122';
-import { BONES, plateOf } from './attach.js?v=ui122';
-import { here, model, histo, go, WEB } from './ext.js?v=ui122';
-import { HISTO } from './histowords.js?v=ui122';
-import { EMB, embOf } from './embwords.js?v=ui122';
-import { histOf } from './tissuewords.js?v=ui122';
-import { RADW, SCENES } from './radwords.js?v=ui122';
+import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui128';
+import { MODELS } from './models3d.js?v=ui128';
+import { FILMS } from './xray.js?v=ui128';
+import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui128';
+import { ALT } from './altnames.js?v=ui128';
+import { BONES, plateOf } from './attach.js?v=ui128';
+import { here, model, histo, go, WEB } from './ext.js?v=ui128';
+import { HISTO } from './histowords.js?v=ui128';
+import { EMB, embOf } from './embwords.js?v=ui128';
+import { histOf } from './tissuewords.js?v=ui128';
+import { RADW, SCENES } from './radwords.js?v=ui128';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, LAT = {}, back = [];
 export function init(ctx) { C = ctx; }

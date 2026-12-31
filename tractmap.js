@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* One pathway at a time, as a simple diagram: the levels from the cortex to the cord, a line for every neuron, a circle at its cell body and a mark where it crosses.
    Seen from the front, so the right side of the body is on the left of the picture. x: distance from the midline, y: level. */
-import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui122';
-import { tb, t } from './i18n.js?v=ui122';
+import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui128';
+import { tb, t } from './i18n.js?v=ui128';
 const NS = 'http://www.w3.org/2000/svg';
 const CX = 78, TH = 196, MB = 312, PO = 412, MU = 512, ML = 596, CC = 698, CL = 806;
 // neuron: [order, points, label of the cell body, side of the label, options]
@@ -98,8 +98,9 @@ function draw() {
   const st = h('div', { cls: 'sseg', role: 'group' }, b(tb('Whole pathway'), !step, () => { step = 0; draw(); }), ...Array.from({ length: top }, (_, i) => b(tb(ORDN[i + 1] + ' neuron'), step === i + 1, () => { step = i + 1; draw(); })));
   for (const [i, x] of [...st.children].entries()) if (i) x.style.setProperty('--c', ORDC[i]);
   const c = card(cur); c.id = ''; c.className = 'tr tmC';
-  el.className = `tm${names ? '' : ' bare'}${play ? '' : ' still'}`; el.replaceChildren(h('header', {}, h('h2', {}, tb('Pathways, one by one')), h('div', { cls: 'tmP' }, b('‹', false, () => go(at - 1)), S, b('›', false, () => go(at + 1))), h('span', { cls: 'sgap' }), b(t(names ? 'nm_off' : 'nm_show'), names, () => { names = !names; draw(); }), b(tb('Movement'), play, () => { play = !play; draw(); }), b('×', false, close, 'tmX')), h('div', { cls: 'tmB' }, h('div', { cls: 'tmS' }, st, svg, ...(cur === 'vis' || cur === 'olf' ? [] : [h('p', { cls: 'tmN' }, tb('Seen from the front: the right side of the body is on the left. In each slice, front is below.'))])), h('aside', {}, c, h('p', { cls: 'tmK' }, h('i', {}, '✕'), tb('where it crosses the midline')))));
+  el.className = `tm${names ? '' : ' bare'}${play ? '' : ' still'}`; el.replaceChildren(h('header', {}, h('h2', {}, tb('Pathways, one by one')), h('div', { cls: 'tmP' }, b('‹', false, () => go(at - 1)), S, b('›', false, () => go(at + 1))), h('span', { cls: 'sgap' }), b(t(names ? 'nm_off' : 'nm_show'), names, () => { names = !names; draw(); }), b(tb('Movement'), play, () => { play = !play; draw(); }), b('×', false, close, 'tmX')), h('div', { cls: 'tmB' }, h('nav', { cls: 'tmL', 'aria-label': tb('Pathway') }, ...[...new Set(TRACTS.map((e) => e.g))].flatMap((g) => [h('h4', {}, tb(g)), ...TRACTS.map((e, i) => [e, i]).filter(([e]) => e.g === g).map(([e, i]) => b(tb(e.t), i === at, () => go(i)))])), h('div', { cls: 'tmS' }, st, svg, ...(cur === 'vis' || cur === 'olf' ? [] : [h('p', { cls: 'tmN' }, tb('Seen from the front: the right side of the body is on the left. In each slice, front is below.'))])), h('aside', {}, c, h('p', { cls: 'tmK' }, h('i', {}, '✕'), tb('where it crosses the midline')))));
   const [p, n] = el.querySelectorAll('.tmP button'); p.setAttribute('aria-label', tb('Previous pathway')); n.setAttribute('aria-label', tb('Next pathway')); el.querySelector('.tmX').setAttribute('aria-label', t('close'));
+  { const L = el.querySelector('.tmL'), o = L.querySelector('.on'); if (o) L.scrollTop = Math.max(0, o.offsetTop - L.clientHeight / 2); }
   history.replaceState(null, '', '#tract=' + cur);
 }
 addEventListener('keydown', (e) => { if (!el || /SELECT|INPUT|TEXTAREA/.test(e.target.tagName)) return; const at = TRACTS.findIndex((q) => q.k === cur), k = e.key; if (k === 'Escape') close(); else if (k === 'ArrowRight' || k === 'ArrowLeft') { cur = TRACTS[(at + (k === 'ArrowRight' ? 1 : -1) + TRACTS.length) % TRACTS.length].k; step = 0; draw(); } else if (/^n$/i.test(k)) { names = !names; draw(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);

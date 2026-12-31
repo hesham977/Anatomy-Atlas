@@ -1,8 +1,8 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { json } from './net.js?v=ui122';
-import { t, dn } from './i18n.js?v=ui122';
-import { figure, notice, radLink } from './ospe.js?v=ui122';
+import { json } from './net.js?v=ui128';
+import { t, dn } from './i18n.js?v=ui128';
+import { figure, notice, radLink } from './ospe.js?v=ui128';
 
 const $ = (s) => document.querySelector(s);
 const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };

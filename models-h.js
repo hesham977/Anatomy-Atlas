@@ -1,5 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Detailed models of the cerebellum, the brain stem and the female genital organs. Written by tools/models/hd/js.py; shapes: tools/models/hd/. */
+const CR = "Shape: surface of a whole human cerebellum scanned after death at 9.4 T, 0.19 mm (Sereno MI and others, PNAS 2020; CC BY 4.0), between its outer and its white-matter surface, simplified and recoloured. Vermis: outlines of the same authors (2024). Lobules: probabilistic atlas of Diedrichsen and others (2009; CC BY), borders moved to the nearest real fissure for this atlas. Names and texts: this atlas.";
 const C0 = "Shape: surface of a whole human cerebellum scanned after death at 9.4 T (Sereno MI and others, PNAS 2020; CC BY 4.0), smoothed, simplified and recoloured. Lobules fitted from the probabilistic atlas of Diedrichsen and others (2009; CC BY). Names and texts: this atlas.";
 const C1 = "Schematic model drawn for this atlas; not to scale. Texts written for this atlas; further reading: Gray's Anatomy (42nd ed.), Moore's Clinically Oriented Anatomy and Snell's Clinical Neuroanatomy.";
 const C2 = "Schematic model drawn for this atlas; not to scale. Texts written for this atlas; further reading: Gray's Anatomy (42nd ed.), Moore's Clinically Oriented Anatomy and Williams Gynecology.";
@@ -7,6 +8,33 @@ const C3 = "Schematic model drawn for this atlas; not to scale. Texts written fo
 const C4 = "Schematic model drawn for this atlas. Classification after the World Health Organization; further reading: WHO fact sheet on female genital mutilation (2025) and WHO guidelines on the management of its health complications.";
 const C5 = "Schematic model drawn for this atlas; not to scale. Classification after the ASRM Müllerian Anomalies Classification (2021).";
 export const MH = {
+  cbreal: { key: 'm_cbreal', g: 'brain', note: "A real human cerebellum with all its folia and fissures. Red to orange: anterior lobe. Blue, green and violet: posterior lobe. Yellow: flocculonodular lobe. The vermis is the paler strip in the midline, from the lingula to the nodulus. The coloured lines are the main fissures.", credit: CR, start: [], views: { v_back: [180, 12, 37.5, 0, 0, 0], v_top: [180, 84, 38.5, 0, 0, 0], v_front: [0, 2, 38, 0, 0, 0], v_below: [0, -80, 38.5, 0, 0, 0], v_side: [90, 8, 36, 0, 0, 0] }, parts: {
+    f_pri: ["Primary fissure", '#ff2020', "Between lobules V and VI. It separates the anterior lobe from the posterior lobe, and is the deepest fissure in the midline.", { r: .5 }],
+    f_hor: ["Horizontal fissure", '#ffd000', "Between crus I and crus II. It runs round the side of the hemisphere from the middle peduncle, near the border of the upper and lower surfaces. It does not separate lobes.", { r: .5 }],
+    f_pla: ["Posterolateral fissure", '#ffffff', "Separates the flocculonodular lobe from the rest. It is the first fissure to appear in the embryo.", { r: .5 }],
+    f_psu: ["Posterior superior fissure", '#38f0ff', "Between lobule VI and crus I.", { r: .5 }],
+    f_pre: ["Prepyramidal fissure", '#ff40ff', "In front of the pyramid, between lobules VII and VIII.", { r: .5 }],
+    f_sec: ["Secondary (postpyramidal) fissure", '#20e060', "Between the pyramid and the uvula, lobules VIII and IX. At the side it borders the tonsil.", { r: .5 }],
+    ling: ["Lingula (vermis I)", '#ffd2c4', "Smallest and foremost part of the vermis. It lies on the superior medullary velum.", { r: .5 }],
+    cen: ["Central lobule (vermis II–III)", '#ffb8a8', "Vermis of the anterior lobe, below the culmen.", { r: .5 }],
+    culm: ["Culmen (vermis IV–V)", '#ff9d8c', "Highest part of the vermis, just in front of the primary fissure.", { r: .5 }],
+    l14: ["Anterior lobe: lobules I–IV", '#d8574a', "Receives the spinocerebellar tracts. Damage, for example from alcohol, gives ataxia of the legs and gait.", { r: .5 }],
+    l5: ["Anterior lobe: lobule V", '#ea8a3e', "Last lobule of the anterior lobe, in front of the primary fissure. The hand is represented here.", { r: .5 }],
+    decl: ["Declive (vermis VI)", '#c4ecff', "Slopes back behind the primary fissure.", { r: .5 }],
+    l6: ["Simple lobule (lobule VI)", '#5fb2dc', "First lobule of the posterior lobe, behind the primary fissure.", { r: .5 }],
+    cr1: ["Crus I (superior semilunar lobule)", '#3f7fc6', "Large lobule above the horizontal fissure. It works with the association cortex.", { r: .5 }],
+    fotu: ["Folium and tuber (vermis VII)", '#d3e6fa', "Narrow part of the vermis between the two hemispheres.", { r: .5 }],
+    cr2: ["Crus II (inferior semilunar lobule)", '#3f9f7f', "Below the horizontal fissure.", { r: .5 }],
+    l7b: ["Gracile lobule (VIIB)", '#6fc07c', "Between crus II and the prepyramidal fissure.", { r: .5 }],
+    l8a: ["Biventral lobule, VIIIA", '#9fd070', "A second map of the body lies in lobule VIII.", { r: .5 }],
+    l8b: ["Biventral lobule, VIIIB", '#c9dc74', "Its inner neighbour is the tonsil.", { r: .5 }],
+    pyr: ["Pyramid (vermis VIII)", '#ffd84f', "Vermis between the prepyramidal and secondary fissures.", { r: .5 }],
+    ton: ["Tonsil (lobule IX)", '#a878d6', "Lies over the foramen magnum. With raised pressure in the posterior fossa it is pushed through the foramen and presses on the medulla.", { r: .5 }],
+    uvu: ["Uvula (vermis IX)", '#f0a8f8', "Vermis between the two tonsils.", { r: .5 }],
+    nod: ["Nodulus (vermis X)", '#fff08a', "Front end of the inferior vermis, at the roof of the fourth ventricle. With the flocculus it forms the vestibulocerebellum.", { r: .5 }],
+    floc: ["Flocculus", '#f2cf4a', "Small lobe under the middle peduncle, close to nerves VII and VIII. It controls balance and eye movements.", { r: .5 }],
+    ped: ["Cut surfaces of the cerebellar peduncles", '#efe6d6', "Where the superior, middle and inferior peduncles were cut from the brain stem. The middle one is the largest.", { r: .6 }],
+  } },
   cbhd: { key: 'm_cbhd', g: 'brain', note: "A real human cerebellum. Red to orange: anterior lobe. Blue, green and violet: posterior lobe. Yellow: flocculonodular lobe. The coloured lines are the main fissures. The borders between lobules are fitted and may be off by a folium.", credit: C0, start: [], views: { v_back: [180, 12, 44.72, 0, 0, 0], v_top: [180, 84, 43.88, 0, 0, 0], v_front: [0, 2, 44.96, 0, 0, 0], v_below: [0, -80, 43.84, 0, 0, 0], v_side: [90, 8, 41.15, 0, 0, 0] }, parts: {
     f_pri: ["Primary fissure", '#ff2020', "Between lobules V and VI. It separates the anterior lobe from the posterior lobe, and is the deepest fissure in the midline.", { r: .5 }],
     f_hor: ["Horizontal fissure", '#ffd000', "Between crus I and crus II. It runs round the side of the hemisphere from the middle peduncle, near the border of the upper and lower surfaces. It does not separate lobes.", { r: .5 }],
