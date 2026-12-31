@@ -24,6 +24,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Regions of the body surface**: 74 regions on the male and the female body with Latin names
 - **Real bones**: fourteen real human bones scanned in 3D (Eric Bauer, Elon University, CC BY 4.0) with their named landmarks; button Real bone on the page of the bone, `#plate=femur_r`
 - **Reproductive** menu: female pelvis with pelvic floor and perineum (Stanford EdTech, CC BY 4.0), uterus, tubes and vagina opened, genital and urinary organs (Catherine Vallance, CC BY 4.0), the detailed vulva, ovary, clitoris and hymen, and the male organs layer by layer
+- **The body apart** (`apart.js`, `#apart=sys`): the systems of the male or female body side by side; bones, muscles, heart, brain and organs laid out piece by piece, each piece moved by hand with undo (`#apart=skull`); male and female turning together (`#apart=both`)
 - **Real ear**: a real right temporal bone (OpenEar, CC BY 4.0) with 24 parts; a plane cuts it in three directions and shows the photograph of the real slice, with the CT around it, colours and names
 - **Library**: every named structure from A to Z with all the places where it is shown
 - **Learning path**: 31 units with 307 short lessons on the 3D body, a quiz of the day and a 60-second round; progress is kept in the reader's own browser

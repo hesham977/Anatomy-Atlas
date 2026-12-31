@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The start page: eight regions, each with its bones, muscles, organs, enlarged models, lectures and questions in one place (#home, #home=<region>). */
-import { t, dn, tb } from './i18n.js?v=ui135';
-import { json } from './net.js?v=ui135';
-import { PLATES } from './attach.js?v=ui135';
+import { t, dn, tb } from './i18n.js?v=ui136';
+import { json } from './net.js?v=ui136';
+import { PLATES } from './attach.js?v=ui136';
 // region: name, lectures, bones, groups of muscles (bodymap.js), organs (bodymap.js), enlarged models of muscles, other models, sets of questions, regions of cases, pictures in 3D [scene, region, direction]
 const V = (r, d, ...k) => k.map((x) => [x, r, d]);
 const R = {

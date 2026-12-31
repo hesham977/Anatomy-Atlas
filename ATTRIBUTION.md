@@ -559,3 +559,6 @@ Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (h
 - `data-les/model-vsec.bin.gz`, `data-les/tex/vs-*.webp`: "Female Reproductive Organs-X Section" (https://sketchfab.com/3d-models/female-reproductive-organs-x-section-6c89dc45574c40b3981e8de6310d28d4) and "Female Reproductive Organs- Whole" (https://sketchfab.com/3d-models/female-reproductive-organs-whole-a7638a209026490fa3c8a3f9eecafcf9) by Catherine Vallance, CC BY 4.0.
 - `data-les/model-furin.bin.gz`, `data-les/tex/fu-*.webp`: "Female Reproductive and Urinary Systems" by Catherine Vallance, https://sketchfab.com/3d-models/female-reproductive-and-urinary-systems-0ba41334eb384f5b999d7469f906d3ae, CC BY 4.0. The transparent skin is left out.
 - Changes to all three: cut into named parts, pictures reduced, shading, names and texts added. Scripts: `tools/models/female/`.
+
+### The body apart (ui136)
+`apart.js` shows the models already listed in this file in new arrangements; no model was added. The idea of separated systems and pieces moved by hand was seen in Anatomy Studio (https://github.com/anaba5is/anatomy-studio, MIT). The code and the design here were written for this atlas; no code, text or picture was copied.

@@ -1,13 +1,13 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A small stage of its own for skin maps and enlarged models: one scene, a list of parts, names on both sides, "test me" and "find it".
    A model is { title, note, parts: [{ id, n, c, d, at:[x,y,z] | [[x,y,z],…] }], root: THREE.Object3D, hit(face, object) -> part id, paint(part ids lit, ids hidden), views, credit } */
-import { notice } from './ospe.js?v=ui135';
+import { notice } from './ospe.js?v=ui136';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import * as bones from './bones.js?v=ui135';
+import * as bones from './bones.js?v=ui136';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui135';
-import * as nm from './namemode.js?v=ui135';
+import { t, dn, tx } from './i18n.js?v=ui136';
+import * as nm from './namemode.js?v=ui136';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -49,7 +49,7 @@ async function use(id) {
 }
 // a bone: its features or its muscles
 async function bsw(id) {
-  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES, realOf, plainOf } = await import('./attach.js?v=ui135'), k = menu.key, me = plainOf(id), real = me !== id, o = bones.other(k, me, PLATES, S), rb = realOf(k === 'plate' ? me : o || ''); if (cur !== id) return; el.querySelector('.bsw')?.remove();
+  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES, realOf, plainOf } = await import('./attach.js?v=ui136'), k = menu.key, me = plainOf(id), real = me !== id, o = bones.other(k, me, PLATES, S), rb = realOf(k === 'plate' ? me : o || ''); if (cur !== id) return; el.querySelector('.bsw')?.remove();
   const mk = (key, w, ...dots) => h('button', { type: 'button', cls: key === k && !real ? 'on' : '', onclick: () => { if (key === k && real) location.hash = `plate=${me}`; else if (key !== k && o) location.hash = `${key}=${o}`; } }, ...dots, w), F = mk('plate', t('bn_f')), A = mk('attach', t('bn_m'), h('i'), h('i')); (k === 'plate' ? A : F).disabled = !o; { const B = h('div', { cls: 'bsw' }, F, ...(rb ? [h('button', { type: 'button', cls: real ? 'on' : '', onclick: () => { location.hash = 'plate=' + rb; } }, t('bn_r'))] : []), A); innerWidth > 760 ? U.menu.after(B) : U.stage.append(B); }
 }
 // a view is [azimuth, height, distance, target]

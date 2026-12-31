@@ -1,4 +1,4 @@
-"""Brain stem, second model (ui135): finer grid, splayed crura, fibre relief, bundled nerve roots, measured light. Enlarged: every landmark of the surface and the roots of the cranial nerves. y up, z forwards, millimetres."""
+"""Brain stem, second model (ui136): finer grid, splayed crura, fibre relief, bundled nerve roots, measured light. Enlarged: every landmark of the surface and the roots of the cranial nerves. y up, z forwards, millimetres."""
 import sys;sys.path[:0]=['/home/claude/n1/ana/tools/models/hd','/tmp/w99','/tmp/w99/mri'];from sdf import *; import sys, scipy.ndimage as nd
 g=Grid((-27,-54,-24),(27,34,24),.23); x,y,z=g.x,g.y,g.z; ax=np.abs(x)
 def ell(c,r,sym=1): X=ax if sym else x; k=np.sqrt(((X-c[0])/r[0])**2+((y-c[1])/r[1])**2+((z-c[2])/r[2])**2); return (k-1)*min(r)
