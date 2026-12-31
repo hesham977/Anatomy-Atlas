@@ -27,7 +27,7 @@ const I = {
 };
 const mo = (...k) => k.map((x) => `#moreMenu [data-k=${x}]`);
 const SETS = {
-  site: ['#tabExplore', '#homeBtn', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'rbone', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['genit', 'cop', mo('gpel', 'gvul', 'gute', 'gsec', 'gova', 'gcli', 'ghym', 'gorg', 'gpen', 'gtes', 'gcor', 'gpro')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
+  site: ['#tabExplore', '#homeBtn', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'rbone', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['genit', 'cop', mo('gmpe', 'gorg', 'gtes', 'gcor', 'gpro', 'gpen', 'gpel', 'gfur', 'gova', 'gute', 'gsec', 'gvul', 'gcli', 'ghym')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
   embryology: ['#goHome', '#lesOpen', ['three', 'sap', ['#go3d', '#goAn']], ['test', 'tea', ['#goQb', '#goCs']]],
   histology: ['#goHome', '#lesOpen', ['micro', 'gar', ['#goLm', '#goEm', '#goWs']], '#goM3', ['test', 'tea', ['#goQb', '#goCs', '#goOs']]],
   radiology: [['images', 'sap', ['#modTop [data-m=ct]', '#modTop [data-w]', '#modTop [data-m=mr]', '#modTop [data-m=xr]', '#modTop [data-f=x]', '#modTop [data-f=c]', '#modTop [data-f=u]', '#modTop [data-f=b]', '#modTop [data-l=S]']], '#modTop [data-l=L]', ['test', 'tea', ['#modTop [data-l=Q]', '#modTop [data-l=C]']]],
@@ -44,7 +44,12 @@ function show(g) {
     b.append(e.querySelector('svg').cloneNode(true)); const w = document.createElement('span'), t = document.createElement('b'); t.textContent = (s.querySelector('b') || s).textContent; w.append(t); if (sm?.textContent) { const x = document.createElement('small'); x.textContent = sm.textContent; w.append(x); } b.append(w);
     if (n) { const c = document.createElement('i'); c.textContent = n; b.append(c); } b.onclick = (ev) => { ev.stopPropagation(); shut(); e.click(); }; return b;
   }));
-  box.hidden = false; box.classList.toggle('two', box.children.length > 6); const r = g.btn.getBoundingClientRect(), w = box.offsetWidth, rtl = root.dir === 'rtl';
+  const sexes = g.key === 'genit'; box.classList.toggle('sexes', sexes);
+  if (sexes) {   // two columns in every language: male on the left, female on the right, each numbered in its own order
+    const C = {}; g.items.map(q).filter((e) => e && !e.matches('[data-off]')).forEach((e, i) => { const b = box.children[0], sm = e.querySelector('small'), k = sm.dataset.i18n; if (!C[k]) { C[k] = document.createElement('div'); C[k].className = `sx ${k}`; C[k].dir = root.dir; C[k].setAttribute('role', 'group'); C[k].setAttribute('aria-label', sm.textContent); const h = document.createElement('h4'); h.append(e.querySelector('svg').cloneNode(true), sm.textContent); C[k].append(h); } b.querySelector('small')?.remove(); const n = document.createElement('em'); n.textContent = C[k].children.length; b.querySelector('svg').replaceWith(n); C[k].append(b); });
+    box.append(...Object.values(C));
+  }
+  box.hidden = false; box.classList.toggle('two', !sexes && box.children.length > 6); const r = g.btn.getBoundingClientRect(), w = box.offsetWidth, rtl = root.dir === 'rtl';
   box.style.top = r.bottom + 6 + 'px'; box.style.maxHeight = innerHeight - r.bottom - 14 + 'px'; box.style.left = Math.max(8, Math.min(innerWidth - w - 8, rtl ? r.right - w : r.left)) + 'px';
 }
 function names() { for (const g of groups) { const w = word(g.key), s = g.btn.querySelector('span'); if (s.textContent !== w) s.textContent = w; } }
@@ -66,7 +71,7 @@ if (bar && set.length) {
   new MutationObserver(() => { shut(); names(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
   addEventListener('click', (e) => { if (open && !box.contains(e.target)) shut(); }); addEventListener('resize', () => shut()); addEventListener('hashchange', () => shut());
   addEventListener('keydown', (e) => {
-    if (!open) return; const L = [...box.children], at = L.indexOf(document.activeElement);
+    if (!open) return; const L = [...box.querySelectorAll('.tmi')], at = L.indexOf(document.activeElement);
     if (e.key === 'Escape') { shut(true); e.stopImmediatePropagation(); e.preventDefault(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopImmediatePropagation(); L[(at + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length].focus(); } else if (e.key === 'Tab') shut();
   }, true);
 }

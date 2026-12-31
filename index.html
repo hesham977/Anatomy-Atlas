@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
 <script src="guard.js?v=1"></script>
-<script src="early.js?v=ui133"></script>
+<script src="early.js?v=ui134"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=ui133">
+<link rel="stylesheet" href="style.css?v=ui134">
 <meta name="author" content="Prof. Hesham N. Mustafa">
 <meta name="copyright" content="© 2026 Prof. Hesham N. Mustafa. Original scientific content: all rights reserved.">
 <meta name="tdm-reservation" content="1">
@@ -22,8 +22,8 @@
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
 <!-- the modules of the first view and the list of the body, asked for together -->
-<link rel="preload" as="fetch" crossorigin href="data/manifest.json?v=20261229ui133">
-<link rel="modulepreload" href="app.js?v=ui133">
+<link rel="preload" as="fetch" crossorigin href="data/manifest.json?v=20261229ui134">
+<link rel="modulepreload" href="app.js?v=ui134">
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js">
@@ -39,27 +39,27 @@
 <link rel="modulepreload" href="vendor/addons/math/SimplexNoise.js">
 <link rel="modulepreload" href="vendor/addons/postprocessing/OutputPass.js">
 <link rel="modulepreload" href="vendor/addons/shaders/OutputShader.js">
-<link rel="modulepreload" href="i18n.js?v=ui133">
-<link rel="modulepreload" href="i18n-more.js?v=ui133">
-<link rel="modulepreload" href="i18n-c.js?v=ui133">
-<link rel="modulepreload" href="brainsec.js?v=ui133">
-<link rel="modulepreload" href="tracts.js?v=ui133">
-<link rel="modulepreload" href="namemode.js?v=ui133">
-<link rel="modulepreload" href="cordsec.js?v=ui133">
-<link rel="modulepreload" href="bones.js?v=ui133">
-<link rel="modulepreload" href="panel.js?v=ui133">
-<link rel="modulepreload" href="neurofig.js?v=ui133">
-<link rel="modulepreload" href="variants.js?v=ui133">
-<link rel="modulepreload" href="neuroshape.js?v=ui133">
-<link rel="modulepreload" href="net.js?v=ui133">
-<link rel="modulepreload" href="names3d.js?v=ui133">
-<link rel="modulepreload" href="lessons.js?v=ui133">
-<link rel="modulepreload" href="ospe.js?v=ui133">
-<link rel="modulepreload" href="ext.js?v=ui133">
-<link rel="modulepreload" href="study.js?v=ui133">
-<link rel="modulepreload" href="meshz.js?v=ui133">
+<link rel="modulepreload" href="i18n.js?v=ui134">
+<link rel="modulepreload" href="i18n-more.js?v=ui134">
+<link rel="modulepreload" href="i18n-c.js?v=ui134">
+<link rel="modulepreload" href="brainsec.js?v=ui134">
+<link rel="modulepreload" href="tracts.js?v=ui134">
+<link rel="modulepreload" href="namemode.js?v=ui134">
+<link rel="modulepreload" href="cordsec.js?v=ui134">
+<link rel="modulepreload" href="bones.js?v=ui134">
+<link rel="modulepreload" href="panel.js?v=ui134">
+<link rel="modulepreload" href="neurofig.js?v=ui134">
+<link rel="modulepreload" href="variants.js?v=ui134">
+<link rel="modulepreload" href="neuroshape.js?v=ui134">
+<link rel="modulepreload" href="net.js?v=ui134">
+<link rel="modulepreload" href="names3d.js?v=ui134">
+<link rel="modulepreload" href="lessons.js?v=ui134">
+<link rel="modulepreload" href="ospe.js?v=ui134">
+<link rel="modulepreload" href="ext.js?v=ui134">
+<link rel="modulepreload" href="study.js?v=ui134">
+<link rel="modulepreload" href="meshz.js?v=ui134">
 <link rel="stylesheet" href="top.css?v=t3">
-<link rel="stylesheet" href="menus.css?v=m1b">
+<link rel="stylesheet" href="menus.css?v=m1c">
 </head>
 <body>
 <canvas id="gl" aria-label="3D anatomy viewer"></canvas>
@@ -117,18 +117,20 @@
   <button type="button" data-k="stem"><svg viewBox="0 0 24 24"><path d="M8 3h8l1 4-2 2 2.500 3-2.500 3-1 6h-4l-1-6L6.500 12 9 9 7 7zM9 9h6M9 15h6"/></svg><span><b data-i18n="br_stem"></b><small data-i18n="br_stem2"></small></span></button>
   <button type="button" data-k="foram"><svg viewBox="0 0 24 24"><path d="M12 3c5 0 7.500 4 7.500 9S17 21 12 21s-7.500-4-7.500-9S7 3 12 3z"/><circle cx="12" cy="15.500" r="2.300"/><circle cx="8.800" cy="10.500" r=".9"/><circle cx="15.200" cy="10.500" r=".9"/><path d="M12 5v2.500"/></svg><span><b data-i18n="m_skfor"></b></span></button>
   <button type="button" data-k="sinus"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 17c-4 0-7-2-7-6M12 17c4 0 7-2 7-6M9 9.500c1.500 1.200 4.500 1.200 6 0M12 17v4"/></svg><span><b data-i18n="m_dursin"></b></span></button>
-  <button type="button" data-k="gpel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_fpelv"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="gvul"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_vul"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="gute"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_femhd"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="gsec"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_vsec"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="gova"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_ova"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="gcli"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_cli"></b><small data-i18n="ge_f"></small></span></button>
-  <button type="button" data-k="ghym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_hymen"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gmpe"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="m_mpelvis"></b><small data-i18n="ge_m"></small></span></button>
   <button type="button" data-k="gorg"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_org"></b><small data-i18n="ge_m"></small></span></button>
-  <button type="button" data-k="gpen"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_pen"></b><small data-i18n="ge_m"></small></span></button>
   <button type="button" data-k="gtes"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_tes"></b><small data-i18n="ge_m"></small></span></button>
   <button type="button" data-k="gcor"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_cor"></b><small data-i18n="ge_m"></small></span></button>
   <button type="button" data-k="gpro"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_pro"></b><small data-i18n="ge_m"></small></span></button>
+  <button type="button" data-k="gpen"><svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.500"/><path d="M14 10l6-6M15 4h5v5"/></svg><span><b data-i18n="ge_pen"></b><small data-i18n="ge_m"></small></span></button>
+  <button type="button" data-k="gpel"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_fpelv"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gfur"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_furin"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gova"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_ova"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gute"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_femhd"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gsec"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_vsec"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gvul"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_vul"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="gcli"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="ge_cli"></b><small data-i18n="ge_f"></small></span></button>
+  <button type="button" data-k="ghym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="5"/><path d="M12 13.500V21M8.500 17.500h7"/></svg><span><b data-i18n="m_hymen"></b><small data-i18n="ge_f"></small></span></button>
   <button type="button" data-k="rbone"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M9 7.500a1.700 1.700 0 0 1 3-1 1.700 1.700 0 0 1 3 1c0 1.300-1.500 1.700-1.500 3v3c0 1.300 1.500 1.700 1.500 3a1.700 1.700 0 0 1-3 1 1.700 1.700 0 0 1-3-1c0-1.300 1.500-1.700 1.500-3v-3c0-1.300-1.500-1.700-1.500-3z"/></svg><span><b data-i18n="pl_real"></b></span></button>
   <button type="button" data-k="tract"><svg viewBox="0 0 24 24"><path d="M7 3c0 7 10 6 10 12v6M7 3v3M17 21v-3"/><circle cx="7" cy="4" r="2"/><circle cx="12" cy="10.500" r="2"/><circle cx="17" cy="19" r="2"/></svg><span><b data-i18n="br_tract"></b><small data-i18n="br_tract2"></small></span></button>
   <button type="button" data-k="figs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.500"/><path d="M8 15l3-4 2.500 2.500L17 9M8 8h3"/></svg><span><b data-i18n="br_fig"></b><small data-i18n="br_fig2"></small></span></button>
@@ -461,9 +463,9 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui133"></script>
-<script type="module" src="menus.js?v=m6"></script>
-<script type="module" src="account.js?v=ui133"></script>
+<script type="module" src="app.js?v=ui134"></script>
+<script type="module" src="menus.js?v=m7"></script>
+<script type="module" src="account.js?v=ui134"></script>
 <script type="module" src="protect.js?v=1"></script>
 </body>
 </html>
