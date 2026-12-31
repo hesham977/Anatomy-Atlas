@@ -25,7 +25,7 @@ const I = {
 };
 const mo = (...k) => k.map((x) => `#moreMenu [data-k=${x}]`);
 const SETS = {
-  site: ['#tabExplore', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'attach')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'real', 'tract', 'figs')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
+  site: ['#homeBtn', '#tabExplore', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'attach')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'real', 'tract', 'figs')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
   embryology: ['#goHome', '#lesOpen', ['three', 'sap', ['#go3d', '#goAn']], ['test', 'tea', ['#goQb', '#goCs']]],
   histology: ['#goHome', '#lesOpen', ['micro', 'gar', ['#goLm', '#goEm', '#goWs']], '#goM3', ['test', 'tea', ['#goQb', '#goCs', '#goOs']]],
   radiology: [['images', 'sap', ['#modTop [data-m=ct]', '#modTop [data-m=mr]', '#modTop [data-m=xr]', '#modTop [data-f=x]', '#modTop [data-f=u]', '#modTop [data-l=S]']], '#modTop [data-l=L]', ['test', 'tea', ['#modTop [data-l=Q]', '#modTop [data-l=C]']]],

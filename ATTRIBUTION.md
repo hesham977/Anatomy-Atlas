@@ -504,6 +504,11 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Added: semispinalis cervicis on the transverse processes of T1 to T6, longissimus capitis on C4 to C7 and T1 to T5, longissimus cervicis on T1 to T5 and C2 to C6.
   - Moved: iliocostalis cervicis on C5 and C6 from the articular process to the posterior tubercle.
   - Position and size of these small areas are schematic.
+- ui129: **Start page by regions, new brain stem, faster opening**
+  - `home.js`: the start page with eight regions; each has its bones, muscles, organs, enlarged models, lectures, questions and cases in one place. The eight pictures (`data-les/img/rg_*.webp`) are views of this atlas, made from the models listed above (BodyParts3D CC BY 4.0, Z-Anatomy CC BY-SA 4.0, HRA CC BY 4.0, Allen CC BY 4.0 where shown); they are shared under CC BY-SA 4.0.
+  - `data-les/model-stnew.bin.gz`: brain stem drawn for this atlas (`tools/models/hd/stem2`), a schematic model with natural colours, relief of the fibres and bundled nerve roots. The earlier model `sthd` stays.
+  - The bones load first and the other systems after them; the modules are announced to the browser in advance.
+  - Split: the bar moves only when its knob is taken, and a button puts the parts back, in full screen too.
 - ui128: **Real brain, real cerebellum, bones in natural light, menus**
   - `data-les/real/*.webp` (`neuroreal.js`, `tools/realbrain/`): sections of one human brain, 7 tesla MRI after death, 0.1 mm, volume in MNI space. Edlow BL, Mareyam A, Horn A and others. 7 Tesla MRI of the ex vivo human brain at 100 micron resolution. Scientific Data 2019;6:244. Data: OpenNeuro ds002179, CC0 1.0. Names placed for this atlas.
   - `data-les/model-cbreal.bin.gz` (`tools/models/hd/cerebellum2/`): surface of a whole human cerebellum, 9.4 tesla, 0.19 mm. Sereno MI and others, PNAS 2020;117:19538, CC BY 4.0; vermis outlines by the same authors (data update, December 2024). Lobules: Diedrichsen and others 2009, CC BY; the borders were moved to the nearest real fissure for this atlas. The older model `cbhd` stays in the list.
