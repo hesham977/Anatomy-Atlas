@@ -5,7 +5,7 @@ from ao import bake
 import os
 OUT=A+'data-les/plates/';NM={'t5':'t5'}
 _d=J.dumps
-for k in S:
+for k in (sys.argv[1:] or S):
     D=pickle.load(open(f'{k}_f.pkl','rb'));V,F=D['V'],D['F'];N=np.array(trimesh.Trimesh(V,F,process=False).vertex_normals)
     a=np.clip(bake(V,F,N,n=150,res=1000),0,1)
     # hollows darker and crests lighter: open sky and the bend of the surface at three sizes

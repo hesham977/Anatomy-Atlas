@@ -1,12 +1,11 @@
 from vw import *
-D=pickle.load(open('fibula.pkl','rb'));O=pickle.load(open('fib_o.pkl','rb'));D['out']=[O[3]];pickle.dump(D,open('fibula.pkl','wb'))
-SIDE={'femur':-1,'tibia':-1,'fibula':-1,'radius':-1,'ulna':1,'clavicle':-1,'scapula':-1,'hip':-1,'sacrum':1,'atlas':1,'axis':1,'c4':1,'t5':1}
-FJ={'femur':'FJ3365','tibia':'FJ3387','fibula':'FJ3366','radius':'FJ3349','ulna':'FJ3391','clavicle':'FJ3362','scapula':'FJ3384','hip':'FJ3152','sacrum':'FJ3393','atlas':'FJ3176','axis':'FJ3177','c4':'FJ3164','t5':'FJ3174'}
+SIDE={'humerus':-1,'femur':-1,'tibia':-1,'fibula':-1,'radius':-1,'ulna':1,'clavicle':-1,'scapula':-1,'hip':-1,'sacrum':1,'atlas':1,'axis':1,'c4':1,'t5':1}
+FJ={'humerus':'FJ3368','femur':'FJ3365','tibia':'FJ3387','fibula':'FJ3366','radius':'FJ3349','ulna':'FJ3391','clavicle':'FJ3362','scapula':'FJ3384','hip':'FJ3152','sacrum':'FJ3393','atlas':'FJ3176','axis':'FJ3177','c4':'FJ3164','t5':'FJ3174'}
 if __name__=='__main__':
   for k in (sys.argv[1:] or S):
     mir=SIDE[k];D,H,Mb,sc,v,f,u,e,_,(R,s,t)=fit(k,mir);T=cKDTree(v);ts=cKDTree(np.array(sc.vertices));SN=np.array(sc.vertex_normals);L=[]
     seen=set()
-    DROP=re.compile(r'^(Site of|Nutrient foramen|Third trochanter|Groove for popliteus|Coccygeal|.*coccyx|Sacrococcygeal|Attachment of inter)')
+    DROP=re.compile(r'^(Site of|Nutrient foramen|Third trochanter|Groove for popliteus|Coccygeal|.*coccyx|Condyle of humerus|Sacrococcygeal|Attachment of inter)')
     for x in MK:
         if x['b']!=FJ[k] or x.get('j')==1 or x['t'] in seen or DROP.search(x['t']): continue
         seen.add(x['t']);p=np.array(x['p'])*1000-H['c'];n=np.array(x.get('n') or [0,0,0],float);d,j=T.query(p,k=8);w=1/(d+.5)**2;q=p+(u[j]*w[:,None]).sum(0)/w.sum()

@@ -2,10 +2,10 @@
 /* Where does it hurt? A window is opened in the skin over a painful place, a group of muscles or an organ, and the structures below it are named with arrows.
    The body, its meshes and the renderer belong to app.js; this file has its own scene, camera and materials. Texts: bodytext.js. */
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import * as nm from './namemode.js?v=ui132';
-import { t, tb, dn, tx, lang } from './i18n.js?v=ui132';
-import { widest, label } from './names3d.js?v=ui132';
-import { PAIN, MUS, ORG } from './bodytext.js?v=ui132';
+import * as nm from './namemode.js?v=ui133';
+import { t, tb, dn, tx, lang } from './i18n.js?v=ui133';
+import { widest, label } from './names3d.js?v=ui133';
+import { PAIN, MUS, ORG } from './bodytext.js?v=ui133';
 let C, T, el, stage, svg, scene, cam, ctl, on = false, tab = 'pain', cur = null, depth = 1, at = null, sel = null, run = 0, mats = [], ms = [], marks = [], lay = [], due = 0, dirty = true, rt = null, tw = null, had = null, order = [];
 const SETS = { pain: PAIN, mus: MUS, org: ORG }, TABS = [['pain', 'Where does it hurt?'], ['mus', 'Muscles'], ['org', 'Organs']];
 const $ = (s) => el.querySelector(s), h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else if (a[k] !== undefined) e.setAttribute(k, a[k]); e.append(...kids.filter((x) => x !== null && x !== undefined && x !== false)); return e; };

@@ -3,7 +3,7 @@ sys.path.insert(0,'/tmp/w99')
 from mdl import dec
 from scipy.spatial import cKDTree
 A='/home/claude/n1/ana/';U='/mnt/user-data/uploads/GitHub/_bones_tmp/'
-S={'femur':('femur','femur'),'tibia':('tibia','tibia'),'fibula':('fibula','fibula'),'radius':('radius','radius'),'ulna':('ulna','ulna'),'clavicle':('clavicle','clavicle'),'scapula':('scapula','scapula'),'hip':('hip','pelvic_bone'),'sacrum':('sacrum','sacrum'),'atlas':('atlas','atlas_c1_vertebra'),'axis':('axis','axis_c2_vertebra'),'c4':('c4','cervical_vertebra_c3_or_c4'),'t5':('t8','thoracic_vertebra_t5_or_t6')}
+S={'humerus':('humerus','humerus'),'femur':('femur','femur'),'tibia':('tibia','tibia'),'fibula':('fibula','fibula'),'radius':('radius','radius'),'ulna':('ulna','ulna'),'clavicle':('clavicle','clavicle'),'scapula':('scapula','scapula'),'hip':('hip','pelvic_bone'),'sacrum':('sacrum','sacrum'),'atlas':('atlas','atlas_c1_vertebra'),'axis':('axis','axis_c2_vertebra'),'c4':('c4','cervical_vertebra_c3_or_c4'),'t5':('t8','thoracic_vertebra_t5_or_t6')}
 MK=json.load(open(A+'data-les/marks-male.json'))
 def base(k):
     H,L,_=dec(A+f'data-les/plates/{k}.bin.gz');V=np.vstack([p[1] for p in L if p[0]!='occ']);o=0;F=[]
@@ -21,7 +21,7 @@ def icp(P,NP,Q,NQ,T,R,s,t,it):   # moves P (scan) on Q (atlas)
     X=s*P@R.T+t;d,j=T.query(X);e=np.sqrt((np.minimum(d,np.quantile(d,.95))**2).mean());n=(NP@R.T*NQ[j]).sum(1).mean();return R,s,t,e+(1-n)*2
 if __name__=='__main__':
   for k in (sys.argv[1:] or S):
-    b,f=S[k];H,Mb=base(b);z=np.load(U+f+'.npz');V,F=z['v'].astype(float),z['f'];m=trimesh.Trimesh(V,F,process=False)
+    b,f=S[k];H,Mb=base(b);z=np.load('humerus_src.npz' if k=='humerus' else U+f+'.npz');V,F=z['v'].astype(float),z['f'];m=trimesh.Trimesh(V,F,process=False)
     cs=m.split(only_watertight=False);c0=max(cs,key=lambda c:len(c.faces));print(k,'parts',len(cs),len(c0.faces),'scan size',np.round(np.ptp(V,axis=0),1),'atlas',np.round(np.ptp(Mb.vertices,axis=0),1),end=' ');m=c0
     Q,NQ=samp(Mb,6000);T=cKDTree(Q);best=[]
     def pca(P): c=P.mean(0);w,v=np.linalg.eigh(np.cov((P-c).T));return c,v[:,::-1],np.sqrt(w[::-1])

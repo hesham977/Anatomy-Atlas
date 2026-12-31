@@ -13,7 +13,7 @@ def ras(P,F,N,W,H):
                 z=u*az+v*bz+w*cz
                 if z<Z[y,x]: Z[y,x]=z;I[y,x]=u*N[a]+v*N[b]+w*N[c]
     return Z,I
-DIR={'front':(0,0,1),'back':(0,0,-1),'xneg':(-1,0,0),'xpos':(1,0,0),'top':(0,1,0),'below':(0,-1,0)}
+DIR={'front':(0,0,1),'back':(0,0,-1),'xneg':(-1,0,0),'xpos':(1,0,0),'top':(0,1,0),'below':(0,-1,0),'obl':(.5646,0,.8253)}
 def cell(V,F,VN,v,W,H,P=None,sc=None):
     d=np.array(DIR[v],float);up=np.array((0,1,0) if abs(d[1])<.5 else ((0,0,-1) if d[1]>0 else (0,0,1)),float);r=np.cross(up,d)
     x,y,z=V@r,-(V@up),-(V@d);lo=np.array([x.min(),y.min()]);hi=np.array([x.max(),y.max()]);s=sc or min((W-30)/(hi[0]-lo[0]),(H-30)/(hi[1]-lo[1]));c=(lo+hi)/2

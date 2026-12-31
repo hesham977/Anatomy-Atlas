@@ -546,6 +546,7 @@ Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (h
 - Left scapula: [scapula_r](https://sketchfab.com/3d-models/human-scapula-0745bbb368b4401db89e73babe440ee8)
 - Left clavicle: [clavicle_r](https://sketchfab.com/3d-models/human-clavicle-fd3ae947be90403d9a79d8e9669af236)
 - Left radius: [radius_r](https://sketchfab.com/3d-models/human-radius-5859fa73306d45fe96049d60468ec996)
+- Left humerus: [humerus_r](https://sketchfab.com/3d-models/human-humerus-367fade2e5cb45fea2502faddff64f5f)
 - Right ulna: [ulna_r](https://sketchfab.com/3d-models/human-ulna-cd6a2f43969f4153ad395442daa86503)
 - Atlas: [atlas_r](https://sketchfab.com/3d-models/human-atlas-c1-vertebra-03657338956d41158be94cf19b150402)
 - Axis: [axis_r](https://sketchfab.com/3d-models/human-axis-c2-vertebra-34eda94dbc264baab7757eb34e1f9b04)
