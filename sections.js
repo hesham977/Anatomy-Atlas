@@ -1,15 +1,16 @@
 /* Real sections: photographs of the Visible Human Male and Female (courtesy of the U.S. National Library of Medicine) in three planes,
-   with the CT of the same body and a map that knows the structure under every point.
-   Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}t/<n>.webp CT; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
-import { json, bytes } from './net.js?v=ui130';
-import { t, dn } from './i18n.js?v=ui130';
+   with a map that knows the structure under every point. The CT of the same bodies is in the Virtual Radiology Atlas (#body).
+   Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
+import { json, bytes } from './net.js?v=ui131';
+import { t, dn } from './i18n.js?v=ui131';
+import { WEB } from './ext.js?v=ui131';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';
 const PLANES = { a: 'sec_ax', c: 'sec_cor', s: 'sec_sag' };
 const ICON = { x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', up: 'm6 15 6-6 6 6', down: 'm6 9 6 6 6-6' };
 const IDX = {}, CRED = { m: 'Visible Human Male. Leg muscles', f: 'Visible Human Female. Leg muscles' };
 let C, X = null, el = null, U = {}, cv, g;
-let P = 'a', at = { a: 0, c: 0, s: 0 }, mode = 'p', mix = 50, win = 'soft', names = false, lines = false, test = false, quiz = null, hot = 0, pick = 0, open = false, job = 0;
+let P = 'a', at = { a: 0, c: 0, s: 0 }, names = false, lines = false, test = false, quiz = null, hot = 0, pick = 0, open = false, job = 0;
 let zoom = 1, level = 420, px = 0, py = 0, cur = null, seen = new Set(), queued = false;
 const imgs = new Map(), packs = new Map();
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -38,9 +39,6 @@ function build() {
   const seg = (list, get, set) => { const box = h('div', { cls: 'sseg', role: 'group' }); for (const [v, key] of list) box.append(b(t(key), () => { set(v); sync(); }, { 'data-v': v })); (U.segs ||= []).push([box, get]); return box; };
   U.body = seg([['m', 'male'], ['f', 'female']], () => body, (v) => { if (v !== body) { const reg = P === 'a' ? place() : null; show(null, null, v).then(() => { if (reg) go(near('a', reg())); }).catch(C.error); } });
   U.planes = seg(Object.entries(PLANES), () => P, (v) => { P = v; hot = pick = 0; seen.clear(); fit(); go(at[P]); });
-  U.modes = seg([['p', 'sec_photo'], ['t', 'sec_ct'], ['b', 'sec_blend']], () => mode, (v) => { mode = v; go(at[P]); });
-  U.wins = seg([['soft', 'sec_w_soft'], ['lung', 'sec_w_lung'], ['bone', 'sec_w_bone']], () => win, (v) => { win = v; if (cur) cur.ctv = null; draw(); });
-  U.mix = h('input', { type: 'range', min: 0, max: 100, value: mix, 'aria-label': t('sec_blend'), oninput: (e) => { mix = +e.target.value; draw(); } });
   U.bN = b(t('sec_names'), () => { names = !names; test = false; store('names', names ? 1 : ''); sync(); }); U.bL = b(t('sec_lines'), () => { lines = !lines; sync(); });
   U.bT = b(t('sec_test'), () => { test = !test; names = test; seen.clear(); quiz = null; sync(); }); U.bQ = b(t('sec_quiz'), () => { quiz ? stopQuiz() : startQuiz(); });
   U.reg = h('select', { 'aria-label': t('sec_go'), onchange: (e) => { if (e.target.value === '') return; fit(); if (P === 'a') go(near('a', +e.target.value)); else { level = Math.max(330, Math.min(X.planes[P].h - 330, +e.target.value - X.planes.a.from)); draw(); } e.target.selectedIndex = 0; } }, h('option', { value: '' }, t('sec_go')), ...X.regions.map(([k, v]) => h('option', { value: v }, t('sr_' + k))));
@@ -49,15 +47,15 @@ function build() {
   U.stage = h('div', { cls: 'sstage' }, cv, U.tip, U.card, U.ask, U.loc);
   U.wait = h('i', { cls: 'swait', hidden: '' }); U.stage.append(U.wait);
   el = h('section', { id: 'secView', hidden: '' },
-    h('header', {}, h('h2', {}, t('sec')), U.body, U.planes, U.reg, U.modes, U.mix, U.wins, h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
+    h('header', {}, h('h2', {}, t('sec')), U.body, U.planes, U.reg, ...(WEB ? [h('button', { type: 'button', onclick: () => window.open(`https://hesham977.github.io/Virtual-Radiology-Atlas/#body=${body === 'f' ? 'f.' : ''}${P}.${pl().n[at[P]]}`, '_blank', 'noopener') }, `CT · ${t('rad_nav')} ↗`)] : []), h('span', { cls: 'sgap' }), U.bN, U.bL, U.bT, U.bQ, ib('minus', 'sec_zout', () => zoomBy(1 / 1.4)), ib('plus', 'sec_zin', () => zoomBy(1.4)), ib('fit', 'sec_fit', () => { fit(); draw(); }), ib('x', 'close', close)),
     h('div', { cls: 'sbody' }, U.stage, h('div', { cls: 'sslide' }, ib('up', 'prev_s', () => go(at[P] - 1)), U.sl, ib('down', 'next_s', () => go(at[P] + 1)), U.pos)),
-    h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs and CT: courtesy of the U.S. National Library of Medicine. ${body === 'm' ? 'Organs and abdominal wall: Höhne et al., VOXEL-MAN, CC BY 4.0, changed. ' : ''}${body === 'm' ? 'Arm and shoulder muscles' : 'Arm, shoulder and abdominal wall muscles'}: outlined by hand for this atlas. The rest: automatic outlines (TotalSegmentator, SynthSeg) drawn to the borders seen on the photographs and checked by eye.`));
+    h('footer', { dir: 'ltr' }, `${CRED[body]} and bones: Andreassen et al. 2023, Univ. of Denver, CC BY 4.0; other bones: BoneHub, CC BY 4.0. Photographs: courtesy of the U.S. National Library of Medicine. ${body === 'm' ? 'Organs and abdominal wall: Höhne et al., VOXEL-MAN, CC BY 4.0, changed. ' : ''}${body === 'm' ? 'Arm and shoulder muscles' : 'Arm, shoulder and abdominal wall muscles'}: outlined by hand for this atlas. The rest: automatic outlines (TotalSegmentator, SynthSeg) drawn to the borders seen on the photographs and checked by eye.`));
   document.body.append(el); names = names || !!store('names'); events(); sync();
 }
 function sync() {
   for (const [box, get] of U.segs) for (const b of box.children) b.classList.toggle('on', b.dataset.v === get());
   U.bN.classList.toggle('on', names && !test); U.bL.classList.toggle('on', lines); U.bT.classList.toggle('on', test); U.bQ.classList.toggle('on', !!quiz);
-  U.mix.hidden = mode !== 'b'; U.wins.hidden = mode === 'p'; U.sl.max = n() - 1; draw();
+  U.sl.max = n() - 1; draw();
 }
 
 /* ------------------------------------------------------------------ loading */
@@ -73,12 +71,11 @@ async function go(i) {
   i = Math.max(0, Math.min(n() - 1, i)); at[P] = i; const my = ++job, p = P, D = pl(), k = D.n[i]; U.sl.max = n() - 1; U.sl.value = i;
   U.pos.textContent = `${i + 1} / ${n()}`; locate(); const late = setTimeout(() => { if (my === job) U.wait.hidden = false; }, 180);
   try {
-    const needP = mode !== 't', needT = mode !== 'p';
-    const [ph, ct, pk] = await Promise.all([needP ? img(p, k) : null, needT ? img(p + 't', k) : null, pack(p, Math.floor(i / PACK))]); if (my !== job || !open) return;
-    const s = D.lw * D.lh, o = (i % PACK) * s, same = cur && cur.p === p && cur.i === i, was = seen; cur = { p, i, k, ph, ct, lab: slice(pk, o, s), w: D.lw, h: D.lh, ctv: null, sh: null }; if (!same) { seen = new Set(); if (quiz) nextQ(); } else seen = was;
+    const [ph, pk] = await Promise.all([img(p, k), pack(p, Math.floor(i / PACK))]); if (my !== job || !open) return;
+    const s = D.lw * D.lh, o = (i % PACK) * s, same = cur && cur.p === p && cur.i === i, was = seen; cur = { p, i, k, ph, lab: slice(pk, o, s), w: D.lw, h: D.lh, sh: null }; if (!same) { seen = new Set(); if (quiz) nextQ(); } else seen = was;
     if (hot && !has(hot)) hot = 0; cur.sh = shapes(cur); card(); draw();
     history.replaceState(null, '', `#section=${body === 'f' ? 'f.' : ''}${p}.${k}`);
-    for (const d of [1, -1, 2, -2, 3]) if (D.n[i + d] !== undefined) { if (needP) img(p, D.n[i + d]).catch(() => {}); if (needT) img(p + 't', D.n[i + d]).catch(() => {}); }
+    for (const d of [1, -1, 2, -2, 3]) if (D.n[i + d] !== undefined) img(p, D.n[i + d]).catch(() => {});
   } catch (e) { if (my === job) C.error(e); } finally { clearTimeout(late); if (my === job) U.wait.hidden = true; }
 }
 const has = (k) => cur && cur.lab.includes(k);
@@ -117,17 +114,11 @@ function view() { const b = base(), z = zoom; return { W: b.W, H: b.H, s: b.s * 
 function fit() { zoom = 1; px = py = 0; }
 function zoomBy(f, x, y) { const v = view(), z = Math.max(1, Math.min(9, zoom * f)); if (x === undefined) { x = v.W / 2; y = v.H / 2; } const k = z / zoom; px = (x - v.W / 2) - (x - v.W / 2 - px) * k; py = (y - v.H / 2) - (y - v.H / 2 - py) * k; zoom = z; if (z === 1) px = py = 0; draw(); }
 function draw() { if (queued || !open) return; queued = true; requestAnimationFrame(() => { queued = false; paint(); }); }
-const WIN = { soft: [-160, 240], lung: [-1000, 200], bone: [-200, 1300] };
-function ctView(c) {   // stored grey: 0-60 = -1000..-200 HU, 60-200 = -200..300 HU, 200-255 = 300..1500 HU
-  if (c.ctv) return c.ctv; const o = document.createElement('canvas'); o.width = c.ct.naturalWidth; o.height = c.ct.naturalHeight; const q = o.getContext('2d', { willReadFrequently: true }); q.drawImage(c.ct, 0, 0);
-  const [lo, hi] = WIN[win], T = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) { const hu = v < 60 ? -1000 + v * 800 / 60 : v < 200 ? -200 + (v - 60) * 500 / 140 : 300 + (v - 200) * 1200 / 55; T[v] = (hu - lo) / (hi - lo) * 255; } T[0] = 0;
-  const d = q.getImageData(0, 0, o.width, o.height), a = d.data; for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = T[a[i]]; q.putImageData(d, 0, 0); return (c.ctv = o);
-}
 function paint() {
   if (!cur || cur.p !== P) return; const r = Math.min(devicePixelRatio || 1, 2), v = view(), D = pl(), w = D.w * v.s, H = D.h * v.s;
   if (cv.width !== Math.round(v.W * r) || cv.height !== Math.round(v.H * r)) { cv.width = Math.round(v.W * r); cv.height = Math.round(v.H * r); }
   g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, v.W, v.H); g.imageSmoothingQuality = 'high'; const rnd = 8 * zoom;
-  if (cur.ph && mode !== 't') g.drawImage(cur.ph, v.x, v.y, w, H); if (cur.ct && mode !== 'p') { g.globalAlpha = mode === 'b' ? mix / 100 : 1; g.drawImage(ctView(cur), v.x, v.y, w, H); g.globalAlpha = 1; }
+  if (cur.ph) g.drawImage(cur.ph, v.x, v.y, w, H);
   const S = cur.sh, k = w / cur.w; g.save(); g.translate(v.x, v.y); g.scale(k, k); g.lineJoin = 'round';
   if (lines) for (const [id, o] of S) { g.strokeStyle = L()[id].c; g.lineWidth = 1.3 / k; g.globalAlpha = .9; g.stroke(o.path); }
   for (const id of new Set([pick, quiz ? 0 : hot])) if (id && S.has(id)) { const o = S.get(id); g.globalAlpha = .26; g.fillStyle = L()[id].c; g.fill(o.path, 'evenodd'); g.globalAlpha = 1; g.strokeStyle = '#ffe9a8'; g.lineWidth = 2 / k; g.stroke(o.path); }

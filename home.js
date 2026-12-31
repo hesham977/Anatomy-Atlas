@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The start page: eight regions, each with its bones, muscles, organs, enlarged models, lectures and questions in one place (#home, #home=<region>). */
-import { t, dn, tb } from './i18n.js?v=ui130';
-import { json } from './net.js?v=ui130';
-import { PLATES } from './attach.js?v=ui130';
+import { t, dn, tb } from './i18n.js?v=ui131';
+import { json } from './net.js?v=ui131';
+import { PLATES } from './attach.js?v=ui131';
 // region: name, lectures, bones, groups of muscles (bodymap.js), organs (bodymap.js), enlarged models of muscles, other models, sets of questions, regions of cases, pictures in 3D [scene, region, direction]
 const V = (r, d, ...k) => k.map((x) => [x, r, d]);
 const R = {
@@ -15,13 +15,13 @@ const R = {
   back: { les: ['bk'], bone: ['back'], mus: 'trap lat ere', mm: 'backm subocc lumbar', mod: 'disc vlig vtype cvj lumbar backm subocc', qb: ['back'], v: V('thorax', 'back', 'skeleton', 'muscles', 'attach', 'joints', 'nerves') },
   neuro: { les: ['neu'], bone: [], more: ['occipital', 'sphenoid', 'temporal'], org: 'brain cord', mod: 'cbreal stnew dursin skfor cbsec sthd basal willis cavsin cnbase brplex lsplex', qb: ['neuro'], pic: 1, v: [['brain', '', ''], ...V('whole', 'back', 'nerves')] },
 };
-const KEY = 'atlas.home', ORDER = ['upper_limb', 'lower_limb', 'thorax', 'abdomen', 'pelvis', 'head', 'back', 'neuro'];
+const KEY = 'atlas.start', ORDER = ['upper_limb', 'lower_limb', 'thorax', 'abdomen', 'pelvis', 'head', 'back', 'neuro'];
 const GN = { delt: 'Deltoid', cuff: 'Rotator cuff', pec: 'Chest', lat: 'Latissimus dorsi and teres major', bic: 'Front of the arm', tri: 'Back of the arm', ffl: 'Front of the forearm', fex: 'Back of the forearm', hfl: 'Flexors of the hip', qua: 'Front of the thigh', add: 'Inner thigh', ham: 'Back of the thigh', glu: 'Buttock', shi: 'Front and side of the leg', cal: 'Calf', abd: 'Abdominal wall', neck: 'Neck, front and side', trap: 'Upper back', ere: 'Deep muscles of the back', heart: 'Heart', lung: 'Lungs', aorta: 'Aorta and its branches', diaph: 'Diaphragm', oeso: 'Oesophagus', stomach: 'Stomach', liver: 'Liver', gall: 'Gallbladder and bile ducts', panc: 'Pancreas', spleen: 'Spleen', kidney: 'Kidneys and ureters', adrenal: 'Suprarenal glands', small: 'Small intestine', colon: 'Large intestine', appx: 'Appendix', bladder: 'Urinary bladder', uterus: 'Uterus and ovaries', testis: 'Testis and prostate', eye: 'Eye', tonsil: 'Tonsils and pharynx', saliv: 'Salivary glands', larynx: 'Larynx and trachea', thyroid: 'Thyroid gland', brain: 'Brain', cord: 'Spinal cord and roots' };
 const name = (k) => t(k === 'head' ? 'r_head' : 'qs_' + k);
 let C = null, el = null, at = '', D = null;
 export const init = (c) => { C = c; };
 export const isOpen = () => !!el && !el.hidden;
-export const wanted = () => { try { return localStorage.getItem(KEY) !== '0'; } catch { return true; } };
+export const wanted = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 const h = (tag, p, ...k) => { const e = document.createElement(tag); for (const [a, v] of Object.entries(p || {})) if (a === 'cls') e.className = v; else if (a.startsWith('on')) e[a] = v; else if (v != null) e.setAttribute(a, v); e.append(...k.flat().filter((x) => x != null)); return e; };
 const svg = (d) => { const s = h('span', { cls: 'ic', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 24 24">${d}</svg>`; return s; };
 const IC = { bone: '<path d="M7.500 4.500a2.300 2.300 0 0 0-3 3 2.300 2.300 0 0 0 2.500 2.300l7.200 7.200a2.300 2.300 0 0 0 2.300 2.500 2.300 2.300 0 0 0 3-3 2.300 2.300 0 0 0-2.500-2.300L9.800 7a2.300 2.300 0 0 0-2.300-2.500z"/>', mus: '<path d="M4 20C5 12 8 5 14 4c4 0 6 3 6 6-1 5-8 9-16 10zM8 16c2-4 5-7 9-8M11 16.500c3-2 5-4 6.500-6.500"/>', org: '<path d="M12 20s-7-4.300-7-9.600A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.400C19 15.700 12 20 12 20z"/>', mod: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 7.500v6M7.500 10.500h6"/>', les: '<path d="M4 5.500c3-1.300 5.500-1 8 .7 2.500-1.700 5-2 8-.7V18c-3-1.200-5.500-1-8 .7-2.500-1.700-5-1.900-8-.7zM12 6.200v12.500"/>', q: '<circle cx="12" cy="12" r="9"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4.200 2.600c-.9.5-1.400 1-1.400 2M12 17.200v.1"/>', cube: '<path d="M12 3 20.500 7.500v9L12 21l-8.500-4.500v-9zM12 12v9M3.500 7.500 12 12l8.500-4.500"/>', brain: '<path d="M12 5.500C10.500 3 6.500 3.500 6 6.500 3.500 7 3 10 4.500 11.500 3 13.500 4 16.500 6.500 17c.8 2.700 4.300 3 5.500.8 1.200 2.200 4.700 1.900 5.500-.8 2.500-.5 3.500-3.500 2-5.500C21 10 20.500 7 18 6.500 17.500 3.500 13.500 3 12 5.500zM12 5.500v12.300"/>' };

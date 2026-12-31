@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A bone touched on the skeleton opens with two choices: its features (the page with every landmark) or the muscles on it (origin red, insertion blue). */
-import { t, dn } from './i18n.js?v=ui130';
+import { t, dn } from './i18n.js?v=ui131';
 const bare = (n) => n.toLowerCase().replace(/\s*\(.*\)$/, '').replace(/\b(right|left)\b ?/g, '').replace(/ bone$/, '').trim();
 const ONE = 'atlas axis occipital sphenoid temporal frontal parietal ethmoid maxilla zygomatic palatine nasal lacrimal vomer mandible hyoid clavicle scapula humerus radius ulna scaphoid lunate trapezium trapezoid capitate hamate hip femur patella tibia fibula talus calcaneus cuboid'.split(' ');
 const SPEC = { 'inferior nasal concha': 'concha', 'thyroid cartilage': 'thyroid', 'cricoid cartilage': 'cricoid', 'arytenoid cartilage': 'arytenoid', triquetral: 'triquetrum', 'medial cuneiform': 'cunmed', 'intermediate cuneiform': 'cunint', 'lateral cuneiform': 'cunlat', 'navicular bone of foot': 'navicular', 'sacrum and coccyx': 'sacrum', 'manubrium of sternum': 'sternum', 'body of sternum': 'sternum', 'xiphoid process': 'sternum' };
@@ -20,7 +20,7 @@ export const isBone = (p) => p && /^skeletal(_h)?$/.test(p.s) && !!(plate(p.n) |
 let el = null, single = null, at = { x: 0, y: 0 }; const go = (h) => { hide(); location.hash = h; };
 export const hide = () => { if (el) el.hidden = true; };
 addEventListener('pointerup', (e) => { if (e.target.tagName === 'CANVAS') at = { x: e.clientX, y: e.clientY }; }, true);
-export const list = async () => single ||= await fetch('data-les/attach/single.json?v=ui130').then((r) => r.json()).catch(() => []);
+export const list = async () => single ||= await fetch('data-les/attach/single.json?v=ui131').then((r) => r.json()).catch(() => []);
 const MUS = '<svg viewBox="0 0 24 24"><path d="M7.500 4.500a2.300 2.300 0 0 0-3 3 2.300 2.300 0 0 0 2.500 2.300l7.200 7.200a2.300 2.300 0 0 0 2.300 2.500 2.300 2.300 0 0 0 3-3 2.300 2.300 0 0 0-2.500-2.300L9.800 7a2.300 2.300 0 0 0-2.300-2.500z"/><circle cx="17.500" cy="6" r="3" fill="#ff4038" stroke="none"/><circle cx="6" cy="18" r="3" fill="#3f83ff" stroke="none"/></svg>', FEA = '<svg viewBox="0 0 24 24"><path d="M7.500 4.500a2.300 2.300 0 0 0-3 3 2.300 2.300 0 0 0 2.500 2.300l7.200 7.200a2.300 2.300 0 0 0 2.300 2.500 2.300 2.300 0 0 0 3-3 2.300 2.300 0 0 0-2.500-2.300L9.800 7a2.300 2.300 0 0 0-2.300-2.500zM13 4h7M16.500 8H20M4 16.500h4M4 20h7"/></svg>';
 export async function ask(p) {
   if (!isBone(p)) return hide(); const S = await list(), f = plate(p.n), a = attach(p.n, S);

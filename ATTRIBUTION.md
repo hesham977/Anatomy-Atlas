@@ -532,3 +532,6 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Corrected: transversus abdominis taken off the bony ribs 8 to 10 (it belongs to the costal cartilages, shown with the seventh rib); diaphragm on ribs 9 and 10 limited to the front end of the rib.
   - Position and size of the added areas are schematic: carried over from the neighbouring bone or set on the named place.
 - ui122: Body guide (`bodymap.js`, `bodytext.js`, `tools/bodyguide/`). The body is the same as in the rest of the atlas (Z-Anatomy and BodyParts3D, CC BY-SA; the other sources are listed above). The texts on pain, referred pain, red flags, muscles and organs were written for this atlas with the help of an AI assistant; nothing was copied from another site. For learning, not for diagnosis.
+
+### X-ray, CT and MRI (ui131)
+- The CT of the Visible Human, the questions of radiological anatomy, the CT and MRI stations and the 64 radiographs of the Bassett Collection are shown in the [Virtual Radiology Atlas](https://hesham977.github.io/Virtual-Radiology-Atlas/#body) and no longer in this atlas. This atlas shows the photographs of the same sections. The files stay in the repository.

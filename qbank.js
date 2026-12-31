@@ -1,12 +1,12 @@
 /* Question bank: single-best-answer MCQs with explanations, by region or system, linked to the 3D model.
    Questions are original, written for this atlas and reviewed by the author (data-qbank/, English). */
-import { json } from './net.js?v=ui130';
-import { t, dn } from './i18n.js?v=ui130';
-import { figure, notice, radLink } from './ospe.js?v=ui130';
+import { json } from './net.js?v=ui131';
+import { t, dn } from './i18n.js?v=ui131';
+import { figure, notice, radLink } from './ospe.js?v=ui131';
 
 const $ = (s) => document.querySelector(s);
 const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };
-const DIR = 'data-qbank/', VER = 'q6';
+const DIR = 'data-qbank/', VER = 'q8';
 let INDEX = null, CASES = null, api = null;
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

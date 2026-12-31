@@ -25,10 +25,10 @@ const I = {
 };
 const mo = (...k) => k.map((x) => `#moreMenu [data-k=${x}]`);
 const SETS = {
-  site: ['#homeBtn', '#tabExplore', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
+  site: ['#tabExplore', '#homeBtn', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
   embryology: ['#goHome', '#lesOpen', ['three', 'sap', ['#go3d', '#goAn']], ['test', 'tea', ['#goQb', '#goCs']]],
   histology: ['#goHome', '#lesOpen', ['micro', 'gar', ['#goLm', '#goEm', '#goWs']], '#goM3', ['test', 'tea', ['#goQb', '#goCs', '#goOs']]],
-  radiology: [['images', 'sap', ['#modTop [data-m=ct]', '#modTop [data-m=mr]', '#modTop [data-m=xr]', '#modTop [data-f=x]', '#modTop [data-f=u]', '#modTop [data-f=b]', '#modTop [data-l=S]']], '#modTop [data-l=L]', ['test', 'tea', ['#modTop [data-l=Q]', '#modTop [data-l=C]']]],
+  radiology: [['images', 'sap', ['#modTop [data-m=ct]', '#modTop [data-w]', '#modTop [data-m=mr]', '#modTop [data-m=xr]', '#modTop [data-f=x]', '#modTop [data-f=c]', '#modTop [data-f=u]', '#modTop [data-f=b]', '#modTop [data-l=S]']], '#modTop [data-l=L]', ['test', 'tea', ['#modTop [data-l=Q]', '#modTop [data-l=C]']]],
 };
 const bar = document.querySelector('.top3d'), set = SETS[root.dataset.atlas] || [], q = (s) => document.querySelector(s), groups = [];
 const box = document.createElement('div'); box.id = 'topMenu'; box.hidden = true; box.setAttribute('role', 'menu'); document.body.append(box);

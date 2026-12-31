@@ -1,17 +1,17 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Library: every named structure of the atlas in one list, with every place where it can be seen: 3D bodies, named points of the bones,
    real sections, dissection photographs, enlarged models and lectures. The list is put together here from the data of those parts. */
-import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui130';
-import { MODELS } from './models3d.js?v=ui130';
-import { FILMS } from './xray.js?v=ui130';
-import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui130';
-import { ALT } from './altnames.js?v=ui130';
-import { BONES, plateOf } from './attach.js?v=ui130';
-import { here, model, histo, go, WEB } from './ext.js?v=ui130';
-import { HISTO } from './histowords.js?v=ui130';
-import { EMB, embOf } from './embwords.js?v=ui130';
-import { histOf } from './tissuewords.js?v=ui130';
-import { RADW, SCENES } from './radwords.js?v=ui130';
+import { t, dn, tx, tb, latinOf, lang } from './i18n.js?v=ui131';
+import { MODELS } from './models3d.js?v=ui131';
+import { FILMS } from './xray.js?v=ui131';
+import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui131';
+import { ALT } from './altnames.js?v=ui131';
+import { BONES, plateOf } from './attach.js?v=ui131';
+import { here, model, histo, go, WEB } from './ext.js?v=ui131';
+import { HISTO } from './histowords.js?v=ui131';
+import { EMB, embOf } from './embwords.js?v=ui131';
+import { histOf } from './tissuewords.js?v=ui131';
+import { RADW, SCENES } from './radwords.js?v=ui131';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, L = null, wait = null, cur = null, list = [], shown = 0, F = { q: '', g: '', v: '' }, GAL = [], MUS = {}, LAT = {}, back = [];
 export function init(ctx) { C = ctx; }
@@ -33,7 +33,7 @@ const colour = { bones: '#e6dcc6', marks: '#c9b27a', joints: '#bccfdc', muscles:
 const nameOf = (e) => { if (e.nn) return e.nn(); const a = dn(e.n); if (a !== e.n) return a; for (const p of [e.m[0], e.f[0]]) if (p) { const b = dn(p.n); if (b !== p.n) return b.replace(/\s*[(（][^()（）]{1,14}[)）]$/, ''); } return a; };
 async function data() {
   const V = (u) => C.net.json(`${u}?v=${C.ver}`), opt = (p) => p.catch(() => null);
-  const [M, Fm, lm, lf, mus, gal, sm, sf] = await Promise.all([V('data/manifest.json'), V('data-female/manifest.json'), V('data-les/marks-male.json'), V('data-les/marks-female.json'), V('data-les/muscles.json'), opt(C.net.json('data-gal/index.json?v=g6')), opt(C.net.json('data-sec/m/index.json?v=s5')), opt(C.net.json('data-sec/f/index.json?v=s5'))]);
+  const [M, Fm, lm, lf, mus, gal, sm, sf] = await Promise.all([V('data/manifest.json'), V('data-female/manifest.json'), V('data-les/marks-male.json'), V('data-les/marks-female.json'), V('data-les/muscles.json'), opt(C.net.json('data-gal/index.json?v=g7')), opt(C.net.json('data-sec/m/index.json?v=s5')), opt(C.net.json('data-sec/f/index.json?v=s5'))]);
   MUS = mus; GAL = gal || []; LAT = await opt(V('data/txt/la.json')) || {}; const E = new Map();
   const put = (n, g) => { const k = keyOf(n); if (!k || k.length < 2) return null; let e = E.get(k); if (!e) E.set(k, e = { k, n: cap(bare(n)), g, m: [], f: [], marks: [], sec: {}, ph: [], mod: [] }); else if (e.g === 'photo' && g !== 'photo') { e.g = g; e.n = cap(bare(n)); } else if (e.g === 'micro' && g !== 'photo' && g !== 'micro') e.g = g; return e; };
   const skip = /^NV_y_|^NV_b|ghost|_mk|^NV_s/, body = (P, q) => { for (const p of P) { const g = GROUP[p.s]; if (!g || skip.test(p.id) || p.n.length > 90 || /→/.test(p.n)) continue; const e = put(p.n, g); if (e) e[q].push(p); } };

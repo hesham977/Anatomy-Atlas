@@ -5,20 +5,20 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic, tb } from './i18n.js?v=ui130';
-import * as sec from './brainsec.js?v=ui130';
-import { TRACTS, card } from './tracts.js?v=ui130';
-import * as xsec from './cordsec.js?v=ui130';
-import * as bones from './bones.js?v=ui130';
-import { pad } from './panel.js?v=ui130';
-import * as figs from './neurofig.js?v=ui130';
-import * as net from './net.js?v=ui130';
-import * as names3 from './names3d.js?v=ui130';
-import * as les from './lessons.js?v=ui130';
-import * as nm from './namemode.js?v=ui130';
-import * as ext from './ext.js?v=ui130';
-import * as study from './study.js?v=ui130';
-import { unpack } from './meshz.js?v=ui130';
+import { LANGS, t, dn, latinOf, allNames, loadNames, loadTexts, initialLang, setLangCode, lang, applyStatic, tb } from './i18n.js?v=ui131';
+import * as sec from './brainsec.js?v=ui131';
+import { TRACTS, card } from './tracts.js?v=ui131';
+import * as xsec from './cordsec.js?v=ui131';
+import * as bones from './bones.js?v=ui131';
+import { pad } from './panel.js?v=ui131';
+import * as figs from './neurofig.js?v=ui131';
+import * as net from './net.js?v=ui131';
+import * as names3 from './names3d.js?v=ui131';
+import * as les from './lessons.js?v=ui131';
+import * as nm from './namemode.js?v=ui131';
+import * as ext from './ext.js?v=ui131';
+import * as study from './study.js?v=ui131';
+import { unpack } from './meshz.js?v=ui131';
 
 /* ---------------------------------------------------------------- config */
 const SYSTEMS = [
@@ -122,7 +122,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.42;
 // Bump DATA_VER whenever any data-*/ file changes: it stops browsers from mixing a cached old manifest with new data files.
-const DATA_VER = '20261229ui130';
+const DATA_VER = '20261229ui131';
 const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 30);
 camera.position.set(0, 1.0, 3.6);
 scene.add(camera);
@@ -1015,10 +1015,10 @@ const viewsOf = (m) => VSUB[`${m}:${sec.getZoom()}`] || BVIEWS[m];
 const HDV = { cbl: [['cbreal', 'Detailed model'], ['cbsec', 'Section in the midline']], stem: [['stnew', 'Detailed model']], nerves: [['stnew', 'Detailed model']], nuc: [['stnew', 'Detailed model']], r_vul: [['vulhd', 'Detailed model']], r_ute: [['femhd', 'Detailed model'], ['uano', 'Anomalies']], r_uts: [['femhd', 'Detailed model'], ['uano', 'Anomalies']], r_ova: [['femhd', 'Detailed model']] };
 function hdPick(box, g) {
   const s = document.createElement('select'); s.className = 'hd'; s.setAttribute('aria-label', tb('More detailed models')); s.append(new Option(tb('More detailed models'), ''));
-  import('./models-h.js?v=ui130').then(({ MH }) => { for (const k in MH) if (MH[k].g === g && !MH[k].hide) s.append(new Option(t(MH[k].key), k)); if (g === 'female') s.append(new Option(tb('Virtual microscope') + ' ↗', 'his')); });
+  import('./models-h.js?v=ui131').then(({ MH }) => { for (const k in MH) if (MH[k].g === g && !MH[k].hide) s.append(new Option(t(MH[k].key), k)); if (g === 'female') s.append(new Option(tb('Virtual microscope') + ' ↗', 'his')); });
   s.onchange = () => { const v = s.value; s.value = ''; if (v === 'his') open('https://hesham977.github.io/Virtual-Histology-Atlas/#slides=organs_reproductive', '_blank', 'noopener'); else if (v) location.hash = 'model=' + v; }; box.append(s);
 }
-let tmap = null; const tmLoad = () => (tmap ??= import('./tractmap.js?v=ui130')), tractMap = (k) => tmLoad().then((m) => m.open(k)).catch(showError), textsUp = () => { guide?.langChanged(); tmap?.then((m) => m.langChanged()); };
+let tmap = null; const tmLoad = () => (tmap ??= import('./tractmap.js?v=ui131')), tractMap = (k) => tmLoad().then((m) => m.open(k)).catch(showError), textsUp = () => { guide?.langChanged(); tmap?.then((m) => m.langChanged()); };
 function brainBar() {
   xsec.close(); figs.close();
   const m = sec.getMode(), M = $('#bbModes'), V = $('#bbViews'); M.replaceChildren(); V.replaceChildren();
@@ -1311,7 +1311,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { const L = quiz.lesson, go = L && L.next && quiz.score / quiz.list.length >= 0.6; await leaveQuiz(); if (L) { setTab('explore'); return go ? L.next() : L.back(); } setTab('quiz'); };
 $('#endRetry').onclick = async () => { if (quiz.lesson) { const L = quiz.lesson; await leaveQuiz(); return L.again(); } const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui130').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui131').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
@@ -1368,12 +1368,13 @@ function setTab(t) {
   if (!q && qbMod) qbMod.qbClose();
   if (r) { select(null); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } }
   $('#side').classList.toggle('closed', (innerWidth < 760 || innerHeight < 481) && !q); resize();      // on a phone the panel would cover the pictures: it stays closed until asked for
-  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui130').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
+  if (g) (galMod ? Promise.resolve(galMod) : import('./gallery.js?v=ui131').then(m => (galMod = m))).then(m => m.openGal()).catch(showError);
   else if (r) location.href = 'https://hesham977.github.io/Virtual-Radiology-Atlas/';
 }
 $('#tabExplore').onclick = () => setTab('explore');
 // #photo=1-1 opens one dissection photograph
-const photoHash = async () => { const m = /^#photo=([\w-]+)$/.exec(location.hash); if (!m) return; try { while (!manifest) await new Promise((f) => setTimeout(f, 80)); if (les.active()) les.close(); setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise((f) => setTimeout(f, 60)); await galMod.openPhoto(m[1]); } catch (e) { showError(e); } }; addEventListener('hashchange', photoHash); photoHash();
+const RXP = /^(34-1|34-2|34-3|34-4|34-5|34-6|34-7|35-2|35-3|35-5|35-7|37-2|37-5|38-7|39-7|40-5|40-6|41-4|42-1|42-3|42-7|43-4|45-3|46-5|47-4|47-5|47-6|47-7|55-1|58A-1|88-2|88-3|88-4|88-5|88-6|88-7|116-4|119-7|123-6|129-6|147-1|147-2|149-6|150-1|155-1|175-4|176-2|178-1|178-2|178-3|178-4|178-5|178-6|178-7|179-1|179-2|208-7|209-6|209-7|210-2|210-3|210-4|210-5|210-6)$/;   // radiographs of the collection: now in the Radiology atlas
+const photoHash = async () => { const m = /^#photo=([\w-]+)$/.exec(location.hash); if (!m) return; if (RXP.test(m[1])) { location.href = `https://hesham977.github.io/Virtual-Radiology-Atlas/#film=c${m[1].replace('-', '_')}`; return; } try { while (!manifest) await new Promise((f) => setTimeout(f, 80)); if (les.active()) les.close(); setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise((f) => setTimeout(f, 60)); await galMod.openPhoto(m[1]); } catch (e) { showError(e); } }; addEventListener('hashchange', photoHash); photoHash();
 $('#tabGal').onclick = () => setTab('gal');
 $('#tabQuiz').onclick = () => openQuiz();
 $('#goQb').onclick = () => openQuiz('mcq');
@@ -1382,24 +1383,24 @@ $('#goCs').onclick = () => openQuiz('case');
 // Histology and embryology are separate, non-commercial websites: their links never appear in the paid desktop app.
 if (location.protocol === 'app:') for (const id of ['#tabHisto', '#tabEmbryo', '#tabAnat']) $(id)?.closest('nav')?.remove();
 // Real body sections (Visible Human Male photographs with CT), loaded on first use
-let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui130').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
+let bodySec = null; const secLoad = () => (bodySec ??= import('./sections.js?v=ui131').then((m) => { m.init({ showByName, error: showError, sex: () => sex, showIn: async (s, names) => { if (s !== sex) await loadBody(s); return showByName(names, true); } }); return m; }).catch((e) => { bodySec = null; throw e; }));
 $('#secBtn').onclick = () => secLoad().then((m) => m.show()).catch(showError);
 // skin maps and enlarged models share one small stage
-let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui130'), import('./skinmap.js?v=ui130'), import('./models3d.js?v=ui130'), import('./xray.js?v=ui130'), import('./attach.js?v=ui130'), import('./flow.js?v=ui130')]).then(([st, sk, md, xr, at, fl]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), flow: () => st.show(fl.menu(), 'body'), xray: (id) => st.show(xr.menu(), id), attach: async (id) => { await at.ready(); return st.show(at.menu(), id); }, plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
+let stage = null; const stLoad = () => (stage ??= Promise.all([import('./stage3d.js?v=ui131'), import('./skinmap.js?v=ui131'), import('./models3d.js?v=ui131'), import('./xray.js?v=ui131'), import('./attach.js?v=ui131'), import('./flow.js?v=ui131')]).then(([st, sk, md, xr, at, fl]) => { st.init({ error: showError, sex: () => sex, showIn: async (s, n) => { if (s !== sex) await loadBody(s); return showByName(n, true); } }); return { st, skin: (id) => st.show(sk.menu(() => sex), id), model: (id) => st.show(md.menu(), id), flow: () => st.show(fl.menu(), 'body'), xray: (id) => st.show(xr.menu(), id), attach: async (id) => { await at.ready(); return st.show(at.menu(), id); }, plate: (id) => st.show(at.plates(), id), langChanged: () => st.langChanged() }; }).catch((e) => { stage = null; throw e; }));
 // movements, library, learning path and the body in cubes: each is loaded on first use
 const lazy = (load) => { let p = null; return () => (p ??= load().catch((e) => { p = null; throw e; })); };
-const motLoad = lazy(() => import('./motion.js?v=ui130').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
+const motLoad = lazy(() => import('./motion.js?v=ui131').then((m) => { m.init({ body, markDirty, parts: () => manifest.parts, part: (id) => partById.get(id), mesh: (id) => meshOf.get(id), partBox, refresh: refreshAll, setLayers: async (l) => { motOwn = true; try { await setLayers(l); } finally { motOwn = false; } }, nerves: () => net.json(`data-les/muscles.json?v=${DATA_VER}`),
   male: async () => { if (sex !== 'male') await loadBody('male'); return sex === 'male'; }, fit: (b, d, stay, side, free) => { if (!stay) fitBox(b, d, side, free); },
   enter: () => { if (les.active()) les.close(); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } hidden.clear(); sun.castShadow = false; $('#side').classList.add('closed'); resize(); },
   leave: (quiet) => { sun.castShadow = true; tipEl.hidden = true; canvas.style.cursor = ''; if (innerWidth > 760) $('#side').classList.remove('closed'); resize(); refreshAll(); if (!quiet) setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); } }); return (mot = m); }));
 // the body guide: a window in the skin over a painful place, a group of muscles or an organ (bodymap.js)
-let guide = null, musTab = null; const guideLoad = lazy(() => import('./bodymap.js?v=ui130').then((m) => { m.init({ THREE, renderer, env: () => scene.environment, scale: () => bodyScale, has: (s) => !!manifest.systems[s], ensure: ensureSystem, meshes: (s) => sysState[s].meshes, parts: () => manifest.parts, part: (id) => partById.get(id), mk: mkMat, forget: (k) => allMats.delete(k), muscle: (n) => musTab?.[n], sex: () => sex, body: openBody, web: ext.WEB, fat: (d) => { FAT.value = Math.min(0.0021, Math.max(0, d - 0.25) * 0.0011); },
+let guide = null, musTab = null; const guideLoad = lazy(() => import('./bodymap.js?v=ui131').then((m) => { m.init({ THREE, renderer, env: () => scene.environment, scale: () => bodyScale, has: (s) => !!manifest.systems[s], ensure: ensureSystem, meshes: (s) => sysState[s].meshes, parts: () => manifest.parts, part: (id) => partById.get(id), mk: mkMat, forget: (k) => allMats.delete(k), muscle: (n) => musTab?.[n], sex: () => sex, body: openBody, web: ext.WEB, fat: (d) => { FAT.value = Math.min(0.0021, Math.max(0, d - 0.25) * 0.0011); },
   enter: async () => { musTab ??= await net.json(`data-les/muscles.json?v=${DATA_VER}`).catch(() => null); if (les.active()) les.close(); if (mot?.active()) mot.close(true); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } tipEl.hidden = true; }, leave: () => { resize(); refreshAll(); } }); return (guide = m); }));
 const guideHash = async () => { const m = /^#guide(?:=(pain|mus|org)(?:\.([a-z]+))?)?$/.exec(location.hash); if (!m) { if (location.hash) guide?.close(true); return; } while (!manifest) await new Promise((f) => setTimeout(f, 80)); try { await alone('guide'); (await guideLoad()).open(m[1] || 'pain', m[2]); } catch (e) { showError(e); } };
-const libLoad = lazy(() => import('./library.js?v=ui130').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
-const pathLoad = lazy(() => import('./path.js?v=ui130').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
-const cubeLoad = lazy(() => import('./cubes.js?v=ui130').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
-const ospeLoad = lazy(() => import('./ospe.js?v=ui130'));
+const libLoad = lazy(() => import('./library.js?v=ui131').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
+const pathLoad = lazy(() => import('./path.js?v=ui131').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
+const cubeLoad = lazy(() => import('./cubes.js?v=ui131').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
+const ospeLoad = lazy(() => import('./ospe.js?v=ui131'));
 const alone = async (k) => { $('#moreMenu').hidden = true; for (const [q, f, v] of [['library', libLoad, '#libView'], ['path', pathLoad, '#pathView'], ['cubes', cubeLoad, '#cubeView'], ['ospe', ospeLoad, '#osView']]) if (q !== k && $(v) && !$(v).hidden) (await f()).close(); if (k !== 'move' && mot?.active()) mot.close(); if (stage && !/^#(skin|model|xray|attach|plate|flow)=/.test(location.hash) && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
 if (ext.WEB) document.querySelector('#moreMenu [data-k=xray]')?.remove();
 const picOf = async (p) => { if (les.active()) les.close(); if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); $(`#presets [data-p=${p}]`).click(); };
@@ -1407,15 +1408,15 @@ const figOf = async (id) => { await alone(''); if (les.active()) les.close(); if
 const MORE_ITEMS = { skel: () => picOf('skeleton'), brain: () => picOf('brain'), cbl: () => { location.hash = 'model=cbreal'; }, stem: () => { location.hash = 'model=stnew'; }, foram: () => { location.hash = 'model=skfor'; }, sinus: () => { location.hash = 'model=dursin'; }, figs: () => figOf('st_ol'), tract: () => tractMap('dcml'), plate: () => stLoad().then((m) => m.plate()), attach: () => stLoad().then((m) => m.attach()), xray: () => stLoad().then((m) => m.xray()), move: () => motLoad().then((m) => m.open('shoulder')), library: () => libLoad().then((m) => m.open()), path: () => pathLoad().then((m) => m.open()), cubes: () => cubeLoad().then((m) => m.open()), ospe: () => ospeLoad().then((m) => m.open()), flow: () => stLoad().then((m) => m.flow()) };
 $('#moreBtn').onclick = (e) => { e.stopPropagation(); const m = $('#moreMenu'); m.hidden = !m.hidden; if (!m.hidden) { const b = $('#moreBtn').getBoundingClientRect(), w = Math.min(330, innerWidth - 16); m.style.width = w + 'px'; m.style.top = b.bottom + 6 + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, document.documentElement.dir === 'rtl' ? b.right - w : b.left)) + 'px'; } };
 $('#moreMenu').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#moreMenu').hidden = true; alone(b.dataset.k).then(MORE_ITEMS[b.dataset.k]).catch(showError); } }; addEventListener('click', () => { $('#moreMenu').hidden = true; });
-// the start page by regions (home.js): opens with the atlas unless a link asks for something else or the reader switched it off
-const homeLoad = lazy(() => import('./home.js?v=ui130').then((m) => { m.init({ ver: DATA_VER, error: showError, more: async (k) => { await alone(k); return MORE_ITEMS[k](); },
+// the start page by regions (home.js): the atlas opens with the skeleton; this page opens first only when the reader has asked for it
+const homeLoad = lazy(() => import('./home.js?v=ui131').then((m) => { m.init({ ver: DATA_VER, error: showError, more: async (k) => { await alone(k); return MORE_ITEMS[k](); },
   whole: async () => { if (les.active()) les.close(); while (!manifest) await new Promise((f) => setTimeout(f, 80)); await picOf('overview'); $('#regions [data-r=whole]').click(); }, scene: async (p, r, d) => { while (!manifest) await new Promise((f) => setTimeout(f, 80)); await alone(''); await picOf(p); if (r) { goRegion(r); if (d !== 'front') goDir(d); } },
   quiz: (s) => lesLink('mcq', s), kase: async (id) => { if (les.active()) les.close(); await openQuiz('case'); (await qbLoad()).csStart(id); } }); return m; }));
 let homeOn = false; const homeOpen = (k) => { homeOn = true; return homeLoad().then((m) => m.open(k)).catch(showError); };
 $('#homeBtn').onclick = async () => { if (document.body.classList.contains('home')) return (await homeLoad()).close(); if (homeOn) (await homeLoad()).again(); else homeOpen(''); };
 new MutationObserver(() => { const on = document.body.classList.contains('home'); if (on !== $('#homeBtn').classList.contains('on')) { $('#homeBtn').classList.toggle('on', on); $('#tabExplore').classList.toggle('on', !on && (document.body.dataset.tab || 'explore') === 'explore' && $('#quizPanel').hidden && !document.body.classList.contains('gal')); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 const homeHash = () => { const m = /^#home(?:=(\w+))?$/.exec(location.hash); if (m) homeOpen(m[1]); }; addEventListener('hashchange', homeHash); homeHash();
-if (!location.hash) { let on = true; try { on = localStorage.getItem('atlas.home') !== '0'; } catch { /* storage closed */ } if (on) homeOpen(''); }
+if (!location.hash) { let on = false; try { on = localStorage.getItem('atlas.start') === '1'; } catch { /* storage closed */ } if (on) homeOpen(''); }
 const moreHash = async () => { const m = /^#(move|library|path|cubes|ospe)(?:=(.*))?$/.exec(location.hash); if (!m) { if (/^#(skin|model|xray|attach|plate|flow|photo|section|lecture)=/.test(location.hash)) alone(''); return; } while (!manifest) await new Promise((f) => setTimeout(f, 80)); try { await alone(m[1]); if (m[1] === 'move') { const [a, b] = (m[2] || '').split('.'); (await motLoad()).open(a, b); } else (await { library: libLoad, path: pathLoad, cubes: cubeLoad, ospe: ospeLoad }[m[1]]()).open(decodeURIComponent(m[2] || '')); } catch (e) { showError(e); } }; addEventListener('hashchange', moreHash); moreHash();
 addEventListener('hashchange', guideHash); guideHash(); $('#guideBtn').onclick = () => { if (location.hash === '#guide=pain') guideHash(); else location.hash = 'guide=pain'; };
 $('#skinBtn').onclick = () => stLoad().then((m) => m.skin()).catch(showError); $('#modBtn').onclick = () => stLoad().then((m) => m.model()).catch(showError);
@@ -1426,7 +1427,7 @@ if (location.protocol === 'app:') $('#secBtn').remove(); else { const secHash = 
 if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
 // light, contrast, shine, size of names, simple and teaching view (display.js)
-let shineK = 1; const dispLoad = import('./display.js?v=ui130').then((m) => { m.init({ dens: (k) => { densK = k; names3.invalidate(); }, fine: (k) => { fatK = k; names3.invalidate(); }, light: (k) => { lightK = k; renderer.toneMappingExposure = expo(); }, shine: (k) => { shineK = k; for (const m2 of mats3d()) { m2.userData.r0 ??= m2.roughness; m2.roughness = Math.min(1, Math.max(.12, m2.userData.r0 + (1 - k) * .3)); } }, redraw: markDirty }); return m; }).catch(showError);
+let shineK = 1; const dispLoad = import('./display.js?v=ui131').then((m) => { m.init({ dens: (k) => { densK = k; names3.invalidate(); }, fine: (k) => { fatK = k; names3.invalidate(); }, light: (k) => { lightK = k; renderer.toneMappingExposure = expo(); }, shine: (k) => { shineK = k; for (const m2 of mats3d()) { m2.userData.r0 ??= m2.roughness; m2.roughness = Math.min(1, Math.max(.12, m2.userData.r0 + (1 - k) * .3)); } }, redraw: markDirty }); return m; }).catch(showError);
 function mats3d() { const s = new Set(); body.traverse((o) => { if (o.isMesh && o.material?.roughness !== undefined) s.add(o.material); }); return s; }
 
 /* ---------------------------------------------------------------- loop */
@@ -1511,7 +1512,7 @@ async function loadBody(next) {
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
     setCut('off');
     controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
-    const start = PRESETS_FULL.overview;
+    const start = PRESETS_FULL.skeleton;
     if (les.active()) les.again(); else if (!les.resume()) { await setLayers(start.filter(i => manifest.systems[i])); if (!location.hash && !tween && !quiz.active) { resize(); goRegion('open'); } }
     markDirty();
   } finally { setLoading(false); }
