@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Learning path: units and short lessons on the 3D body, a quiz of the day and a one-minute round. Progress is kept in this browser only. */
-import { t, dn } from './i18n.js?v=ui129';
+import { t, dn } from './i18n.js?v=ui130';
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else if (a[q] != null) e.setAttribute(q, a[q]); e.append(...kids.filter((k) => k != null)); return e; };
 let C, el = null, U = {}, MARKS = null, UN = null, S = null;
 export function init(ctx) { C = ctx; }

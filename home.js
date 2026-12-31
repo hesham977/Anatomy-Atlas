@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The start page: eight regions, each with its bones, muscles, organs, enlarged models, lectures and questions in one place (#home, #home=<region>). */
-import { t, dn, tb } from './i18n.js?v=ui129';
-import { json } from './net.js?v=ui129';
-import { PLATES } from './attach.js?v=ui129';
+import { t, dn, tb } from './i18n.js?v=ui130';
+import { json } from './net.js?v=ui130';
+import { PLATES } from './attach.js?v=ui130';
 // region: name, lectures, bones, groups of muscles (bodymap.js), organs (bodymap.js), enlarged models of muscles, other models, sets of questions, regions of cases, pictures in 3D [scene, region, direction]
 const V = (r, d, ...k) => k.map((x) => [x, r, d]);
 const R = {
@@ -11,9 +11,9 @@ const R = {
   thorax: { les: ['thx', 'cvs'], bone: ['thorax'], mus: 'pec', mm: 'chestwall diaph', org: 'heart lung aorta diaph oeso', mod: 'heart lung brtree mediast breast milk', qb: ['thorax', 'cardio', 'resp'], cs: ['thorax', 'cardio'], v: V('thorax', 'front', 'skeleton', 'muscles', 'inside', 'vessels', 'resp', 'nerves') },
   abdomen: { les: ['abd'], bone: [], more: ['l3', 't12', 'rib6', 'hip'], mus: 'abd', mm: 'abdwall diaph lumbar', org: 'stomach liver gall panc spleen kidney adrenal small colon appx', mod: 'inguinal coeliac liver livseg biliary pancr gut colon kidney nephron retrop', qb: ['abdomen', 'digestive'], v: V('abdomen', 'front', 'inside', 'dig', 'uro', 'vessels', 'muscles', 'endo') },
   pelvis: { les: ['pel'], bone: [], more: ['hip', 'sacrum', 'l3', 'femur'], mus: 'glu', mm: 'pelfloor gluteal', org: 'bladder uterus testis', mod: 'mpelvis pelvlig testis femorg femhd vulhd clit uano gano vano placent', qb: ['pelvis', 'urogenital'], v: [...V('pelvis', 'front', 'skeleton', 'joints', 'uro'), ['repro', '', ''], ...V('pelvis', 'front', 'vessels', 'nerves')] },
-  head: { les: ['hn'], bone: ['head'], more: ['atlas', 'axis', 'c4', 'c7'], mus: 'neck', mm: 'face mastic tongue pharynx', org: 'eye tonsil saliv larynx thyroid', mod: 'mouth tooth nose orbit eye earreal ear snail cochlea larynx thyroid necktri tmj cnbase iamf cavsin cvj lymph', qb: ['head', 'neck'], v: [...V('head', 'right', 'skeleton', 'muscles'), ...V('head', 'front', 'vessels', 'nerves', 'resp', 'lymph')] },
+  head: { les: ['hn'], bone: ['head'], more: ['atlas', 'axis', 'c4', 'c7'], mus: 'neck', mm: 'face mastic tongue pharynx', org: 'eye tonsil saliv larynx thyroid', mod: 'skfor dursin mouth tooth nose orbit eye earreal ear snail cochlea larynx thyroid necktri tmj cnbase iamf cavsin cvj lymph', qb: ['head', 'neck'], v: [...V('head', 'right', 'skeleton', 'muscles'), ...V('head', 'front', 'vessels', 'nerves', 'resp', 'lymph')] },
   back: { les: ['bk'], bone: ['back'], mus: 'trap lat ere', mm: 'backm subocc lumbar', mod: 'disc vlig vtype cvj lumbar backm subocc', qb: ['back'], v: V('thorax', 'back', 'skeleton', 'muscles', 'attach', 'joints', 'nerves') },
-  neuro: { les: ['neu'], bone: [], more: ['occipital', 'sphenoid', 'temporal'], org: 'brain cord', mod: 'cbreal stnew cbhd cbsec sthd basal willis cavsin cnbase brplex lsplex', qb: ['neuro'], pic: 1, v: [['brain', '', ''], ...V('whole', 'back', 'nerves')] },
+  neuro: { les: ['neu'], bone: [], more: ['occipital', 'sphenoid', 'temporal'], org: 'brain cord', mod: 'cbreal stnew dursin skfor cbsec sthd basal willis cavsin cnbase brplex lsplex', qb: ['neuro'], pic: 1, v: [['brain', '', ''], ...V('whole', 'back', 'nerves')] },
 };
 const KEY = 'atlas.home', ORDER = ['upper_limb', 'lower_limb', 'thorax', 'abdomen', 'pelvis', 'head', 'back', 'neuro'];
 const GN = { delt: 'Deltoid', cuff: 'Rotator cuff', pec: 'Chest', lat: 'Latissimus dorsi and teres major', bic: 'Front of the arm', tri: 'Back of the arm', ffl: 'Front of the forearm', fex: 'Back of the forearm', hfl: 'Flexors of the hip', qua: 'Front of the thigh', add: 'Inner thigh', ham: 'Back of the thigh', glu: 'Buttock', shi: 'Front and side of the leg', cal: 'Calf', abd: 'Abdominal wall', neck: 'Neck, front and side', trap: 'Upper back', ere: 'Deep muscles of the back', heart: 'Heart', lung: 'Lungs', aorta: 'Aorta and its branches', diaph: 'Diaphragm', oeso: 'Oesophagus', stomach: 'Stomach', liver: 'Liver', gall: 'Gallbladder and bile ducts', panc: 'Pancreas', spleen: 'Spleen', kidney: 'Kidneys and ureters', adrenal: 'Suprarenal glands', small: 'Small intestine', colon: 'Large intestine', appx: 'Appendix', bladder: 'Urinary bladder', uterus: 'Uterus and ovaries', testis: 'Testis and prostate', eye: 'Eye', tonsil: 'Tonsils and pharynx', saliv: 'Salivary glands', larynx: 'Larynx and trachea', thyroid: 'Thyroid gland', brain: 'Brain', cord: 'Spinal cord and roots' };
@@ -50,7 +50,7 @@ async function region(k) {
   const bones = PLATES.filter((p) => r.bone.includes(p[1]) || r.more?.includes(p[0])), B = bones.map(([id, , n]) => { const a = A[id]; return h('div', { cls: 'hmR' }, h('b', {}, short(n)), h('button', { type: 'button', title: t('bn_feat'), onclick: () => hash('plate=' + id) }, t('hm_f')), a ? h('button', { type: 'button', cls: 'm', title: t('bn_mus'), onclick: () => hash('attach=' + a) }, h('i', { cls: 'o' }), h('i', { cls: 'i' }), t('L_muscular')) : null); });
   const mods = (r.mod || '').split(' ').filter(Boolean), set = (s) => (s || '').split(' ').filter(Boolean), cs = CS.filter((c) => (r.cs || (k === 'head' ? ['head', 'neck'] : [k])).includes(c[1]));
   const mus = [...set(r.mus).map((g) => chip(tb(GN[g]), away(() => hash('guide=mus.' + g)))), ...set(r.mm).map((m) => chip(t('m_' + m), () => hash('model=' + m)))];
-  const pics = r.pic ? [['p_brain', 'brain'], ['br_cbl', 'cbl'], ['br_stem', 'stem'], ['br_real', 'real'], ['br_tract', 'tract'], ['br_fig', 'figs']].map(([w, x]) => chip(t(w), /cbl|stem/.test(x) ? () => C.more(x) : away(() => C.more(x)))) : null;
+  const pics = r.pic ? [['p_brain', 'brain'], ['br_cbl', 'cbl'], ['br_stem', 'stem'], ['m_dursin', 'sinus'], ['m_skfor', 'foram'], ['br_tract', 'tract'], ['br_fig', 'figs']].map(([w, x]) => chip(t(w), /cbl|stem|sinus|foram/.test(x) ? () => C.more(x) : away(() => C.more(x)))) : null;
   el.querySelector('.hmW').replaceWith(h('div', { cls: 'hmP' },
     h('div', { cls: 'hmH' }, h('img', { src: `data-les/img/rg_${k}.webp?v=${C.ver}`, alt: '', width: 600, height: 400 }), h('h3', {}, svg(IC.cube), t('hm_3d')), h('div', { cls: 'hmV' }, r.v.map(([p, reg, d]) => chip(t('p_' + p), away(() => C.scene(p, reg, d)))))),
     pics ? sect('brain', t('p_brain'), h('div', { cls: 'hmL' }, pics)) : null,

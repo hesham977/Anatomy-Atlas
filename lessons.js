@@ -1,10 +1,10 @@
 /* Lectures: every lecture of the course is a list of topics, and every topic is a ready 3D picture.
    The structures of the topic are solid and coloured, the parts around them are glass, the names (and the named points of the bones)
    stand beside the picture, and the card on the left holds the facts. The texts are in data-les/*.json. */
-import { notice } from './ospe.js?v=ui129';
-import { t } from './i18n.js?v=ui129';
-import * as nm from './namemode.js?v=ui129';
-import * as ext from './ext.js?v=ui129';
+import { notice } from './ospe.js?v=ui130';
+import { t } from './i18n.js?v=ui130';
+import * as nm from './namemode.js?v=ui130';
+import * as ext from './ext.js?v=ui130';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -43,7 +43,7 @@ export function init(ctx) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 async function index() { return IDX ||= await C.net.json(`data-les/index.json?v=${C.ver}`); }
-async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui129`)); return MOD.get(m); }
+async function mod(m) { if (!MOD.has(m)) MOD.set(m, await C.net.json(`data-les/${m}.json?v=ui130`)); return MOD.get(m); }
 async function fromHash() { const h = /^#lecture=([a-z]+)\.(\d+)\.(\d+)$/.exec(location.hash); if (h && !(cur && cur.m === h[1] && cur.l === h[2] - 1 && cur.i === h[3] - 1)) go(h[1], h[2] - 1, h[3] - 1); }
 
 /* ---------------------------------------------------------------- the list of lectures */
@@ -123,7 +123,7 @@ export async function go(m, l, i, keep, stay) {                       // stay: t
     if (q.b && !stay && C.sex() !== q.b) { early = [m, l, i]; return C.body(q.b); }   // this topic is shown on the body that has the parts
     MUS ||= await C.net.json(`data-les/muscles.json?v=${C.ver}`); const lk = C.sex(); LMK[lk] ||= await C.net.json(`data-les/marks-${lk}.json?v=${C.ver}`); if (my !== tr) return;
     const first = !cur; C.clear(); cur = { m, l, i, q, L, d }; const bones = resolve(q);
-    marks = !q.lm ? [] : LMK[lk].filter(x => !x.j && (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b }));
+    marks = !q.lm ? [] : LMK[lk].filter(x => !x.j && (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b, o: x.o }));
     document.body.classList.add('lesson'); $('#lesBar').hidden = false; if (first) C.enter(); C.select(null);
     try { history.replaceState(null, '', `#lecture=${m}.${l + 1}.${i + 1}`); } catch { /* framed page */ }
     bar(); paintCard(); pic(-1);
@@ -179,6 +179,7 @@ function paintCard() {
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), seen = new Set(), ms = [];
   if (!q.nomus) for (const [id, v] of [...map].sort((a, b) => a[1].i - b[1].i)) if (v.y === 'M' && v.k === 3) { const e = musOf(C.part(id)); if (e && !seen.has(e[0])) { seen.add(e[0]); ms.push(`<details class="mu" ${q.open ? 'open' : ''}><summary><i style="background:${q.plain ? '#c0504d' : v.c || flesh(v.i)}"></i>${esc(cap(e[0]))}</summary><dl><dt>Origin</dt><dd>${esc(e[1][0])}</dd><dt>Insertion</dt><dd>${esc(e[1][1])}</dd><dt>Nerve</dt><dd>${esc(e[1][2])}</dd><dt>Action</dt><dd>${esc(e[1][3])}</dd></dl></details>`); } }
   const tb = (q.tb || []).map(x => `<table><thead><tr>${x[0].map(c => `<th>${rich(c)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
-  el.innerHTML = `<h2>${esc(q.t)}</h2>${(q.n || []).length ? `<ul>${q.n.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}${tb}${ms.join('')}${(q.cl || []).length ? `<div class="cl"><b>Clinical</b><ul>${q.cl.map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>` : ''}${q.T ? '<p class="oi"><i style="background:#e0483e"></i>Origin <i style="background:#3b78e0"></i>Insertion</p>' : ''}<div class="lk">${(q.lk || []).map(x => `<button data-link="${esc(x[1])}|${esc(x[2])}">${esc(x[0])}</button>`).join('')}</div>`;
+  const lk = (f) => (q.lk || []).filter(f).map(x => `<button data-link="${esc(x[1])}|${esc(x[2])}">${esc(x[0])}</button>`).join('');
+  el.innerHTML = `<h2>${esc(q.t)}</h2>${lk(x => x[1] === 'model') ? `<div class="lk">${lk(x => x[1] === 'model')}</div>` : ''}${(q.n || []).length ? `<ul>${q.n.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}${tb}${ms.join('')}${(q.cl || []).length ? `<div class="cl"><b>Clinical</b><ul>${q.cl.map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>` : ''}${q.T ? '<p class="oi"><i style="background:#e0483e"></i>Origin <i style="background:#3b78e0"></i>Insertion</p>' : ''}<div class="lk">${lk(x => x[1] !== 'model')}</div>`;
   el.scrollTop = 0;
 }

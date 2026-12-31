@@ -1,12 +1,12 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui129';
-import { t } from './i18n.js?v=ui129';
-import { MB } from './models-b.js?v=ui129';
-import { MC } from './models-c.js?v=ui129';
-import { MH } from './models-h.js?v=ui129';
-import { here } from './ext.js?v=ui129';
+import { bytes } from './net.js?v=ui130';
+import { t } from './i18n.js?v=ui130';
+import { MB } from './models-b.js?v=ui130';
+import { MC } from './models-c.js?v=ui130';
+import { MH } from './models-h.js?v=ui130';
+import { here } from './ext.js?v=ui130';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -64,8 +64,15 @@ async function load(id) {
   
   const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, photos: D.photos, paper: D.paper, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
     paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = o2.userData.m || mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui129')).addCut(out, rgb); }
+  // groups of parts with their own key under the picture: 'hide' shows or hides them, 'name' only their names
+  if (D.groups) {
+    const of = (ids) => parts.filter((p) => ids.split(' ').includes(p.id)), state = D.groups.map((q) => !!q[3]); D.groups.forEach(([, how, ids], i) => { if (how === 'name') for (const p of of(ids)) p.mute = !state[i]; });
+    out.attach = (api) => { const bar = document.createElement('div'); bar.className = 'st3t att'; D.groups.forEach(([key, how, ids, , c], i) => {
+      const b = document.createElement('button'), dot = document.createElement('i'), on = () => how === 'name' ? state[i] : of(ids).some((p) => !api.off().has(p.id)), show = () => { b.classList.toggle('on', on()); b.setAttribute('aria-pressed', on()); }; b.type = 'button'; dot.style.background = c; b.append(dot, t(key));
+      b.onclick = () => { if (how === 'name') { state[i] = !state[i]; for (const p of of(ids)) p.mute = !state[i]; } else { const o = on(); for (const p of of(ids)) o ? api.off().add(p.id) : api.off().delete(p.id); } api.sync(); show(); }; show(); bar.append(b); }); return bar; };
+  }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui130')).addCut(out, rgb); }
   return out;
 }
-export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });
+export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).filter((id) => !M[id].hide).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });
 export const MODELS = M;

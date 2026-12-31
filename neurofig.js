@@ -1,10 +1,9 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
-import * as nm from './namemode.js?v=ui129';
-import { VAR } from './variants.js?v=ui129';
-import { SH } from './neuroshape.js?v=ui129';
-import { REAL } from './neuroreal.js?v=ui129';
-import { LV as CORD } from './cordsec.js?v=ui129';
+import * as nm from './namemode.js?v=ui130';
+import { VAR } from './variants.js?v=ui130';
+import { SH } from './neuroshape.js?v=ui130';
+import { LV as CORD } from './cordsec.js?v=ui130';
 const BLUE = '#5b9be0', RED = '#e0574c', ORA = '#ee9a45', VIO = '#a274dc', TEAL = '#3fb4a8', GRN = '#62b56a', YEL = '#d9bf3c', PINK = '#e07aa0', GREY = '#a99a8c', WM = '#f6ecd8', GM = '#c9a08c', INK = '#2a211c', SKY = '#a9d4f5';
 const split = (t) => { if (t.length <= 27) return [t]; const m = t.length / 2; let b = -1; for (let i = 0; i < t.length; i++) if (t[i] === ' ' && Math.abs(i - m) < Math.abs(b - m)) b = i; const a = t.indexOf(' → '); if (a > 0 && Math.abs(a - m) < t.length * 0.3) b = a; return b > 0 ? [t.slice(0, b), t.slice(b + 1)] : [t]; };
 const f1 = (v) => +v.toFixed(2);
@@ -430,7 +429,6 @@ function render(F, W, H, phone) {
   return { svg: `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(ox)} ${f1(oy)})"><g transform="scale(${k.toFixed(4)})">${g.s}</g>${inner(k)}</g><g class="nmz">${o}</g></svg>`, list: g.lab };
 }
 for (const f of VAR) { if (!CATS.includes(f.cat)) CATS.push(f.cat); FIG.push(f); }   // the variations share the viewer; arrows and list stay inside their own group
-CATS.unshift(REAL[0].cat); FIG.unshift(...REAL);
 let el = null, cur = 0, page = 'fig', api = {}, back = null;
 export const init = (a) => { api = a; };
 export const isOpen = () => !!el && !el.hidden;

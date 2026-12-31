@@ -2,7 +2,7 @@
 /* Movements: the bones turn about their joints and the muscles bend with them. Every vertex carries the share that each joint has in it
    (from its distance to the bones on both sides of the joint); the turning itself is done on the graphics card. */
 import * as THREE from 'three';
-import { t, dn, tb } from './i18n.js?v=ui129';
+import { t, dn, tb } from './i18n.js?v=ui130';
 let C, on = false, cur = null, side = 'r', k = 0, play = true, last = 0, phase = 0, U = null, el = null, NERVE = null, only = null, run = 0, hot = null, view = new Set();
 const $ = (s) => document.querySelector(s), D2R = Math.PI / 180, X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], neg = (a) => a.map((v) => -v);
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const q in a) if (q === 'cls') e.className = a[q]; else if (q.startsWith('on')) e[q] = a[q]; else e.setAttribute(q, a[q]); e.append(...kids); return e; };

@@ -1,13 +1,13 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A small stage of its own for skin maps and enlarged models: one scene, a list of parts, names on both sides, "test me" and "find it".
    A model is { title, note, parts: [{ id, n, c, d, at:[x,y,z] | [[x,y,z],…] }], root: THREE.Object3D, hit(face, object) -> part id, paint(part ids lit, ids hidden), views, credit } */
-import { notice } from './ospe.js?v=ui129';
+import { notice } from './ospe.js?v=ui130';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import * as bones from './bones.js?v=ui129';
+import * as bones from './bones.js?v=ui130';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui129';
-import * as nm from './namemode.js?v=ui129';
+import { t, dn, tx } from './i18n.js?v=ui130';
+import * as nm from './namemode.js?v=ui130';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -49,7 +49,7 @@ async function use(id) {
 }
 // a bone: its features or its muscles
 async function bsw(id) {
-  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES } = await import('./attach.js?v=ui129'), o = bones.other(menu.key, id, PLATES, S), k = menu.key; if (cur !== id) return; el.querySelector('.bsw')?.remove();
+  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES } = await import('./attach.js?v=ui130'), o = bones.other(menu.key, id, PLATES, S), k = menu.key; if (cur !== id) return; el.querySelector('.bsw')?.remove();
   const mk = (key, w, ...dots) => h('button', { type: 'button', cls: key === k ? 'on' : '', onclick: () => { if (key !== k && o) location.hash = `${key}=${o}`; } }, ...dots, w), F = mk('plate', t('bn_f')), A = mk('attach', t('bn_m'), h('i'), h('i')); (k === 'plate' ? A : F).disabled = !o; { const B = h('div', { cls: 'bsw' }, F, A); innerWidth > 760 ? U.menu.after(B) : U.stage.append(B); }
 }
 // a view is [azimuth, height, distance, target]
@@ -78,7 +78,7 @@ function toView() { M._v ||= Object.values(M.views).map(([a, u]) => { a *= Math.
 function best(p, any) { const lim = M.strict && !any ? toView() : 0; if (lim) { v4.copy(v3); let b = null, bs = lim; for (const a of anchors(p)) if (a.n) { const s = v4.x * a.n[0] + v4.y * a.n[1] + v4.z * a.n[2]; if (s > bs) { bs = s; b = a; } } return b; } let b = null, bs = -9; for (const a of anchors(p)) { let s = 0; if (a.n) { v3.copy(cam.position).sub(a.p).normalize(); s = v3.x * a.n[0] + v3.y * a.n[1] + v3.z * a.n[2]; if (s < .12 && !any) continue; } if (s > bs) { bs = s; b = a; } } return b; }
 function tags(W, H) {
   hits = []; g.clearRect(0, 0, W, H); if (quiz && !M.dots) return; const A = [[], []], bare = !!quiz || (!names && !test), small = W < 700, fs = small ? 10.5 : 13; g.font = `600 ${fs}px system-ui,"Segoe UI","Noto Sans Arabic",sans-serif`; g.textBaseline = 'middle'; g.direction = document.documentElement.dir || 'ltr';
-  for (const p of M.parts) { if (off.has(p.id) || blocked.has(p.id)) continue; const a = best(p); if (!a) continue; v4.copy(a.p).applyMatrix4(M.root.matrixWorld).project(cam); if (v4.z > 1) continue; const x = (v4.x + 1) / 2 * W, y = (1 - v4.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) continue; A[x < W / 2 ? 0 : 1].push({ id: p.id, x, y, c: p.c }); }
+  for (const p of M.parts) { if (off.has(p.id) || blocked.has(p.id) || (p.mute && p.id !== pick && p.id !== hot)) continue; const a = best(p); if (!a) continue; v4.copy(a.p).applyMatrix4(M.root.matrixWorld).project(cam); if (v4.z > 1) continue; const x = (v4.x + 1) / 2 * W, y = (1 - v4.y) / 2 * H; if (x < 0 || y < 0 || x > W || y > H) continue; A[x < W / 2 ? 0 : 1].push({ id: p.id, x, y, c: p.c }); }
   if (bare) { for (const z of [...A[0], ...A[1]]) { const on = z.id === hot || z.id === pick; g.fillStyle = on ? '#ffe9a8' : '#fff'; g.strokeStyle = '#000'; g.lineWidth = 1.300; g.beginPath(); g.arc(z.x, z.y, on ? 5 : 3.300, 0, 7); g.fill(); g.stroke(); hits.push({ id: z.id, dot: 1, x0: z.x - 9, x1: z.x + 9, y0: z.y - 9, y1: z.y + 9, d: z }); } return; }   // names hidden: a point on every part, its name under the pointer
   const gap = Math.abs(A[0].length - A[1].length); if (gap > 6) { const [f, to] = A[0].length > A[1].length ? [A[0], A[1]] : [A[1], A[0]]; f.sort((a, b) => Math.abs(a.x - W / 2) - Math.abs(b.x - W / 2)); to.push(...f.splice(0, gap >> 1)); }
   A.forEach((q, r) => {

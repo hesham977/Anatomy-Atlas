@@ -1,6 +1,6 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Crowded groups of buttons folded into one raised button that shows the present choice, and the directions of the body beside the picture. */
-import { t } from './i18n.js?v=ui129';
+import { t } from './i18n.js?v=ui130';
 const q = (s) => document.querySelector(s), CV = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>', folds = [];
 function fold(sel, idle, gold) {
   const L = q(sel); if (!L) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'dd' + (gold ? '' : ' q'); b.innerHTML = `<span></span>${CV}`; b.setAttribute('aria-expanded', 'false'); L.classList.add('ddl'); L.before(b); let last = null;

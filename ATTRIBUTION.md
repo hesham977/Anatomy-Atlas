@@ -504,6 +504,10 @@ The author's legends are shown with these corrections (single labels in `tools/f
   - Added: semispinalis cervicis on the transverse processes of T1 to T6, longissimus capitis on C4 to C7 and T1 to T5, longissimus cervicis on T1 to T5 and C2 to C6.
   - Moved: iliocostalis cervicis on C5 and C6 from the articular process to the posterior tubercle.
   - Position and size of these small areas are schematic.
+- ui130: **Openings of the skull, venous sinuses of the dura**
+  - `data-les/model-skfor.bin.gz`, `data-les/model-dursin.bin.gz` (`tools/models/hd/skull/`): skull of BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, joined to one piece, smoothed, cut and its openings opened at their places. Nerves, vessels and sinuses: drawn for this atlas. Falx and tentorium: shapes of this atlas. Pictures of other works were looked at for the choice of view only; no picture was copied. Both models: CC BY 4.0. Texts compared with Gray's Anatomy (42nd ed.), Moore (9th ed.) and Snell (Clinical Neuroanatomy); thickness is schematic, and the smaller sinuses vary.
+  - Foramen ovale and foramen magnum: their points moved from the edge to the middle of the opening.
+  - The MRI sections of the brain (ui128) moved to the Virtual Radiology Atlas; old links lead there. The older cerebellum model `cbhd` is no longer in the list; its link opens `cbreal`.
 - ui129: **Start page by regions, new brain stem, faster opening**
   - `home.js`: the start page with eight regions; each has its bones, muscles, organs, enlarged models, lectures, questions and cases in one place. The eight pictures (`data-les/img/rg_*.webp`) are views of this atlas, made from the models listed above (BodyParts3D CC BY 4.0, Z-Anatomy CC BY-SA 4.0, HRA CC BY 4.0, Allen CC BY 4.0 where shown); they are shared under CC BY-SA 4.0.
   - `data-les/model-stnew.bin.gz`: brain stem drawn for this atlas (`tools/models/hd/stem2`), a schematic model with natural colours, relief of the fibres and bundled nerve roots. The earlier model `sthd` stays.
