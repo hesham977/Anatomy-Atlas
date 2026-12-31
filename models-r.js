@@ -1,0 +1,56 @@
+// 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
+/* Painted models of the female pelvis made by others under CC BY 4.0, cut into named parts for this atlas (tools/models/female). Texts: this atlas. */
+const ST = "Model: “Female Reproductive System” by the Stanford EdTech team (sketchfab.com/stanfordedtechteam), CC BY 4.0. Changed: cut into named parts, pictures reduced, shading added. Texts: this atlas; further reading: Gray's Anatomy (42nd ed.) and Moore's Clinically Oriented Anatomy.";
+const VA = (n) => `Model: “${n}” by Catherine Vallance (sketchfab.com/cvallance01), CC BY 4.0. Changed: cut into named parts, pictures reduced, shading and names added. Texts: this atlas; further reading: Gray's Anatomy (42nd ed.) and Moore's Clinically Oriented Anatomy.`;
+const BN = '#eadfc4', MU = '#b0382f';
+export const MR = {
+  fpelv: { key: 'm_fpelv', g: 'female', credit: ST, note: "Female pelvis with its organs, the pelvic floor and the perineum. The buttons take the bones, the muscles or the outside of the uterus away. The bladder is opened from above; the labia majora are not part of this model.", start: ['uts'],
+    views: { v_front: [0, 6, 54, 0, -2, 0], v_side: [-90, 4, 50, 0, -2, 0], v_side2: [90, 4, 50, 0, -2, 0], v_back: [180, 10, 54, 0, -2, 0], v_top: [0, 62, 50, 0, 0, 0], v_below: [0, -62, 44, 0, -4, 0] },
+    groups: [['gp_bn', 'hide', 'hip sym sac', false, BN], ['gp_mus', 'hide', 'ili pco pua ten stp dtp isc', false, MU], ['gp_ov', 'hide', 'tub ova brl rnd', false, '#f0d58a'], ['gp_whole', 'hide', 'utw', false, '#c9665c'], ['gp_sect', 'hide', 'uts', false, '#f0b08a']], parts: {
+    utw: ["Uterus and vagina", '#c9665c', "The uterus is bent forwards over the bladder (anteversion and anteflexion). The vagina runs downwards and forwards to the vestibule."],
+    uts: ["Uterus and vagina, cut in the midline", '#f0b08a', "Thick myometrium around a narrow cavity lined by endometrium. The cervix projects into the upper vagina; the vagina is lined by folds (rugae)."],
+    tub: ["Uterine tube", '#d5776e', "Isthmus, ampulla and infundibulum with fimbriae. Fertilisation usually takes place in the ampulla."],
+    ova: ["Ovary with the ovarian ligament", '#f2c9a5', "The ovarian ligament joins it to the uterus. The ovarian vessels reach it through the suspensory ligament."],
+    brl: ["Broad ligament of uterus", '#ecd98c', "Double fold of peritoneum from the side of the uterus to the pelvic wall. The uterine artery crosses above the ureter in its base."],
+    rnd: ["Round ligament of uterus", '#e9dcc0', "Runs through the inguinal canal to the labium majus."],
+    bla: ["Urinary bladder (opened) and urethra", '#cda79c', "The empty bladder lies behind the pubic symphysis, in front of and below the uterus. The female urethra is about 4 cm long."],
+    rec: ["Rectum and anal canal", '#8f4a3c', "Behind the vagina. The recto-uterine pouch (of Douglas) lies between its upper part and the uterus; it is the lowest part of the peritoneal cavity in a standing woman."],
+    cli: ["Clitoris: glans, body and crura", '#cc6a63', "Erectile tissue. The crura are fixed to the ischiopubic rami and join in the body; only the glans is seen outside."],
+    bul: ["Bulb of the vestibule", '#8d85b8', "Erectile tissue on each side of the vaginal orifice, covered by the bulbospongiosus muscle."],
+    bar: ["Greater vestibular gland (Bartholin)", '#a5823c', "At the back end of the bulb. Its duct opens into the vestibule. A blocked duct gives a cyst or an abscess."],
+    lab: ["Labium minus and hymenal caruncles", '#d8746a', "Hairless folds on the sides of the vestibule. The caruncles are the remains of the hymen around the vaginal orifice."],
+    uro: ["External urethral orifice", '#c9544c', "In the vestibule, 2 to 3 cm behind the glans of the clitoris and in front of the vaginal orifice."],
+    isc: ["Ischiocavernosus", '#a8322a', "Covers the crus of the clitoris. Perineal branch of the pudendal nerve."],
+    stp: ["Bulbospongiosus, superficial transverse perineal muscle and perineal body", '#b53c30', "The muscles meet in the perineal body, which carries the pelvic floor. It can tear in childbirth; an episiotomy is cut to the side of it."],
+    dtp: ["Deep transverse perineal muscle", '#a13a30', "In the deep perineal pouch, behind the urethra and vagina. In women it is often thin or replaced by smooth muscle."],
+    pua: ["Pubo-analis and puborectalis part of levator ani", '#a83328', "The sling behind the anorectal junction keeps the anorectal angle and so continence."],
+    pco: ["Pubococcygeus part of levator ani", '#b4382c', "From the pubis to the coccyx and the anococcygeal ligament. It carries the vagina and the bladder neck; childbirth can detach it from the pubis."],
+    ili: ["Iliococcygeus part of levator ani", '#9c3026', "From the tendinous arch and the ischial spine to the coccyx."],
+    ten: ["Tendinous arch of levator ani", '#e8dcc2', "Thickened fascia of obturator internus from the pubis to the ischial spine."],
+    hip: ["Hip bone", BN, "Ilium, ischium and pubis. The female pelvis has a wide inlet and a wide subpubic angle."],
+    sym: ["Pubic symphysis", '#e2e4e6', "Cartilage joint between the pubic bones. It softens a little in pregnancy."],
+    sac: ["Sacrum and coccyx", BN, "Back wall of the pelvis. The promontory is the back point of the pelvic inlet."] } },
+  vsec: { key: 'm_vsec', g: 'female', credit: VA('Female Reproductive Organs: X Section” and “Whole'), note: "Uterus, tubes, ovaries and vagina with the front wall removed. Press Whole organs to see them closed. Proportions are simplified, and the vagina is drawn in line with the uterus.", start: ['who'],
+    views: { v_front: [0, 4, 64, 0, -2, 0], v_close: [0, 0, 34, 0, 5, 0], v_angle: [38, 12, 64, 0, -2, 0], v_back: [180, 6, 64, 0, -2, 0], v_top: [0, 62, 46, 0, 0, 0] },
+    groups: [['gp_sect', 'hide', 'sec fun cav end myo ios can cer eos for vwa rug utp ist amp inf fim oli', false, '#a8423f'], ['gp_whole', 'hide', 'who', false, '#eec5c2']], marks: [["fun", "Fundus of uterus", "#e7b6b0", "Part above the openings of the tubes.", [0.0, 9.62, 5.52, 0, 0, 1]], ["cav", "Cavity of uterus", "#7a2028", "Flat triangle; the front and back walls almost touch in life.", [0.0, 5.75, -4.08, 0, 0, 1]], ["end", "Endometrium", "#c4484c", "Its functional layer is shed in menstruation; the basal layer rebuilds it.", [-1.2, 5.38, 0.57, 0, 0, 1]], ["myo", "Myometrium", "#cf7f7a", "Smooth muscle, about 1.5 cm thick.", [-2.25, 5.0, -0.18, 0, 0, 1]], ["ios", "Internal os of uterus", "#a83a40", "Upper end of the cervical canal.", [-0.12, 4.0, -5.37, 0, 0, 1]], ["can", "Cervical canal", "#8d2a32", "Its glands make a plug of mucus that changes with the cycle.", [-0.12, 2.2, -5.75, 0, 0, 1]], ["cer", "Cervix of uterus", "#dba09a", "Lowest part of the uterus; the upper part lies above the vagina.", [-1.8, 2.38, -3.83, 0, 0, 1]], ["eos", "External os of uterus", "#b8474c", "Opens into the vagina. The epithelium changes from columnar to squamous near it; most cancers of the cervix start here.", [-0.12, 0.35, -5.98, 0, 0, 1]], ["for", "Lateral fornix of vagina", "#8a2b31", "Recess of the vagina at the side of the cervix. The ureter and the uterine artery run about 2 cm lateral to it.", [-1.48, -0.3, -4.0, 0, 0, 1]], ["vwa", "Wall of vagina", "#e2a7a2", "Muscle and fibrous tissue, without glands in the mucosa.", [-2.5, -2.25, -3.01, 0, 0, 1]], ["rug", "Vaginal rugae", "#9c343b", "Folds that let the vagina stretch.", [-0.25, -2.25, -4.9, 0, 0, 1]], ["utp", "Uterine part of uterine tube", "#a43a40", "Runs through the wall of the uterus; the narrowest part.", [-3.7, 6.95, 3.9, 0, 0, 1]], ["ist", "Isthmus of uterine tube", "#b04a4c", "Narrow part next to the uterus.", [-6.2, 8.2, 3.76, 0, 0, 1]], ["amp", "Ampulla of uterine tube", "#c05a58", "Widest and longest part. Fertilisation usually takes place here, and most tubal pregnancies lie here.", [7.65, 9.88, 4.07, 0, 0, 1]], ["inf", "Infundibulum of uterine tube", "#7a2028", "Funnel at the end of the tube, open to the peritoneal cavity.", [-9.93, 12.25, 1.14, 0, 0, 1]], ["fim", "Fimbriae of uterine tube", "#eec0ba", "Fringes that sweep over the ovary; one of them is fixed to it.", [-9.55, 10.38, 0.4, 0, 0, 1]], ["oli", "Ovarian ligament", "#ecd0c4", "From the ovary to the uterus, below the tube.", [-7.12, 7.25, 1.61, 0, 0, 1]]], parts: {
+    sec: ["Uterus, tubes and vagina, opened", '#a8423f', "The cavity of the uterus is a flat triangle. It opens into the two tubes above and into the cervical canal below."],
+    who: ["Uterus, tubes and vagina, whole", '#eec5c2', "Fundus, body and cervix of the uterus, with a tube on each side and the vagina below."],
+    ova: ["Ovary", '#f0a08a', "About 3 x 2 x 1 cm. It makes the oocytes and the hormones oestrogen and progesterone."] } },
+  furin: { key: 'm_furin', g: 'female', credit: VA('Female Reproductive and Urinary Systems'), note: "Genital and urinary organs of a woman in front of the spine and the pelvis. Proportions are simplified.", start: [],
+    views: { v_front: [0, 3, 62, 0, -2, 0], v_close: [0, 0, 28, 0, -10, 0], v_side: [-90, 3, 62, 0, -2, 0], v_back: [180, 3, 62, 0, -2, 0] },
+    groups: [['gp_bn', 'hide', 'ver dis hip sym sac coc', false, BN], ['gp_uri', 'hide', 'kid urt bla', false, '#b5594a'], ['gp_gen', 'hide', 'ute tub ova lig', false, '#e2a09b']], parts: {
+    kid: ["Kidney", '#a4483c', "Behind the peritoneum, about T12 to L3. The right one lies a little lower because of the liver."],
+    adr: ["Suprarenal gland", '#dca33c', "On the upper pole of each kidney. Cortex: steroid hormones; medulla: adrenaline and noradrenaline."],
+    urt: ["Ureter", '#e6c27a', "Crosses the end of the common iliac vessels at the pelvic brim and passes below the uterine artery on its way to the bladder."],
+    bla: ["Urinary bladder and urethra", '#d99a8f', "In front of and below the uterus. The urethra opens in front of the vagina."],
+    ute: ["Uterus and vagina", '#e2a09b', "Between the bladder and the rectum."],
+    tub: ["Uterine tube", '#e3a5a0', "Its fimbriae catch the oocyte after ovulation."],
+    ova: ["Ovary", '#f0a08a', "Near the side wall of the pelvis, between the external and internal iliac vessels."],
+    lig: ["Ovarian ligament", '#ecd9b2', "From the ovary to the uterus, below the tube."],
+    ver: ["Vertebral column", BN, "Vertebral bodies and arches behind the organs."],
+    dis: ["Intervertebral discs", '#bcd3da', "Between the bodies of the vertebrae."],
+    hip: ["Hip bone", BN, "Ilium, ischium and pubis."],
+    sym: ["Pubic symphysis", '#bcd3da', "Cartilage joint in front of the bladder."],
+    sac: ["Sacrum", BN, "Between the hip bones."],
+    coc: ["Coccyx", BN, "Last bone of the spine."] } },
+};

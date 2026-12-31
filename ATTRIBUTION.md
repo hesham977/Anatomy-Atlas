@@ -535,3 +535,26 @@ The author's legends are shown with these corrections (single labels in `tools/f
 
 ### X-ray, CT and MRI (ui131)
 - The CT of the Visible Human, the questions of radiological anatomy, the CT and MRI stations and the 64 radiographs of the Bassett Collection are shown in the [Virtual Radiology Atlas](https://hesham977.github.io/Virtual-Radiology-Atlas/#body) and no longer in this atlas. This atlas shows the photographs of the same sections. Their files were removed from this repository on 31 December 2026; notes above about `data-qbank/img/ct_*`, `mr_*`, `data-les/real/` and the CT of the body sections describe the files now kept there.
+
+### Real bones scanned in 3D (ui132)
+Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (https://sketchfab.com/ebauer4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: reduced to 160,000 triangles, turned to the anatomical position, true size and side kept, shading added. The side of the body was found by comparing each bone with the bones of this atlas. The named points were carried over from the bones of this atlas (partly Z-Anatomy, CC BY-SA 4.0) and checked on pictures; so the page is under CC BY-SA 4.0. Scripts: `tools/models/realbones/`.
+
+- Left femur: [femur_r](https://sketchfab.com/3d-models/human-femur-a9c1f1a88b104c3fbfe975fa10b31b31)
+- Left tibia: [tibia_r](https://sketchfab.com/3d-models/human-tibia-7c1979d6127749bc80a9d9276d24edcd)
+- Left fibula: [fibula_r](https://sketchfab.com/3d-models/human-fibula-5f239617db8d4d2eaaf13b8616acf70e)
+- Left hip bone: [hip_r](https://sketchfab.com/3d-models/human-pelvic-bone-71a2dfe1a80444f89d90212a921ed0a2)
+- Left scapula: [scapula_r](https://sketchfab.com/3d-models/human-scapula-0745bbb368b4401db89e73babe440ee8)
+- Left clavicle: [clavicle_r](https://sketchfab.com/3d-models/human-clavicle-fd3ae947be90403d9a79d8e9669af236)
+- Left radius: [radius_r](https://sketchfab.com/3d-models/human-radius-5859fa73306d45fe96049d60468ec996)
+- Right ulna: [ulna_r](https://sketchfab.com/3d-models/human-ulna-cd6a2f43969f4153ad395442daa86503)
+- Atlas: [atlas_r](https://sketchfab.com/3d-models/human-atlas-c1-vertebra-03657338956d41158be94cf19b150402)
+- Axis: [axis_r](https://sketchfab.com/3d-models/human-axis-c2-vertebra-34eda94dbc264baab7757eb34e1f9b04)
+- Cervical vertebra C3 or C4: [c4_r](https://sketchfab.com/3d-models/human-cervical-vertebra-c3-or-c4-29b6bb536df84df08fa0ad444c3b01d1)
+- Thoracic vertebra T5 or T6: [t5_r](https://sketchfab.com/3d-models/human-thoracic-vertebra-t5-or-t6-abd1b3a2116a449f94bccb86d1e17f54)
+- Sacrum and coccyx: [sacrum_r](https://sketchfab.com/3d-models/human-sacrum-49aafdac520046ab97afc33a26d47d0c)
+
+### Female pelvis and genital organs (ui132)
+- `data-les/model-fpelv.bin.gz`, `data-les/tex/fp-*.webp`: "Female Reproductive System" by the Stanford EdTech team (https://sketchfab.com/stanfordedtechteam), https://sketchfab.com/3d-models/female-reproductive-system-c4d5e725198d4a1997c641d548bb20ce, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `data-les/model-vsec.bin.gz`, `data-les/tex/vs-*.webp`: "Female Reproductive Organs-X Section" (https://sketchfab.com/3d-models/female-reproductive-organs-x-section-6c89dc45574c40b3981e8de6310d28d4) and "Female Reproductive Organs- Whole" (https://sketchfab.com/3d-models/female-reproductive-organs-whole-a7638a209026490fa3c8a3f9eecafcf9) by Catherine Vallance, CC BY 4.0.
+- `data-les/model-furin.bin.gz`, `data-les/tex/fu-*.webp`: "Female Reproductive and Urinary Systems" by Catherine Vallance, https://sketchfab.com/3d-models/female-reproductive-and-urinary-systems-0ba41334eb384f5b999d7469f906d3ae, CC BY 4.0. The transparent skin is left out.
+- Changes to all three: cut into named parts, pictures reduced, shading, names and texts added. Scripts: `tools/models/female/`.

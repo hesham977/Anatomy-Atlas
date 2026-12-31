@@ -6,6 +6,7 @@ const W = {                                            // en fr es pt de ar zh j
   more: ['More topics', 'Autres sujets', 'Más temas', 'Mais temas', 'Weitere Themen', 'مواضيع إضافية', '更多主题', 'その他', '더 보기', 'अन्य विषय', 'Altri temi', 'Diğer konular', 'Chủ đề khác'],
   bones: ['Bones', 'Os', 'Huesos', 'Ossos', 'Knochen', 'العظام', '骨骼', '骨', '뼈', 'अस्थियाँ', 'Ossa', 'Kemikler', 'Xương'],
   brain: ['Brain & tracts', 'Cerveau et voies', 'Encéfalo y tractos', 'Encéfalo e tratos', 'Gehirn & Bahnen', 'المخ والمسارات', '脑与传导束', '脳と伝導路', '뇌와 전도로', 'मस्तिष्क व पथ', 'Encefalo e vie', 'Beyin ve yollar', 'Não và đường dẫn truyền'],
+  genit: ['Reproductive', 'Reproduction', 'Reproductor', 'Reprodutor', 'Genitalien', 'التناسلي', '生殖', '生殖器', '생식', 'जनन', 'Genitali', 'Üreme', 'Sinh dục'],
   three: ['3D & animations', '3D et animations', '3D y animaciones', '3D e animações', '3D & Animationen', '3D وتحريك', '3D与动画', '3Dと動画', '3D와 애니메이션', '3D व एनिमेशन', '3D e animazioni', '3D ve animasyon', '3D và hoạt hình'],
   micro: ['Microscope', 'Microscope', 'Microscopio', 'Microscópio', 'Mikroskop', 'المجهر', '显微镜', '顕微鏡', '현미경', 'सूक्ष्मदर्शी', 'Microscopio', 'Mikroskop', 'Kính hiển vi'],
   tools: ['Tools', 'Outils', 'Herramientas', 'Ferramentas', 'Werkzeuge', 'أدوات', '工具', 'ツール', '도구', 'उपकरण', 'Strumenti', 'Araçlar', 'Công cụ'],
@@ -18,6 +19,7 @@ const I = {
   more: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M16.800 13.500v7M13.300 17h7"/>',
   bones: '<path d="M7.500 4.500a2.300 2.300 0 0 0-3 3 2.300 2.300 0 0 0 2.500 2.300l7.200 7.200a2.300 2.300 0 0 0 2.300 2.500 2.300 2.300 0 0 0 3-3 2.300 2.300 0 0 0-2.500-2.300L9.800 7a2.300 2.300 0 0 0-2.300-2.500z"/>',
   brain: '<path d="M12 5.500C10.500 3 6.500 3.500 6 6.500 3.500 7 3 10 4.500 11.500 3 13.500 4 16.500 6.500 17c.8 2.700 4.300 3 5.500.8 1.200 2.200 4.700 1.900 5.500-.8 2.500-.5 3.500-3.500 2-5.500C21 10 20.500 7 18 6.500 17.500 3.500 13.500 3 12 5.500zM12 5.500v12.300"/>',
+  genit: '<circle cx="8.500" cy="14" r="4.500"/><path d="M8.500 18.500V22M6.500 20.500h4M11.800 11l5.700-5.700M13.500 5h4.500v4.500"/>',
   three: '<path d="M12 3 20.500 7.500v9L12 21l-8.500-4.500v-9zM12 12v9M3.500 7.500 12 12l8.500-4.500"/>',
   micro: '<path d="M6 20h12M9 20a7 7 0 0 0 5-12M8 15h6M10.500 3.500l3.500 2-4 7-3.500-2z"/>',
   tools: '<path d="M14.500 6.500a4 4 0 0 1 5-3.800l-2.500 2.500 1.800 1.800 2.500-2.500a4 4 0 0 1-5.300 4.800L8 17.300A2.200 2.200 0 1 1 4.900 14.200z"/>',
@@ -25,7 +27,7 @@ const I = {
 };
 const mo = (...k) => k.map((x) => `#moreMenu [data-k=${x}]`);
 const SETS = {
-  site: ['#tabExplore', '#homeBtn', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
+  site: ['#tabExplore', '#homeBtn', '#lesOpen', ['bones', 'gar', mo('skel', 'plate', 'rbone', 'attach', 'foram')], ['brain', 'ame', mo('brain', 'cbl', 'stem', 'sinus', 'tract', 'figs')], ['genit', 'cop', mo('gpel', 'gvul', 'gute', 'gsec', 'gova', 'gcli', 'ghym', 'gorg', 'gpen', 'gtes', 'gcor', 'gpro')], ['test', 'tea', ['#goQb', '#goCs', '#tabQuiz', ...mo('ospe'), '#testBtn']], ['more', 'sap', ['#modBtn', '#tabGal', '#secBtn', '#skinBtn', '#guideBtn', ...mo('move', 'flow', 'xray', 'library', 'path', 'cubes')]]],
   embryology: ['#goHome', '#lesOpen', ['three', 'sap', ['#go3d', '#goAn']], ['test', 'tea', ['#goQb', '#goCs']]],
   histology: ['#goHome', '#lesOpen', ['micro', 'gar', ['#goLm', '#goEm', '#goWs']], '#goM3', ['test', 'tea', ['#goQb', '#goCs', '#goOs']]],
   radiology: [['images', 'sap', ['#modTop [data-m=ct]', '#modTop [data-w]', '#modTop [data-m=mr]', '#modTop [data-m=xr]', '#modTop [data-f=x]', '#modTop [data-f=c]', '#modTop [data-f=u]', '#modTop [data-f=b]', '#modTop [data-l=S]']], '#modTop [data-l=L]', ['test', 'tea', ['#modTop [data-l=Q]', '#modTop [data-l=C]']]],

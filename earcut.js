@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* The knife of the real ear: a plane that cuts the bone and shows the photograph of the real slice, with colours and names from a label volume (data-sec/ear, tools/ear). */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui131';
-import { t } from './i18n.js?v=ui131';
+import { bytes } from './net.js?v=ui132';
+import { t } from './i18n.js?v=ui132';
 const BASE = 'data-sec/ear/', VER = 'r3', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac', 'iam'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
 export async function addCut(m, colours) {
   const I = await (await fetch(`${BASE}index.json?v=${VER}`)).json(); let raw = await bytes(`${BASE}labels.bin.gz?v=${VER}`); if (raw[0] === 0x1f && raw[1] === 0x8b) raw = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());

@@ -1,8 +1,8 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* One pathway at a time, as a simple diagram: the levels from the cortex to the cord, a line for every neuron, a circle at its cell body and a mark where it crosses.
    Seen from the front, so the right side of the body is on the left of the picture. x: distance from the midline, y: level. */
-import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui131';
-import { tb, t } from './i18n.js?v=ui131';
+import { TRACTS, tractOf, card, ORDC, ORDN } from './tracts.js?v=ui132';
+import { tb, t } from './i18n.js?v=ui132';
 const NS = 'http://www.w3.org/2000/svg';
 const CX = 78, TH = 196, MB = 312, PO = 412, MU = 512, ML = 596, CC = 698, CL = 806;
 // neuron: [order, points, label of the cell body, side of the label, options]

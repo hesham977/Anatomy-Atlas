@@ -50,3 +50,5 @@ body:has(#boneAsk:not([hidden])) #info{display:none!important}
 @media (max-width:760px){ #stView .bsw{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%)} #stView .bsw button{min-height:36px;padding:7px 14px;font-size:13.5px} }
 #brainBar .dd,#brainBar .dd:hover{color:#2a1d07!important;background:linear-gradient(180deg,#f6d79b,#dcae62 55%,#c4923f)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),0 4px 0 #8a6120!important;border:0!important;border-radius:13px!important;font-size:14.5px!important;padding:6px 14px!important}
 :root[data-theme=light] #top.tb .top3d.mnu.mnu button.b3d:not(.on) svg.cv{stroke:#20242e}
+@media (min-width:761px) and (max-width:1480px){ #top.tb .top3d.mnu.mnu:has([data-menu=genit]){gap:6px} #top.tb .top3d.mnu.mnu:has([data-menu=genit]) button.b3d:nth-child(n){font-size:13px;padding:0 5px;gap:5px;flex:1 1 auto} #top.tb .top3d.mnu.mnu:has([data-menu=genit]) button.b3d svg:not(.cv){width:21px;height:21px;padding:4px} }
+@media (max-width:760px) and (orientation:portrait){ #top.tb .top3d.mnu.mnu:has([data-menu=genit]) button.b3d:nth-child(n+7){grid-column:span 3} }

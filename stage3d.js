@@ -1,13 +1,13 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* A small stage of its own for skin maps and enlarged models: one scene, a list of parts, names on both sides, "test me" and "find it".
    A model is { title, note, parts: [{ id, n, c, d, at:[x,y,z] | [[x,y,z],…] }], root: THREE.Object3D, hit(face, object) -> part id, paint(part ids lit, ids hidden), views, credit } */
-import { notice } from './ospe.js?v=ui131';
+import { notice } from './ospe.js?v=ui132';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import * as bones from './bones.js?v=ui131';
+import * as bones from './bones.js?v=ui132';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { t, dn, tx } from './i18n.js?v=ui131';
-import * as nm from './namemode.js?v=ui131';
+import { t, dn, tx } from './i18n.js?v=ui132';
+import * as nm from './namemode.js?v=ui132';
 
 const NS = 'http://www.w3.org/2000/svg', ICON = { x: 'M6 6l12 12M18 6 6 18', eye: 'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', all: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5' };
 const h = (tag, a = {}, ...kids) => { const e = document.createElement(tag); for (const k in a) if (k === 'cls') e.className = a[k]; else if (k.startsWith('on')) e[k] = a[k]; else e.setAttribute(k, a[k]); e.append(...kids); return e; };
@@ -49,8 +49,8 @@ async function use(id) {
 }
 // a bone: its features or its muscles
 async function bsw(id) {
-  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES } = await import('./attach.js?v=ui131'), o = bones.other(menu.key, id, PLATES, S), k = menu.key; if (cur !== id) return; el.querySelector('.bsw')?.remove();
-  const mk = (key, w, ...dots) => h('button', { type: 'button', cls: key === k ? 'on' : '', onclick: () => { if (key !== k && o) location.hash = `${key}=${o}`; } }, ...dots, w), F = mk('plate', t('bn_f')), A = mk('attach', t('bn_m'), h('i'), h('i')); (k === 'plate' ? A : F).disabled = !o; { const B = h('div', { cls: 'bsw' }, F, A); innerWidth > 760 ? U.menu.after(B) : U.stage.append(B); }
+  el.querySelector('.bsw')?.remove(); if (!/^(plate|attach)$/.test(menu.key)) return; const S = await bones.list(), { PLATES, realOf, plainOf } = await import('./attach.js?v=ui132'), k = menu.key, me = plainOf(id), real = me !== id, o = bones.other(k, me, PLATES, S), rb = realOf(k === 'plate' ? me : o || ''); if (cur !== id) return; el.querySelector('.bsw')?.remove();
+  const mk = (key, w, ...dots) => h('button', { type: 'button', cls: key === k && !real ? 'on' : '', onclick: () => { if (key === k && real) location.hash = `plate=${me}`; else if (key !== k && o) location.hash = `${key}=${o}`; } }, ...dots, w), F = mk('plate', t('bn_f')), A = mk('attach', t('bn_m'), h('i'), h('i')); (k === 'plate' ? A : F).disabled = !o; { const B = h('div', { cls: 'bsw' }, F, ...(rb ? [h('button', { type: 'button', cls: real ? 'on' : '', onclick: () => { location.hash = 'plate=' + rb; } }, t('bn_r'))] : []), A); innerWidth > 760 ? U.menu.after(B) : U.stage.append(B); }
 }
 // a view is [azimuth, height, distance, target]
 function go(v, now) { const [az, up, d, tx = 0, ty = 0, tz = 0, slim = 0] = v, a = az * Math.PI / 180, b = up * Math.PI / 180, asp = cv.clientHeight ? cv.clientWidth / cv.clientHeight : cam.aspect || 1.4, k = slim ? Math.max(d, 1.05 * slim / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : M?.flat ? Math.max(d, 1.05 * M.flat / asp / 2 / Math.tan(cam.fov * Math.PI / 360)) : d * Math.max(1, 1.12 / asp), T = new THREE.Vector3(tx, ty, tz), Q = new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)).multiplyScalar(k).add(T); ctl.minDistance = d * .12; ctl.maxDistance = Math.max(k * 1.2, d * 2.6); if (now) { cam.position.copy(Q); ctl.target.copy(T); ctl.update(); fly = null; } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: Q, t1: T, s: performance.now() }; dirty = true; }

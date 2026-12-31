@@ -1,12 +1,13 @@
 // 3D Anatomy Atlas - (c) Prof. Hesham N. Mustafa - program code: AGPL-3.0
 /* Enlarged models: a tooth, the end of the airway, a hepatic lobule and the wall of the small intestine. Shapes: tools/models/. */
 import * as THREE from 'three';
-import { bytes } from './net.js?v=ui131';
-import { t } from './i18n.js?v=ui131';
-import { MB } from './models-b.js?v=ui131';
-import { MC } from './models-c.js?v=ui131';
-import { MH } from './models-h.js?v=ui131';
-import { here } from './ext.js?v=ui131';
+import { bytes } from './net.js?v=ui132';
+import { t } from './i18n.js?v=ui132';
+import { MB } from './models-b.js?v=ui132';
+import { MC } from './models-c.js?v=ui132';
+import { MH } from './models-h.js?v=ui132';
+import { MR } from './models-r.js?v=ui132';
+import { here } from './ext.js?v=ui132';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -19,7 +20,7 @@ const M = {
   gut: { key: 'm_gut', note: 'Block of the wall of the jejunum. The front face is cut through all the layers, and through the first row of villi. Cells, vessels and nerve cells are drawn larger than they are.', views: { v_front: [0, 6, 27, 0, -.8, 0], v_angle: [-30, 26, 30, 0, -.8, -2], v_close: [4, 6, 12, .5, 1.200, 0], v_top: [-20, 62, 32, 0, 0, -3] }, parts: {
     epi: ['Epithelium of the villi', '#e6a08f', 'Single layer of tall absorbing cells with microvilli (the brush border).', { r: .4, wet: 1 }], goblet: ['Goblet cells', '#6fb7c9', 'Make the mucus that protects the surface. Their number rises towards the large intestine.', { r: .3, front: 1 }], lp: ['Lamina propria', '#f0cdb6', 'Loose connective tissue that forms the core of the villi, with vessels, lymphocytes and plasma cells.', { r: .6 }], crypt: ['Intestinal glands (crypts)', '#c9788a', 'Simple tubes between the bases of the villi. Stem cells near their base renew the whole epithelium in a few days.', { r: .45 }], paneth: ['Paneth cells', '#d9a33c', 'At the bottom of the crypts. They release lysozyme and defensins against bacteria.', { r: .4, front: 1 }], lacteal: ['Lacteal and lymphatic vessels', '#8fbf6a', 'Blind lymphatic vessel in the middle of each villus. It takes up absorbed fat as chylomicrons.', { r: .35, front: 1 }], art: ['Arteries', '#d23c36', 'Branches of the superior mesenteric artery. They form a plexus in the submucosa and send an arteriole to each villus.', { r: .3, front: 1 }], vein: ['Veins', '#4c70c6', 'Carry absorbed sugar and amino acids to the portal vein and the liver.', { r: .3, front: 1 }], cap: ['Capillaries of the villus', '#b04a86', 'Dense net just below the epithelium.', { r: .35, front: 1 }], mm: ['Muscularis mucosae', '#b2564f', 'Thin layer of smooth muscle, the deep border of the mucosa. It moves the villi.', { r: .5 }], sub: ['Submucosa', '#ecdcb9', 'Strong connective tissue with the larger vessels and the submucosal plexus. In the duodenum it also holds the duodenal glands.', { r: .7 }], meiss: ['Submucosal (Meissner) plexus', '#e8c53e', 'Nerve cells that control the glands and the blood flow of the mucosa.', { r: .4, front: 1 }], circ: ['Circular muscle layer', '#a8443f', 'Inner layer of the muscular coat. Its contraction narrows the lumen.', { r: .5 }], auer: ['Myenteric (Auerbach) plexus', '#f0b429', 'Between the two muscle layers; it drives peristalsis. It is missing in the narrow segment of Hirschsprung disease (in the large intestine).', { r: .4, front: 1 }], long: ['Longitudinal muscle layer', '#bb5a4e', 'Outer layer of the muscular coat. Its contraction shortens the bowel.', { r: .5 }], sero: ['Serosa', '#b9cfd3', 'Visceral peritoneum: a flat mesothelium on a little connective tissue.', { r: .2, wet: 1 }] } },
 };
-const REST = { ...M, ...MC, ...MB }; for (const k in M) delete M[k]; Object.assign(M, MH, REST);   // the detailed models stand first
+const REST = { ...MR, ...M, ...MC, ...MB }; for (const k in M) delete M[k]; Object.assign(M, MH, REST);   // the detailed models stand first
 const cache = {};
 // light that reaches every point (0 to 255, stored behind the triangles) becomes a colour: grooves are dark and warm
 export function shadeIn(gs, u, o) { let v = 0; for (const g of gs) { const n = g.attributes.position.count, c = new Uint8Array(n * 3); for (let i = 0; i < n; i++) { v = v + u[o++] & 255; const a = v / 255, k = Math.min(1, .10 + 1.12 * a); c[i * 3] = 255 * Math.min(1, k + .05 * (1 - a)); c[i * 3 + 1] = 255 * k * (.86 + .14 * a); c[i * 3 + 2] = 255 * k * (.80 + .20 * a); } g.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); } }
@@ -35,8 +36,11 @@ export async function shape(file) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true)); g.setIndex(new THREE.BufferAttribute(idx, 1)); geo.push([k, g]);
   }
   if (H.ao) shadeIn(geo.map((e) => e[1]), u, o);
+  if (H.uv) { o += n; const [ul, vl, uh, vh] = H.uv, U = new Float32Array(n * 2); for (let d = 0; d < 2; d++) { let v = 0; for (let i = 0; i < n; i++) { v = v + (u[o + d * n + i] | u[o + (d + 2) * n + i] << 8) & 65535; U[i * 2 + d] = d ? vl + v / 65535 * (vh - vl) : ul + v / 65535 * (uh - ul); } } let a = 0; for (const [, g] of geo) { const c = g.attributes.position.count; g.setAttribute('uv', new THREE.BufferAttribute(U.slice(a * 2, (a + c) * 2), 2)); a += c; } }
   return { H, geo };
 }
+// painted surfaces of models that came with their own pictures (data-les/tex): [file, has relief, roughness]
+const texs = {}; const pic = (n, color) => texs[n] ||= (() => { const x = new THREE.TextureLoader().load(`data-les/tex/${n}.webp?v=${VER}`, () => { fresh++; }); x.flipY = false; x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; if (color) x.colorSpace = THREE.SRGBColorSpace; return x; })(); let fresh = 0;
 // the vagina behind its opening: a cup of red mucosa with folds, [x, y, z of the rim, half width, half height, depth, part]
 function cup([x, y, z, a, b, d]) {
   const R = 40, T = 96, p = [], c = [], ix = [];
@@ -52,7 +56,7 @@ async function load(id) {
   for (const [k, g] of geo) {
     if (k === 'core') { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#1c0f0b' })); m.raycast = () => {}; root.add(m); continue; }
     const q = D.parts[k]; if (!q) continue; const x = q[3] || {};
-    const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, vertexColors: !!H.ao, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
+    const m = new THREE.MeshPhysicalMaterial({ color: q[1], roughness: x.r ?? .5, metalness: 0, clearcoat: x.wet ? .5 : 0, clearcoatRoughness: .3, side: THREE.DoubleSide, vertexColors: !!H.ao, ...(x.o ? { transparent: true, opacity: x.o, depthWrite: false } : {}), ...(x.front ? { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 } : {}) }); mats[k] = m; const X = H.tex?.[k]; if (X) { m.map = pic(X[0], true); if (X[1]) { m.normalMap = pic(X[0] + '-n'); m.normalScale.set(.8, .8); } m.roughness = X[2]; m.color.set('#fff'); m.userData.tex = true; } const mesh = new THREE.Mesh(g, m); mesh.userData.k = k; if (x.o) mesh.renderOrder = 2; root.add(mesh);
     parts.push({ id: k, n: q[0], c: q[1], d: q[2], at: x.back && typeof H.at[k][0] !== 'number' ? H.at[k].filter((a) => !(a[5] > .5)) : H.at[k], noq: x.noq });
   }
   if (D.lumen) {
@@ -60,10 +64,13 @@ async function load(id) {
     for (const l of D.lumen) { const mesh = new THREE.Mesh(cup(l), m); mesh.userData.k = l[6] || 'vag'; mesh.userData.m = m; root.add(mesh); }
     if (!parts.some((p) => p.id === 'vag')) parts.push({ id: 'vag', n: q[0], c: q[1], d: q[2], at: D.lumen.filter((l) => !l[6]).map((l) => [l[0], l[1], l[2] - l[5] * .9, 0, 0, 1]) });
   }
-  const ord = Object.keys(D.parts); parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
+  // names of places inside one painted surface: [id, name, colour, text, [x, y, z, normal]]
+  for (const [i, n, c, d, at] of D.marks || []) parts.push({ id: i, n, c, d, at: [at], mark: true, noq: false });
+  const ord = [...Object.keys(D.parts), ...(D.marks || []).map((q) => q[0])]; parts.sort((a, c) => ord.indexOf(a.id) - ord.indexOf(c.id));
   
-  const out = { title: '', strict: id in MH, fresh: id in MC || id in MH, note: D.note, photos: D.photos, paper: D.paper, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
-    paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = o2.userData.m || mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? .55 : 0; m.color.set(D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
+  const out = { title: '', strict: id in MH || id in MR, fresh: id in MC || id in MH || id in MR,  note: D.note, photos: D.photos, paper: D.paper, start: D.start, root, parts, views: D.views, credit: D.credit || 'Schematic models drawn for this atlas; not to scale. Facts checked against Ross and Pawlina (9th ed.), Junqueira (17th ed.), Wheater (6th ed.), Gray\'s Anatomy (42nd ed.) and Moore.', hit: (k) => k.object.userData.k,
+    paint: (lit, off) => { const any = lit.size > 0; root.traverse((o2) => { const k = o2.userData.k; if (!k) return; o2.visible = !off.has(k); const m = o2.userData.m || mats[k], on = lit.has(k); m.emissive.set(on ? D.parts[k][1] : '#000'); m.emissiveIntensity = on ? (m.userData.tex ? .32 : .55) : 0; m.color.set(m.userData.tex ? '#fff' : D.parts[k][1]); if (any && !on) m.color.lerp(new THREE.Color('#5b5753'), .28); const o = D.parts[k][3]?.o; if (o) m.opacity = on ? Math.min(.95, o + .35) : o; }); } };
+  if (H.tex) { let was = -1; out.tick = () => fresh !== was && ((was = fresh), true); }   // draw again when a picture has arrived
   // groups of parts with their own key under the picture: 'hide' shows or hides them, 'name' only their names
   if (D.groups) {
     const of = (ids) => parts.filter((p) => ids.split(' ').includes(p.id)), state = D.groups.map((q) => !!q[3]); D.groups.forEach(([, how, ids], i) => { if (how === 'name') for (const p of of(ids)) p.mute = !state[i]; });
@@ -71,7 +78,7 @@ async function load(id) {
       const b = document.createElement('button'), dot = document.createElement('i'), on = () => how === 'name' ? state[i] : of(ids).some((p) => !api.off().has(p.id)), show = () => { b.classList.toggle('on', on()); b.setAttribute('aria-pressed', on()); }; b.type = 'button'; dot.style.background = c; b.append(dot, t(key));
       b.onclick = () => { if (how === 'name') { state[i] = !state[i]; for (const p of of(ids)) p.mute = !state[i]; } else { const o = on(); for (const p of of(ids)) o ? api.off().add(p.id) : api.off().delete(p.id); } api.sync(); show(); }; show(); bar.append(b); }); return bar; };
   }
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui131')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui132')).addCut(out, rgb); }
   return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).filter((id) => !M[id].hide).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });

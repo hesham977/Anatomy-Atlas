@@ -22,6 +22,8 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Bones to label**: 64 bones, each in 3D with all its landmarks: names, self-test and find-it quiz, English, Arabic and Latin names
 - **Pulleys, digital sheaths and extensor expansions** of all fingers and toes, the heads of flexor digitorum superficialis and extensor carpi ulnaris, and finer arteries, veins and knee ligaments, on both bodies; named points on every vertebra, rib and bone of the hand and foot, and on nerves and vessels (roots, divisions, segments)
 - **Regions of the body surface**: 74 regions on the male and the female body with Latin names
+- **Real bones**: thirteen real human bones scanned in 3D (Eric Bauer, Elon University, CC BY 4.0) with their named landmarks; button Real bone on the page of the bone, `#plate=femur_r`
+- **Reproductive** menu: female pelvis with pelvic floor and perineum (Stanford EdTech, CC BY 4.0), uterus, tubes and vagina opened, genital and urinary organs (Catherine Vallance, CC BY 4.0), the detailed vulva, ovary, clitoris and hymen, and the male organs layer by layer
 - **Real ear**: a real right temporal bone (OpenEar, CC BY 4.0) with 24 parts; a plane cuts it in three directions and shows the photograph of the real slice, with the CT around it, colours and names
 - **Library**: every named structure from A to Z with all the places where it is shown
 - **Learning path**: 31 units with 307 short lessons on the 3D body, a quiz of the day and a 60-second round; progress is kept in the reader's own browser
