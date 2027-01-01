@@ -2,7 +2,7 @@
 <html lang="en" data-atlas="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y+AzcWoezivxPvmF5UxkTAwZ/QKKiT0Rylkb2d655Xo=' 'sha256-5wA3Z8E0Y0OTGN2sJH6JJETuF5CYTp6eGDxFbK0Gl1s=' https://www.gstatic.com/firebasejs/11.0.2/ https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-atlas-efd81.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-y+AzcWoezivxPvmF5UxkTAwZ/QKKiT0Rylkb2d655Xo=' 'sha256-5wA3Z8E0Y0OTGN2sJH6JJETuF5CYTp6eGDxFbK0Gl1s=' https://www.gstatic.com/firebasejs/11.0.2/ https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://anatomy-atlas-efd81.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
@@ -60,6 +60,22 @@
 <link rel="modulepreload" href="meshz.js?v=ui136">
 <link rel="stylesheet" href="top.css?v=t3">
 <link rel="stylesheet" href="menus.css?v=m1c">
+<!-- pages:head -->
+<link rel="canonical" href="https://hesham977.github.io/Anatomy-Atlas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3D Anatomy Atlas">
+<meta property="og:title" content="3D Anatomy Atlas">
+<meta property="og:description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
+<meta property="og:url" content="https://hesham977.github.io/Anatomy-Atlas/">
+<meta property="og:image" content="https://hesham977.github.io/Anatomy-Atlas/icons/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D Anatomy Atlas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icons/app-192.png">
+<meta name="theme-color" content="#161719">
+<!-- /pages:head -->
 </head>
 <body>
 <canvas id="gl" aria-label="3D anatomy viewer"></canvas>
@@ -327,6 +343,7 @@
     <p>Detailed brain regions (male and female): <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HuBMAP Human Reference Atlas</a> brain, built from the Allen Human Reference Atlas &ndash; 3D, 2020 (Ding SL, et al. 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to this body; region names checked against the Allen annotation volume.</p>
     <p>Anatomy data: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Female body: <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a> 3D Reference Organ Set for Female v1.10, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (<a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">DOI</a>). Detailed prostate zones and ducts: Human Reference Atlas, Visible Human Male prostate v1.3, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, fitted to the male body. Names checked against FMA and Terminologia Anatomica (TA2); translated names from TA2 as published by <a href="https://github.com/Z-Anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Male lungs and liver: BodyParts3D 3.0, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 JP</a>. Geometry adapted (see <a href="ATTRIBUTION.md">ATTRIBUTION</a>). Free to use on this website; program code: GNU AGPL 3.0, see <a href="LICENSE">LICENSE</a>. Imaging: <a href="https://doi.org/10.5281/zenodo.22688904" target="_blank" rel="noopener">TotalSegmentator CT</a> and <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noopener">MRI</a> datasets v3.0.0 (University Hospital Basel), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; X-ray views are simulated from the CT. Question bank and clinical cases: original material written for this atlas. The Histology tab opens the separate, non-commercial <a href="https://hesham977.github.io/Virtual-Histology-Atlas/">Virtual Histology Atlas</a>. Educational use; not a diagnostic tool.</p>
     <p><b>Original scientific content: all rights reserved.</b> Free to use on this website for personal study. Any copying, re-hosting, modification, sale or AI training use needs prior written permission: <a href="mailto:hesham9770@gmail.com">hesham9770@gmail.com</a>. The program code is <a href="LICENSE">GNU AGPL 3.0</a> and third-party material keeps its own licence. See <a href="LICENSE">LICENSE</a>.</p>
+    <p class="lecpages"><a href="lectures/">Lecture notes as plain pages</a></p>
   </footer>
 </aside>
 
