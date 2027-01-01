@@ -17,5 +17,5 @@ export const part = (id, p) => MICRO.includes(id) ? `${HIS}${id}.${p}` : EMBRYO[
 export const histo = (u) => HIS.replace('model=', '') + u;      // a word of microscopic anatomy: the page of the Histology atlas that explains it
 export const film = (id) => RAD + (id === 'cxl' || /lat/.test(id || '') ? 'cxlat' : 'cxpa');
 export const here = (id) => !MICRO.includes(id) && !EMBRYO[id] && (!WEB || id !== 'ear');      // the drawn ear only where the real one is not shown
-export const go = (u) => { if (!u) return false; location.href = u; if (!WEB && /^#(lecture|xray)=/.test(location.hash)) history.replaceState(null, '', location.pathname); return true; };      // in the app the page stays: clear the address, so that the same link works again
+export const go = (u) => { if (!u) return false; location.href = u; if (!WEB && /^#(lecture|xray|model|photo)=/.test(location.hash)) history.replaceState(null, '', location.pathname); return true; };      // in the app the page stays: clear the address, so that the same link works again
 export const mark = (u) => !u ? '' : /Radiology/.test(u) ? 'rad_nav' : /Histology/.test(u) ? 'histo' : 'embryo';   // key of the name of that atlas
