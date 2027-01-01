@@ -562,3 +562,6 @@ Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (h
 
 ### The body apart (ui136)
 `apart.js` shows the models already listed in this file in new arrangements; no model was added. The idea of separated systems and pieces moved by hand was seen in Anatomy Studio (https://github.com/anaba5is/anatomy-studio, MIT). The code and the design here were written for this atlas; no code, text or picture was copied.
+
+### Offline Windows app, version 1.3.0
+- Shoulder (88-2) and ankle mortise (178-5): two radiographs of the Bassett Collection, Lane Medical Library, Stanford University, CC BY-SA 4.0, cut from the picture of the Radiology atlas, reduced in size; names and lines added. They are shown in the lectures "Joints of the upper limb" and "Joints of the lower limb" of the app. The other photographs of the collection and the real body sections are not part of it.

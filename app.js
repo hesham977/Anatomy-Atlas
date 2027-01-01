@@ -14,7 +14,7 @@ import { pad } from './panel.js?v=ui136';
 import * as figs from './neurofig.js?v=ui136';
 import * as net from './net.js?v=ui136';
 import * as names3 from './names3d.js?v=ui136';
-import * as les from './lessons.js?v=ui136';
+import * as les from './lessons.js?v=ui136d1';
 import * as nm from './namemode.js?v=ui136';
 import * as ext from './ext.js?v=ui136';
 import * as study from './study.js?v=ui136';
@@ -169,7 +169,7 @@ const plane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e4);
 const clipPlanes = [plane];
 gtao.normalMaterial.clippingPlanes = clipPlanes;
 
-let manifest = null, epoch = 0;
+let manifest = null, epoch = 0, swapping = false;      // swapping: the other body was asked for and its list has not arrived yet
 const partById = new Map();            // id -> part record
 const nameGroups = new Map();          // lower-case name -> [part ids] (one structure may be several meshes)
 const meshOf = new Map();              // id -> THREE.Mesh
@@ -363,7 +363,7 @@ async function ensureSystem(id) {
   const st = sysState[id], my = epoch;
   if (st.loaded) return;
   if (st.loading) return st.loading;
-  const info = manifest.systems[id];
+  const mf = manifest, info = mf.systems[id]; let stale = false;
   if (!info) return;
   const cell = document.querySelector(`#layers li[data-ids~="${id}"] .busy`);
   st.loading = (async () => {
@@ -381,6 +381,7 @@ async function ensureSystem(id) {
       };
       const buf = await read(false).catch((e) => { if (e.net || e.gone) throw e; return read(true); });   // a damaged copy is fetched again
       if (my !== epoch) return;                 // the body was switched while this file was downloading
+      if (mf !== manifest) { stale = true; return; }      // asked for just before the list of the new body arrived: read the file of that body
       if (info.z) { const r = unpack(buf, manifest.parts.filter(p => p.s === id), info.raw); buildSystem(id, r.buf, r.fibs); } else buildSystem(id, buf);
       st.loaded = true;
     } finally {
@@ -388,6 +389,7 @@ async function ensureSystem(id) {
       if (cell) cell.textContent = '';
       st.loading = null;
     }
+    if (stale) return ensureSystem(id);
   })();
   return st.loading;
 }
@@ -932,7 +934,7 @@ names3.init({ THREE, scene, camera, controls, canvas, renderer, markDirty, clip:
   } });
 // lectures: the topics of the course as ready 3D pictures (lessons.js, data-les)
 let lesBack = null;
-les.init({ THREE, net, ver: DATA_VER, manifest: () => manifest, part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, tip: (n, x, y) => { if (n) showTip(n, '', '#f0cd8f', x, y); else tipEl.hidden = true; },
+les.init({ THREE, net, ver: DATA_VER, manifest: () => (swapping ? null : manifest), part: (id) => partById.get(id), partBox, mkMat, jitter, drop: (m) => { allMats.delete(m); m.dispose(); }, setLayers, refresh: refreshAll, fitBox, select, selected: () => selected, sex: () => sex, area: () => names3.area(), body: (b) => openBody(b), error: showError, tip: (n, x, y) => { if (n) showTip(n, '', '#f0cd8f', x, y); else tipEl.hidden = true; },
   clear: () => { study.off(true); names3.reset(); },
   enter: () => { dissecting = false; taken.length = 0; disShow(); if (splitK) setSplit(0); if (quiz.active || !$('#quizPanel').hidden || (document.body.dataset.tab || 'explore') !== 'explore' || document.body.classList.contains('rad')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } lesBack = { side: !$('#side').classList.contains('closed') }; controls.minDistance = 0.03; controls.zoomToCursor = true; hidden.clear(); names3.focus(null); sysFocus = null; boneLook(''); $('#side').classList.add('closed'); resize(); },
   leave: () => { names3.reset(); controls.minDistance = 0.04; controls.zoomToCursor = false; if (lesBack?.side) $('#side').classList.remove('closed'); lesBack = null; resize(); select(null); setLayers(PRESETS.overview).then(() => $('#zReset').onclick()); },
@@ -1374,6 +1376,7 @@ $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return
 
 let galMod = null;                                     // dissection photographs (gallery.js)
 function setTab(t) {
+  if (t === 'gal' && !ext.WEB) { location.href = 'https://hesham977.github.io/Anatomy-Atlas/#photo=1-1'; return; }   // the photographs are on the website only: the Windows app opens the browser
   if (mot?.active()) mot.close(true);
   if (t !== 'explore' && dissecting) { dissecting = false; disShow(); }
   const q = t === 'quiz', g = t === 'gal', r = t === 'rad' || g;   // the gallery and the imaging viewer both cover the 3D stage
@@ -1391,7 +1394,7 @@ function setTab(t) {
 $('#tabExplore').onclick = () => setTab('explore');
 // #photo=1-1 opens one dissection photograph
 const RXP = /^(34-1|34-2|34-3|34-4|34-5|34-6|34-7|35-2|35-3|35-5|35-7|37-2|37-5|38-7|39-7|40-5|40-6|41-4|42-1|42-3|42-7|43-4|45-3|46-5|47-4|47-5|47-6|47-7|55-1|58A-1|88-2|88-3|88-4|88-5|88-6|88-7|116-4|119-7|123-6|129-6|147-1|147-2|149-6|150-1|155-1|175-4|176-2|178-1|178-2|178-3|178-4|178-5|178-6|178-7|179-1|179-2|208-7|209-6|209-7|210-2|210-3|210-4|210-5|210-6)$/;   // radiographs of the collection: now in the Radiology atlas
-const photoHash = async () => { const m = /^#photo=([\w-]+)$/.exec(location.hash); if (!m) return; if (RXP.test(m[1])) { location.href = `https://hesham977.github.io/Virtual-Radiology-Atlas/#film=c${m[1].replace('-', '_')}`; return; } try { while (!manifest) await new Promise((f) => setTimeout(f, 80)); if (les.active()) les.close(); setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise((f) => setTimeout(f, 60)); await galMod.openPhoto(m[1]); } catch (e) { showError(e); } }; addEventListener('hashchange', photoHash); photoHash();
+const photoHash = async () => { const m = /^#photo=([\w-]+)$/.exec(location.hash); if (!m) return; if (!ext.WEB) { location.href = 'https://hesham977.github.io/Anatomy-Atlas/' + m[0]; return; } if (RXP.test(m[1])) { location.href = `https://hesham977.github.io/Virtual-Radiology-Atlas/#film=c${m[1].replace('-', '_')}`; return; } try { while (!manifest) await new Promise((f) => setTimeout(f, 80)); if (les.active()) les.close(); setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise((f) => setTimeout(f, 60)); await galMod.openPhoto(m[1]); } catch (e) { showError(e); } }; addEventListener('hashchange', photoHash); photoHash();
 $('#tabGal').onclick = () => setTab('gal');
 $('#tabQuiz').onclick = () => openQuiz();
 $('#goQb').onclick = () => openQuiz('mcq');
@@ -1513,7 +1516,7 @@ function disposeBody() {
   for (const el of pins.values()) el.remove(); pins.clear();
 }
 async function loadBody(next) {
-  const my = ++epoch;
+  const my = ++epoch; swapping = true;
   if (quiz.active) { await leaveQuiz(); setTab('explore'); }
   select(null); study.clearBody(); les.dropMats(); disposeBody(); sysFocus = null;
   sex = next; const B = BODIES[sex];
@@ -1525,6 +1528,7 @@ async function loadBody(next) {
       partById.set(p.id, p); const k = nkey(p.n); if (!nameGroups.has(k)) nameGroups.set(k, []); nameGroups.get(k).push(p.id);
       p._n = norm(p.n + ' ' + alias(p.n) + ' ' + (p.a || '') + ' ' + allNames(p.n)); p._d = Math.hypot(p.b[3] - p.b[0], p.b[4] - p.b[1], p.b[5] - p.b[2]);
     }
+    swapping = false;
     for (const s of SYSTEMS) s.label = (sex === 'female' && s.labelF) ? s.labelF : s.labelM;
     const H = Math.max(...manifest.parts.map(p => p.b[4]));
     setBodyScale(sex === 'male' ? 1 : H / H_MALE);
@@ -1541,7 +1545,7 @@ async function loadBody(next) {
     const start = PRESETS_FULL.skeleton;
     if (les.active()) les.again(); else if (!les.resume()) { await setLayers(start.filter(i => manifest.systems[i])); if (!location.hash && !tween && !quiz.active) { resize(); goRegion('open'); } }
     markDirty();
-  } finally { setLoading(false); }
+  } finally { setLoading(false); if (my === epoch) swapping = false; }
 }
 $('#bodySeg').onclick = (e) => { const b = e.target.dataset?.b; if (b && b !== sex) openBody(b); };
 const openBody = (b) => loadBody(b).catch(e => net.isNet(e) ? netMsg(() => openBody(b)) : showError(e));

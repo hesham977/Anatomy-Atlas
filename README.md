@@ -44,6 +44,8 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - **Question bank** (Quiz tab): original single-best-answer questions with explanations, by region, each linked to the 3D structures it is about (`data-qbank/`, English). 537 questions in 15 sets.
 - **Imaging** button: opens the separate Virtual Radiology Atlas (CT, MRI and X-ray cases with labelled structures).
 
+**Light version** (`lite.html`, `lite.js`, `sw.js`): all lecture notes, the questions without pictures and the cases, for phones, also without internet. After a change of lectures or questions run `python3 tools/build_lite.py`.
+
 **Run locally**
 ```
 python3 -m http.server 8000      # then open http://localhost:8000/
