@@ -4,7 +4,7 @@
 import { notice } from './ospe.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
 import * as nm from './namemode.js?v=ui136';
-import * as ext from './ext.js?v=ui136d1';
+import * as ext from './ext.js?v=ui136d2';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);

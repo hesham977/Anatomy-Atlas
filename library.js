@@ -7,7 +7,7 @@ import { FILMS } from './xray.js?v=ui136';
 import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui136';
 import { ALT } from './altnames.js?v=ui136';
 import { BONES, plateOf } from './attach.js?v=ui136';
-import { here, model, histo, go, WEB } from './ext.js?v=ui136d1';
+import { DEVELOP, develop, here, model, part, mark, histo, go, WEB } from './ext.js?v=ui136d2';
 import { HISTO } from './histowords.js?v=ui136';
 import { EMB, embOf } from './embwords.js?v=ui136';
 import { histOf } from './tissuewords.js?v=ui136';
@@ -33,7 +33,7 @@ const colour = { bones: '#e6dcc6', marks: '#c9b27a', joints: '#bccfdc', muscles:
 const nameOf = (e) => { if (e.nn) return e.nn(); const a = dn(e.n); if (a !== e.n) return a; for (const p of [e.m[0], e.f[0]]) if (p) { const b = dn(p.n); if (b !== p.n) return b.replace(/\s*[(（][^()（）]{1,14}[)）]$/, ''); } return a; };
 async function data() {
   const V = (u) => C.net.json(`${u}?v=${C.ver}`), opt = (p) => p.catch(() => null);
-  const [M, Fm, lm, lf, mus, gal, sm, sf] = await Promise.all([V('data/manifest.json'), V('data-female/manifest.json'), V('data-les/marks-male.json'), V('data-les/marks-female.json'), V('data-les/muscles.json'), opt(C.net.json('data-gal/index.json?v=g7')), opt(C.net.json('data-sec/m/index.json?v=s5')), opt(C.net.json('data-sec/f/index.json?v=s5'))]);
+  const [M, Fm, lm, lf, mus, gal, sm, sf] = await Promise.all([V('data/manifest.json'), V('data-female/manifest.json'), V('data-les/marks-male.json'), V('data-les/marks-female.json'), V('data-les/muscles.json'), opt(C.net.json('data-gal/index.json?v=g8')), opt(C.net.json('data-sec/m/index.json?v=s5')), opt(C.net.json('data-sec/f/index.json?v=s5'))]);
   MUS = mus; GAL = gal || []; LAT = await opt(V('data/txt/la.json')) || {}; const E = new Map();
   const put = (n, g) => { const k = keyOf(n); if (!k || k.length < 2) return null; let e = E.get(k); if (!e) E.set(k, e = { k, n: cap(bare(n)), g, m: [], f: [], marks: [], sec: {}, ph: [], mod: [] }); else if (e.g === 'photo' && g !== 'photo') { e.g = g; e.n = cap(bare(n)); } else if (e.g === 'micro' && g !== 'photo' && g !== 'micro') e.g = g; return e; };
   const skip = /^NV_y_|^NV_b|ghost|_mk|^NV_s/, body = (P, q) => { for (const p of P) { const g = GROUP[p.s]; if (!g || skip.test(p.id) || p.n.length > 90 || /→/.test(p.n)) continue; const e = put(p.n, g); if (e) e[q].push(p); } };
@@ -44,6 +44,7 @@ async function data() {
   for (const n of REGIONS) { const e = put(n, 'skin'); if (e) e.rgn = true; }
   for (const id in MODELS) if (here(id) || model(id)) for (const p in MODELS[id].parts) { const q = MODELS[id].parts[p], e = put(q[0], 'micro'); if (e) { e.mod.push({ id, part: p }); e.d ||= q[2]; } }
   // words of microscopic anatomy: their place is in the Histology atlas
+  for (const n in DEVELOP) { const e = put(n, 'micro'); if (e) e.emb = develop(DEVELOP[n]); }
   for (const w of HISTO) for (const n of w.n) { const e = put(n, 'micro'); if (e) { (e.his ||= []).push(w.u); e.alt = `${e.alt || ''} ${w.o}`; } }
   // scenes of the Radiology atlas with this structure
   for (const w of RADW) { const e = E.get(keyOf(w.n)); if (e) e.rad = [...new Set([...(e.rad || []), ...w.a])]; }
@@ -58,7 +59,7 @@ async function data() {
   GAL.forEach((x, i) => { for (const l of x.l) { const n = l.replace(/\s*\([^)]*(?:cut|reflected|section|divid|open|contin|elevat|pointer|indicat|approx|remov|displac|retract|expos|seen|view)[^)]*\)/gi, '').replace(/^\((\w+)\)\s*/, '$1 '); if (n.length > 80 || !/[a-z]{3}/i.test(n)) continue; const k = keyOf(n), mk = marksBy.get(k), hits = E.has(k) ? [E.get(k)] : mk && mk.length < 4 ? mk : [put(n, 'photo')]; for (const e of hits) if (e && e.ph.at(-1) !== i) { e.ph.push(i); e.rg ||= x.r[0]; } } });
   const by = new Map(); for (const e of E.values()) for (const k of [e.n, ...(e.of ? [`${e.n}@${e.of}`] : [])]) { const q = plain(k); (by.get(q) || by.set(q, []).get(q)).push(e); }
   for (const l of ALT.split('\n')) { const i = l.indexOf(' = '); if (i < 0) continue; const T = by.get(plain(l.slice(0, i).trim())); if (!T) continue; for (const e of T) e.alt = `${e.alt || ''} ${l.slice(i + 3)}`; }
-  L = [...E.values()]; for (const e of L) { e.s = [e.n, e.of || '', nameOf(e), e.m[0]?.a || '', latinOf(e.m[0]?.n || e.n) || '', e.alt || '', also(e)].join(' '); e.s = plain(e.s); e.c = (e.m.length ? 1 : 0) + (e.f.length ? 1 : 0) + e.marks.length + (e.sec.m ? 1 : 0) + (e.sec.f ? 1 : 0) + e.ph.length + e.mod.length + (e.xr?.length || 0) + (e.rgn ? 1 : 0) + (e.skin != null ? 2 : 0) + (e.dia?.length || 0) + (e.cord?.length || 0) + (e.his?.length || 0); }
+  L = [...E.values()]; for (const e of L) { e.s = [e.n, e.of || '', nameOf(e), e.m[0]?.a || '', latinOf(e.m[0]?.n || e.n) || '', e.alt || '', also(e)].join(' '); e.s = plain(e.s); e.c = (e.m.length ? 1 : 0) + (e.f.length ? 1 : 0) + e.marks.length + (e.sec.m ? 1 : 0) + (e.sec.f ? 1 : 0) + e.ph.length + e.mod.length + (e.xr?.length || 0) + (e.rgn ? 1 : 0) + (e.skin != null ? 2 : 0) + (e.dia?.length || 0) + (e.cord?.length || 0) + (e.his?.length || 0) + (e.emb ? 1 : 0); }
   L.byKey = new Map(L.map((e) => [e.k, e])); L.sort((a, b) => /^[a-z]/i.test(b.n) - /^[a-z]/i.test(a.n) || a.n.localeCompare(b.n, 'en', { numeric: true }));
 }
 // other names that readers type: vertebrae by number, fingers and toes, the Latin genitives of the back muscles, older English names
@@ -83,10 +84,10 @@ const LOOSE = [(q) => q, (q) => q.replace(/\([^)]*\)/g, ' '), (q) => q.replace(/
 const hits = (W) => L.filter((e) => (!F.g || e.g === F.g) && (!F.v || VIEWS[F.v](e)) && W.every((w) => e.s.includes(w)));
 const find = (q) => { let r = q.trim() ? [] : hits([]), was = ''; for (const f of LOOSE) { const z = f(q).trim(); if (!z || z === was) continue; was = z; r = hits(query(z)); if (r.length) break; } return r; };
 // a word whose only place is in the Histology atlas opens that atlas at once
-const away = (e) => { const H = e.his || [], P = e.mod.filter((m) => model(m.id)); return WEB && (H.length || P.length) && e.c === H.length + P.length ? H[0] ? histo(H[0]) : `${model(P[0].id)}.${P[0].part}` : null; };
+const away = (e) => { const H = e.his || [], P = e.mod.filter((m) => model(m.id)); return (H.length || P.length || e.emb) && e.c === H.length + P.length + (e.emb ? 1 : 0) ? e.emb || (H[0] ? histo(H[0]) : part(P[0].id, P[0].part)) : null; };
 const tap = (e) => { const u = away(e); if (u) { history.replaceState(null, '', '#library=' + encodeURIComponent(e.k)); go(u); } else pick(e); };
 function filter() { const W = query(F.q); list = find(F.q); if (W.length) { const q = words(F.q).join(' '); list.sort((a, b) => (a.s.startsWith(q) ? 0 : 1) - (b.s.startsWith(q) ? 0 : 1) || b.c - a.c); } shown = 0; U.list.replaceChildren(); U.list.scrollTop = 0; U.n.textContent = t('lib_n', list.length.toLocaleString('en')); more(); }
-function more() { for (const e of list.slice(shown, shown + 80)) U.list.append(h('button', { type: 'button', cls: e === cur ? 'on' : '', 'data-k': e.k, onclick: () => tap(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', {}, h('b', { dir: 'auto' }, nameOf(e)), h('small', { dir: 'auto' }, e.of ? dn(e.of) : away(e) ? t('histo') + ' ↗' : t('lg_' + e.g))), h('em', {}, String(e.c)))); shown = Math.min(list.length, shown + 80); }
+function more() { for (const e of list.slice(shown, shown + 80)) U.list.append(h('button', { type: 'button', cls: e === cur ? 'on' : '', 'data-k': e.k, onclick: () => tap(e) }, h('i', { style: `background:${colour[e.g]}` }), h('span', {}, h('b', { dir: 'auto' }, nameOf(e)), h('small', { dir: 'auto' }, e.of ? dn(e.of) : away(e) ? t(mark(away(e))) + ' ↗' : t('lg_' + e.g))), h('em', {}, String(e.c)))); shown = Math.min(list.length, shown + 80); }
 export async function open(q = '', photos) {
   if (!el) build(); el.hidden = false; document.body.classList.add('lib'); history.replaceState(null, '', '#library' + (q ? '=' + encodeURIComponent(q) : ''));
   if (!L) { U.n.textContent = t('loading'); wait ||= data().catch((e) => { wait = null; throw e; }); await wait; }
@@ -115,8 +116,9 @@ function pick(e, quiet) {
   for (const [q, s] of [['m', 'male'], ['f', 'female']]) { const S = sides(e[q]); for (const k of ['r', 'l', 'x']) if (S[k]) acts.push(chip(`3D · ${t(s)}`, () => s === sx ? C.show(C.parts().find((p) => p.id === S[k].id) || S[k]) : C.showBody(s, S[k].n), k === 'x' ? '' : t(k === 'r' ? 'right_side' : 'left_side'))); }
   { const did = new Set(); for (const m of e.marks) { const k = m.s + m.b.n; if (did.has(k)) continue; did.add(k); acts.push(chip(`3D · ${t(m.s === 'm' ? 'male' : 'female')}`, async () => { await C.showBody(m.s === 'm' ? 'male' : 'female', m.b.n); await C.mark(m.t); }, dn(m.b.n))); } }
   for (const s of ['m', 'f']) if (e.sec[s]) for (const x of e.sec[s].slice(0, 2)) { const n = planeKey(x.P, x, 'a'); if (n) acts.push(chip(`${t('sec')} · ${t(s === 'm' ? 'male' : 'female')}`, () => C.section(`#section=${s}.a.${n}`), /\b(left|right)\b/i.test(x.n) ? t(/\bleft\b/i.test(x.n) ? 'left_side' : 'right_side') : '')); }
-  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(`${model(id) ? t('histo') + ' ↗' : t('models')}`, () => model(id) ? go(`${model(id)}.${e.mod.find((m) => m.id === id).part}`) : C.stage('#model=' + id), t(MODELS[id].key)));
-  if (WEB) for (const u of e.his || []) acts.push(chip(t('histo') + ' ↗', () => go(histo(u)), t(/^model/.test(u) ? 'models' : 'lectures')));
+  for (const id of new Set(e.mod.map((m) => m.id))) acts.push(chip(model(id) ? t(mark(model(id))) + ' ↗' : t('models'), () => model(id) ? go(part(id, e.mod.find((m) => m.id === id).part)) : C.stage('#model=' + id), t(MODELS[id].key)));
+  if (e.emb) acts.push(chip(t('embryo') + ' ↗', () => go(e.emb), t('lectures')));
+  for (const u of e.his || []) acts.push(chip(t('histo') + ' ↗', () => go(histo(u)), t(/^model/.test(u) ? 'models' : 'lectures')));
   const em = WEB && EMB[embOf(e.n, grp(e))]; if (em) { acts.push(chip(t('embryo') + ' ↗', () => go(`https://hesham977.github.io/Virtual-Embryology-Atlas/#structure=${embOf(e.n, grp(e))}`), lang() === 'ar' ? em[1] : em[0])); if (!e.rad && sceneOf(e, em)) acts.push(chip(t('rad_nav') + ' ↗', () => go(`https://hesham977.github.io/Virtual-Radiology-Atlas/#scene=${em[4]}`), em[5])); }
   { const q = WEB && !e.his && !e.mod.some((m) => model(m.id)) && histOf(e.n, grp(e)); if (q) acts.push(chip(t('histo') + ' ↗', () => go(histo('lecture=' + q[0])), q[1])); }
   if (WEB) for (const u of (e.rad || []).slice(0, 4)) acts.push(chip(t('rad_nav') + ' ↗', () => go(`https://hesham977.github.io/Virtual-Radiology-Atlas/#scene=${u}`), SCENES[u.split('.')[0] - 1]));

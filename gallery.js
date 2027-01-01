@@ -4,7 +4,7 @@
 import { json } from './net.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
 import * as nm from './namemode.js?v=ui136';
-const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g7', PAGE = 48;
+const $ = (s) => document.querySelector(s), DIR = 'data-gal/', VER = 'g8', PAGE = 48;
 const TOPICS = ['bone', 'muscle', 'vessel', 'nerve', 'brain'];
 let ALL = null, KEYS = null, list = [], shown = 0, cur = -1, hide = false;
 const F = { r: '', s: '', q: '', c: '' }, SRC = { b: 'Bassett Collection', w: 'Anatomist90', o: 'Wikimedia Commons' };   // c: collection. Photographs of the second one (x.w = file name) carry their names in the picture and have no numbered drawing

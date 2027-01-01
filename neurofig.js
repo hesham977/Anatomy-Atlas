@@ -1,5 +1,6 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
+import { drawing, go as leave } from './ext.js?v=ui136d2';
 import * as nm from './namemode.js?v=ui136';
 import { VAR } from './variants.js?v=ui136';
 import { SH } from './neuroshape.js?v=ui136';
@@ -429,6 +430,7 @@ function render(F, W, H, phone) {
   return { svg: `<svg viewBox="0 0 ${W} ${H}"><g transform="translate(${f1(ox)} ${f1(oy)})"><g transform="scale(${k.toFixed(4)})">${g.s}</g>${inner(k)}</g><g class="nmz">${o}</g></svg>`, list: g.lab };
 }
 for (const f of VAR) { if (!CATS.includes(f.cat)) CATS.push(f.cat); FIG.push(f); }   // the variations share the viewer; arrows and list stay inside their own group
+for (let i = FIG.length; i--;) if (drawing(FIG[i].id)) FIG.splice(i, 1);      // development: Embryology atlas; microscopic layers: Histology atlas
 let el = null, cur = 0, page = 'fig', api = {}, back = null;
 export const init = (a) => { api = a; };
 export const isOpen = () => !!el && !el.hidden;
@@ -442,7 +444,7 @@ function ensure() {
   el.hidden = false; document.body.classList.add('xsecOn');
 }
 const go = (d) => { const g = FIG[cur].grp; do cur = (cur + d + FIG.length) % FIG.length; while (FIG[cur].grp !== g); draw(); };
-export function open(id) { const i = FIG.findIndex(f => f.id === id); if (i >= 0) cur = i; else if (FIG[cur].grp) cur = 0; page = 'fig'; back = null; ensure(); draw(); }
+export function open(id) { if (leave(drawing(id))) return true; const i = FIG.findIndex(f => f.id === id); if (i >= 0) cur = i; else if (FIG[cur].grp) cur = 0; page = 'fig'; back = null; ensure(); draw(); }
 export function topics() { page = 'top'; ensure(); draw(); }
 // wheel: closer round the pointer; drag: move; double click: whole drawing
 function zoomable(g) {
@@ -454,8 +456,8 @@ function zoomable(g) {
 function draw() {
   const ph = innerWidth <= 760;
   if (page === 'top') {
-    el.innerHTML = `<div class="ct"><b>Neuroanatomy lecture topics</b><button class="x" aria-label="Close">&times;</button></div><div class="tp">${TOPICS.map((t, i) => `<section><h3><i>${i + 1}</i>${esc(t[0])}</h3>${t[1].map(([h, C]) => `<p><b>${esc(h)}</b>${C.split(' ').map(c => { const [k, v] = [c[0], c.slice(2)]; return `<button data-c="${esc(c)}" class="k${k}">${esc(chip(k, v))}</button>`; }).join('')}</p>`).join('')}</section>`).join('')}</div><small>Gold: 3D · Blue: diagram · Green: dissection photos · Violet: questions, cases and other atlases</small>`;
-    el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('x')) return close(); const k = b.dataset.c[0], v = b.dataset.c.slice(2), y = el.querySelector('.tp').scrollTop; if (k === 'd') { open(v); back = y; draw(); } else { close(); api.go(k, v); } };
+    el.innerHTML = `<div class="ct"><b>Neuroanatomy lecture topics</b><button class="x" aria-label="Close">&times;</button></div><div class="tp">${TOPICS.map((t, i) => `<section><h3><i>${i + 1}</i>${esc(t[0])}</h3>${t[1].map(([h, C]) => `<p><b>${esc(h)}</b>${C.split(' ').map(c => { const [k, v] = [c[0], c.slice(2)]; return `<button data-c="${esc(c)}" class="k${k}">${esc(chip(k, v))}${k === 'd' && drawing(v) ? ' ↗' : ''}</button>`; }).join('')}</p>`).join('')}</section>`).join('')}</div><small>Gold: 3D · Blue: diagram · Green: dissection photos · Violet: questions, cases and other atlases</small>`;
+    el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('x')) return close(); const k = b.dataset.c[0], v = b.dataset.c.slice(2), y = el.querySelector('.tp').scrollTop; if (k === 'd') { if (open(v)) return; back = y; draw(); } else { close(); api.go(k, v); } };
     if (back) { el.querySelector('.tp').scrollTop = back; } back = null; return;
   }
   const F = FIG[cur];

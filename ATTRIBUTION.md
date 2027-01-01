@@ -448,10 +448,7 @@ The author's legends are shown with these corrections (single labels in `tools/f
 | o42 | [Anatomy of the Bone 283.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_283.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | o43 | [Anatomy of the Bone 284.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_284.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | o44 | [Sagittal section of a uterus - 1.jpg](https://commons.wikimedia.org/wiki/File:Sagittal_section_of_a_uterus_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| o45 | [Longitudinal section of a uterus - 1.jpg](https://commons.wikimedia.org/wiki/File:Longitudinal_section_of_a_uterus_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | o46 | [Longitudinal section of a uterine neck - 1.jpg](https://commons.wikimedia.org/wiki/File:Longitudinal_section_of_a_uterine_neck_-_1.jpg) | Emőke Dénes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| o47 | [Human placenta 002.jpeg](https://commons.wikimedia.org/wiki/File:Human_placenta_002.jpeg) | lunar caustic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| o48 | [Plazenta Plastination.jpg](https://commons.wikimedia.org/wiki/File:Plazenta_Plastination.jpg) | Reckmann | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | o49 | [Anatomy of the Bone 290.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_290.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | o50 | [Anatomy of the Bone 286.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_286.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | o51 | [Anatomy of the Bone 288.jpg](https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Bone_288.jpg) | Wasiul Bahar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
@@ -565,3 +562,7 @@ Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (h
 
 ### Offline Windows app, version 1.3.0
 - Includes the real body sections (`data-sec/`). Not included: the dissection photographs (`data-gal/`) and all X-ray, CT and MRI pictures, which are in the Virtual Radiology Atlas; their links open in the browser.
+
+### Every picture in its own atlas (January 2027)
+
+- Photographs of the embryo, the fetus, the placenta and the pregnant uterus (Bassett 164-5, 164-6 and 164-7, and three museum pictures from Wikimedia Commons) are shown in the [Virtual Embryology Atlas](https://hesham977.github.io/Virtual-Embryology-Atlas/) with their authors and licences and no longer in this atlas. The model of the placenta and the drawings of the neural tube open there too; the drawing of the layers of the cerebellar cortex opens in the [Virtual Histology Atlas](https://hesham977.github.io/Virtual-Histology-Atlas/). Old addresses lead to the new place.
