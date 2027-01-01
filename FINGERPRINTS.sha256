@@ -1,5 +1,5 @@
 # SHA-256 of content files, baseline 25 December 2026; lessons.js, data-les/muscles.json and data-les/marks-*.json updated 26 December 2026; sections, names in all languages, skin maps and models 27 December 2026; named points of the bones, bone plates and body regions 27 December 2026; finer parts, points and names (ui105) 27 December 2026. (c) Prof. Hesham N. Mustafa. Check with: sha256sum -c FINGERPRINTS.sha256
-4d743c75030c55ca67ede3dd704d0c5f24cd865ca288291208b81e7fa12dd31f  account.js
+b14cbc7060d4027f7738b60f335dda8ec3c65fe08361e1e119a14831fcc705af  account.js
 94edc1be7a32f6c0be04733fbbf8eb0744058e398cdb719a889b337ebddecb8e  apart.js
 1a92f227a2e4b3c5e6d4e69e2ebbe7680eb497439b143703fed70184a53c686a  attach.js
 76183c55767eb962b89c38d8160c188b670dbd73ba14a7aafd0d3276fce45944  bodymap.js

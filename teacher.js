@@ -1,6 +1,7 @@
 /* Page of the teacher: classes, links for the students and their results. (c) Prof. Hesham N. Mustafa
    Who may open classes: accounts with a document teachers/{uid}, made by hand in the Firebase console. */
 import { firebaseConfig } from './firebase-config.js?v=ui136';
+import { appCheck } from './shared/appcheck.js';
 const CDN = 'https://www.gstatic.com/firebasejs/11.0.2', $ = (s) => document.querySelector(s), HOST = location.origin + '/';
 const AT = [['site', 'Anatomy-Atlas', 'Anatomy', 'التشريح'], ['histology', 'Virtual-Histology-Atlas', 'Histology', 'الهستولوجي'], ['embryology', 'Virtual-Embryology-Atlas', 'Embryology', 'الأجنة'], ['radiology', 'Virtual-Radiology-Atlas', 'Radiology', 'الأشعة']];
 let ar = (localStorage.getItem('atlas.lang') || navigator.language).startsWith('ar'), A, F, auth, db, view = () => {}, turn = 0;
@@ -57,7 +58,7 @@ async function one(c) {
 
 words(); show(el('p', { textContent: L('Loading…', 'جارٍ التحميل…') }));
 $('#out').onclick = () => A.signOut(auth);
-Promise.all(['app', 'auth', 'firestore'].map((m) => import(`${CDN}/firebase-${m}.js`))).then(([app, au, fs]) => {
-  A = au; F = fs; const fb = app.initializeApp(firebaseConfig); auth = A.getAuth(fb); db = F.getFirestore(fb);
+Promise.all([...['app', 'auth', 'firestore'].map((m) => import(`${CDN}/firebase-${m}.js`)), appCheck(CDN)]).then(([app, au, fs, check]) => {
+  A = au; F = fs; const fb = app.initializeApp(firebaseConfig); check(fb); auth = A.getAuth(fb); db = F.getFirestore(fb);
   A.onAuthStateChanged(auth, (u) => { $('#out').hidden = !u; if (u) { view = () => home().catch(fail); view(); } else { turn++; view = signIn; signIn(); } });
 }).catch(fail);
