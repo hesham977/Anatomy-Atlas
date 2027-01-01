@@ -3,6 +3,7 @@
 import { json } from './net.js?v=ui136';
 import { t, dn } from './i18n.js?v=ui136';
 import { figure, notice, radLink } from './ospe.js?v=ui136';
+import { graded, due, reviewButton } from './shared/review.js';
 
 const $ = (s) => document.querySelector(s);
 const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };
@@ -50,11 +51,18 @@ function blend(all, len) {
 export async function qbStart(len) {
   const ids = [...document.querySelectorAll('#qbSets .on')].map(b => b.dataset.s);
   const sets = await Promise.all(ids.map(id => get(INDEX.sets.find(s => s.id === id).file)));
-  const all = sets.flatMap(s => s.questions);
+  const all = sets.flatMap(s => s.questions.map(q => ({ ...q, set: s.id })));
   S.case = null;
   S.list = blend(all, len); S.i = 0; S.score = 0; S.missed = [];
   $('#qbEnd').hidden = true; $('#qbCard').hidden = false;
   next();
+}
+
+/* spaced review: the questions whose day has come, from all sets, at most 30 at a time */
+async function dueStart() {
+  const ids = due(), sets = await Promise.all(INDEX.sets.map(s => get(s.file))), all = new Map(sets.flatMap(s => s.questions.map(q => [q.id, { ...q, set: s.id }])));
+  const list = ids.filter(id => all.has(id)).slice(0, 30).map(id => all.get(id)); if (!list.length) return;
+  S.case = null; S.list = shuffle(list); S.i = 0; S.score = 0; S.missed = []; $('#qbEnd').hidden = true; $('#qbCard').hidden = false; next();
 }
 
 /* clinical cases: a scenario followed by questions in a fixed order, then the key points */
@@ -120,7 +128,7 @@ function render() {
 function answer(k) {
   if (S.answered) return;
   const q = S.list[S.i];
-  S.answered = true; S.picked = k;
+  S.answered = true; S.picked = k; graded(q.id, S.case?.region || q.set, k === q.answer);
   note(q.id, k === q.answer); if (k === q.answer) S.score++; else S.missed.push(q);
   render();
   $('#qbFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -147,3 +155,5 @@ $('#qbExit').onclick = () => end();
 $('#qbRetry').onclick = () => { S.list = shuffle(S.missed.slice()); S.i = 0; S.score = 0; S.missed = []; $('#qbEnd').hidden = true; $('#qbCard').hidden = false; next(); };
 $('#qbEndClose').onclick = () => qbClose();
 $('#qbNextCase').onclick = () => { const k = CASES.indexOf(S.case); csStart(CASES[(k + 1) % CASES.length].id); };
+
+reviewButton($('#quizStart'), () => dueStart().catch((e) => console.warn('review', e)));
