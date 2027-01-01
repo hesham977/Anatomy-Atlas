@@ -16,7 +16,7 @@ import * as net from './net.js?v=ui136';
 import * as names3 from './names3d.js?v=ui136';
 import * as les from './lessons.js?v=ui136d1';
 import * as nm from './namemode.js?v=ui136';
-import * as ext from './ext.js?v=ui136';
+import * as ext from './ext.js?v=ui136d1';
 import * as study from './study.js?v=ui136';
 import { unpack } from './meshz.js?v=ui136';
 
@@ -1376,6 +1376,7 @@ $('#quizTopics').onclick = (e) => { const b = e.target; if (!b.dataset.t) return
 
 let galMod = null;                                     // dissection photographs (gallery.js)
 function setTab(t) {
+  if (t === 'rad' && !ext.WEB) { location.href = 'https://hesham977.github.io/Virtual-Radiology-Atlas/'; return; }      // opens in the browser
   if (t === 'gal' && !ext.WEB) { location.href = 'https://hesham977.github.io/Anatomy-Atlas/#photo=1-1'; return; }   // the photographs are on the website only: the Windows app opens the browser
   if (mot?.active()) mot.close(true);
   if (t !== 'explore' && dissecting) { dissecting = false; disShow(); }
@@ -1421,12 +1422,12 @@ let apart = null; const apartLoad = lazy(() => Promise.all([import('./apart.js?v
   enter: async () => { await asideMf(sex === 'male' ? 'female' : 'male'); if (les.active()) les.close(); if (mot?.active()) mot.close(true); select(null); if (dissecting) { dissecting = false; disShow(); } if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); if (cutAxis !== 'off') { $('#cutFlip').checked = false; setCut('off'); } tipEl.hidden = true; }, leave: () => { resize(); refreshAll(); markDirty(); } }); return (apart = m); }));
 const apartHash = async () => { const m = /^#apart(?:=(\w*))?$/.exec(location.hash); if (!m) { if (location.hash) apart?.close(true); return; } while (!manifest) await new Promise((f) => setTimeout(f, 80)); try { await alone('apart'); (await apartLoad()).open(m[1]); } catch (e) { showError(e); } }; addEventListener('hashchange', apartHash); setTimeout(apartHash);
 const guideHash = async () => { const m = /^#guide(?:=(pain|mus|org)(?:\.([a-z]+))?)?$/.exec(location.hash); if (!m) { if (location.hash) guide?.close(true); return; } while (!manifest) await new Promise((f) => setTimeout(f, 80)); try { await alone('guide'); (await guideLoad()).open(m[1] || 'pain', m[2]); } catch (e) { showError(e); } };
-const libLoad = lazy(() => import('./library.js?v=ui136').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
+const libLoad = lazy(() => import('./library.js?v=ui136d1').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, sex: () => sex, sysColor: (s) => SYS[s]?.color || '#888', sysLabel, show: async (p) => { if ((document.body.dataset.tab || 'explore') !== 'explore') setTab('explore'); await chooseResult(p); }, mark: (n) => study.point(n), showBody: async (s, n) => { if (s !== sex) await loadBody(s); return showByName([n], true); }, topics: les.topicsFor, lecture: (m, l, i) => les.go(m, l, i), gallery: async (q) => { setTab('gal'); for (let i = 0; i < 100 && !(galMod && $('#galN').textContent); i++) await new Promise(f => setTimeout(f, 80)); const e = $('#galQ'); e.value = q; e.dispatchEvent(new Event('input')); }, photo: async (b) => { setTab('gal'); for (let i = 0; i < 100 && !galMod; i++) await new Promise(f => setTimeout(f, 60)); await galMod.openPhoto(b); }, section: (h) => { location.hash = h; }, stage: (h) => { location.hash = h; }, dia: (id) => figs.open(id), cord: (k) => xsec.open(k), figs: () => figs.names(), cords: () => xsec.names() }); return m; }));
 const pathLoad = lazy(() => import('./path.js?v=ui136').then((m) => { m.init({ net, ver: DATA_VER, error: showError, parts: () => manifest.parts, ids: groupIds, part: (id) => partById.get(id), partBox, run: startLesson, stop: leaveQuiz, sex: () => sex, male: async () => { if (sex !== 'male') await loadBody('male'); } }); return m; }));
 const cubeLoad = lazy(() => import('./cubes.js?v=ui136').then((m) => { m.init({ net, error: showError, sex: () => sex }); return m; }));
 const ospeLoad = lazy(() => import('./ospe.js?v=ui136'));
 const alone = async (k) => { $('#moreMenu').hidden = true; for (const [q, f, v] of [['library', libLoad, '#libView'], ['path', pathLoad, '#pathView'], ['cubes', cubeLoad, '#cubeView'], ['ospe', ospeLoad, '#osView']]) if (q !== k && $(v) && !$(v).hidden) (await f()).close(); if (k !== 'move' && mot?.active()) mot.close(); if (stage && !/^#(skin|model|xray|attach|plate|flow)=/.test(location.hash) && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
-if (ext.WEB) document.querySelector('#moreMenu [data-k=xray]')?.remove();
+document.querySelector('#moreMenu [data-k=xray]')?.remove();
 // an enlarged model or a bone that is open covers the body: close it before the body is shown
 const offStage = async () => { if (stage && $('#stView') && !$('#stView').hidden) (await stage).st.close(); };
 const picOf = async (p) => { await offStage(); if (les.active()) les.close(); if ((document.body.dataset.tab || 'explore') !== 'explore' || !$('#quizPanel').hidden || document.body.classList.contains('gal')) setTab('explore'); $(`#presets [data-p=${p}]`).click(); };
@@ -1451,7 +1452,7 @@ $('#skinBtn').onclick = () => stLoad().then((m) => m.skin()).catch(showError); $
 const stHash = () => { const m = /^#(skin|model|xray|attach|plate|flow)=([a-z0-9_]+)$/.exec(location.hash); if (m && m[1] === 'model' && m[2] === 'ear' && ext.WEB) m[2] = 'earreal'; if (m && m[2] === 'cbhd') m[2] = 'cbreal'; if (m && !ext.go(m[1] === 'xray' ? ext.film(m[2]) : m[1] === 'model' ? ext.model(m[2]) : null)) stLoad().then((x) => x[m[1]](m[2])).catch(showError); }; addEventListener('hashchange', stHash); stHash();
 const trHash = () => { const m = /^#tract=([a-z]+)$/.exec(location.hash); if (m) tractMap(m[1]); else if (location.hash) tmap?.then((x) => x.close()); }; addEventListener('hashchange', trHash); trHash();
 const figHash = async () => { const m = /^#fig=(\w+)$/.exec(location.hash); if (!m) return; if (/^(rmid|rsag|rcb|rm1|rm2|rp1|rp2|rmb1|rmb2|rcor2?|rax)$/.test(m[1])) { location.href = 'https://hesham977.github.io/Virtual-Radiology-Atlas/#film=b7' + m[1]; return; }   /* the MRI sections moved to the Radiology atlas */ while (!manifest) await new Promise((f) => setTimeout(f, 80)); figOf(m[1]); }; addEventListener('hashchange', figHash); figHash();
-if (location.protocol === 'app:') $('#secBtn').remove(); else { const secHash = () => { if (/^#section=/.test(location.hash)) secLoad().catch(showError); }; addEventListener('hashchange', secHash); secHash(); }
+{ const secHash = () => { if (/^#section=/.test(location.hash)) secLoad().catch(showError); }; addEventListener('hashchange', secHash); secHash(); }
 if (location.protocol === 'app:') $('#tabGal').remove();   // CC BY-SA photographs: website only
 
 // light, contrast, shine, size of names, simple and teaching view (display.js)
