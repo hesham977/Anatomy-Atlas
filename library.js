@@ -7,7 +7,7 @@ import { FILMS } from './xray.js?v=ui136';
 import { REGIONS, ROOTS, NERVES } from './skinmap.js?v=ui136';
 import { ALT } from './altnames.js?v=ui136';
 import { BONES, plateOf } from './attach.js?v=ui136';
-import { here, model, histo, go, WEB } from './ext.js?v=ui136';
+import { here, model, histo, go, WEB } from './ext.js?v=ui136d1';
 import { HISTO } from './histowords.js?v=ui136';
 import { EMB, embOf } from './embwords.js?v=ui136';
 import { histOf } from './tissuewords.js?v=ui136';
@@ -126,7 +126,7 @@ function pick(e, quiet) {
   if (e.rgn) acts.push(chip(`${t('regn')} · ${t(sx)}`, () => C.stage('#skin=' + sx[0] + '2')));
   const pl = [e.m[0], ...e.marks.map((m) => m.b)].map((p) => p && plateOf(p.id)).find(Boolean) || (e.g === 'bones' && e.m.map((p) => plateOf(p.id)).find(Boolean)); if (pl) acts.push(chip(t('pl_title'), () => C.stage('#plate=' + pl), dn(e.of || e.n)));
   const bone = boneOf(e.n); if (bone) acts.push(chip(t('at_title'), () => C.stage('#attach=' + bone), t(BONES[bone])));
-  for (const id of new Set(e.xr || [])) acts.push(chip(WEB ? t('rad_nav') + ' ↗' : t('xr_title'), () => C.stage('#xray=' + id), t(FILMS[id].key)));
+  for (const id of new Set(e.xr || [])) acts.push(chip(t('rad_nav') + ' ↗', () => C.stage('#xray=' + id), t(FILMS[id].key)));
   const la = latinOf(e.m[0]?.n || e.n) || LAT[e.n] || '', fa = e.g === 'muscles' && musFacts(e), box = [], sec = (ti, n, ...k) => box.push(h('section', {}, h('h4', {}, ti, n ? h('small', {}, String(n)) : null), ...k));
   if (e.d) box.push(h('p', { cls: 'libD', dir: 'auto' }, tx(e.d)));
   if (fa) box.push(h('dl', {}, ...['m_origin', 'm_insertion', 'm_nerve', 'm_action'].flatMap((k, i) => [h('dt', {}, t(k)), h('dd', { dir: 'auto' }, tb(fa[i]))])));

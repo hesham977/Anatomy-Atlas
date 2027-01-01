@@ -4,7 +4,7 @@
 import { notice } from './ospe.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
 import * as nm from './namemode.js?v=ui136';
-import * as ext from './ext.js?v=ui136';
+import * as ext from './ext.js?v=ui136d1';
 const NEAR = { value: null };                                            // the glass body fades away from the part that is studied
 let C, IDX = null, cur = null, map = new Map(), marks = [], box = null, dirK = 'ant', tr = 0, side = 'r', cardOn = true, MUS = null;
 const MOD = new Map(), LMK = {}, mats = new Map(), $ = (s) => document.querySelector(s);
@@ -122,6 +122,7 @@ export async function go(m, l, i, keep, stay) {                       // stay: t
     if (q.go) { const was = !!cur; if (was) close(); return C.link(...q.go); }
     if (q.b && !stay && C.sex() !== q.b) { early = [m, l, i]; return C.body(q.b); }   // this topic is shown on the body that has the parts
     MUS ||= await C.net.json(`data-les/muscles.json?v=${C.ver}`); const lk = C.sex(); LMK[lk] ||= await C.net.json(`data-les/marks-${lk}.json?v=${C.ver}`); if (my !== tr) return;
+    if (!C.manifest()) { early = [m, l, i]; return; }                    // the other body is on its way: the topic opens when it is there
     const first = !cur; C.clear(); cur = { m, l, i, q, L, d }; const bones = resolve(q);
     marks = !q.lm ? [] : LMK[lk].filter(x => !x.j && (x.s === '' || side !== 'l') && bones.has(x.b) && (q.lm.includes('*') || q.lm.some(r => rx(r).test(x.t)))).map(x => ({ t: x.t, p: new C.THREE.Vector3(...x.p), n: x.n && new C.THREE.Vector3(...x.n), b: x.b, o: x.o }));
     document.body.classList.add('lesson'); $('#lesBar').hidden = false; if (first) C.enter(); C.select(null);

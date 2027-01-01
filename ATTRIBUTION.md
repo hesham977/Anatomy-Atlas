@@ -562,3 +562,6 @@ Files `data-les/plates/*_r.bin.gz`. Models by **Eric Bauer**, Elon University (h
 
 ### The body apart (ui136)
 `apart.js` shows the models already listed in this file in new arrangements; no model was added. The idea of separated systems and pieces moved by hand was seen in Anatomy Studio (https://github.com/anaba5is/anatomy-studio, MIT). The code and the design here were written for this atlas; no code, text or picture was copied.
+
+### Offline Windows app, version 1.3.0
+- Includes the real body sections (`data-sec/`). Not included: the dissection photographs (`data-gal/`) and all X-ray, CT and MRI pictures, which are in the Virtual Radiology Atlas; their links open in the browser.
