@@ -3,11 +3,11 @@
 import * as THREE from 'three';
 import { bytes } from './net.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
-import { MB } from './models-b.js?v=ui136';
+import { MB } from './models-b.js?v=ui136d3';
 import { MC } from './models-c.js?v=ui136';
 import { MH } from './models-h.js?v=ui136';
 import { MR } from './models-r.js?v=ui136';
-import { here } from './ext.js?v=ui136d2';
+import { here } from './ext.js?v=ui136d3';
 const VER = 'e8';
 // part: [name, colour, text, { r: roughness, wet, front (drawn over its neighbours), off (hidden at the start), o: opacity }]
 const M = {
@@ -78,7 +78,7 @@ async function load(id) {
       const b = document.createElement('button'), dot = document.createElement('i'), on = () => how === 'name' ? state[i] : of(ids).some((p) => !api.off().has(p.id)), show = () => { b.classList.toggle('on', on()); b.setAttribute('aria-pressed', on()); }; b.type = 'button'; dot.style.background = c; b.append(dot, t(key));
       b.onclick = () => { if (how === 'name') { state[i] = !state[i]; for (const p of of(ids)) p.mute = !state[i]; } else { const o = on(); for (const p of of(ids)) o ? api.off().add(p.id) : api.off().delete(p.id); } api.sync(); show(); }; show(); bar.append(b); }); return bar; };
   }
-  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui136')).addCut(out, rgb); }
+  if (D.cut) { const rgb = {}; for (const k in D.parts) { const c = new THREE.Color(D.parts[k][1]); rgb[k] = c.getHexString().match(/../g).map((x) => parseInt(x, 16)); } await (await import('./earcut.js?v=ui136d3')).addCut(out, rgb); }
   return out;
 }
 export const menu = () => ({ key: 'model', title: () => t('models'), items: Object.keys(M).filter(here).filter((id) => !M[id].hide).map((id) => ({ id, group: t('mg_' + (M[id].g || 'rest')), label: () => t(M[id].key), hash: `model=${id}`, load: async () => cache[id] ||= await load(id) })) });

@@ -3,7 +3,7 @@
    Data (built by tools/sections/): data-sec/{m,f}/index.json; {a,c,s}/<n>.webp photograph; {a,c,s}l/<k>.bin.gz label maps, 16 pictures in a file. */
 import { json, bytes } from './net.js?v=ui136';
 import { t, dn } from './i18n.js?v=ui136';
-import { WEB } from './ext.js?v=ui136d2';
+import { WEB } from './ext.js?v=ui136d3';
 import * as nm from './namemode.js?v=ui136';
 
 let body = 'm', DIR = 'data-sec/m/'; const VER = 's5', PACK = 16, NS = 'http://www.w3.org/2000/svg';

@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { bytes } from './net.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
-import { shape } from './models3d.js?v=ui136';
+import { shape } from './models3d.js?v=ui136d3';
 const VER = 'f2', X = new THREE.Color();
 // name, colour, text, direction of the flow (1 away from the heart, -1 towards the heart or the liver)
 const P = {
