@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D Anatomy Atlas</title>
 <script src="guard.js?v=1"></script>
-<script src="early.js?v=ui136"></script>
+<script src="early.js?v=ui136d1"></script>
 <meta name="description" content="Free interactive 3D human anatomy atlas: bones, muscles, vessels, nerves and organs. Rotate, zoom, isolate, label, cut and self-test, in 11 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161719'/%3E%3Cpath d='M9 23 23 9' stroke='%23e7c98f' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='21' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='11' cy='24' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='21' cy='8' r='2.6' fill='%23e7c98f'/%3E%3Ccircle cx='24' cy='11' r='2.6' fill='%23e7c98f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=ui136d1">
@@ -23,7 +23,7 @@
 </script>
 <!-- the modules of the first view and the list of the body, asked for together -->
 <link rel="preload" as="fetch" crossorigin href="data/manifest.json?v=20261229ui136">
-<link rel="modulepreload" href="app.js?v=ui136d3">
+<link rel="modulepreload" href="app.js?v=ui136d4">
 <link rel="modulepreload" href="vendor/three.module.min.js">
 <link rel="modulepreload" href="vendor/addons/controls/OrbitControls.js">
 <link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js">
@@ -59,7 +59,8 @@
 <link rel="modulepreload" href="study.js?v=ui136">
 <link rel="modulepreload" href="meshz.js?v=ui136">
 <link rel="stylesheet" href="top.css?v=t3">
-<link rel="stylesheet" href="menus.css?v=m1c">
+<link rel="stylesheet" href="menus.css?v=n1">
+<link rel="stylesheet" href="shared/study-ui.css?v=n1">
 <!-- pages:head -->
 <link rel="canonical" href="https://hesham977.github.io/Anatomy-Atlas/">
 <meta property="og:type" content="website">
@@ -483,8 +484,9 @@
 <div id="loading"><div class="spin"></div><span id="loadText">Loading&hellip;</span></div>
 <div id="netMsg" role="alert" hidden><span id="netText"></span><button id="netTry"></button></div>
 <div id="fatal" hidden></div>
-<script type="module" src="app.js?v=ui136d3"></script>
-<script type="module" src="menus.js?v=m9"></script>
+<script type="module" src="app.js?v=ui136d4"></script>
+<script type="module" src="menus.js?v=n1"></script>
+<script type="module" src="shared/study-ui.js?v=n1"></script>
 <script type="module" src="account.js?v=ui136ac1"></script>
 <script type="module" src="shared/class.js"></script>
 <script type="module" src="offline.js"></script>

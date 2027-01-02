@@ -1437,7 +1437,7 @@ const MORE_ITEMS = { apart: () => { location.hash = 'apart=sys'; }, pieces: () =
   ...Object.fromEntries([['gova', 'female', 'r_ova'], ['gcli', 'female', 'r_cli'], ['gorg', 'male', 'r_org'], ['gpen', 'male', 'r_pen'], ['gtes', 'male', 'r_tes'], ['gcor', 'male', 'r_cord'], ['gpro', 'male', 'r_ure']].map(([k, s, m]) => [k, async () => { await offStage(); if (les.active()) les.close(); setTab('explore'); if (sex !== s) await loadBody(s); await reproView(m); }])), figs: () => figOf('st_ol'), tract: () => tractMap('dcml'), plate: () => stLoad().then((m) => m.plate()), attach: () => stLoad().then((m) => m.attach()), xray: () => stLoad().then((m) => m.xray()), move: () => motLoad().then((m) => m.open('shoulder')), library: () => libLoad().then((m) => m.open()), path: () => pathLoad().then((m) => m.open()), cubes: () => cubeLoad().then((m) => m.open()), ospe: () => ospeLoad().then((m) => m.open()), flow: () => stLoad().then((m) => m.flow()) };
 $('#moreBtn').onclick = (e) => { e.stopPropagation(); const m = $('#moreMenu'); m.hidden = !m.hidden; if (!m.hidden) { const b = $('#moreBtn').getBoundingClientRect(), w = Math.min(330, innerWidth - 16); m.style.width = w + 'px'; m.style.top = b.bottom + 6 + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, document.documentElement.dir === 'rtl' ? b.right - w : b.left)) + 'px'; } };
 $('#moreMenu').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('#moreMenu').hidden = true; alone(b.dataset.k).then(MORE_ITEMS[b.dataset.k]).catch(showError); } }; addEventListener('click', () => { $('#moreMenu').hidden = true; });
-// the start page by regions (home.js): the atlas opens with the skeleton; this page opens first only when the reader has asked for it
+// the start page by regions (home.js): the atlas opens with the whole body in 3D; this page opens first only when the reader has asked for it
 const homeLoad = lazy(() => import('./home.js?v=ui136d2').then((m) => { m.init({ ver: DATA_VER, error: showError, more: async (k) => { await alone(k); return MORE_ITEMS[k](); },
   whole: async () => { if (les.active()) les.close(); while (!manifest) await new Promise((f) => setTimeout(f, 80)); await picOf('overview'); $('#regions [data-r=whole]').click(); }, scene: async (p, r, d) => { while (!manifest) await new Promise((f) => setTimeout(f, 80)); await alone(''); await picOf(p); if (r) { goRegion(r); if (d !== 'front') goDir(d); } },
   quiz: (s) => lesLink('mcq', s), kase: async (id) => { if (les.active()) les.close(); await openQuiz('case'); (await qbLoad()).csStart(id); } }); return m; }));
@@ -1543,7 +1543,7 @@ async function loadBody(next) {
     if (![...$('#quizTopics').children].some(b => b.classList.contains('on'))) $(`#quizTopics [data-t="${sex === 'female' ? 'organs' : 'skeletal'}"]`).classList.add('on');
     setCut('off');
     controls.target.set(0, 0.88 * bodyScale, 0); camera.position.set(0, 1.0 * bodyScale, 3.6 * bodyScale); controls.update(); tween = null;
-    const start = PRESETS_FULL.skeleton;
+    const start = PRESETS_FULL.overview;                                  // the whole body: skin as an outline, bones and organs
     if (les.active()) les.again(); else if (!les.resume()) { await setLayers(start.filter(i => manifest.systems[i])); if (!location.hash && !tween && !quiz.active) { resize(); goRegion('open'); } }
     markDirty();
   } finally { setLoading(false); if (my === epoch) swapping = false; }
