@@ -7,7 +7,7 @@ import { graded, due, reviewButton } from './shared/review.js';
 
 const $ = (s) => document.querySelector(s);
 const PRE = { upper_limb: 'UL', lower_limb: 'LL', thorax: 'TH', abdomen: 'AB', pelvis: 'PE', back: 'BK', head: 'HD', neck: 'NK', neuro: 'NR', radiology: 'RD', cardio: 'CV', resp: 'RS', digestive: 'DG', urogenital: 'UG', joints: 'JT' };
-const DIR = 'data-qbank/', VER = 'q8';
+const DIR = 'data-qbank/', VER = 'q9';
 let INDEX = null, CASES = null, api = null;
 const S = { list: [], i: 0, score: 0, missed: [], answered: false, order: [], case: null };
 const esc = (x) => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -1,7 +1,7 @@
 /* The light version (lite.html: lecture texts, questions without pictures, cases) works without internet. Only its few files are kept
    here; the 3D atlas itself always comes from the network. When a page of the atlas cannot be reached, the light version opens instead.
    V is written by tools/build_lite.py. (c) Prof. Hesham N. Mustafa */
-const V = 'e708a47ea0';
+const V = 'e7037176ee';
 const FILES = ['lite.html', 'lite.css', 'lite.js', 'lite.webmanifest', 'shared/review.js', 'data-les/lite.json', 'icons/app-192.png'];
 const ROOT = new URL(self.registration.scope).pathname, PRE = ROOT.replace(/\W+/g, '') + '-lite-', NAME = PRE + V;
 self.addEventListener('install', (e) => e.waitUntil((async () => {
