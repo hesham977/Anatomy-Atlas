@@ -1330,7 +1330,7 @@ $('#endClose').onclick = async () => { await leaveQuiz(); setTab('explore'); };
 $('#endAgain').onclick = async () => { const L = quiz.lesson, go = L && L.next && quiz.score / quiz.list.length >= 0.6; await leaveQuiz(); if (L) { setTab('explore'); return go ? L.next() : L.back(); } setTab('quiz'); };
 $('#endRetry').onclick = async () => { if (quiz.lesson) { const L = quiz.lesson; await leaveQuiz(); return L.again(); } const miss = quiz.missed.slice(); await leaveQuiz(); startQuiz(miss); };
 let qbMod = null, qbWait = null;                       // question bank (qbank.js), loaded on first use; Start waits until the sets are ready
-const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui136').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
+const qbLoad = () => (qbWait ??= import('./qbank.js?v=ui136d1').then(async (m) => { await m.qbInit({ showByName }); qbMod = m; return m; }).catch((e) => { qbWait = null; throw e; }));
 // highlight the 3D structures a question links to: turn their system on and select the first
 async function showByName(names, alone) {
   const want = new Set(names.map(nkey)), hits = [...partById.values()].filter(p => want.has(nkey(p.n)));
