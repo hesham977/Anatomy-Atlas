@@ -6,7 +6,7 @@ Interactive 3D anatomy atlas that runs entirely in the browser (static files, no
 - Orbit / zoom / pan with mouse or touch; tap a structure to select it, double-click to zoom to it
 - Male / Female switch at the top (the female model combines the HRA female organs with male-derived bones fitted to it, and says so inside the app)
 - 14 body-system layers with per-layer opacity (bones, cartilage and ligaments, muscles, arteries, veins, brain and nerves, heart, organs, skin...); each layer downloads only when first switched on
-- **First picture**: the skeleton in 3D; the start page by regions is behind the button Regions
+- **First picture**: the whole body in 3D (outline of the skin, bones and organs); the start page by regions is behind the button Regions
 - Dissection photos: real cadaver dissections from the Bassett Collection (Stanford, CC BY-SA 4.0), each with its numbered key drawing (names written beside the numbers), legend and a hide-names self-test
 - **Real body sections**: photographs of a real male and a real female body (Visible Human Male and Female, U.S. National Library of Medicine). Male: 927 transverse, 110 coronal and 187 sagittal sections, 440 named structures; female: 853, 102 and 179 sections, 416 named structures. The CT of the same body is in the Virtual Radiology Atlas; names under the pointer or beside the picture, outlines, self-test, find-it quiz, and a link from a structure to its 3D model; muscles of the arms, hands, shoulders, neck and abdominal wall named in both bodies
 - **Dermatomes and skin nerves**: 32 dermatome and trigeminal areas and 43 skin-nerve areas painted on the male and female body, each with its roots, area and test point
