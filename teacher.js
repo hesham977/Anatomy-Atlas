@@ -33,6 +33,15 @@ async function home() {
   show(...box);
 }
 
+/* The numbers come from the browser of the student: anything that is not a number of answers is left out, so that one broken
+   document cannot close the page of the whole class. */
+const num = (x) => (Number.isFinite(x) && x >= 0 ? Math.min(Math.floor(x), 1e6) : 0), isMap = (x) => x && typeof x === 'object' && !Array.isArray(x);
+const cell = (v) => { const n = num(v?.n); return { n, r: Math.min(num(v?.r), n) }; };
+function clean(id, d) {
+  const m = { id, name: String(d.name ?? '').slice(0, 120) || '?', updated: typeof d.updated?.toDate === 'function' ? d.updated : null };
+  for (const [k] of AT) if (isMap(d[k])) m[k] = { ...cell(d[k]), s: Object.fromEntries(Object.entries(isMap(d[k].s) ? d[k].s : {}).slice(0, 200).map(([s, v]) => [s.slice(0, 60), cell(v)]).filter(([, v]) => v.n)) };
+  return m;
+}
 const weak = (m) => AT.flatMap(([k, , e, a]) => Object.entries(m[k]?.s || {}).filter(([, v]) => v.n >= 5).map(([s, v]) => [`${L(e, a)}: ${s.replace(/_/g, ' ')}`, v.r / v.n])).filter((x) => x[1] < .6).sort((x, y) => x[1] - y[1]).slice(0, 3).map(([s, v]) => `${s} ${Math.round(v * 100)}%`);
 function csv(c, M) {
   const q = (x) => { let s = String(x ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };   // a name must not run as a formula
@@ -42,7 +51,7 @@ function csv(c, M) {
 }
 async function one(c) {
   const my = ++turn; view = () => one(c).catch(fail);
-  const M = (await F.getDocs(F.collection(db, 'classes', c.id, 'members'))).docs.map((d) => ({ id: d.id, ...d.data() })).sort((x, y) => String(x.name).localeCompare(String(y.name))); if (my !== turn) return;
+  const M = (await F.getDocs(F.collection(db, 'classes', c.id, 'members'))).docs.map((d) => clean(d.id, d.data())).sort((x, y) => x.name.localeCompare(y.name)); if (my !== turn) return;
   const links = AT.map(([, p, e, a]) => { const url = `${HOST}${p}/?class=${c.id}`; return el('button', { textContent: L(`Copy link: ${e}`, `نسخ رابط ${a}`), onclick: async (ev) => { const b = ev.target, t = b.textContent; try { await navigator.clipboard.writeText(url); b.textContent = L('Copied', 'تم النسخ'); } catch { prompt(L('Copy this link', 'انسخ هذا الرابط'), url); } setTimeout(() => (b.textContent = t), 1500); } }); });
   const th = (...x) => el('tr', {}, ...x.map((s) => el('th', { textContent: s, scope: 'col' })));
   const table = el('table', {}, el('thead', {}, th(L('Student', 'الطالب'), ...AT.map((x) => L(x[2], x[3])), L('Weak topics (below 60%)', 'مواضيع ضعيفة (أقل من 60%)'), L('Last activity', 'آخر نشاط'), '')),
