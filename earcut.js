@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { bytes } from './net.js?v=ui136';
 import { t } from './i18n.js?v=ui136';
-const BASE = 'data-sec/ear/', VER = 'r3', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac', 'iam'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
+import { earCT, go } from './ext.js?v=ui136d3';
+const BASE = 'data-sec/ear/', VER = 'r4', BONE = ['bone', 'dura', 'cells', 'tymp', 'antr', 'eac', 'iam'], AX = { ax: 1, co: 2, sa: 0 }, VIEW = { ax: innerHeight <= 700 && innerWidth > 760 ? [0, 86, 78, -3, 0, 2] : [0, 86, 78, -3, 0, -4], co: [-10, 10, 74, -3, -3, 0], sa: [-90, 5, 72, 0, -3, -6] };
 export async function addCut(m, colours) {
   const I = await (await fetch(`${BASE}index.json?v=${VER}`)).json(); let raw = await bytes(`${BASE}labels.bin.gz?v=${VER}`); if (raw[0] === 0x1f && raw[1] === 0x8b) raw = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const { o, n, h, names } = I.l, idOf = (x, y, z) => { const i = Math.round((x - o[0]) / h), j = Math.round((y - o[1]) / h), k = Math.round((z - o[2]) / h); return i < 0 || j < 0 || k < 0 || i >= n[0] || j >= n[1] || k >= n[2] ? '' : names[raw[(k * n[1] + j) * n[0] + i]] || ''; };
@@ -35,7 +36,7 @@ export async function addCut(m, colours) {
   function set(k) { const was = S.on; S.on = k; if (A) { if (k && !was) { shown = new Set(A.off()); for (const id of BONE) if (id !== 'dura') A.off().delete(id); } if (!k && was) { for (const id of BONE) shown.has(id) ? A.off().add(id) : A.off().delete(id); } if (k) A.go(VIEW[k]); } draw(); }
   function build() {
     bar = mk('div', 'st3t'); const seg = mk('div', 'sseg'); B = [['', 'ear_off'], ['ax', 'sec_ax'], ['co', 'sec_cor'], ['sa', 'sec_sag']].map(([k, key]) => { const b = btn(t(key), () => set(k)); b.dataset.k = k; return b; }); seg.append(...B); box = mk('div', 'st3u'); rg = mk('input'); rg.type = 'range'; rg.min = 0; rg.step = 1; rg.setAttribute('aria-label', t('ear_sec')); rg.oninput = () => { S.i[S.on] = +rg.value; draw(); };
-    bc = btn(t('ear_col'), () => { S.col = !S.col; draw(); }); bf = btn(t('ear_front'), () => { S.front = !S.front; draw(); }); box.append(rg, bc, bf); bar.append(mk('b', '', t('ear_sec')), seg, box);
+    bc = btn(t('ear_col'), () => { S.col = !S.col; draw(); }); bf = btn(t('ear_front'), () => { S.front = !S.front; draw(); }); box.append(rg, bc, bf); const ct = btn(`${t('m_ct')} · ${t('rad_nav')} ↗`, () => go(earCT(S.on, S.on ? I.p[S.on].a + S.i[S.on] * I.step : 0))); ct.className = 'earct'; bar.append(mk('b', '', t('ear_sec')), seg, ct, box);
   }
   const hit0 = m.hit; m.hit = (k) => k.object === film ? idOf(k.point.x, k.point.y, k.point.z) : hit0(k);
   m.attach = (api) => { A = api; build(); S.on = ''; draw(); return bar; };

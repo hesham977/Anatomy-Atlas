@@ -1,6 +1,6 @@
 /* Neuroanatomy diagrams and the list of lecture topics. Every drawing is original work for this atlas: shapes are defined below in millimetres or taken from the
    section outlines of the atlas brain (neuroshape.js). Positions in the sections are schematic; in life tracts overlap. */
-import { drawing, go as leave } from './ext.js?v=ui136d2';
+import { drawing, go as leave } from './ext.js?v=ui136d3';
 import * as nm from './namemode.js?v=ui136';
 import { VAR } from './variants.js?v=ui136';
 import { SH } from './neuroshape.js?v=ui136';
